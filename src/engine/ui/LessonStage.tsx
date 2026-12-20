@@ -351,10 +351,8 @@ export const LessonStage: React.FC<LessonStageProps> = ({ unitId, lessonId }) =>
                   <div className="text-[11px] text-[var(--ink-secondary)]">
                     {isDeepPlaying
                       ? audioState.playbackMode === 'm4a'
-                        ? 'جاري تشغيل شرح نورا الصوتي...'
-                        : audioState.playbackMode === 'speech'
-                          ? 'جاري القراءة الصوتية الآن...'
-                          : 'النص التفاعلي الكامل (جاهز أوفلاين بدون إنترنت)'
+                        ? 'جاري تشغيل شرح نورا باللهجة المصرية...'
+                        : 'النص التفاعلي الكامل (جاهز أوفلاين بدون إنترنت)'
                       : 'اضغطي تشغيل لسماع الشرح مرة تانية'}
                   </div>
                 </div>

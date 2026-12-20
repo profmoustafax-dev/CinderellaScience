@@ -1,0 +1,336 @@
+{
+  "examId": "science-prep1-exam3",
+  "titleAr": "امتحان الوحدة الثالثة الشامل (Living Organisms)",
+  "titleEn": "Unit 3 Official Assessment — Living Organisms (Prep 1 Term 1)",
+  "totalMarks": 20,
+  "suggestedMinutes": 30,
+  "source": "MOE Science Prep 1 Assessments 2026-2027 (Pages 41–56) & Student Book Evaluations (Pages 63, 71, 78)",
+  "sections": [
+    {
+      "sectionId": "u3-sec-1-mcq",
+      "titleEn": "Q1: Choose the correct answer",
+      "titleAr": "١) اختر الإجابة الصحيحة (MCQ)",
+      "marksPerItem": 2,
+      "items": [
+        {
+          "itemId": "ex3-mcq-1",
+          "lessonId": "u3-l3",
+          "kcId": "u3.l3.beneficial_bacteria",
+          "format": "mcq",
+          "difficulty": 0.15,
+          "sourcePage": 78,
+          "prompt": [
+            { "t": "ar", "v": "تُنتج صناعة الزبادي ..." }
+          ],
+          "choices": [
+            { "id": "a", "label": [{ "t": "en", "v": "Ethyl alcohol only", "arGloss": "كحول إيثيلي فقط", "termKcId": "term.lactic_acid" }], "isCorrect": false, "errorCode": "CONCEPT" },
+            { "id": "b", "label": [{ "t": "en", "v": "Lactic acid only", "arGloss": "حمض اللاكتيك فقط", "termKcId": "term.lactic_acid" }], "isCorrect": true },
+            { "id": "c", "label": [{ "t": "en", "v": "Ethyl alcohol and lactic acid", "arGloss": "كحول إيثيلي وحمض لاكتيك", "termKcId": "term.lactic_acid" }], "isCorrect": false, "errorCode": "CONCEPT" },
+            { "id": "d", "label": [{ "t": "en", "v": "Lactose and lactic acid", "arGloss": "لاكتوز وحمض لاكتيك", "termKcId": "term.lactic_acid" }], "isCorrect": false, "errorCode": "CONCEPT" }
+          ],
+          "interventionCardIds": ["u3-l3-c1"],
+          "spotlightHintAr": "بكتيريا حمض اللاكتيك تحوّل اللاكتوز إلى حمض اللاكتيك فقط.",
+          "workedSolutionAr": [{ "t": "en", "v": "Lactic acid only.", "arGloss": "حمض اللاكتيك فقط", "termKcId": "term.lactic_acid" }],
+          "explanationAr": "تُنتج صناعة الزبادي حمض اللاكتيك فقط (أما الكحول الإيثيلي فمن فطر الخميرة)."
+        }
+      ]
+    },
+    {
+      "sectionId": "u3-sec-2-complete",
+      "titleEn": "Q2: Complete the following statement",
+      "titleAr": "٢) أكمل (Complete)",
+      "marksPerItem": 2,
+      "items": [
+        {
+          "itemId": "ex3-comp-1",
+          "lessonId": "u3-l2",
+          "kcId": "u3.l2.respiration_and_transport",
+          "termKcId": "term.cellular_respiration",
+          "format": "complete",
+          "difficulty": 0.15,
+          "sourcePage": 67,
+          "prompt": [
+            { "t": "ar", "v": "العضية المسؤولة عن التنفس الخلوي وإطلاق الطاقة في الخلايا حقيقية النواة هي ..." }
+          ],
+          "acceptedAnswers": ["mitochondria", "mitochondrion"],
+          "keypadMode": "term",
+          "interventionCardIds": ["u3-l2-c2"],
+          "spotlightHintAr": "بيت الطاقة في الخلية: Mito...",
+          "workedSolutionAr": [{ "t": "en", "v": "Mitochondria", "arGloss": "الميتوكوندريا", "termKcId": "term.cellular_respiration" }],
+          "explanationAr": "يحدث التنفس الخلوي في الميتوكوندريا (Mitochondria) ليلاً ونهاراً."
+        }
+      ]
+    },
+    {
+      "sectionId": "u3-sec-3-term",
+      "titleEn": "Q3: Write the scientific term",
+      "titleAr": "٣) اكتب المصطلح العلمي (Scientific Term)",
+      "marksPerItem": 2,
+      "items": [
+        {
+          "itemId": "ex3-term-1",
+          "lessonId": "u3-l1",
+          "kcId": "u3.l1.stem_cells",
+          "termKcId": "term.stem_cells",
+          "format": "scientific_term",
+          "difficulty": 0.2,
+          "sourcePage": 62,
+          "prompt": [
+            { "t": "en", "v": "Write the scientific term", "arGloss": "المصطلح العلمي", "termKcId": "term.cmd_scientific_term" },
+            { "t": "ar", "v": ": خلايا غير متمايزة لها القدرة على التحول والتمايز إلى جميع خلايا الجسم المتخصصة." }
+          ],
+          "acceptedAnswers": ["stem cells", "stem cell"],
+          "keypadMode": "term",
+          "interventionCardIds": ["u3-l1-c3"],
+          "spotlightHintAr": "الخلايا الجذعية بالإنجليزي: Stem ...",
+          "workedSolutionAr": [{ "t": "en", "v": "Stem cells", "arGloss": "الخلايا الجذعية", "termKcId": "term.stem_cells" }],
+          "explanationAr": "الخلايا الجذعية (Stem cells) خلايا غير متمايزة تتمايز لكل خلايا الجسم."
+        }
+      ]
+    },
+    {
+      "sectionId": "u3-sec-4-tf",
+      "titleEn": "Q4: True or False with Correction",
+      "titleAr": "٤) صح أم خطأ مع التصويب (T/F + Correction)",
+      "marksPerItem": 2,
+      "items": [
+        {
+          "itemId": "ex3-tf-1",
+          "lessonId": "u3-l2",
+          "kcId": "u3.l2.nutrition_photosynthesis",
+          "format": "tf_correct",
+          "difficulty": 0.2,
+          "sourcePage": 65,
+          "prompt": [
+            { "t": "ar", "v": "حددي صح أم خطأ مع التصويب: عملية البناء الضوئي تُنتج غاز ثاني أكسيد الكربون والجلوكوز." }
+          ],
+          "tfStatementTokens": ["Photosynthesis", "produces", "carbon-dioxide", "and", "glucose"],
+          "tfIsTrue": false,
+          "tfWrongTokenIndex": 2,
+          "tfAcceptedCorrections": ["oxygen", "o2", "oxygen gas"],
+          "tfSupportCorrections": ["Oxygen", "Nitrogen", "Water"],
+          "interventionCardIds": ["u3-l2-c1"],
+          "spotlightHintAr": "النبات يأخذ ثاني أكسيد الكربون ويطلق غاز الأكسجين (Oxygen)!",
+          "workedSolutionAr": [{ "t": "en", "v": "False -> carbon dioxide -> oxygen.", "arGloss": "خطأ: ينتج الأكسجين والجلوكوز", "termKcId": "term.photosynthesis" }],
+          "explanationAr": "عملية البناء الضوئي تُنتج غاز الأكسجين (Oxygen) والجلوكوز."
+        }
+      ]
+    },
+    {
+      "sectionId": "u3-sec-5-give-reason",
+      "titleEn": "Q5: Give Reason",
+      "titleAr": "٥) علّل (Give Reason)",
+      "marksPerItem": 2,
+      "items": [
+        {
+          "itemId": "ex3-gr-1",
+          "lessonId": "u3-l3",
+          "kcId": "u3.l3.beneficial_fungi",
+          "format": "give_reason",
+          "difficulty": 0.25,
+          "sourcePage": 75,
+          "prompt": [
+            { "t": "en", "v": "Give Reason", "arGloss": "علّل", "termKcId": "term.cmd_give_reason" },
+            { "t": "ar", "v": ": ظهور اللون الأخضر والطعم المميز في الجبن الريكفورد." }
+          ],
+          "reasonFramePrefix": "Because ...",
+          "rubric": {
+            "requiredGroups": [
+              { "labelAr": "فطر بنسليوم ريكفورتي", "any": ["roqueforti", "penicillium", "fungus", "فطر", "ريكفورتي"] }
+            ],
+            "modelAnswerEn": "Due to the presence of a beneficial fungus known as Penicillium Roqueforti.",
+            "modelAnswerAr": "بسبب وجود فطر نافع يُعرف باسم بنسليوم ريكفورتي (Penicillium Roqueforti)."
+          },
+          "interventionCardIds": ["u3-l3-c2"],
+          "spotlightHintAr": "اذكري اسم الفطر النافع على اسم الجبنة: Penicillium Roqueforti.",
+          "workedSolutionAr": [{ "t": "en", "v": "Because of the beneficial fungus Penicillium Roqueforti.", "arGloss": "إجابة نموذجية", "termKcId": "term.penicillin" }],
+          "explanationAr": "بسبب فطر Penicillium Roqueforti الذي يمنح الجبن الريكفورد لونه الأخضر وطعمه المميز."
+        }
+      ]
+    },
+    {
+      "sectionId": "u3-sec-6-what-happens",
+      "titleEn": "Q6: What happens in the following case",
+      "titleAr": "٦) ماذا يحدث عند (What Happens If)",
+      "marksPerItem": 2,
+      "items": [
+        {
+          "itemId": "ex3-wh-1",
+          "lessonId": "u3-l3",
+          "kcId": "u3.l3.beneficial_bacteria",
+          "format": "what_happens",
+          "difficulty": 0.25,
+          "sourcePage": 74,
+          "prompt": [
+            { "t": "en", "v": "What happens if", "arGloss": "ماذا يحدث عند", "termKcId": "term.cmd_what_happens" },
+            { "t": "ar", "v": ": ترك جذور النباتات البقولية في التربة بعد حصاد المحصول؟" }
+          ],
+          "directionOptions": [
+            "Decomposition bacteria turn them into nitrogenous compounds increasing soil fertility",
+            "Soil loses all its minerals immediately",
+            "Plants stop doing photosynthesis",
+            "Nothing happens to soil fertility"
+          ],
+          "correctDirection": "Decomposition bacteria turn them into nitrogenous compounds increasing soil fertility",
+          "interventionCardIds": ["u3-l3-c1"],
+          "spotlightHintAr": "تذكري دور بكتيريا التحلل في زيادة خصوبة التربة!",
+          "workedSolutionAr": [{ "t": "en", "v": "Decomposition bacteria decompose them into water-soluble nitrogenous compounds, increasing soil fertility.", "arGloss": "تزيد خصوبة التربة", "termKcId": "term.microbes" }],
+          "explanationAr": "تحللها بكتيريا التحلل إلى مركبات نيتروجينية تذوب في الماء فتزيد خصوبة التربة."
+        }
+      ]
+    },
+    {
+      "sectionId": "u3-sec-7-compare",
+      "titleEn": "Q7: Compare between",
+      "titleAr": "٧) قارن بين (Compare)",
+      "marksPerItem": 2,
+      "items": [
+        {
+          "itemId": "ex3-cmp-1",
+          "lessonId": "u3-l3",
+          "kcId": "u3.l3.harmful_microbes_diseases",
+          "format": "compare",
+          "difficulty": 0.25,
+          "sourcePage": 77,
+          "prompt": [
+            { "t": "en", "v": "Compare", "arGloss": "قارني بين", "termKcId": "term.cmd_compare" },
+            { "t": "ar", "v": ": مرض " },
+            { "t": "en", "v": "Dysentery", "arGloss": "الدوسنتاريا", "termKcId": "term.dysentery_typhoid" },
+            { "t": "ar", "v": " ومرض " },
+            { "t": "en", "v": "Typhoid", "arGloss": "التيفود", "termKcId": "term.dysentery_typhoid" },
+            { "t": "ar", "v": " من حيث الميكروب المسبب والعلاج." }
+          ],
+          "compareLeftTitle": "Dysentery",
+          "compareRightTitle": "Typhoid",
+          "compareAspects": [
+            {
+              "aspectId": "microbe",
+              "aspectLabel": "Causing microbe",
+              "leftAccepted": ["entamoeba histolytica", "entamoeba", "protozoan", "protozoa"],
+              "rightAccepted": ["salmonella typhi", "salmonella", "bacteria"],
+              "supportChips": ["Entamoeba Histolytica", "Salmonella Typhi"]
+            },
+            {
+              "aspectId": "treat",
+              "aspectLabel": "Treatment",
+              "leftAccepted": ["antiprotozoal", "antiprotozoal drugs"],
+              "rightAccepted": ["antibiotics", "antibiotic"],
+              "supportChips": ["Antiprotozoal drugs", "Antibiotics"]
+            }
+          ],
+          "interventionCardIds": ["u3-l3-c3"],
+          "spotlightHintAr": "الدوسنتاريا: إنتاميبا + مضادات أوليات؛ التيفود: سالمونيلا + مضادات حيوية.",
+          "workedSolutionAr": [{ "t": "en", "v": "Dysentery: Entamoeba Histolytica, Antiprotozoal drugs. Typhoid: Salmonella Typhi, Antibiotics.", "arGloss": "إجابة نموذجية", "termKcId": "term.dysentery_typhoid" }],
+          "explanationAr": "الدوسنتاريا تسببها إنتاميبا هستوليتيكا وتعالج بمضادات الأوليات، والتيـفود تسببه سالمونيلا تايفي ويعالج بالمضادات الحيوية."
+        }
+      ]
+    },
+    {
+      "sectionId": "u3-sec-8-match",
+      "titleEn": "Q8: Match Column (A) with Column (B)",
+      "titleAr": "٨) وصّل من العمود (A) بما يناسبه في (B) (Match)",
+      "marksPerItem": 2,
+      "items": [
+        {
+          "itemId": "ex3-match-1",
+          "lessonId": "u3-l2",
+          "kcId": "u3.l2.respiration_and_transport",
+          "format": "match",
+          "difficulty": 0.2,
+          "sourcePage": 66,
+          "prompt": [
+            { "t": "ar", "v": "وصّلي كل كائن حي بعضو التنفس المناسب له:" }
+          ],
+          "matchLeft": [
+            { "id": "l1", "label": [{ "t": "en", "v": "Fish", "arGloss": "الأسماك", "termKcId": "term.cellular_respiration" }] },
+            { "id": "l2", "label": [{ "t": "en", "v": "Insects", "arGloss": "الحشرات", "termKcId": "term.cellular_respiration" }] },
+            { "id": "l3", "label": [{ "t": "en", "v": "Adult frogs", "arGloss": "الضفادع البالغة", "termKcId": "term.cellular_respiration" }] }
+          ],
+          "matchRight": [
+            { "id": "r2", "label": [{ "t": "en", "v": "Tracheal tubes", "arGloss": "القصيبات الهوائية", "termKcId": "term.cellular_respiration" }] },
+            { "id": "r3", "label": [{ "t": "en", "v": "Lungs and skin", "arGloss": "الرئتان والجلد", "termKcId": "term.cellular_respiration" }] },
+            { "id": "r1", "label": [{ "t": "en", "v": "Gills", "arGloss": "الخياشيم", "termKcId": "term.cellular_respiration" }] }
+          ],
+          "matchPairs": { "l1": "r1", "l2": "r2", "l3": "r3" },
+          "interventionCardIds": ["u3-l2-c2"],
+          "spotlightHintAr": "الأسماك بالخياشيم، الحشرات بالقصيبات الهوائية، والضفادع البالغة بالرئتين والجلد.",
+          "workedSolutionAr": [{ "t": "en", "v": "Fish -> Gills, Insects -> Tracheal tubes, Adult frogs -> Lungs and skin.", "arGloss": "إجابة نموذجية", "termKcId": "term.cellular_respiration" }],
+          "explanationAr": "تتنفس الأسماك بالخياشيم، والحشرات بالقصيبات الهوائية، والضفادع البالغة بالرئتين والجلد."
+        }
+      ]
+    },
+    {
+      "sectionId": "u3-sec-9-diagram",
+      "titleEn": "Q9: Label the opposite scientific diagram",
+      "titleAr": "٩) اكتب ما تشير إليه الأرقام على الرسم (Diagram Labeling)",
+      "marksPerItem": 2,
+      "items": [
+        {
+          "itemId": "ex3-diag-1",
+          "lessonId": "u3-l1",
+          "kcId": "u3.l1.prokaryotes_vs_eukaryotes",
+          "format": "diagram_label",
+          "difficulty": 0.25,
+          "sourcePage": 59,
+          "prompt": [
+            { "t": "ar", "v": "اضغطي على الرقمين (1) و(2) على رسم الخلية النباتية واكتبي اسم كل جزء:" }
+          ],
+          "diagramVisual": {
+            "primitive": "LabeledDiagram",
+            "params": {
+              "shapes": [
+                { "kind": "rect", "x": 110, "y": 24, "w": 140, "h": 116, "rx": 14, "fill": "var(--state-mastery-soft)", "stroke": "var(--state-mastery)", "sw": 4 },
+                { "kind": "rect", "x": 118, "y": 32, "w": 124, "h": 100, "rx": 10, "fill": "var(--bg-surface)", "stroke": "var(--brand-primary)", "sw": 1.5 },
+                { "kind": "circle", "cx": 152, "cy": 82, "r": 18, "fill": "var(--brand-rose-soft)", "stroke": "var(--brand-rose)", "sw": 2 },
+                { "kind": "circle", "cx": 210, "cy": 62, "r": 11, "fill": "var(--state-mastery)", "stroke": "var(--state-mastery)", "sw": 1.5 },
+                { "kind": "text", "x": 152, "y": 86, "text": "N", "size": 11, "fill": "var(--brand-rose)" }
+              ],
+              "hotspots": [
+                { "id": "h1", "num": 1, "x": 86, "y": 54 },
+                { "id": "h2", "num": 2, "x": 274, "y": 62 }
+              ]
+            },
+            "altAr": "رسم تخطيطي للخلية النباتية يشير رقم 1 للجدار الخلوي ورقم 2 للبلاستيدة الخضراء"
+          },
+          "diagramHotspots": [
+            { "id": "h1", "labelNum": 1, "accepted": ["cell wall", "wall"], "supportOptions": ["Cell wall", "Centrosome", "Flagellum"] },
+            { "id": "h2", "labelNum": 2, "accepted": ["chloroplast", "chloroplasts"], "supportOptions": ["Chloroplast", "Centrosome", "Cilia"] }
+          ],
+          "interventionCardIds": ["u3-l1-c2"],
+          "spotlightHintAr": "الإطار الخارجي السميك هو الجدار الخلوي (Cell wall) والقرص الأخضر هو البلاستيدة الخضراء (Chloroplast).",
+          "workedSolutionAr": [{ "t": "en", "v": "1: Cell wall, 2: Chloroplast.", "arGloss": "1: الجدار الخلوي، 2: البلاستيدة الخضراء", "termKcId": "term.eukaryotes" }],
+          "explanationAr": "رقم (1) الجدار الخلوي (Cell wall)، ورقم (2) البلاستيدة الخضراء (Chloroplast)."
+        }
+      ]
+    },
+    {
+      "sectionId": "u3-sec-10-mcq2",
+      "titleEn": "Q10: Choose the correct answer (Plant Transport)",
+      "titleAr": "١٠) اختر الإجابة الصحيحة (النقل في النبات)",
+      "marksPerItem": 2,
+      "items": [
+        {
+          "itemId": "ex3-mcq-2",
+          "lessonId": "u3-l2",
+          "kcId": "u3.l2.respiration_and_transport",
+          "format": "mcq",
+          "difficulty": 0.2,
+          "sourcePage": 67,
+          "prompt": [
+            { "t": "ar", "v": "الأنسجة التي تنقل الغذاء المصنوع في الأوراق إلى باقي أجزاء النبات هي ..." }
+          ],
+          "choices": [
+            { "id": "a", "label": [{ "t": "en", "v": "Xylem tissue", "arGloss": "نسيج الخشب", "termKcId": "term.xylem_phloem" }], "isCorrect": false, "errorCode": "CONCEPT" },
+            { "id": "b", "label": [{ "t": "en", "v": "Phloem tissue", "arGloss": "نسيج اللحاء", "termKcId": "term.xylem_phloem" }], "isCorrect": true },
+            { "id": "c", "label": [{ "t": "en", "v": "Arteries", "arGloss": "الشرايين", "termKcId": "term.xylem_phloem" }], "isCorrect": false, "errorCode": "CONCEPT" },
+            { "id": "d", "label": [{ "t": "en", "v": "Stomata", "arGloss": "الثغور", "termKcId": "term.stomata" }], "isCorrect": false, "errorCode": "CONCEPT" }
+          ],
+          "interventionCardIds": ["u3-l2-c2", "u3-l2-c2-alt1"],
+          "spotlightHintAr": "الخشب للماء والأملاح، واللحاء (Phloem) للغذاء.",
+          "workedSolutionAr": [{ "t": "en", "v": "Phloem tissue transports food from leaves to the rest of the plant.", "arGloss": "نسيج اللحاء ينقل الغذاء", "termKcId": "term.xylem_phloem" }],
+          "explanationAr": "نسيج اللحاء (Phloem) ينقل الغذاء من الأوراق لباقي أجزاء النبات."
+        }
+      ]
+    }
+  ]
+}

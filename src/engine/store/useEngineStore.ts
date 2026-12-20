@@ -164,13 +164,10 @@ export const useEngineStore = create<EngineState>((set, get) => ({
       } else {
         document.documentElement.classList.remove('dark');
       }
+      audioArbitrator.setPackBasePath(base);
       audioArbitrator.setMuted(snapshot.preferences.coachMuted);
       audioArbitrator.setSessionCount(snapshot.sessionsCompleted + 1);
       sfxEngine.setMuted(snapshot.preferences.sfxMuted);
-      const firstAudio = manifest.units[0]?.lessons[0]?.audioFiles[0];
-      if (firstAudio) {
-        void audioArbitrator.probeAudioPack(`${base}/${firstAudio}`);
-      }
 
       // Register SafeCommitGate handler
       safeCommitGate.onCommit((dir: AdaptiveDirective) => {

@@ -60,11 +60,19 @@ export const UIGuideOverlay: React.FC<UIGuideOverlayProps> = ({ open, onClose, i
       audioArbitrator.stopAll();
       return;
     }
+    const h = window.location.hash || '#/';
+    const guideAudio = h.startsWith('#/lesson/')
+      ? 'audio/guide/lesson.m4a'
+      : h.startsWith('#/practice/')
+        ? 'audio/guide/practice.m4a'
+        : h.startsWith('#/exam/')
+          ? 'audio/guide/exam.m4a'
+          : 'audio/guide/home.m4a';
     const summary =
       spots.length > 0
         ? spots.map((s) => `${s.label}: ${s.text}`).join('. ')
         : 'أهلاً يا سندريلا! كل الأزرار اللي قدامك بسيطة — اختاري اللي عايزاه وهتلاقي الخطوة اللي بعدها واضحة.';
-    void audioArbitrator.playGuideLine(summary);
+    void audioArbitrator.playGuideLine(summary, guideAudio);
   };
 
   return (

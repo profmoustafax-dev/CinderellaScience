@@ -20,8 +20,15 @@
     "sourceFiles": [
       "Science_EN_Prep1_Term1_2026_2027_StudentBook__00_TOC_Intro_p1-6_150dpi.pdf",
       "Science_EN_Prep1_Term1_2026_2027_StudentBook__01_UnitChunk_p7-28_150dpi.pdf",
+      "Science_EN_Prep1_Term1_2026_2027_StudentBook__02_UnitChunk_p29-50_150dpi.pdf",
+      "Science_EN_Prep1_Term1_2026_2027_StudentBook__03_UnitChunk_p51-72_150dpi.pdf",
+      "Science_EN_Prep1_Term1_2026_2027_StudentBook__04_UnitChunk_p73-94_150dpi.pdf",
+      "Science_EN_Prep1_Term1_2026_2027_StudentBook__05_UnitChunk_p95-102_150dpi.pdf",
       "Science_EN_Prep1_Term1_2026_2027_Assessments__00_TOC_Intro_p1-6_150dpi.pdf",
-      "Science_EN_Prep1_Term1_2026_2027_Assessments__01_Part_p7-28_150dpi.pdf"
+      "Science_EN_Prep1_Term1_2026_2027_Assessments__01_Part_p7-28_150dpi.pdf",
+      "Science_EN_Prep1_Term1_2026_2027_Assessments__02_Part_p29-50_150dpi.pdf",
+      "Science_EN_Prep1_Term1_2026_2027_Assessments__03_Part_p51-72_150dpi.pdf",
+      "Science_EN_Prep1_Term1_2026_2027_Assessments__04_Part_p73-75_150dpi.pdf"
     ],
     "tocHash": "e27f9d4a601b3c85a9f4012e8b7d6c5319a4f0e8c2b7d5a109f3e6c8b4a2d715",
     "verificationStatus": "verified"
@@ -86,9 +93,7 @@
           "kcIds": [
             "u1.l3.pure_vs_mixtures",
             "u1.l3.element_vs_compound_molecules",
-            "u1.l3.organic_inorganic_formula",
-            "u1.l3.physical_chemical_props",
-            "u1.l3.materials_applications"
+            "u1.l3.physical_chemical_props"
           ],
           "audioFiles": [
             "audio/u1-l3-c1.m4a",
@@ -104,8 +109,7 @@
           "kcIds": [
             "u1.l4.positive_negative_ions",
             "u1.l4.ionic_bond",
-            "u1.l4.covalent_bonds",
-            "u1.l4.ionic_vs_covalent_props"
+            "u1.l4.covalent_bonds"
           ],
           "audioFiles": [
             "audio/u1-l4-c1.m4a",
@@ -120,31 +124,57 @@
       "officialOrder": 2,
       "officialTitleVerbatim": "Force Fields",
       "dataFile": "unit-02.json",
-      "status": "pending_pack",
+      "status": "ready",
       "lessons": [
         {
           "lessonId": "u2-l1",
           "officialOrder": 1,
           "officialTitleVerbatim": "Electric Forces",
           "textbookPages": [33, 40],
-          "kcIds": [],
-          "audioFiles": []
+          "kcIds": [
+            "u2.l1.static_electricity",
+            "u2.l1.electrostatic_series",
+            "u2.l1.electric_field",
+            "u2.l1.electroscope"
+          ],
+          "audioFiles": [
+            "audio/u2-l1-c1.m4a",
+            "audio/u2-l1-c2.m4a",
+            "audio/u2-l1-c3.m4a",
+            "audio/u2-l1-c4.m4a"
+          ]
         },
         {
           "lessonId": "u2-l2",
           "officialOrder": 2,
           "officialTitleVerbatim": "Magnetic Forces",
           "textbookPages": [41, 46],
-          "kcIds": [],
-          "audioFiles": []
+          "kcIds": [
+            "u2.l2.magnets_and_materials",
+            "u2.l2.poles_and_law",
+            "u2.l2.magnetic_field"
+          ],
+          "audioFiles": [
+            "audio/u2-l2-c1.m4a",
+            "audio/u2-l2-c2.m4a",
+            "audio/u2-l2-c3.m4a"
+          ]
         },
         {
           "lessonId": "u2-l3",
           "officialOrder": 3,
           "officialTitleVerbatim": "Gravitational Forces",
           "textbookPages": [47, 55],
-          "kcIds": [],
-          "audioFiles": []
+          "kcIds": [
+            "u2.l3.contact_vs_field_forces",
+            "u2.l3.mutual_gravity_and_tides",
+            "u2.l3.mass_and_weight"
+          ],
+          "audioFiles": [
+            "audio/u2-l3-c1.m4a",
+            "audio/u2-l3-c2.m4a",
+            "audio/u2-l3-c3.m4a"
+          ]
         }
       ]
     },
@@ -153,31 +183,55 @@
       "officialOrder": 3,
       "officialTitleVerbatim": "Living Organisms, Their Structure and Processes",
       "dataFile": "unit-03.json",
-      "status": "pending_pack",
+      "status": "ready",
       "lessons": [
         {
           "lessonId": "u3-l1",
           "officialOrder": 1,
           "officialTitleVerbatim": "Cells and Life",
           "textbookPages": [56, 63],
-          "kcIds": [],
-          "audioFiles": []
+          "kcIds": [
+            "u3.l1.cell_organization",
+            "u3.l1.prokaryotes_vs_eukaryotes",
+            "u3.l1.stem_cells"
+          ],
+          "audioFiles": [
+            "audio/u3-l1-c1.m4a",
+            "audio/u3-l1-c2.m4a",
+            "audio/u3-l1-c3.m4a"
+          ]
         },
         {
           "lessonId": "u3-l2",
           "officialOrder": 2,
           "officialTitleVerbatim": "General Characteristics of Living Organisms",
           "textbookPages": [64, 71],
-          "kcIds": [],
-          "audioFiles": []
+          "kcIds": [
+            "u3.l2.nutrition_photosynthesis",
+            "u3.l2.respiration_and_transport",
+            "u3.l2.excretion_and_movement"
+          ],
+          "audioFiles": [
+            "audio/u3-l2-c1.m4a",
+            "audio/u3-l2-c2.m4a",
+            "audio/u3-l2-c3.m4a"
+          ]
         },
         {
           "lessonId": "u3-l3",
           "officialOrder": 3,
           "officialTitleVerbatim": "Microbes",
           "textbookPages": [72, 79],
-          "kcIds": [],
-          "audioFiles": []
+          "kcIds": [
+            "u3.l3.beneficial_bacteria",
+            "u3.l3.beneficial_fungi",
+            "u3.l3.harmful_microbes_diseases"
+          ],
+          "audioFiles": [
+            "audio/u3-l3-c1.m4a",
+            "audio/u3-l3-c2.m4a",
+            "audio/u3-l3-c3.m4a"
+          ]
         }
       ]
     },
@@ -186,23 +240,37 @@
       "officialOrder": 4,
       "officialTitleVerbatim": "The (Earth - Sun - Moon) System",
       "dataFile": "unit-04.json",
-      "status": "pending_pack",
+      "status": "ready",
       "lessons": [
         {
           "lessonId": "u4-l1",
           "officialOrder": 1,
           "officialTitleVerbatim": "The Earth and the Solar System",
           "textbookPages": [80, 87],
-          "kcIds": [],
-          "audioFiles": []
+          "kcIds": [
+            "u4.l1.solar_system_planets",
+            "u4.l1.earth_rotation_shadows",
+            "u4.l1.four_seasons_crops"
+          ],
+          "audioFiles": [
+            "audio/u4-l1-c1.m4a",
+            "audio/u4-l1-c2.m4a",
+            "audio/u4-l1-c3.m4a"
+          ]
         },
         {
           "lessonId": "u4-l2",
           "officialOrder": 2,
           "officialTitleVerbatim": "Lunar Eclipse",
           "textbookPages": [88, 95],
-          "kcIds": [],
-          "audioFiles": []
+          "kcIds": [
+            "u4.l2.moon_phases",
+            "u4.l2.shadow_and_eclipse"
+          ],
+          "audioFiles": [
+            "audio/u4-l2-c1.m4a",
+            "audio/u4-l2-c2.m4a"
+          ]
         }
       ]
     }
@@ -214,6 +282,34 @@
       "titleEn": "Unit 1 Official Assessment Paper — The Matter",
       "unitScope": ["unit-01"],
       "dataFile": "exam/science-prep1-exam1.json"
+    },
+    {
+      "examId": "science-prep1-exam2",
+      "titleAr": "امتحان الوحدة الثانية الشامل (نموذج الوزارة)",
+      "titleEn": "Unit 2 Official Assessment Paper — Force Fields",
+      "unitScope": ["unit-02"],
+      "dataFile": "exam/science-prep1-exam2.json"
+    },
+    {
+      "examId": "science-prep1-exam3",
+      "titleAr": "امتحان الوحدة الثالثة الشامل (نموذج الوزارة)",
+      "titleEn": "Unit 3 Official Assessment Paper — Living Organisms",
+      "unitScope": ["unit-03"],
+      "dataFile": "exam/science-prep1-exam3.json"
+    },
+    {
+      "examId": "science-prep1-exam4",
+      "titleAr": "امتحان الوحدة الرابعة الشامل (نموذج الوزارة)",
+      "titleEn": "Unit 4 Official Assessment Paper — The (Earth - Sun - Moon) System",
+      "unitScope": ["unit-04"],
+      "dataFile": "exam/science-prep1-exam4.json"
+    },
+    {
+      "examId": "science-prep1-final",
+      "titleAr": "الامتحان العام الشامل للترم الأول (نماذج الوزارة A, B, C)",
+      "titleEn": "First Term General Assessment — Units 1 to 4 (Models A, B, C)",
+      "unitScope": ["unit-01", "unit-02", "unit-03", "unit-04"],
+      "dataFile": "exam/science-prep1-final.json"
     }
   ]
 }

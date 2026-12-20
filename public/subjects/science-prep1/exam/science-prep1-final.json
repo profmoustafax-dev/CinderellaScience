@@ -1,0 +1,403 @@
+{
+  "examId": "science-prep1-final",
+  "titleAr": "الامتحان الشامل للترم الأول (نماذج الوزارة A · B · C)",
+  "titleEn": "First Term Final General Assessment — All 4 Units (MOE Models A, B, C)",
+  "totalMarks": 24,
+  "suggestedMinutes": 45,
+  "source": "MOE Science Prep 1 General Tests Models (A), (B), (C) — Assessments Pages 69–74",
+  "sections": [
+    {
+      "sectionId": "fin-1-u1-mcq",
+      "titleEn": "Q1: Choose the correct answer (Unit 1 — Model A)",
+      "titleAr": "١) اختر الإجابة الصحيحة — الوحدة ١ (نموذج A)",
+      "marksPerItem": 2,
+      "items": [
+        {
+          "itemId": "fin-mcq-1",
+          "lessonId": "u1-l2",
+          "kcId": "u1.l2.periodic_location",
+          "format": "mcq",
+          "difficulty": 0.25,
+          "sourcePage": 69,
+          "prompt": [
+            { "t": "ar", "v": "يقع عنصر الصوديوم " },
+            { "t": "chem", "formula": "²³₁₁Na", "spokenAr": "صوديوم عدده الذري 11 والكتلي 23" },
+            { "t": "ar", "v": " في ..." }
+          ],
+          "choices": [
+            { "id": "a", "label": [{ "t": "en", "v": "First period and third group", "arGloss": "الدورة الأولى والمجموعة الثالثة", "termKcId": "term.period_group" }], "isCorrect": false, "errorCode": "PROC" },
+            { "id": "b", "label": [{ "t": "en", "v": "Third period and first group", "arGloss": "الدورة الثالثة والمجموعة الأولى", "termKcId": "term.period_group" }], "isCorrect": true },
+            { "id": "c", "label": [{ "t": "en", "v": "Second period and third group", "arGloss": "الدورة الثانية والمجموعة الثالثة", "termKcId": "term.period_group" }], "isCorrect": false, "errorCode": "PROC" },
+            { "id": "d", "label": [{ "t": "en", "v": "Second period and fourth group", "arGloss": "الدورة الثانية والمجموعة الرابعة", "termKcId": "term.period_group" }], "isCorrect": false, "errorCode": "PROC" }
+          ],
+          "interventionCardIds": ["u1-l2-c3"],
+          "spotlightHintAr": "وزّعي 11 إلكترون: 2, 8, 1 ← 3 مستويات (الدورة الثالثة) وآخر مستوى 1 (المجموعة الأولى 1A).",
+          "workedSolutionAr": [{ "t": "en", "v": "2, 8, 1 -> 3rd period, 1st group (1A).", "arGloss": "الدورة الثالثة والمجموعة الأولى", "termKcId": "term.period_group" }],
+          "explanationAr": "التوزيع الإلكتروني (2, 8, 1) يعني 3 مستويات طاقة (الدورة الثالثة) وإلكترون واحد أخير (المجموعة الأولى)."
+        }
+      ]
+    },
+    {
+      "sectionId": "fin-2-u1-mcq2",
+      "titleEn": "Q2: Choose the correct answer (Unit 1 — Model B)",
+      "titleAr": "٢) اختر الإجابة الصحيحة — الوحدة ١ (نموذج B)",
+      "marksPerItem": 2,
+      "items": [
+        {
+          "itemId": "fin-mcq-2",
+          "lessonId": "u1-l4",
+          "kcId": "u1.l4.ionic_bond",
+          "format": "mcq",
+          "difficulty": 0.2,
+          "sourcePage": 71,
+          "prompt": [
+            { "t": "ar", "v": "الرابطة في جزيء كلوريد الصوديوم " },
+            { "t": "chem", "formula": "NaCl", "spokenAr": "كلوريد الصوديوم" },
+            { "t": "ar", "v": " هي رابطة ..." }
+          ],
+          "choices": [
+            { "id": "a", "label": [{ "t": "en", "v": "Single covalent", "arGloss": "تساهمية أحادية", "termKcId": "term.chemical_bond" }], "isCorrect": false, "errorCode": "CONCEPT" },
+            { "id": "b", "label": [{ "t": "en", "v": "Double covalent", "arGloss": "تساهمية ثنائية", "termKcId": "term.chemical_bond" }], "isCorrect": false, "errorCode": "CONCEPT" },
+            { "id": "c", "label": [{ "t": "en", "v": "Triple covalent", "arGloss": "تساهمية ثلاثية", "termKcId": "term.chemical_bond" }], "isCorrect": false, "errorCode": "CONCEPT" },
+            { "id": "d", "label": [{ "t": "en", "v": "Ionic", "arGloss": "أيونية", "termKcId": "term.chemical_bond" }], "isCorrect": true }
+          ],
+          "interventionCardIds": ["u1-l4-c2"],
+          "spotlightHintAr": "الصوديوم فلز (+) والكلور لافلز (-) ← تجاذب كهربي = رابطة أيونية.",
+          "workedSolutionAr": [{ "t": "en", "v": "Ionic bond (between Na⁺ metal cation and Cl⁻ nonmetal anion).", "arGloss": "رابطة أيونية", "termKcId": "term.chemical_bond" }],
+          "explanationAr": "تنشأ بين أيون الصوديوم الموجب وأيون الكلوريد السالب رابطة أيونية."
+        }
+      ]
+    },
+    {
+      "sectionId": "fin-3-u2-complete",
+      "titleEn": "Q3: Complete (Unit 2 — Model B)",
+      "titleAr": "٣) أكمل — الوحدة ٢ (نموذج B)",
+      "marksPerItem": 2,
+      "items": [
+        {
+          "itemId": "fin-comp-1",
+          "lessonId": "u2-l2",
+          "kcId": "u2.l2.magnetic_field",
+          "termKcId": "term.magnetic_field",
+          "format": "complete",
+          "difficulty": 0.15,
+          "sourcePage": 71,
+          "prompt": [
+            { "t": "ar", "v": "تبدأ خطوط المجال المغناطيسي من القطب ... للمغناطيس وتنتهي عند القطب الجنوبي." }
+          ],
+          "acceptedAnswers": ["north", "north pole", "n"],
+          "keypadMode": "term",
+          "interventionCardIds": ["u2-l2-c3"],
+          "spotlightHintAr": "القطب الشمالي بالإنجليزي: North.",
+          "workedSolutionAr": [{ "t": "en", "v": "North pole", "arGloss": "القطب الشمالي", "termKcId": "term.magnetic_field" }],
+          "explanationAr": "تبدأ خطوط المجال المغناطيسي من القطب الشمالي (North) وتنتهي عند الجنوبي."
+        }
+      ]
+    },
+    {
+      "sectionId": "fin-4-u1-tf",
+      "titleEn": "Q4: Correct the underlined item (Unit 1 — Model A)",
+      "titleAr": "٤) صح أم خطأ مع التصويب — الوحدة ١ (نموذج A)",
+      "marksPerItem": 2,
+      "items": [
+        {
+          "itemId": "fin-tf-1",
+          "lessonId": "u1-l4",
+          "kcId": "u1.l4.ionic_bond",
+          "format": "tf_correct",
+          "difficulty": 0.25,
+          "sourcePage": 70,
+          "prompt": [
+            { "t": "ar", "v": "حددي صح أم خطأ مع التصويب: درجة انصهار المركبات الأيونية منخفضة." }
+          ],
+          "tfStatementTokens": ["The", "melting", "point", "of", "ionic", "compounds", "is", "low"],
+          "tfIsTrue": false,
+          "tfWrongTokenIndex": 4,
+          "tfAcceptedCorrections": ["covalent"],
+          "tfSupportCorrections": ["Covalent", "Metallic", "Organic"],
+          "interventionCardIds": ["u1-l4-c3"],
+          "spotlightHintAr": "المركبات التساهمية (Covalent) هي التي درجة انصهارها منخفضة، أما الأيونية فمرتفعة.",
+          "workedSolutionAr": [{ "t": "en", "v": "False -> ionic -> covalent.", "arGloss": "خطأ: المركبات التساهمية", "termKcId": "term.chemical_bond" }],
+          "explanationAr": "المركبات التساهمية (Covalent) درجة انصهارها وغليانها منخفضة."
+        }
+      ]
+    },
+    {
+      "sectionId": "fin-5-u2-gr",
+      "titleEn": "Q5: Give Reason (Unit 2 — Model A)",
+      "titleAr": "٥) علّل — الوحدة ٢ (نموذج A)",
+      "marksPerItem": 2,
+      "items": [
+        {
+          "itemId": "fin-gr-1",
+          "lessonId": "u2-l3",
+          "kcId": "u2.l3.mass_and_weight",
+          "format": "give_reason",
+          "difficulty": 0.25,
+          "sourcePage": 69,
+          "prompt": [
+            { "t": "en", "v": "Give Reason", "arGloss": "علّل", "termKcId": "term.cmd_give_reason" },
+            { "t": "ar", "v": ": يتغير وزن الجسم من كوكب إلى آخر ( " },
+            { "t": "en", "v": "Body weight changes from planet to another", "arGloss": "وزن الجسم يتغير من كوكب لآخر", "termKcId": "term.mass_weight" },
+            { "t": "ar", "v": " )." }
+          ],
+          "reasonFramePrefix": "Because ...",
+          "rubric": {
+            "requiredGroups": [
+              { "labelAr": "تغير شدة مجال الجاذبية", "any": ["gravitational", "gravity", "field", "intensity", "جاذبية"] }
+            ],
+            "modelAnswerEn": "Due to the change in the gravitational field intensity from one planet to another.",
+            "modelAnswerAr": "بسبب تغير شدة مجال الجاذبية من كوكب إلى آخر."
+          },
+          "interventionCardIds": ["u2-l3-c3"],
+          "spotlightHintAr": "اذكري تغير شدة مجال الجاذبية (gravitational field intensity).",
+          "workedSolutionAr": [{ "t": "en", "v": "Due to the change in the gravitational field intensity.", "arGloss": "إجابة نموذجية", "termKcId": "term.mass_weight" }],
+          "explanationAr": "لأن شدة مجال الجاذبية تختلف من كوكب إلى آخر."
+        }
+      ]
+    },
+    {
+      "sectionId": "fin-6-u3-gr",
+      "titleEn": "Q6: Give Reason (Unit 3 — Model C)",
+      "titleAr": "٦) علّل — الوحدة ٣ (نموذج C)",
+      "marksPerItem": 2,
+      "items": [
+        {
+          "itemId": "fin-gr-2",
+          "lessonId": "u3-l1",
+          "kcId": "u3.l1.prokaryotes_vs_eukaryotes",
+          "format": "give_reason",
+          "difficulty": 0.25,
+          "sourcePage": 73,
+          "prompt": [
+            { "t": "en", "v": "Give Reason", "arGloss": "علّل", "termKcId": "term.cmd_give_reason" },
+            { "t": "ar", "v": ": يُعتبر البراميسيوم من حقيقيات النواة ( " },
+            { "t": "en", "v": "Paramecium is considered a eukaryote", "arGloss": "البراميسيوم حقيقي النواة", "termKcId": "term.eukaryotes" },
+            { "t": "ar", "v": " )." }
+          ],
+          "reasonFramePrefix": "Because ...",
+          "rubric": {
+            "requiredGroups": [
+              { "labelAr": "نواة حقيقية محاطة بغشاء نووي", "any": ["nucleus", "nuclear membrane", "membrane", "غشاء نووي", "نواة"] }
+            ],
+            "modelAnswerEn": "Because it contains a true nucleus where its genetic material is surrounded by a nuclear membrane.",
+            "modelAnswerAr": "لأنه يحتوي على نواة حقيقية تحاط مادتها الوراثية بغشاء نووي يفصلها عن السيتوبلازم."
+          },
+          "interventionCardIds": ["u3-l1-c2"],
+          "spotlightHintAr": "اذكري وجود نواة حقيقية وغشاء نووي (nuclear membrane).",
+          "workedSolutionAr": [{ "t": "en", "v": "Because its genetic material is surrounded by a nuclear membrane (true nucleus).", "arGloss": "إجابة نموذجية", "termKcId": "term.eukaryotes" }],
+          "explanationAr": "لأن مادته الوراثية محاطة بغشاء نووي يفصلها عن السيتوبلازم (نواة حقيقية)."
+        }
+      ]
+    },
+    {
+      "sectionId": "fin-7-u2-wh",
+      "titleEn": "Q7: What happens if (Unit 2 — Model A)",
+      "titleAr": "٧) ماذا يحدث عند — الوحدة ٢ (نموذج A)",
+      "marksPerItem": 2,
+      "items": [
+        {
+          "itemId": "fin-wh-1",
+          "lessonId": "u2-l1",
+          "kcId": "u2.l1.electroscope",
+          "format": "what_happens",
+          "difficulty": 0.2,
+          "sourcePage": 70,
+          "prompt": [
+            { "t": "en", "v": "What happens if", "arGloss": "ماذا يحدث عند", "termKcId": "term.cmd_what_happens" },
+            { "t": "ar", "v": ": ملامسة جسم مشحون لقرص كشاف كهربي متعادل؟" }
+          ],
+          "directionOptions": [
+            "The two gold leaves diverge (separate)",
+            "The leaves stick together tightly",
+            "The glass bottle breaks",
+            "Nothing happens"
+          ],
+          "correctDirection": "The two gold leaves diverge (separate)",
+          "interventionCardIds": ["u2-l1-c4"],
+          "spotlightHintAr": "الشحنة تنتقل للورقتين بنفس النوع فيتنافران وتنفرج الورقتان!",
+          "workedSolutionAr": [{ "t": "en", "v": "The electroscope's two gold leaves diverge (separate).", "arGloss": "تنفرج ورقتا الذهب", "termKcId": "term.electroscope" }],
+          "explanationAr": "تكتسب ورقتا الذهب نفس نوع الشحنة فتتنافران وتنفرجان."
+        }
+      ]
+    },
+    {
+      "sectionId": "fin-8-u3-wh",
+      "titleEn": "Q8: What happens if (Unit 3 — Model C)",
+      "titleAr": "٨) ماذا يحدث عند — الوحدة ٣ (نموذج C)",
+      "marksPerItem": 2,
+      "items": [
+        {
+          "itemId": "fin-wh-2",
+          "lessonId": "u3-l2",
+          "kcId": "u3.l2.nutrition_photosynthesis",
+          "format": "what_happens",
+          "difficulty": 0.2,
+          "sourcePage": 73,
+          "prompt": [
+            { "t": "en", "v": "What happens if", "arGloss": "ماذا يحدث عند", "termKcId": "term.cmd_what_happens" },
+            { "t": "ar", "v": ": خلو أوراق النبات من البلاستيدات الخضراء ( " },
+            { "t": "en", "v": "Chloroplasts", "arGloss": "البلاستيدات الخضراء", "termKcId": "term.photosynthesis" },
+            { "t": "ar", "v": " )؟" }
+          ],
+          "directionOptions": [
+            "Plant cannot perform photosynthesis or make its own food",
+            "Plant grows twice as fast",
+            "Plant produces more oxygen gas",
+            "Leaves turn bright blue"
+          ],
+          "correctDirection": "Plant cannot perform photosynthesis or make its own food",
+          "interventionCardIds": ["u3-l2-c1"],
+          "spotlightHintAr": "البلاستيدات الخضراء هي مصنع البناء الضوئي والغذاء في النبات.",
+          "workedSolutionAr": [{ "t": "en", "v": "The plant cannot perform photosynthesis to make its own food.", "arGloss": "لا يستطيع النبات القيام بالبناء الضوئي وصنع غذائه", "termKcId": "term.photosynthesis" }],
+          "explanationAr": "لا يستطيع النبات امتصاص الضوء أو القيام بعملية البناء الضوئي وصنع غذائه."
+        }
+      ]
+    },
+    {
+      "sectionId": "fin-9-u4-wh",
+      "titleEn": "Q9: What happens if (Unit 4 — Model A & C)",
+      "titleAr": "٩) ماذا يحدث عند — الوحدة ٤ (نموذج A و C)",
+      "marksPerItem": 2,
+      "items": [
+        {
+          "itemId": "fin-wh-3",
+          "lessonId": "u4-l2",
+          "kcId": "u4.l2.shadow_and_eclipse",
+          "format": "what_happens",
+          "difficulty": 0.25,
+          "sourcePage": 74,
+          "prompt": [
+            { "t": "en", "v": "What happens if", "arGloss": "ماذا يحدث عند", "termKcId": "term.cmd_what_happens" },
+            { "t": "ar", "v": ": وقوع القمر بالكامل في منطقة شبه ظل الأرض ( " },
+            { "t": "en", "v": "Earth's penumbra", "arGloss": "شبه ظل الأرض", "termKcId": "term.penumbra" },
+            { "t": "ar", "v": " )؟" }
+          ],
+          "directionOptions": [
+            "Appears as a dimly lit red disc and is NOT considered an eclipse",
+            "Total lunar eclipse occurs",
+            "Partial lunar eclipse occurs",
+            "Moon stops orbiting Earth"
+          ],
+          "correctDirection": "Appears as a dimly lit red disc and is NOT considered an eclipse",
+          "interventionCardIds": ["u4-l2-c2", "u4-l2-c2-alt2"],
+          "spotlightHintAr": "شبه الظل فقط ← قرص أحمر باهت ولا يُعتبر خسوفاً!",
+          "workedSolutionAr": [{ "t": "en", "v": "Appears as a dimly lit red disc and is NOT considered an eclipse.", "arGloss": "قرص أحمر باهت ولا يُعتبر خسوفاً", "termKcId": "term.penumbra" }],
+          "explanationAr": "يظهر القمر كقرص أحمر باهت ولا يُعتبر خسوفاً."
+        }
+      ]
+    },
+    {
+      "sectionId": "fin-10-cmp",
+      "titleEn": "Q10: Compare between (Unit 3 — Model B)",
+      "titleAr": "١٠) قارن بين — الوحدة ٣ (نموذج B)",
+      "marksPerItem": 2,
+      "items": [
+        {
+          "itemId": "fin-cmp-1",
+          "lessonId": "u3-l2",
+          "kcId": "u3.l2.respiration_and_transport",
+          "format": "compare",
+          "difficulty": 0.2,
+          "sourcePage": 72,
+          "prompt": [
+            { "t": "en", "v": "Compare", "arGloss": "قارني بين", "termKcId": "term.cmd_compare" },
+            { "t": "ar", "v": ": الإنسان والأسماك من حيث عضو التنفس والوسط الذي يحصل منه على الأكسجين." }
+          ],
+          "compareLeftTitle": "Human",
+          "compareRightTitle": "Fish",
+          "compareAspects": [
+            {
+              "aspectId": "organ",
+              "aspectLabel": "Respiratory organ",
+              "leftAccepted": ["lungs", "two lungs", "lung"],
+              "rightAccepted": ["gills", "gill"],
+              "supportChips": ["Lungs", "Gills", "Tracheal tubes"]
+            },
+            {
+              "aspectId": "medium",
+              "aspectLabel": "Oxygen medium",
+              "leftAccepted": ["air", "atmospheric air"],
+              "rightAccepted": ["water", "dissolved in water"],
+              "supportChips": ["Atmospheric air", "Water"]
+            }
+          ],
+          "interventionCardIds": ["u3-l2-c2"],
+          "spotlightHintAr": "الإنسان بالرئتين من الهواء، والأسماك بالخياشيم من الماء.",
+          "workedSolutionAr": [{ "t": "en", "v": "Human: Lungs, Air. Fish: Gills, Water.", "arGloss": "إجابة نموذجية", "termKcId": "term.cellular_respiration" }],
+          "explanationAr": "الإنسان يتنفس بالرئتين من الهواء الجوي، والأسماك بالخياشيم من الماء."
+        }
+      ]
+    },
+    {
+      "sectionId": "fin-11-match",
+      "titleEn": "Q11: Match each item with its importance (All Units — Models A & C)",
+      "titleAr": "١١) وصّل بالأهمية — جميع الوحدات (نماذج A و C)",
+      "marksPerItem": 2,
+      "items": [
+        {
+          "itemId": "fin-match-1",
+          "lessonId": "u3-l3",
+          "kcId": "u3.l3.beneficial_fungi",
+          "format": "match",
+          "difficulty": 0.2,
+          "sourcePage": 71,
+          "prompt": [
+            { "t": "ar", "v": "وصّلي كل مادة أو كائن بأهميته العلمية الصحيحة:" }
+          ],
+          "matchLeft": [
+            { "id": "l1", "label": [{ "t": "en", "v": "Helium gas", "arGloss": "غاز الهيليوم", "termKcId": "term.density" }] },
+            { "id": "l2", "label": [{ "t": "en", "v": "Penicillium Notatum", "arGloss": "فطر البنسليوم نوتاتوم", "termKcId": "term.penicillin" }] },
+            { "id": "l3", "label": [{ "t": "en", "v": "Tides phenomenon", "arGloss": "ظاهرة المد والجزر", "termKcId": "term.gravitational_force" }] }
+          ],
+          "matchRight": [
+            { "id": "r2", "label": [{ "t": "en", "v": "Extracting Penicillin antibiotic", "arGloss": "استخراج المضاد الحيوي البنسلين", "termKcId": "term.penicillin" }] },
+            { "id": "r3", "label": [{ "t": "en", "v": "Generating renewable electricity & cleaning water", "arGloss": "توليد الكهرباء وتنقية المياه", "termKcId": "term.gravitational_force" }] },
+            { "id": "r1", "label": [{ "t": "en", "v": "Filling party balloons and blimps", "arGloss": "ملء البالونات والمناطيد", "termKcId": "term.density" }] }
+          ],
+          "matchPairs": { "l1": "r1", "l2": "r2", "l3": "r3" },
+          "interventionCardIds": ["u1-l3-c3", "u2-l3-c2", "u3-l3-c2"],
+          "spotlightHintAr": "الهيليوم للبالونات، نوتاتوم للبنسلين، والمد والجزر لتوليد الكهرباء.",
+          "workedSolutionAr": [{ "t": "en", "v": "Helium -> Balloons, P. Notatum -> Penicillin, Tides -> Electricity & clean water.", "arGloss": "إجابة نموذجية", "termKcId": "term.penicillin" }],
+          "explanationAr": "الهيليوم لملء البالونات، بنسليوم نوتاتوم لاستخراج البنسلين، والمد والجزر لتوليد الكهرباء وتنقية المياه."
+        }
+      ]
+    },
+    {
+      "sectionId": "fin-12-prob",
+      "titleEn": "Q12: Solve the Science Problem (Unit 1 — Model A)",
+      "titleAr": "١٢) مسألة علوم بخطوات — الوحدة ١ (نموذج A)",
+      "marksPerItem": 2,
+      "items": [
+        {
+          "itemId": "fin-prob-1",
+          "lessonId": "u1-l1",
+          "kcId": "u1.l1.atomic_mass_number",
+          "format": "problem",
+          "difficulty": 0.3,
+          "sourcePage": 70,
+          "prompt": [
+            { "t": "ar", "v": "عنصر " },
+            { "t": "en", "v": "X", "arGloss": "عنصر افتراضي", "termKcId": "term.element" },
+            { "t": "ar", "v": " تحتوي نواته على " },
+            { "t": "num", "v": "39" },
+            { "t": "ar", "v": " نيوكليون و" },
+            { "t": "num", "v": "20" },
+            { "t": "ar", "v": " جسيماً متعادلاً (نيوترون). احسبي العدد الذري ( " },
+            { "t": "en", "v": "Atomic number", "arGloss": "العدد الذري", "termKcId": "term.atomic_number" },
+            { "t": "ar", "v": " )." }
+          ],
+          "problemSteps": [
+            { "stepId": "rule", "labelAr": "القانون", "labelEn": "Law", "expectedExpr": "A - N", "hintAr": "العدد الذري = عدد النيوكليونات - عدد النيوترونات (A - N)" },
+            { "stepId": "sub", "labelAr": "التعويض", "labelEn": "Substitution", "expectedExpr": "39 - 20", "numericAnswer": 19, "tolerance": 0.01, "hintAr": "عوّضي بـ 39 - 20" },
+            { "stepId": "res", "labelAr": "الناتج", "labelEn": "Result", "expectedExpr": "19", "numericAnswer": 19, "tolerance": 0.01, "hintAr": "اكتبي 19" }
+          ],
+          "interventionCardIds": ["u1-l1-c7"],
+          "spotlightHintAr": "النيوكليونات هي العدد الكتلي (39)، اطرحي منه النيوترونات (20).",
+          "workedSolutionAr": [{ "t": "math", "latex": "Z = 39 - 20 = 19", "spokenAr": "تسعة وتلاتين ناقص عشرين يساوي تسعتاشر" }],
+          "explanationAr": "العدد الذري (عدد البروتونات) = 39 - 20 = 19 (عنصر البوتاسيوم)."
+        }
+      ]
+    }
+  ]
+}

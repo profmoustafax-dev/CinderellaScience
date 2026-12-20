@@ -3,20 +3,18 @@ import { sfxEngine } from './sfx';
 import { safeCommitGate } from '../adaptive/SafeCommitGate';
 
 /**
- * LAW 19 — 3-Channel AudioArbitrator & CoachPolicy
+ * LAW 19 — 3-Channel AudioArbitrator & CoachPolicy (100% Pure Egyptian Arabic M4A)
  * Priority: Deep Explanation Audio > UI Guide > Proactive Egyptian Arabic Voice Coach
- * - Unlocked on first tap ("ابدئي المذاكرة")
- * - CoachPolicy: >= 30s cooldown, max 6 per 12-min sprint, Sessions 1-3 vs 4+ tapering,
- *   no first-3s chatter, silent in Exam Mode / typing / Deep Audio
+ * - Plays pre-generated Cairo Egyptian Arabic neural audio (`ar-EG-SalmaNeural`, .m4a)
+ *   and crisp English science term audio (`en-US-JennyNeural`, .m4a)
+ * - Browser Arabic Web Speech API is STRICTLY DISABLED (prevents garbled non-Egyptian TTS)
+ * - 3-step zero-blocking chain:
+ *   1) Cached .m4a (offline Cache Storage) -> 2) Static .m4a fetch & cache -> 3) Synchronized Rich Transcript Card
  * - Instant < 50ms barge-in on tap
- * - 4-step zero-failure playback chain:
- *   1) Cached .m4a (offline) -> 2) Online .m4a (2s timeout)
- *   -> 3) Bilingual Web Speech Synthesis fallback (parses SSML <lang> tags cleanly when .m4a not yet compiled)
- *   -> 4) Synchronized Rich Transcript Card
  */
 
 export type AudioChannel = 'deep' | 'guide' | 'coach';
-export type AudioPlaybackMode = 'm4a' | 'speech' | 'transcript' | null;
+export type AudioPlaybackMode = 'm4a' | 'transcript' | null;
 
 export interface ActiveAudioState {
   channel: AudioChannel | null;
@@ -30,13 +28,9 @@ export interface ActiveAudioState {
 
 type AudioListener = (state: ActiveAudioState) => void;
 
-interface SpeechSegment {
-  text: string;
-  lang: 'ar-EG' | 'en-US';
-}
-
 class AudioArbitrator {
   private audioEl: HTMLAudioElement | null = null;
+  private packBasePath = './subjects/science-prep1';
   private state: ActiveAudioState = {
     channel: null,
     captionAr: null,
@@ -60,246 +54,27 @@ class AudioArbitrator {
   private stuckTimer: number | null = null;
   private fallbackTimer: number | null = null;
   private currentBlobUrl: string | null = null;
-  private missingUrls = new Set<string>();
-  private pregeneratedAudioAvailable: boolean | null = null;
   private playToken = 0;
-  private cachedVoices: SpeechSynthesisVoice[] = [];
-  private voicesBound = false;
 
-  public async probeAudioPack(sampleUrl: string): Promise<void> {
-    if (!sampleUrl) return;
-    // Check offline Cache Storage first
-    if ('caches' in window) {
-      try {
-        const hit = await caches.match(sampleUrl);
-        if (hit && hit.ok && !(hit.headers.get('content-type') || '').includes('text/html')) {
-          this.pregeneratedAudioAvailable = true;
-          return;
-        }
-      } catch {}
+  public setPackBasePath(basePath: string): void {
+    this.packBasePath = basePath.replace(/\/+$/, '');
+  }
+
+  private resolveSrc(src: string): string {
+    if (!src) return '';
+    if (src.startsWith('http') || src.startsWith('./') || src.startsWith('/') || src.startsWith('blob:')) {
+      return src;
     }
-    if (!navigator.onLine) {
-      this.pregeneratedAudioAvailable = false;
-      return;
-    }
-    try {
-      const res = await fetch(sampleUrl, { method: 'HEAD' });
-      const ct = res.headers.get('content-type') || '';
-      this.pregeneratedAudioAvailable =
-        res.ok && (ct.includes('audio') || ct.includes('mp4') || ct.includes('octet-stream'));
-    } catch {
-      this.pregeneratedAudioAvailable = false;
-    }
+    return `${this.packBasePath}/${src.replace(/^\/+/, '')}`;
   }
 
   public unlock(): void {
     sfxEngine.unlock();
-    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-      this.refreshVoices();
-      if (!this.voicesBound) {
-        this.voicesBound = true;
-        try {
-          window.speechSynthesis.addEventListener('voiceschanged', () => this.refreshVoices());
-        } catch {}
-      }
-    }
+    this.getAudioElement();
   }
 
-  private refreshVoices(): void {
-    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
-    try {
-      const list = window.speechSynthesis.getVoices();
-      if (list && list.length > 0) {
-        this.cachedVoices = list;
-      }
-    } catch {}
-  }
-
-  private pickVoice(lang: 'ar-EG' | 'en-US'): SpeechSynthesisVoice | null {
-    this.refreshVoices();
-    const voices = this.cachedVoices;
-    if (!voices.length) return null;
-
-    if (lang === 'ar-EG') {
-      const femaleHint = /salma|laila|hoda|mariam|amira|zariyah|fatima|female|woman/i;
-      const arEgFemale = voices.find((v) => /ar[-_]eg/i.test(v.lang) && femaleHint.test(v.name));
-      if (arEgFemale) return arEgFemale;
-      const arEg = voices.find((v) => /ar[-_]eg/i.test(v.lang));
-      if (arEg) return arEg;
-      const arFemale = voices.find((v) => /^ar/i.test(v.lang) && femaleHint.test(v.name));
-      if (arFemale) return arFemale;
-      const arAny = voices.find((v) => /^ar/i.test(v.lang));
-      return arAny ?? null;
-    }
-
-    const enFemale = voices.find((v) => /^en[-_](us|gb)/i.test(v.lang) && /jenny|aria|samantha|victoria|google us english|female/i.test(v.name));
-    if (enFemale) return enFemale;
-    const enUs = voices.find((v) => /^en[-_]us/i.test(v.lang));
-    if (enUs) return enUs;
-    return voices.find((v) => /^en/i.test(v.lang)) ?? null;
-  }
-
-  /**
-   * Splits SSML-tagged speechAr (with <lang xml:lang="en-US">Term</lang>) into clean bilingual chunks
-   * sized <= 140 chars to prevent Chrome's 14s speechSynthesis pause bug.
-   */
-  private parseSpeechSegments(rawText: string, defaultLang: 'ar-EG' | 'en-US'): SpeechSegment[] {
-    const segments: SpeechSegment[] = [];
-    const regex = /<lang[^>]*xml:lang=["']([^"']+)["'][^>]*>([\s\S]*?)<\/lang>/gi;
-    let lastIndex = 0;
-    let match: RegExpExecArray | null;
-
-    const pushChunked = (txt: string, lang: 'ar-EG' | 'en-US') => {
-      const cleaned = txt.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-      if (!cleaned) return;
-      if (cleaned.length <= 135) {
-        segments.push({ text: cleaned, lang });
-        return;
-      }
-      // Split at natural sentence boundaries so speech never hits Chrome's 14s utterance bug
-      const pieces = cleaned.split(/(?<=[.!؟،؛:])\s+/);
-      let buf = '';
-      for (const p of pieces) {
-        if ((buf + ' ' + p).trim().length > 135 && buf) {
-          segments.push({ text: buf.trim(), lang });
-          buf = p;
-        } else {
-          buf = buf ? `${buf} ${p}` : p;
-        }
-      }
-      if (buf.trim()) segments.push({ text: buf.trim(), lang });
-    };
-
-    while ((match = regex.exec(rawText)) !== null) {
-      if (match.index > lastIndex) {
-        pushChunked(rawText.slice(lastIndex, match.index), defaultLang);
-      }
-      const segLang: 'ar-EG' | 'en-US' = /^en/i.test(match[1]) ? 'en-US' : 'ar-EG';
-      pushChunked(match[2], segLang);
-      lastIndex = regex.lastIndex;
-    }
-
-    if (lastIndex < rawText.length) {
-      pushChunked(rawText.slice(lastIndex), defaultLang);
-    }
-
-    return segments;
-  }
-
-  private speakViaWebSpeech(
-    token: number,
-    channel: AudioChannel,
-    segments: SpeechSegment[],
-    opts: {
-      captionAr: string;
-      transcript?: RichSpan[];
-      durationSec: number;
-      onFallback?: () => void;
-    }
-  ): boolean {
-    if (typeof window === 'undefined' || !('speechSynthesis' in window) || segments.length === 0) {
-      return false;
-    }
-
-    try {
-      const synth = window.speechSynthesis;
-      synth.cancel();
-
-      this.state = {
-        channel,
-        captionAr: opts.captionAr,
-        transcriptSpans: opts.transcript,
-        isPlaying: true,
-        isTranscriptFallback: false,
-        playbackMode: 'speech',
-        progress: 0.04,
-      };
-      this.emit();
-
-      let idx = 0;
-      let startedAny = false;
-
-      const speakNext = () => {
-        if (this.playToken !== token) return;
-        if (idx >= segments.length) {
-          this.stopAll();
-          return;
-        }
-
-        const seg = segments[idx];
-        const utt = new SpeechSynthesisUtterance(seg.text);
-        utt.lang = seg.lang;
-        utt.rate = seg.lang === 'ar-EG' ? 0.94 : 0.92;
-        utt.pitch = 1.04;
-        const voice = this.pickVoice(seg.lang);
-        if (voice) utt.voice = voice;
-
-        utt.onstart = () => {
-          startedAny = true;
-          if (this.stuckTimer) {
-            window.clearTimeout(this.stuckTimer);
-            this.stuckTimer = null;
-          }
-          if (this.playToken !== token) return;
-          this.state = {
-            ...this.state,
-            isPlaying: true,
-            playbackMode: 'speech',
-            progress: Math.max(0.06, idx / segments.length),
-          };
-          this.emit();
-        };
-
-        utt.onend = () => {
-          if (this.playToken !== token) return;
-          idx += 1;
-          this.state = {
-            ...this.state,
-            progress: Math.min(1, idx / segments.length),
-          };
-          this.emit();
-          speakNext();
-        };
-
-        utt.onerror = (ev) => {
-          if (this.playToken !== token) return;
-          // Ignore intentional cancellations
-          if (ev.error === 'canceled' || ev.error === 'interrupted') return;
-          if (!startedAny && opts.onFallback) {
-            opts.onFallback();
-          } else {
-            idx += 1;
-            speakNext();
-          }
-        };
-
-        synth.speak(utt);
-        // Safari/Chrome quirk: resume if synthesis queue stalled paused
-        if (synth.paused) {
-          try {
-            synth.resume();
-          } catch {}
-        }
-      };
-
-      speakNext();
-
-      // Safety watchdog: if the browser has zero speech engine installed and onstart never fires within 2.2s,
-      // seamlessly transition to the timed Rich Transcript Card so the UI never appears stuck.
-      this.stuckTimer = window.setTimeout(() => {
-        if (this.playToken === token && !startedAny && !synth.speaking) {
-          if (opts.onFallback) {
-            opts.onFallback();
-          } else {
-            this.scheduleCaptionClear(2600);
-          }
-        }
-      }, 2200);
-
-      return true;
-    } catch {
-      return false;
-    }
+  public async probeAudioPack(_sampleUrl: string): Promise<void> {
+    // Pre-generated static Cairo Egyptian Arabic .m4a clips are bundled in public/subjects/<id>/audio/
   }
 
   public subscribe(fn: AudioListener): () => void {
@@ -352,9 +127,6 @@ class AudioArbitrator {
     this.lastErrorClass = null;
   }
 
-  /**
-   * Instant < 50ms barge-in stops Proactive Voice Coach on user tap
-   */
   public bargeIn(): void {
     if (this.state.channel === 'coach') {
       this.stopAll();
@@ -374,11 +146,6 @@ class AudioArbitrator {
       try {
         this.audioEl.pause();
         this.audioEl.currentTime = 0;
-      } catch {}
-    }
-    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-      try {
-        window.speechSynthesis.cancel();
       } catch {}
     }
     if (this.currentBlobUrl) {
@@ -409,11 +176,13 @@ class AudioArbitrator {
     return this.audioEl;
   }
 
-  private async resolveAudioUrl(src: string): Promise<string | null> {
-    if (!src || this.missingUrls.has(src)) return null;
-
-    const conn = (navigator as unknown as { connection?: { saveData?: boolean } }).connection;
-    const saveData = Boolean(conn?.saveData);
+  /**
+   * Resolves a playable .m4a URL:
+   * 1) Cache Storage (100% offline) -> 2) Direct static fetch (and stores in audio cache for next offline replay)
+   */
+  private async resolveAudioUrl(rawSrc: string): Promise<string | null> {
+    const src = this.resolveSrc(rawSrc);
+    if (!src) return null;
 
     // Step 1: Check Cache Storage first (100% offline)
     if ('caches' in window) {
@@ -432,19 +201,25 @@ class AudioArbitrator {
       } catch {}
     }
 
-    if (saveData || !navigator.onLine) {
+    if (!navigator.onLine) {
       return null;
     }
 
-    // Step 2: Online fetch with strict 1.8s timeout
+    // Step 2: Fetch static .m4a (4s timeout) and cache for offline reuse
     const controller = new AbortController();
-    const timer = window.setTimeout(() => controller.abort(), 1800);
+    const timer = window.setTimeout(() => controller.abort(), 4000);
     try {
       const res = await fetch(src, { signal: controller.signal });
       window.clearTimeout(timer);
       if (res.ok) {
         const ct = res.headers.get('content-type') || '';
-        if (ct.includes('audio') || ct.includes('mp4') || ct.includes('octet-stream')) {
+        if (!ct.includes('text/html')) {
+          if ('caches' in window) {
+            try {
+              const cache = await caches.open('cinderella-audio-v1');
+              void cache.put(src, res.clone());
+            } catch {}
+          }
           const blob = await res.blob();
           if (blob.size > 256) {
             this.currentBlobUrl = URL.createObjectURL(blob);
@@ -452,26 +227,11 @@ class AudioArbitrator {
           }
         }
       }
-      // Remember missing .m4a so re-taps play synchronously via speech without network wait
-      this.missingUrls.add(src);
     } catch {
       window.clearTimeout(timer);
     }
 
     return null;
-  }
-
-  private transcriptToPlainText(spans?: RichSpan[]): string {
-    if (!spans) return '';
-    return spans
-      .map((s) => {
-        if (s.t === 'ar') return s.v;
-        if (s.t === 'en') return `<lang xml:lang="en-US">${s.v}</lang>`;
-        if (s.t === 'num') return s.unit ? `${s.v} <lang xml:lang="en-US">${s.unit}</lang>` : s.v;
-        if (s.t === 'math' || s.t === 'chem') return s.spokenAr;
-        return '';
-      })
-      .join(' ');
   }
 
   public async playDeepExplanation(params: {
@@ -486,28 +246,6 @@ class AudioArbitrator {
     const token = this.playToken;
     safeCommitGate.acquireLock('DEEP_AUDIO_ACTIVE');
     sfxEngine.setVoiceDucking(true);
-
-    const triggerSpeechOrTranscript = () => {
-      if (this.playToken !== token) return;
-      const script = params.speechAr || this.transcriptToPlainText(params.transcript);
-      const segs = this.parseSpeechSegments(script, 'ar-EG');
-      const ok = this.speakViaWebSpeech(token, 'deep', segs, {
-        captionAr: params.captionAr,
-        transcript: params.transcript,
-        durationSec: params.durationSec,
-        onFallback: () =>
-          this.activateTranscriptFallback(token, 'deep', params.captionAr, params.transcript, params.durationSec),
-      });
-      if (!ok) {
-        this.activateTranscriptFallback(token, 'deep', params.captionAr, params.transcript, params.durationSec);
-      }
-    };
-
-    // Fast synchronous path inside the user gesture when pre-generated .m4a pack isn't compiled yet
-    if (this.pregeneratedAudioAvailable === false || this.missingUrls.has(params.src)) {
-      triggerSpeechOrTranscript();
-      return;
-    }
 
     const url = await this.resolveAudioUrl(params.src);
     if (this.playToken !== token) return;
@@ -541,9 +279,9 @@ class AudioArbitrator {
       el.onerror = () => {
         navigator.serviceWorker?.controller?.postMessage({
           type: 'PURGE_CORRUPT_URL',
-          url: params.src,
+          url: this.resolveSrc(params.src),
         });
-        triggerSpeechOrTranscript();
+        this.activateTranscriptFallback(token, 'deep', params.captionAr, params.transcript, params.durationSec);
       };
 
       try {
@@ -556,16 +294,16 @@ class AudioArbitrator {
             el.currentTime === lastTime &&
             el.currentTime === 0
           ) {
-            triggerSpeechOrTranscript();
+            this.activateTranscriptFallback(token, 'deep', params.captionAr, params.transcript, params.durationSec);
           }
-        }, 1600);
+        }, 2000);
         return;
       } catch {
-        // Fall through cleanly to Web Speech / Rich Transcript
+        // Fall through cleanly to Step 3: Synchronized Rich Transcript Card
       }
     }
 
-    triggerSpeechOrTranscript();
+    this.activateTranscriptFallback(token, 'deep', params.captionAr, params.transcript, params.durationSec);
   }
 
   private activateTranscriptFallback(
@@ -604,16 +342,13 @@ class AudioArbitrator {
   }
 
   public async playGuideLine(textAr: string, audioSrc?: string): Promise<void> {
-    if (this.state.channel === 'deep') return; // Deep audio outranks Guide
+    if (this.state.channel === 'deep') return;
     this.unlock();
     this.stopAll();
     const token = this.playToken;
     sfxEngine.setVoiceDucking(true);
 
-    const url =
-      audioSrc && this.pregeneratedAudioAvailable !== false && !this.missingUrls.has(audioSrc)
-        ? await this.resolveAudioUrl(audioSrc)
-        : null;
+    const url = audioSrc ? await this.resolveAudioUrl(audioSrc) : null;
     if (this.playToken !== token) return;
 
     if (url) {
@@ -638,42 +373,18 @@ class AudioArbitrator {
       } catch {}
     }
 
-    const segs = this.parseSpeechSegments(textAr, 'ar-EG');
-    const spoke = this.speakViaWebSpeech(token, 'guide', segs, {
+    this.state = {
+      channel: 'guide',
       captionAr: textAr,
-      durationSec: 6,
-      onFallback: () => {
-        if (this.playToken !== token) return;
-        this.state = {
-          channel: 'guide',
-          captionAr: textAr,
-          isPlaying: true,
-          isTranscriptFallback: true,
-          playbackMode: 'transcript',
-          progress: 0,
-        };
-        this.emit();
-        this.scheduleCaptionClear(3600);
-      },
-    });
-
-    if (!spoke) {
-      this.state = {
-        channel: 'guide',
-        captionAr: textAr,
-        isPlaying: true,
-        isTranscriptFallback: true,
-        playbackMode: 'transcript',
-        progress: 0,
-      };
-      this.emit();
-      this.scheduleCaptionClear(3600);
-    }
+      isPlaying: true,
+      isTranscriptFallback: true,
+      playbackMode: 'transcript',
+      progress: 0,
+    };
+    this.emit();
+    this.scheduleCaptionClear(3600);
   }
 
-  /**
-   * Proactive Automated Egyptian Arabic Voice Coach governed strictly by CoachPolicy
-   */
   public async coachSay(
     phraseKey: string,
     opts?: { force?: boolean; eventKind?: 'stage' | 'error' | 'detour' | 'return' | 'sprint'; errorClass?: string }
@@ -712,10 +423,7 @@ class AudioArbitrator {
     const token = this.playToken;
     sfxEngine.setVoiceDucking(true);
 
-    const url =
-      this.pregeneratedAudioAvailable !== false && !this.missingUrls.has(chosen.audioSrc)
-        ? await this.resolveAudioUrl(chosen.audioSrc)
-        : null;
+    const url = await this.resolveAudioUrl(chosen.audioSrc);
     if (this.playToken !== token) return false;
 
     if (url) {
@@ -740,38 +448,16 @@ class AudioArbitrator {
       } catch {}
     }
 
-    const segs = this.parseSpeechSegments(chosen.textAr, 'ar-EG');
-    const spoke = this.speakViaWebSpeech(token, 'coach', segs, {
+    this.state = {
+      channel: 'coach',
       captionAr: chosen.textAr,
-      durationSec: 4,
-      onFallback: () => {
-        if (this.playToken !== token) return;
-        this.state = {
-          channel: 'coach',
-          captionAr: chosen.textAr,
-          isPlaying: true,
-          isTranscriptFallback: true,
-          playbackMode: 'transcript',
-          progress: 0,
-        };
-        this.emit();
-        this.scheduleCaptionClear(3200);
-      },
-    });
-
-    if (!spoke) {
-      this.state = {
-        channel: 'coach',
-        captionAr: chosen.textAr,
-        isPlaying: true,
-        isTranscriptFallback: true,
-        playbackMode: 'transcript',
-        progress: 0,
-      };
-      this.emit();
-      this.scheduleCaptionClear(3200);
-    }
-
+      isPlaying: true,
+      isTranscriptFallback: true,
+      playbackMode: 'transcript',
+      progress: 0,
+    };
+    this.emit();
+    this.scheduleCaptionClear(3200);
     return true;
   }
 
@@ -781,10 +467,7 @@ class AudioArbitrator {
     this.stopAll();
     const token = this.playToken;
 
-    const url =
-      audioSrc && this.pregeneratedAudioAvailable !== false && !this.missingUrls.has(audioSrc)
-        ? await this.resolveAudioUrl(audioSrc)
-        : null;
+    const url = audioSrc ? await this.resolveAudioUrl(audioSrc) : null;
     if (this.playToken !== token) return;
 
     if (url) {
@@ -808,36 +491,16 @@ class AudioArbitrator {
       } catch {}
     }
 
-    const spoke = this.speakViaWebSpeech(token, 'guide', [{ text: termEn, lang: 'en-US' }], {
+    this.state = {
+      ...this.state,
+      channel: 'guide',
       captionAr: `نطق المصطلح: ${termEn}`,
-      durationSec: 2,
-      onFallback: () => {
-        if (this.playToken !== token) return;
-        this.state = {
-          ...this.state,
-          channel: 'guide',
-          captionAr: `نطق المصطلح: ${termEn}`,
-          isPlaying: false,
-          isTranscriptFallback: true,
-          playbackMode: 'transcript',
-        };
-        this.emit();
-        this.scheduleCaptionClear(2200);
-      },
-    });
-
-    if (!spoke) {
-      this.state = {
-        ...this.state,
-        channel: 'guide',
-        captionAr: `نطق المصطلح: ${termEn}`,
-        isPlaying: false,
-        isTranscriptFallback: true,
-        playbackMode: 'transcript',
-      };
-      this.emit();
-      this.scheduleCaptionClear(2200);
-    }
+      isPlaying: false,
+      isTranscriptFallback: true,
+      playbackMode: 'transcript',
+    };
+    this.emit();
+    this.scheduleCaptionClear(2200);
   }
 
   private scheduleCaptionClear(ms: number): void {

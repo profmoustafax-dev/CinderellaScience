@@ -1,0 +1,1209 @@
+{
+  "unitId": "unit-03",
+  "officialOrder": 3,
+  "officialTitleVerbatim": "Living Organisms, Their Structure and Processes",
+  "lessons": [
+    {
+      "lessonId": "u3-l1",
+      "officialOrder": 1,
+      "officialTitleVerbatim": "Cells and Life",
+      "textbookPages": [56, 63],
+      "summaryAr": "الخلية وحدة بناء الكائن الحي، تصنيف الكائنات إلى أوليات النواة وحقيقيات النواة، مقارنة الخلايا النباتية والحيوانية والبكتيرية، والخلايا الجذعية.",
+      "cards": [
+        {
+          "cardId": "u3-l1-c1",
+          "lessonId": "u3-l1",
+          "kcId": "u3.l1.cell_organization",
+          "newAtoms": 1,
+          "kind": "hook",
+          "sourcePage": 57,
+          "estLines": 3,
+          "compound": {
+            "groupId": "u3-l1-cells",
+            "topology": "CAUSAL_CHAIN",
+            "role": "OVERVIEW",
+            "total": 3
+          },
+          "title": [
+            { "t": "ar", "v": "وحدة بناء الحياة: الـ " },
+            { "t": "en", "v": "Cell", "arGloss": "الخلية", "termKcId": "term.cell" }
+          ],
+          "body": [
+            { "t": "ar", "v": "الـ " },
+            { "t": "en", "v": "Cell", "arGloss": "الخلية", "termKcId": "term.cell" },
+            { "t": "ar", "v": " هي وحدة البناء والوظيفة في الكائن الحي؛ وتترتب المستويات من الأصغر للأكبر: خلية ثم نسيج ثم عضو ثم جهاز ثم كائن حي." }
+          ],
+          "visual": {
+            "primitive": "StepPipeline",
+            "params": {
+              "steps": [
+                { "label": "Cell", "sub": "Basic unit" },
+                { "label": "Tissue", "sub": "Similar cells" },
+                { "label": "Organ", "sub": "Diff. tissues" },
+                { "label": "System", "sub": "Diff. organs" }
+              ],
+              "activeIndex": -1
+            },
+            "altAr": "التدرج البنائي في الكائن الحي من الخلية إلى النسيج ثم العضو ثم الجهاز"
+          },
+          "microCheck": {
+            "kind": "pick_one",
+            "prompt": [
+              { "t": "ar", "v": "ما المصطلح العلمي لمجموعة من الخلايا المتشابهة تعمل معاً لأداء وظيفة محددة؟" }
+            ],
+            "choices": [
+              {
+                "id": "a",
+                "label": [{ "t": "en", "v": "Tissue", "arGloss": "النسيج", "termKcId": "term.cell" }],
+                "isCorrect": true,
+                "feedbackAr": "برافو عليكِ! خلايا متشابهة تكوّن Tissue، وأنسجة مختلفة تكوّن Organ."
+              },
+              {
+                "id": "b",
+                "label": [{ "t": "en", "v": "Organ", "arGloss": "العضو", "termKcId": "term.cell" }],
+                "isCorrect": false,
+                "errorTag": "CONCEPT",
+                "feedbackAr": "العضو بيتكون من أنسجة مختلفة، أما مجموعة الخلايا المتشابهة فتسمى Tissue."
+              }
+            ]
+          },
+          "deepAudio": {
+            "src": "audio/u3-l1-c1.m4a",
+            "durationSec": 33,
+            "speechAr": "أهلاً يا سندريلا في الوحدة التالتة وعالم الأحياء الجميل! فاكرة في الوحدة الأولى قلنا إن الذرة <lang xml:lang=\"en-US\">Atom</lang> هي وحدة بناء المادة؟ في الكائنات الحية بقى، وحدة البناء والوظيفة هي الخلية <lang xml:lang=\"en-US\">Cell</lang>! جسم الإنسان متبني زي العمارة بالترتيب: أصغر طوبة هي الخلية <lang xml:lang=\"en-US\">Cell</lang>. شوية خلايا متشابهة مع بعض يعملوا نسيج <lang xml:lang=\"en-US\">Tissue</lang>. أنسجة مختلفة تتجمع تعمل عضو <lang xml:lang=\"en-US\">Organ</lang> زي المعدة. وأعضاء مختلفة تتعاون تعمل جهاز <lang xml:lang=\"en-US\">System</lang> زي الجهاز الهضمي، ومجموع الأجهزة يعمل الكائن الحي الكامل! احفظي الترتيب ده كويس لأنه دايماً بيجي في أكمل والمصطلح العلمي.",
+            "transcript": [
+              { "t": "ar", "v": "الـ " },
+              { "t": "en", "v": "Cell", "arGloss": "الخلية", "termKcId": "term.cell" },
+              { "t": "ar", "v": " وحدة البناء والوظيفة في الكائن الحي، والترتيب: خلية ← نسيج ← عضو ← جهاز ← كائن حي." }
+            ]
+          },
+          "altCardIds": ["u3-l1-c1-alt1", "u3-l1-c1-alt2"]
+        },
+        {
+          "cardId": "u3-l1-c2",
+          "lessonId": "u3-l1",
+          "kcId": "u3.l1.prokaryotes_vs_eukaryotes",
+          "newAtoms": 1,
+          "kind": "concept",
+          "sourcePage": 60,
+          "estLines": 3,
+          "compound": {
+            "groupId": "u3-l1-cells",
+            "topology": "CAUSAL_CHAIN",
+            "role": "PART",
+            "index": 2,
+            "total": 3
+          },
+          "title": [
+            { "t": "ar", "v": "الـ " },
+            { "t": "en", "v": "Prokaryotes", "arGloss": "أوليات النواة", "termKcId": "term.prokaryotes" },
+            { "t": "ar", "v": " والـ " },
+            { "t": "en", "v": "Eukaryotes", "arGloss": "حقيقيات النواة", "termKcId": "term.eukaryotes" }
+          ],
+          "body": [
+            { "t": "ar", "v": "في الـ " },
+            { "t": "en", "v": "Prokaryotes", "arGloss": "أوليات النواة", "termKcId": "term.prokaryotes" },
+            { "t": "ar", "v": " كالبكتيريا لا تُحاط المادة الوراثية بغشاء نووي، بينما في الـ " },
+            { "t": "en", "v": "Eukaryotes", "arGloss": "حقيقيات النواة", "termKcId": "term.eukaryotes" },
+            { "t": "ar", "v": " توجد نواة حقيقية محاطة بغشاء نووي." }
+          ],
+          "visual": {
+            "primitive": "ComparisonMini",
+            "params": {
+              "headers": ["Plant Cell", "Animal Cell", "Bacterial Cell"],
+              "rows": [
+                { "label": "النواة الحقيقية", "values": ["✓ Eukaryote", "✓ Eukaryote", "✗ Prokaryote"] },
+                { "label": "جدار خلوي", "values": ["✓ Yes", "✗ No", "✓ Yes"] },
+                { "label": "عضية مميزة", "values": ["Chloroplasts", "Centrosome", "Simple / No Golgi"] }
+              ]
+            },
+            "altAr": "مقارنة بين الخلية النباتية والخلية الحيوانية والخلية البكتيرية"
+          },
+          "microCheck": {
+            "kind": "pick_one",
+            "prompt": [
+              { "t": "ar", "v": "أي مما يلي يصف فطر الخميرة " },
+              { "t": "en", "v": "Yeast fungus", "arGloss": "فطر الخميرة", "termKcId": "term.eukaryotes" },
+              { "t": "ar", "v": "؟" }
+            ],
+            "choices": [
+              {
+                "id": "a",
+                "label": [{ "t": "en", "v": "Unicellular eukaryote", "arGloss": "حقيقي النواة وحيد الخلية", "termKcId": "term.eukaryotes" }],
+                "isCorrect": true,
+                "feedbackAr": "أحسنتِ! فطر الخميرة والأميبا والبراميسيوم واليوجلينا كلها حقيقيات نواة وحيدة الخلية."
+              },
+              {
+                "id": "b",
+                "label": [{ "t": "en", "v": "Unicellular prokaryote", "arGloss": "أولي النواة وحيد الخلية", "termKcId": "term.prokaryotes" }],
+                "isCorrect": false,
+                "errorTag": "CONCEPT",
+                "feedbackAr": "أوليات النواة في كتابنا هي البكتيريا بس، أما الخميرة ففطر من حقيقيات النواة وحيدة الخلية."
+              }
+            ]
+          },
+          "deepAudio": {
+            "src": "audio/u3-l1-c2.m4a",
+            "durationSec": 40,
+            "speechAr": "دلوقتي تعالي نصنّف الكائنات الحية يا سندريلا حسب نوع النواة! عندنا عيلتين كبار: أوليات النواة <lang xml:lang=\"en-US\">Prokaryotes</lang> زي البكتيريا <lang xml:lang=\"en-US\">Bacteria</lang>، وكلها وحيدة الخلية وصغيرة وبسيطة، ومادتها الوراثية سايحة في السيتوبلازم من غير غشاء نووي. العيلة التانية حقيقيات النواة <lang xml:lang=\"en-US\">Eukaryotes</lang>، ودي عندها نواة حقيقية محاطة بغشاء نووي، وفي منها وحيدة الخلية زي <lang xml:lang=\"en-US\">Amoeba, Paramecium, Euglena</lang> وفطر الخميرة <lang xml:lang=\"en-US\">Yeast</lang>، وعديدة الخلايا زي عفن الخبز والمشروم والفول والأسد! ركزي قوي في جدول مقارنة التلات خلايا ص 59: السيتوبلازم والغشاء البلازمي والريبوسومات موجودين في التلاتة. أما البلاستيدات الخضراء <lang xml:lang=\"en-US\">Chloroplasts</lang> في النباتية فقط، والجسم المركزي <lang xml:lang=\"en-US\">Centrosome</lang> في الحيوانية فقط، والجدار الخلوي <lang xml:lang=\"en-US\">Cell wall</lang> في النباتية والبكتيرية!",
+            "transcript": [
+              { "t": "ar", "v": "الـ " },
+              { "t": "en", "v": "Prokaryotes", "arGloss": "أوليات النواة", "termKcId": "term.prokaryotes" },
+              { "t": "ar", "v": " (البكتيريا) بلا غشاء نووي؛ الـ " },
+              { "t": "en", "v": "Eukaryotes", "arGloss": "حقيقيات النواة", "termKcId": "term.eukaryotes" },
+              { "t": "ar", "v": " بنواة حقيقية. الـ " },
+              { "t": "en", "v": "Chloroplasts", "arGloss": "البلاستيدات الخضراء", "termKcId": "term.eukaryotes" },
+              { "t": "ar", "v": " بالنباتية فقط والـ " },
+              { "t": "en", "v": "Centrosome", "arGloss": "الجسم المركزي", "termKcId": "term.eukaryotes" },
+              { "t": "ar", "v": " بالحيوانية فقط." }
+            ]
+          },
+          "altCardIds": ["u3-l1-c2-alt1", "u3-l1-c2-alt2"]
+        },
+        {
+          "cardId": "u3-l1-c3",
+          "lessonId": "u3-l1",
+          "kcId": "u3.l1.stem_cells",
+          "newAtoms": 1,
+          "kind": "synthesis",
+          "sourcePage": 62,
+          "estLines": 3,
+          "compound": {
+            "groupId": "u3-l1-cells",
+            "topology": "CAUSAL_CHAIN",
+            "role": "SYNTHESIS",
+            "index": 3,
+            "total": 3
+          },
+          "title": [
+            { "t": "ar", "v": "طين الفخار الحي: الـ " },
+            { "t": "en", "v": "Stem cells", "arGloss": "الخلايا الجذعية", "termKcId": "term.stem_cells" }
+          ],
+          "body": [
+            { "t": "ar", "v": "الـ " },
+            { "t": "en", "v": "Stem cells", "arGloss": "الخلايا الجذعية", "termKcId": "term.stem_cells" },
+            { "t": "ar", "v": " خلايا غير متمايزة تتجدد بالانقسام وتتمايز إلى جميع خلايا الجسم المتخصصة كالخلايا العصبية والكبدية والعضلية." }
+          ],
+          "visual": {
+            "primitive": "HubMap",
+            "params": {
+              "center": "Stem Cells",
+              "nodes": [
+                { "id": "s1", "label": "Nerve cell (Brain)", "active": true },
+                { "id": "s2", "label": "Intestinal cells", "active": true },
+                { "id": "s3", "label": "Liver cells", "active": true },
+                { "id": "s4", "label": "Muscle cells", "active": true }
+              ]
+            },
+            "altAr": "تمايز الخلايا الجذعية إلى خلايا عصبية ومعوية وكبدية وعضلية"
+          },
+          "microCheck": {
+            "kind": "pick_one",
+            "prompt": [
+              { "t": "ar", "v": "هل يمكن لـ " },
+              { "t": "en", "v": "Prokaryotes", "arGloss": "أوليات النواة", "termKcId": "term.prokaryotes" },
+              { "t": "ar", "v": " أن تعمل كخلايا جذعية؟" }
+            ],
+            "choices": [
+              {
+                "id": "a",
+                "label": [{ "t": "en", "v": "No, unicellular and cannot differentiate", "arGloss": "لا، لأنها وحيدة الخلية لا تتمايز", "termKcId": "term.stem_cells" }],
+                "isCorrect": true,
+                "feedbackAr": "رائعة! أوليات النواة جسمها خلية واحدة غير متخصصة لا تتمايز لأنسجة أو أعضاء."
+              },
+              {
+                "id": "b",
+                "label": [{ "t": "en", "v": "Yes, they form human organs", "arGloss": "نعم تكوّن أعضاء الإنسان", "termKcId": "term.stem_cells" }],
+                "isCorrect": false,
+                "errorTag": "CONCEPT",
+                "feedbackAr": "الخلايا الجذعية توجد في الحيوانات الراقية والإنسان عديدي الخلايا فقط."
+              }
+            ]
+          },
+          "deepAudio": {
+            "src": "audio/u3-l1-c3.m4a",
+            "durationSec": 34,
+            "speechAr": "لو زُرتي قرية الفواخير في الفسطاط جنب متحف الحضارات، هتشوفي الفنانين بيشكّلوا من حتة طين واحدة قُلل وفازات وأطباق مختلفة! في جسم الإنسان كمان في خلايا زي الطين ده بالظبط اسمها الخلايا الجذعية <lang xml:lang=\"en-US\">Stem cells</lang>. احفظي صفتين أساسيتين ليها: أولاً هي خلايا غير متمايزة <lang xml:lang=\"en-US\">Undifferentiated</lang> مش متخصصة لسه! ثانياً بتقدر تجدد نفسها بالانقسام وتتحول وتتمايز لأي خلية متخصصة في الجسم زي الخلايا العصبية والكبدية والمعوية والعضلية. والعلماء بيأملوا يستخدموها في الطب لفهم الأمراض، وإنتاج خلايا سليمة بدل المصابة، واختبار الأدوية الجديدة في المعمل قبل ما يجربوها على البشر!",
+            "transcript": [
+              { "t": "ar", "v": "الـ " },
+              { "t": "en", "v": "Stem cells", "arGloss": "الخلايا الجذعية", "termKcId": "term.stem_cells" },
+              { "t": "ar", "v": " خلايا غير متمايزة تجدد نفسها وتتمايز لكل الخلايا المتخصصة، وتُستخدم طبياً لإنتاج خلايا سليمة واختبار الأدوية." }
+            ]
+          },
+          "altCardIds": ["u3-l1-c3-alt1", "u3-l1-c3-alt2"]
+        }
+      ],
+      "altCards": {
+        "u3-l1-c1-alt1": {
+          "cardId": "u3-l1-c1-alt1",
+          "lessonId": "u3-l1",
+          "kcId": "u3.l1.cell_organization",
+          "newAtoms": 1,
+          "kind": "alt",
+          "sourcePage": 57,
+          "estLines": 3,
+          "title": [{ "t": "ar", "v": "تشبيه المدرسة لجسم الكائن" }],
+          "body": [{ "t": "ar", "v": "الطالب = خلية، الفصل = نسيج، الدور = عضو، المبنى = جهاز، والمدرسة كلها = الكائن الحي." }],
+          "visual": { "primitive": "StepPipeline", "params": { "steps": [{ "label": "Cell" }, { "label": "Tissue" }, { "label": "Organ" }, { "label": "System" }] }, "altAr": "التدرج البنائي" },
+          "microCheck": { "kind": "confidence_wrap", "prompt": [{ "t": "ar", "v": "التشبيه سهّل الترتيب؟" }], "choices": [{ "id": "ok", "label": [{ "t": "ar", "v": "سهّل جداً" }], "isCorrect": true }] },
+          "deepAudio": { "src": "audio/u3-l1-c1.m4a", "durationSec": 33, "speechAr": "تخيلي التدرج زي المدرسة: خلية ثم نسيج ثم عضو ثم جهاز ثم كائن حي كامل.", "transcript": [{ "t": "ar", "v": "خلية ← نسيج ← عضو ← جهاز ← كائن حي." }] },
+          "altCardIds": ["u3-l1-c1-alt1", "u3-l1-c1-alt2"]
+        },
+        "u3-l1-c1-alt2": {
+          "cardId": "u3-l1-c1-alt2",
+          "lessonId": "u3-l1",
+          "kcId": "u3.l1.cell_organization",
+          "newAtoms": 1,
+          "kind": "alt",
+          "sourcePage": 57,
+          "estLines": 3,
+          "title": [{ "t": "ar", "v": "فرّقي بين وحدة المادة ووحدة الكائن" }],
+          "body": [
+            { "t": "ar", "v": "وحدة بناء المادة هي الـ " },
+            { "t": "en", "v": "Atom", "arGloss": "الذرة", "termKcId": "term.atom" },
+            { "t": "ar", "v": "، أما وحدة بناء الكائن الحي فهي الـ " },
+            { "t": "en", "v": "Cell", "arGloss": "الخلية", "termKcId": "term.cell" },
+            { "t": "ar", "v": "." }
+          ],
+          "visual": { "primitive": "ComparisonMini", "params": { "headers": ["Matter", "Living Organism"], "rows": [{ "label": "وحدة البناء", "values": ["Atom", "Cell"] }] }, "altAr": "الذرة مقابل الخلية" },
+          "microCheck": { "kind": "confidence_wrap", "prompt": [{ "t": "ar", "v": "تمام؟" }], "choices": [{ "id": "ok", "label": [{ "t": "ar", "v": "تمام!" }], "isCorrect": true }] },
+          "deepAudio": { "src": "audio/u3-l1-c1.m4a", "durationSec": 33, "speechAr": "المادة وحدتها الذرة، والكائن الحي وحدته الخلية.", "transcript": [{ "t": "ar", "v": "المادة: " }, { "t": "en", "v": "Atom", "arGloss": "الذرة", "termKcId": "term.atom" }, { "t": "ar", "v": "، الكائن الحي: " }, { "t": "en", "v": "Cell", "arGloss": "الخلية", "termKcId": "term.cell" }, { "t": "ar", "v": "." }] },
+          "altCardIds": ["u3-l1-c1-alt1", "u3-l1-c1-alt2"]
+        },
+        "u3-l1-c2-alt1": {
+          "cardId": "u3-l1-c2-alt1",
+          "lessonId": "u3-l1",
+          "kcId": "u3.l1.prokaryotes_vs_eukaryotes",
+          "newAtoms": 1,
+          "kind": "alt",
+          "sourcePage": 60,
+          "estLines": 3,
+          "title": [{ "t": "ar", "v": "مفتاح مخطط فين للخلايا الثلاث" }],
+          "body": [{ "t": "ar", "v": "المشترك في الثلاث خلايا: السيتوبلازم والغشاء البلازمي والريبوسومات. النباتية والبكتيرية: جدار خلوي. النباتية والحيوانية: نواة حقيقية وجولجي وميتوكوندريا وفجوات." }],
+          "visual": { "primitive": "HubMap", "params": { "center": "All 3 Cells", "nodes": [{ "id": "c1", "label": "Cytoplasm" }, { "id": "c2", "label": "Plasma membrane" }, { "id": "c3", "label": "Ribosomes" }] }, "altAr": "العضيات المشتركة في الخلايا الثلاث" },
+          "microCheck": { "kind": "confidence_wrap", "prompt": [{ "t": "ar", "v": "مخطط فين بقى سهل؟" }], "choices": [{ "id": "ok", "label": [{ "t": "ar", "v": "سهل جداً" }], "isCorrect": true }] },
+          "deepAudio": { "src": "audio/u3-l1-c2.m4a", "durationSec": 40, "speechAr": "تلات حاجات مشتركة في كل الخلايا: غشاء بلازمي وسيتوبلازم وريبوسومات.", "transcript": [{ "t": "ar", "v": "الغشاء البلازمي والسيتوبلازم والريبوسومات في كل الخلايا." }] },
+          "altCardIds": ["u3-l1-c2-alt1", "u3-l1-c2-alt2"]
+        },
+        "u3-l1-c2-alt2": {
+          "cardId": "u3-l1-c2-alt2",
+          "lessonId": "u3-l1",
+          "kcId": "u3.l1.prokaryotes_vs_eukaryotes",
+          "newAtoms": 1,
+          "kind": "alt",
+          "sourcePage": 58,
+          "estLines": 3,
+          "title": [{ "t": "ar", "v": "فطر الخميرة مقابل عفن الخبز" }],
+          "body": [{ "t": "ar", "v": "كلاهما فطريات من حقيقيات النواة، لكن الخميرة وحيدة الخلية بينما عفن الخبز والمشروم عديدة الخلايا." }],
+          "visual": { "primitive": "ComparisonMini", "params": { "headers": ["Yeast Fungus", "Bread Mold & Mushroom"], "rows": [{ "label": "النوع", "values": ["Eukaryote", "Eukaryote"] }, { "label": "الخلايا", "values": ["Unicellular", "Multicellular"] }] }, "altAr": "مقارنة الخميرة وعفن الخبز" },
+          "microCheck": { "kind": "confidence_wrap", "prompt": [{ "t": "ar", "v": "اتثبتت المقارنة؟" }], "choices": [{ "id": "ok", "label": [{ "t": "ar", "v": "اتثبتت!" }], "isCorrect": true }] },
+          "deepAudio": { "src": "audio/u3-l1-c2.m4a", "durationSec": 40, "speechAr": "سؤال مشهور: إيه الشبه والاختلاف بين الخميرة وعفن الخبز؟ الشبه إنهم فطريات حقيقيات نواة، والاختلاف الخميرة خلية واحدة وعفن الخبز عديد الخلايا.", "transcript": [{ "t": "ar", "v": "الخميرة وحيدة الخلية وعفن الخبز عديد الخلايا وكلاهما فطريات حقيقية النواة." }] },
+          "altCardIds": ["u3-l1-c2-alt1", "u3-l1-c2-alt2"]
+        },
+        "u3-l1-c3-alt1": {
+          "cardId": "u3-l1-c3-alt1",
+          "lessonId": "u3-l1",
+          "kcId": "u3.l1.stem_cells",
+          "newAtoms": 1,
+          "kind": "alt",
+          "sourcePage": 62,
+          "estLines": 3,
+          "title": [{ "t": "ar", "v": "فخ صح أم خطأ في الخلايا الجذعية!" }],
+          "body": [{ "t": "ar", "v": "الخلايا الجذعية خلايا غير متخصصة (غير متمايزة) وليست متخصصة، وتتحول إلى خلايا متخصصة لاحقاً." }],
+          "visual": { "primitive": "CausalChain", "params": { "links": [{ "label": "Undifferentiated", "detail": "Stem cells" }, { "label": "Differentiation", "detail": "Transformation" }, { "label": "Specialized", "detail": "Muscle, Nerve..." }] }, "altAr": "تحول الخلايا الجذعية غير المتمايزة إلى متخصصة" },
+          "microCheck": { "kind": "confidence_wrap", "prompt": [{ "t": "ar", "v": "واضح الفخ؟" }], "choices": [{ "id": "ok", "label": [{ "t": "ar", "v": "واضح جداً" }], "isCorrect": true }] },
+          "deepAudio": { "src": "audio/u3-l1-c3.m4a", "durationSec": 34, "speechAr": "سؤال ص 63 في الكتاب: هل الخلايا الجذعية خلايا متخصصة؟ خطأ! هي غير متخصصة (undifferentiated) لكنها بتتحول لخلايا متخصصة.", "transcript": [{ "t": "ar", "v": "الخلايا الجذعية غير متمايزة وتتحول إلى متخصصة." }] },
+          "altCardIds": ["u3-l1-c3-alt1", "u3-l1-c3-alt2"]
+        },
+        "u3-l1-c3-alt2": {
+          "cardId": "u3-l1-c3-alt2",
+          "lessonId": "u3-l1",
+          "kcId": "u3.l1.stem_cells",
+          "newAtoms": 1,
+          "kind": "alt",
+          "sourcePage": 62,
+          "estLines": 3,
+          "title": [{ "t": "ar", "v": "3 استخدامات طبية للخلايا الجذعية" }],
+          "body": [{ "t": "ar", "v": "فهم كيفية حدوث الأمراض، وإنتاج خلايا سليمة بديلة للمصابة، واختبار أمان وفعالية الأدوية الجديدة." }],
+          "visual": { "primitive": "HubMap", "params": { "center": "Medical Uses", "nodes": [{ "id": "m1", "label": "Understand diseases" }, { "id": "m2", "label": "Replace infected" }, { "id": "m3", "label": "Test new drugs" }] }, "altAr": "التطبيقات الطبية للخلايا الجذعية" },
+          "microCheck": { "kind": "confidence_wrap", "prompt": [{ "t": "ar", "v": "حفظتيهم؟" }], "choices": [{ "id": "ok", "label": [{ "t": "ar", "v": "حفظتهم" }], "isCorrect": true }] },
+          "deepAudio": { "src": "audio/u3-l1-c3.m4a", "durationSec": 34, "speechAr": "تلات فوائد طبية: فهم الأمراض، استبدال الخلايا المصابة بخلايا سليمة، واختبار الأدوية الجديدة.", "transcript": [{ "t": "ar", "v": "فهم الأمراض، تعويض الخلايا المصابة، واختبار الأدوية." }] },
+          "altCardIds": ["u3-l1-c3-alt1", "u3-l1-c3-alt2"]
+        }
+      },
+      "practiceItems": [
+        {
+          "itemId": "u3-l1-p1",
+          "lessonId": "u3-l1",
+          "kcId": "u3.l1.prokaryotes_vs_eukaryotes",
+          "format": "mcq",
+          "difficulty": 0.15,
+          "sourcePage": 63,
+          "prompt": [
+            { "t": "ar", "v": "ما الذي يميز خلية الـ " },
+            { "t": "en", "v": "Prokaryotes", "arGloss": "أوليات النواة", "termKcId": "term.prokaryotes" },
+            { "t": "ar", "v": " عن خلية الـ " },
+            { "t": "en", "v": "Eukaryotes", "arGloss": "حقيقيات النواة", "termKcId": "term.eukaryotes" },
+            { "t": "ar", "v": "؟" }
+          ],
+          "choices": [
+            { "id": "a", "label": [{ "t": "en", "v": "Smaller in size and contains more organelles", "arGloss": "أصغر حجماً وعضيات أكثر", "termKcId": "term.prokaryotes" }], "isCorrect": false, "errorCode": "CONCEPT" },
+            { "id": "b", "label": [{ "t": "en", "v": "Larger in size and contains more organelles", "arGloss": "أكبر حجماً وعضيات أكثر", "termKcId": "term.prokaryotes" }], "isCorrect": false, "errorCode": "CONCEPT" },
+            { "id": "c", "label": [{ "t": "en", "v": "Smaller in size and contains fewer organelles", "arGloss": "أصغر حجماً وعضيات أقل", "termKcId": "term.prokaryotes" }], "isCorrect": true },
+            { "id": "d", "label": [{ "t": "en", "v": "Larger in size and contains fewer organelles", "arGloss": "أكبر حجماً وعضيات أقل", "termKcId": "term.prokaryotes" }], "isCorrect": false, "errorCode": "CONCEPT" }
+          ],
+          "interventionCardIds": ["u3-l1-c2"],
+          "spotlightHintAr": "أوليات النواة (البكتيريا) بسيطة جداً، صغيرة الحجم، وبها عضيات أقل.",
+          "workedSolutionAr": [{ "t": "en", "v": "Smaller in size and contains fewer organelles.", "arGloss": "أصغر حجماً وتحتوي على عضيات أقل", "termKcId": "term.prokaryotes" }],
+          "explanationAr": "أوليات النواة صغيرة وبسيطة التركيب وتحتوي على عضيات أقل مقارنة بحقيقيات النواة."
+        },
+        {
+          "itemId": "u3-l1-p2",
+          "lessonId": "u3-l1",
+          "kcId": "u3.l1.stem_cells",
+          "format": "tf_correct",
+          "difficulty": 0.2,
+          "sourcePage": 63,
+          "prompt": [
+            { "t": "ar", "v": "حددي صح أم خطأ مع التصويب: الخلايا الجذعية خلايا متخصصة يمكن أن تتحول إلى خلايا عضلية." }
+          ],
+          "tfStatementTokens": ["Stem", "cells", "are", "specialized", "cells", "that", "transform", "into", "muscle", "cells"],
+          "tfIsTrue": false,
+          "tfWrongTokenIndex": 3,
+          "tfAcceptedCorrections": ["undifferentiated", "unspecialized"],
+          "tfSupportCorrections": ["Undifferentiated", "Bacterial", "Dead"],
+          "interventionCardIds": ["u3-l1-c3", "u3-l1-c3-alt1"],
+          "spotlightHintAr": "الخلايا الجذعية ليست متخصصة، بل غير متمايزة (Undifferentiated)!",
+          "workedSolutionAr": [{ "t": "en", "v": "False -> specialized -> undifferentiated.", "arGloss": "خطأ: خلايا غير متمايزة", "termKcId": "term.stem_cells" }],
+          "explanationAr": "الخلايا الجذعية خلايا غير متمايزة (Undifferentiated) قادرة على التحول إلى خلايا متخصصة."
+        },
+        {
+          "itemId": "u3-l1-p3",
+          "lessonId": "u3-l1",
+          "kcId": "u3.l1.prokaryotes_vs_eukaryotes",
+          "format": "compare",
+          "difficulty": 0.25,
+          "sourcePage": 59,
+          "prompt": [
+            { "t": "en", "v": "Compare", "arGloss": "قارني بين", "termKcId": "term.cmd_compare" },
+            { "t": "ar", "v": ": الخلية النباتية والخلية الحيوانية من حيث وجود الجدار الخلوي والبلاستيدات الخضراء." }
+          ],
+          "compareLeftTitle": "Plant Cell",
+          "compareRightTitle": "Animal Cell",
+          "compareAspects": [
+            { "aspectId": "wall", "aspectLabel": "Cell wall", "leftAccepted": ["present", "yes", "found"], "rightAccepted": ["absent", "no", "not found"], "supportChips": ["Present", "Absent"] },
+            { "aspectId": "chloro", "aspectLabel": "Chloroplasts", "leftAccepted": ["present", "yes", "found"], "rightAccepted": ["absent", "no", "not found"], "supportChips": ["Present", "Absent"] }
+          ],
+          "interventionCardIds": ["u3-l1-c2"],
+          "spotlightHintAr": "النباتية بها جدار خلوي وبلاستيدات خضراء، والحيوانية لا تحتوي عليهما.",
+          "workedSolutionAr": [{ "t": "en", "v": "Plant cell: Cell wall & Chloroplasts present. Animal cell: Both absent.", "arGloss": "إجابة نموذجية", "termKcId": "term.eukaryotes" }],
+          "explanationAr": "الخلية النباتية تحتوي على جدار خلوي وبلاستيدات خضراء، بينما لا توجد في الخلية الحيوانية."
+        }
+      ]
+    },
+    {
+      "lessonId": "u3-l2",
+      "officialOrder": 2,
+      "officialTitleVerbatim": "General Characteristics of Living Organisms",
+      "textbookPages": [64, 71],
+      "summaryAr": "التغذية والبناء الضوئي، التنفس الخلوي والنقل في الإنسان والنبات، والإخراج والحركة في النبات والحيوان والكائنات وحيدة الخلية.",
+      "cards": [
+        {
+          "cardId": "u3-l2-c1",
+          "lessonId": "u3-l2",
+          "kcId": "u3.l2.nutrition_photosynthesis",
+          "newAtoms": 1,
+          "kind": "hook",
+          "sourcePage": 65,
+          "estLines": 3,
+          "compound": {
+            "groupId": "u3-l2-life-procs",
+            "topology": "AGGREGATED_HUB",
+            "role": "OVERVIEW",
+            "total": 3
+          },
+          "title": [
+            { "t": "ar", "v": "مصنع الغذاء: الـ " },
+            { "t": "en", "v": "Photosynthesis", "arGloss": "البناء الضوئي", "termKcId": "term.photosynthesis" }
+          ],
+          "body": [
+            { "t": "ar", "v": "النباتات والطحالب الخضراء " },
+            { "t": "en", "v": "Autotrophs", "arGloss": "ذاتية التغذية (منتجة)", "termKcId": "term.photosynthesis" },
+            { "t": "ar", "v": " تحوّل الطاقة الضوئية لطاقة كيميائية مخزنة في الجلوكوز داخل الـ " },
+            { "t": "en", "v": "Chloroplasts", "arGloss": "البلاستيدات الخضراء", "termKcId": "term.photosynthesis" },
+            { "t": "ar", "v": ": " },
+            { "t": "chem", "formula": "CO₂ + H₂O → Glucose + O₂", "spokenAr": "ثاني أكسيد الكربون وماء في وجود ضوء الشمس يعطي جلوكوز وأكسجين" }
+          ],
+          "visual": {
+            "primitive": "CausalChain",
+            "params": {
+              "links": [
+                { "label": "CO₂ + Water", "detail": "Inorganic + Sunlight" },
+                { "label": "Chloroplasts", "detail": "Chlorophyll" },
+                { "label": "Glucose + O₂", "detail": "Stored chemical energy" }
+              ]
+            },
+            "altAr": "معادلة عملية البناء الضوئي ومدخلاتها ومخرجاتها"
+          },
+          "microCheck": {
+            "kind": "pick_one",
+            "prompt": [
+              { "t": "ar", "v": "ما المادة المسؤولة عن امتصاص الطاقة الضوئية في النبات أثناء الـ " },
+              { "t": "en", "v": "Photosynthesis", "arGloss": "البناء الضوئي", "termKcId": "term.photosynthesis" },
+              { "t": "ar", "v": "؟" }
+            ],
+            "choices": [
+              {
+                "id": "a",
+                "label": [{ "t": "en", "v": "Chlorophyll", "arGloss": "الكلوروفيل", "termKcId": "term.photosynthesis" }],
+                "isCorrect": true,
+                "feedbackAr": "ممتازة! الكلوروفيل الموجود في البلاستيدات الخضراء هو اللي بيمتص ضوء الشمس."
+              },
+              {
+                "id": "b",
+                "label": [{ "t": "en", "v": "Glucose", "arGloss": "الجلوكوز", "termKcId": "term.photosynthesis" }],
+                "isCorrect": false,
+                "errorTag": "CONCEPT",
+                "feedbackAr": "الجلوكوز هو الغذاء الناتج من العملية، أما الصبغة اللي بتمتص الضوء فهي الكلوروفيل."
+              }
+            ]
+          },
+          "deepAudio": {
+            "src": "audio/u3-l2-c1.m4a",
+            "durationSec": 36,
+            "speechAr": "الدرس التاني <lang xml:lang=\"en-US\">General Characteristics of Living Organisms</lang> بيعرفنا 5 عمليات أساسية للحياة، أولها التغذية <lang xml:lang=\"en-US\">Nutrition</lang>! الكائنات نوعين: ذاتية التغذية <lang xml:lang=\"en-US\">Autotrophs</lang> أو منتجة <lang xml:lang=\"en-US\">Producers</lang> زي النباتات والطحالب الخضراء، لأنها بتطبخ أكلها بنفسها في عملية البناء الضوئي <lang xml:lang=\"en-US\">Photosynthesis</lang> جوه البلاستيدات الخضراء اللي فيها كلوروفيل. والنوع التاني مستهلكة <lang xml:lang=\"en-US\">Heterotrophs</lang> زي الإنسان والأرنب والبقرة. احفظي معادلة البناء الضوئي زي اسمك: ثاني أكسيد الكربون + ماء في وجود ضوء الشمس يدينا جلوكوز + غاز الأكسجين، وبكده الطاقة الضوئية بتتحول لطاقة كيميائية متخزنة في الجلوكوز. وكمان العلماء عملوا أوراق صناعية <lang xml:lang=\"en-US\">Artificial photosynthesis</lang> بتمتص ثاني أكسيد الكربون وتنتج وقود صديق للبيئة لتقليل الاحتباس الحراري!",
+            "transcript": [
+              { "t": "ar", "v": "في الـ " },
+              { "t": "en", "v": "Photosynthesis", "arGloss": "البناء الضوئي", "termKcId": "term.photosynthesis" },
+              { "t": "ar", "v": " يتحول " },
+              { "t": "chem", "formula": "CO₂ + H₂O → Glucose + O₂", "spokenAr": "ثاني أكسيد الكربون وماء إلى جلوكوز وأكسجين" },
+              { "t": "ar", "v": " وتتحول الطاقة الضوئية إلى طاقة كيميائية مخزنة في الجلوكوز." }
+            ]
+          },
+          "altCardIds": ["u3-l2-c1-alt1", "u3-l2-c1-alt2"]
+        },
+        {
+          "cardId": "u3-l2-c2",
+          "lessonId": "u3-l2",
+          "kcId": "u3.l2.respiration_and_transport",
+          "newAtoms": 1,
+          "kind": "concept",
+          "sourcePage": 67,
+          "estLines": 3,
+          "compound": {
+            "groupId": "u3-l2-life-procs",
+            "topology": "AGGREGATED_HUB",
+            "role": "PART",
+            "index": 2,
+            "total": 3
+          },
+          "title": [
+            { "t": "ar", "v": "الـ " },
+            { "t": "en", "v": "Cellular respiration", "arGloss": "التنفس الخلوي", "termKcId": "term.cellular_respiration" },
+            { "t": "ar", "v": " والنقل في الإنسان والنبات" }
+          ],
+          "body": [
+            { "t": "ar", "v": "يحدث الـ " },
+            { "t": "en", "v": "Cellular respiration", "arGloss": "التنفس الخلوي", "termKcId": "term.cellular_respiration" },
+            { "t": "ar", "v": " في الـ " },
+            { "t": "en", "v": "Mitochondria", "arGloss": "الميتوكوندريا", "termKcId": "term.cellular_respiration" },
+            { "t": "ar", "v": " ليلاً ونهاراً لتكسير الجلوكوز وإطلاق الطاقة. وفي النبات ينقل الـ " },
+            { "t": "en", "v": "Xylem", "arGloss": "الخشب", "termKcId": "term.xylem_phloem" },
+            { "t": "ar", "v": " الماء والأملاح، وينقل الـ " },
+            { "t": "en", "v": "Phloem", "arGloss": "اللحاء", "termKcId": "term.xylem_phloem" },
+            { "t": "ar", "v": " الغذاء." }
+          ],
+          "visual": {
+            "primitive": "ComparisonMini",
+            "params": {
+              "headers": ["Human", "Fish", "Insects", "Adult Frog"],
+              "rows": [
+                { "label": "عضو التنفس", "values": ["Lungs", "Gills", "Tracheal tubes", "Lungs + Skin"] },
+                { "label": "مصدر O₂", "values": ["Air", "Water", "Air", "Air & Water"] }
+              ]
+            },
+            "altAr": "مقارنة أعضاء التنفس في الإنسان والأسماك والحشرات والضفادع البالغة"
+          },
+          "microCheck": {
+            "kind": "pick_one",
+            "prompt": [
+              { "t": "ar", "v": "أي نسيج في النبات ينقل الماء والأملاح المعدنية من الجذور إلى الأوراق؟" }
+            ],
+            "choices": [
+              {
+                "id": "a",
+                "label": [{ "t": "en", "v": "Xylem tissue", "arGloss": "نسيج الخشب", "termKcId": "term.xylem_phloem" }],
+                "isCorrect": true,
+                "feedbackAr": "صح! Xylem (الخشب) يرفع الماء والأملاح لفوق، وPhloem (اللحاء) يوزّع الغذاء من الأوراق."
+              },
+              {
+                "id": "b",
+                "label": [{ "t": "en", "v": "Phloem tissue", "arGloss": "نسيج اللحاء", "termKcId": "term.xylem_phloem" }],
+                "isCorrect": false,
+                "errorTag": "CONCEPT",
+                "feedbackAr": "Phloem بتبدأ بحرف P زي كلمة Food بالصوت (فـ)، فهي بتنقل الغذاء! أما Xylem فبينقل الماء والأملاح."
+              }
+            ]
+          },
+          "deepAudio": {
+            "src": "audio/u3-l2-c2.m4a",
+            "durationSec": 40,
+            "speechAr": "تاني وتالت عملية هما التنفس <lang xml:lang=\"en-US\">Respiration</lang> والنقل <lang xml:lang=\"en-US\">Transport</lang>! كل كائن ليه طريقة ياخد بيها الأكسجين: الإنسان بالرئتين <lang xml:lang=\"en-US\">Lungs</lang> من الهوا، السمك بالخياشيم <lang xml:lang=\"en-US\">Gills</lang> من المية، الحشرات بالقصيبات الهوائية <lang xml:lang=\"en-US\">Tracheal tubes</lang>، والضفدع البالغ بالرئتين والجلد معاً، والنبات من فتحات الأوراق <lang xml:lang=\"en-US\">Stomata</lang>. وجوه كل خلية حقيقية النواة، بيحصل التنفس الخلوي <lang xml:lang=\"en-US\">Cellular respiration</lang> في الميتوكوندريا <lang xml:lang=\"en-US\">Mitochondria</lang> ليل ونهار، ومعادلته عكس البناء الضوئي بالظبط: جلوكوز + أكسجين يدينا ثاني أكسيد كربون + ماء + طاقة! وفي النقل، الإنسان عنده دورة دموية مغلقة بالقلب والشرايين والأوردة، والنبات عنده أوعية الخشب <lang xml:lang=\"en-US\">Xylem</lang> بتنقل الماء والأملاح من الجذر لفوق، وأوعية اللحاء <lang xml:lang=\"en-US\">Phloem</lang> بتنقل الغذاء من الأوراق لباقي النبات!",
+            "transcript": [
+              { "t": "ar", "v": "التنفس الخلوي يحدث في الـ " },
+              { "t": "en", "v": "Mitochondria", "arGloss": "الميتوكوندريا", "termKcId": "term.cellular_respiration" },
+              { "t": "ar", "v": " ليلاً ونهاراً (عكس البناء الضوئي). والـ " },
+              { "t": "en", "v": "Xylem", "arGloss": "الخشب", "termKcId": "term.xylem_phloem" },
+              { "t": "ar", "v": " ينقل الماء والأملاح، والـ " },
+              { "t": "en", "v": "Phloem", "arGloss": "اللحاء", "termKcId": "term.xylem_phloem" },
+              { "t": "ar", "v": " ينقل الغذاء." }
+            ]
+          },
+          "altCardIds": ["u3-l2-c2-alt1", "u3-l2-c2-alt2"]
+        },
+        {
+          "cardId": "u3-l2-c3",
+          "lessonId": "u3-l2",
+          "kcId": "u3.l2.excretion_and_movement",
+          "newAtoms": 1,
+          "kind": "synthesis",
+          "sourcePage": 69,
+          "estLines": 3,
+          "compound": {
+            "groupId": "u3-l2-life-procs",
+            "topology": "AGGREGATED_HUB",
+            "role": "SYNTHESIS",
+            "index": 3,
+            "total": 3
+          },
+          "title": [
+            { "t": "ar", "v": "الـ " },
+            { "t": "en", "v": "Excretion", "arGloss": "الإخراج", "termKcId": "term.stomata" },
+            { "t": "ar", "v": " ووسائل الحركة في الكائنات" }
+          ],
+          "body": [
+            { "t": "ar", "v": "يتخلص الإنسان من الفضلات بالرئتين والكليتين والجلد، والنبات عبر الـ " },
+            { "t": "en", "v": "Stomata", "arGloss": "الثغور", "termKcId": "term.stomata" },
+            { "t": "ar", "v": " التي تتحكم بها الـ " },
+            { "t": "en", "v": "Guard cells", "arGloss": "الخلايا الحارسة", "termKcId": "term.stomata" },
+            { "t": "ar", "v": ". وتتحرك وحيدات الخلية بالأقدام الكاذبة أو السوط أو الأهداب." }
+          ],
+          "visual": {
+            "primitive": "ComparisonMini",
+            "params": {
+              "headers": ["Amoeba", "Euglena", "Paramecium"],
+              "rows": [
+                { "label": "وسيلة الحركة", "values": ["Pseudopodia", "Flagellum", "Cilia"] }
+              ]
+            },
+            "altAr": "وسائل الحركة في الأميبا واليوجلينا والبراميسيوم"
+          },
+          "microCheck": {
+            "kind": "pick_one",
+            "prompt": [
+              { "t": "ar", "v": "بماذا يتحرك كائن الـ " },
+              { "t": "en", "v": "Paramecium", "arGloss": "البراميسيوم", "termKcId": "term.eukaryotes" },
+              { "t": "ar", "v": "؟" }
+            ],
+            "choices": [
+              {
+                "id": "a",
+                "label": [{ "t": "en", "v": "Cilia", "arGloss": "الأهداب", "termKcId": "term.eukaryotes" }],
+                "isCorrect": true,
+                "feedbackAr": "برافو! البراميسيوم بالأهداب (Cilia)، واليوجلينا بالسوط (Flagellum)، والأميبا بالأقدام الكاذبة (Pseudopodia)."
+              },
+              {
+                "id": "b",
+                "label": [{ "t": "en", "v": "Pseudopodia", "arGloss": "الأقدام الكاذبة", "termKcId": "term.eukaryotes" }],
+                "isCorrect": false,
+                "errorTag": "CONCEPT",
+                "feedbackAr": "الأقدام الكاذبة خاصة بالأميبا (Amoeba)، أما البراميسيوم فيتحرك بالأهداب (Cilia)."
+              }
+            ]
+          },
+          "deepAudio": {
+            "src": "audio/u3-l2-c3.m4a",
+            "durationSec": 39,
+            "speechAr": "رابع وخامس عملية هما الإخراج <lang xml:lang=\"en-US\">Excretion</lang> والحركة <lang xml:lang=\"en-US\">Movement</lang>! في الإنسان بنخرج الفضلات بتلات طرق: الرئتين تخرج بخار ماء وثاني أكسيد كربون بالزفير، الكليتين تخرج ماء وأملاح زائدة ويوريا في البول، والغدد العرقية في الجلد تخرج ماء وأملاح في العرق. ولو الكليتين تعبوا لا قدر الله بيستخدموا جهاز الغسيل الكلوي <lang xml:lang=\"en-US\">Dialysis machine</lang>. أما النبات فيخرج الماء وثاني أكسيد الكربون من الثغور <lang xml:lang=\"en-US\">Stomata</lang> اللي بتفتح وتقفل بالخلايا الحارسة <lang xml:lang=\"en-US\">Guard cells</lang>. وفي الحركة، الإنسان بيتحرك بالجهاز العضلي الهيكلي <lang xml:lang=\"en-US\">Musculoskeletal system</lang>. والنبات حركته محدودة زي تفتح أزهار الجازانيا <lang xml:lang=\"en-US\">Gazania</lang> نهاراً وإغلاقها ليلاً، وتدلي أوراق الست المستحية <lang xml:lang=\"en-US\">Mimosa</lang> باللمس، وتتبع عباد الشمس للشمس! وأخيراً احفظي التلاتة دول للامتحان: الأميبا بالأقدام الكاذبة <lang xml:lang=\"en-US\">Pseudopodia</lang>، اليوجلينا بالسوط <lang xml:lang=\"en-US\">Flagellum</lang>، والبراميسيوم بالأهداب <lang xml:lang=\"en-US\">Cilia</lang>!",
+            "transcript": [
+              { "t": "ar", "v": "تتحكم الـ " },
+              { "t": "en", "v": "Guard cells", "arGloss": "الخلايا الحارسة", "termKcId": "term.stomata" },
+              { "t": "ar", "v": " بفتح وغلق الـ " },
+              { "t": "en", "v": "Stomata", "arGloss": "الثغور", "termKcId": "term.stomata" },
+              { "t": "ar", "v": ". وحركة وحيدات الخلية: الأميبا بالأقدام الكاذبة، اليوجلينا بالسوط، والبراميسيوم بالأهداب." }
+            ]
+          },
+          "altCardIds": ["u3-l2-c3-alt1", "u3-l2-c3-alt2"]
+        }
+      ],
+      "altCards": {
+        "u3-l2-c1-alt1": {
+          "cardId": "u3-l2-c1-alt1",
+          "lessonId": "u3-l2",
+          "kcId": "u3.l2.nutrition_photosynthesis",
+          "newAtoms": 1,
+          "kind": "alt",
+          "sourcePage": 65,
+          "estLines": 3,
+          "title": [{ "t": "ar", "v": "معادلة البناء الضوئي والتنفس (عكس بعض!)" }],
+          "body": [{ "t": "ar", "v": "البناء الضوئي يأخذ " }, { "t": "chem", "formula": "CO₂", "spokenAr": "ثاني أكسيد الكربون" }, { "t": "ar", "v": " + ماء ليعطي جلوكوز + " }, { "t": "chem", "formula": "O₂", "spokenAr": "الأكسجين" }, { "t": "ar", "v": "؛ والتنفس الخلوي يعكس السهم ليطلق الطاقة." }],
+          "visual": { "primitive": "ComparisonMini", "params": { "headers": ["Photosynthesis", "Cellular Respiration"], "rows": [{ "label": "المكان", "values": ["Chloroplasts", "Mitochondria"] }, { "label": "الوقت", "values": ["Daytime (light)", "Day and night"] }] }, "altAr": "مقارنة البناء الضوئي والتنفس الخلوي" },
+          "microCheck": { "kind": "confidence_wrap", "prompt": [{ "t": "ar", "v": "المقارنة دي لخصت المعادلتين؟" }], "choices": [{ "id": "ok", "label": [{ "t": "ar", "v": "لخصتهم جداً" }], "isCorrect": true }] },
+          "deepAudio": { "src": "audio/u3-l2-c1.m4a", "durationSec": 36, "speechAr": "احفظي معادلة البناء الضوئي واعكسيها بس تطلعي معادلة التنفس الخلوي في الميتوكوندريا!", "transcript": [{ "t": "ar", "v": "البناء الضوئي في البلاستيدات نهاراً، والتنفس في الميتوكوندريا ليلاً ونهاراً." }] },
+          "altCardIds": ["u3-l2-c1-alt1", "u3-l2-c1-alt2"]
+        },
+        "u3-l2-c1-alt2": {
+          "cardId": "u3-l2-c1-alt2",
+          "lessonId": "u3-l2",
+          "kcId": "u3.l2.nutrition_photosynthesis",
+          "newAtoms": 1,
+          "kind": "alt",
+          "sourcePage": 66,
+          "estLines": 3,
+          "title": [{ "t": "ar", "v": "الأوراق الصناعية للبيئة" }],
+          "body": [{ "t": "ar", "v": "تقنية البناء الضوئي الصناعي تمتص ثاني أكسيد الكربون بمساعدة الهيدروجين لإنتاج وقود نظيف وتقليل الاحتباس الحراري." }],
+          "visual": { "primitive": "CausalChain", "params": { "links": [{ "label": "CO₂ + H₂", "detail": "Artificial leaves" }, { "label": "Eco Fuel", "detail": "Clean energy" }, { "label": "Less Warming", "detail": "Protects Earth" }] }, "altAr": "البناء الضوئي الصناعي" },
+          "microCheck": { "kind": "confidence_wrap", "prompt": [{ "t": "ar", "v": "مفهومة؟" }], "choices": [{ "id": "ok", "label": [{ "t": "ar", "v": "مفهومة!" }], "isCorrect": true }] },
+          "deepAudio": { "src": "audio/u3-l2-c1.m4a", "durationSec": 36, "speechAr": "الأوراق الصناعية بتقلل الاحتباس الحراري بامتصاص ثاني أكسيد الكربون وإنتاج وقود صديق للبيئة.", "transcript": [{ "t": "ar", "v": "وقود صديق للبيئة وتقليل الاحتباس الحراري." }] },
+          "altCardIds": ["u3-l2-c1-alt1", "u3-l2-c1-alt2"]
+        },
+        "u3-l2-c2-alt1": {
+          "cardId": "u3-l2-c2-alt1",
+          "lessonId": "u3-l2",
+          "kcId": "u3.l2.respiration_and_transport",
+          "newAtoms": 1,
+          "kind": "alt",
+          "sourcePage": 67,
+          "estLines": 3,
+          "title": [{ "t": "ar", "v": "خدعة حفظ الخشب واللحاء" }],
+          "body": [{ "t": "ar", "v": "الـ " }, { "t": "en", "v": "Xylem", "arGloss": "الخشب", "termKcId": "term.xylem_phloem" }, { "t": "ar", "v": " يرفع الماء والأملاح من الجذور لأعلى؛ الـ " }, { "t": "en", "v": "Phloem", "arGloss": "اللحاء", "termKcId": "term.xylem_phloem" }, { "t": "ar", "v": " يوزع الغذاء من الأوراق لباقي النبات." }],
+          "visual": { "primitive": "ComparisonMini", "params": { "headers": ["Xylem", "Phloem"], "rows": [{ "label": "ينقل", "values": ["Water & mineral salts", "Food"] }, { "label": "الاتجاه", "values": ["Roots → Leaves", "Leaves → Rest"] }] }, "altAr": "مقارنة الخشب واللحاء" },
+          "microCheck": { "kind": "confidence_wrap", "prompt": [{ "t": "ar", "v": "واضح الفرق؟" }], "choices": [{ "id": "ok", "label": [{ "t": "ar", "v": "واضح" }], "isCorrect": true }] },
+          "deepAudio": { "src": "audio/u3-l2-c2.m4a", "durationSec": 40, "speechAr": "الخشب للماء والأملاح، واللحاء للغذاء الجاهز من الأوراق.", "transcript": [{ "t": "en", "v": "Xylem", "arGloss": "الخشب", "termKcId": "term.xylem_phloem" }, { "t": "ar", "v": " للماء والأملاح، " }, { "t": "en", "v": "Phloem", "arGloss": "اللحاء", "termKcId": "term.xylem_phloem" }, { "t": "ar", "v": " للغذاء." }] },
+          "altCardIds": ["u3-l2-c2-alt1", "u3-l2-c2-alt2"]
+        },
+        "u3-l2-c2-alt2": {
+          "cardId": "u3-l2-c2-alt2",
+          "lessonId": "u3-l2",
+          "kcId": "u3.l2.respiration_and_transport",
+          "newAtoms": 1,
+          "kind": "alt",
+          "sourcePage": 67,
+          "estLines": 3,
+          "title": [{ "t": "ar", "v": "الدورة الدموية مقابل الهضم" }],
+          "body": [{ "t": "ar", "v": "مسار الدم في الجهاز الدوري مغلق (يخرج من القلب ويعود إليه)، أما مسار الطعام في الجهاز الهضمي فليس مغلقاً." }],
+          "visual": { "primitive": "ComparisonMini", "params": { "headers": ["Circulatory System", "Digestive System"], "rows": [{ "label": "المسار", "values": ["Closed cycle", "Open (Mouth → Anus)"] }] }, "altAr": "مقارنة مسار الدم ومسار الطعام" },
+          "microCheck": { "kind": "confidence_wrap", "prompt": [{ "t": "ar", "v": "ممتاز؟" }], "choices": [{ "id": "ok", "label": [{ "t": "ar", "v": "ممتاز!" }], "isCorrect": true }] },
+          "deepAudio": { "src": "audio/u3-l2-c2.m4a", "durationSec": 40, "speechAr": "الجهاز الدوري مساره مغلق لأن الدم يرجع للقلب تاني، لكن الجهاز الهضمي مساره مفتوح يبدأ بالفم وينتهي بالإخراج.", "transcript": [{ "t": "ar", "v": "الجهاز الدوري مغلق والهضمي غير مغلق." }] },
+          "altCardIds": ["u3-l2-c2-alt1", "u3-l2-c2-alt2"]
+        },
+        "u3-l2-c3-alt1": {
+          "cardId": "u3-l2-c3-alt1",
+          "lessonId": "u3-l2",
+          "kcId": "u3.l2.excretion_and_movement",
+          "newAtoms": 1,
+          "kind": "alt",
+          "sourcePage": 68,
+          "estLines": 3,
+          "title": [{ "t": "ar", "v": "أعضاء الإخراج الثلاثة في الإنسان" }],
+          "body": [{ "t": "ar", "v": "الرئتان للزفير (بخار ماء + " }, { "t": "chem", "formula": "CO₂", "spokenAr": "ثاني أكسيد الكربون" }, { "t": "ar", "v": ")، الكليتان للبول (ماء + أملاح + يوريا)، والغدد العرقية للعرق (ماء + أملاح)." }],
+          "visual": { "primitive": "HubMap", "params": { "center": "Human Excretion", "nodes": [{ "id": "e1", "label": "Lungs: H₂O + CO₂" }, { "id": "e2", "label": "Kidneys: Urine" }, { "id": "e3", "label": "Skin: Sweat" }] }, "altAr": "أعضاء الإخراج في الإنسان" },
+          "microCheck": { "kind": "confidence_wrap", "prompt": [{ "t": "ar", "v": "سهلة كده؟" }], "choices": [{ "id": "ok", "label": [{ "t": "ar", "v": "سهلة جداً" }], "isCorrect": true }] },
+          "deepAudio": { "src": "audio/u3-l2-c3.m4a", "durationSec": 39, "speechAr": "الرئتين لبخار الماء وثاني أكسيد الكربون، الكليتين للبول، والجلد للعرق.", "transcript": [{ "t": "ar", "v": "رئتان، كليتان، وغدد عرقية." }] },
+          "altCardIds": ["u3-l2-c3-alt1", "u3-l2-c3-alt2"]
+        },
+        "u3-l2-c3-alt2": {
+          "cardId": "u3-l2-c3-alt2",
+          "lessonId": "u3-l2",
+          "kcId": "u3.l2.excretion_and_movement",
+          "newAtoms": 1,
+          "kind": "alt",
+          "sourcePage": 69,
+          "estLines": 3,
+          "title": [{ "t": "ar", "v": "ثلاث حركات محدودة في النبات" }],
+          "body": [{ "t": "ar", "v": "تفتح أزهار الجازانيا نهاراً، وتدلي أوراق الميموزا عند اللمس، وتتبع عباد الشمس لحركة الشمس." }],
+          "visual": { "primitive": "HubMap", "params": { "center": "Plant Movement", "nodes": [{ "id": "p1", "label": "Gazania (Day/Night)" }, { "id": "p2", "label": "Mimosa (Touch)" }, { "id": "p3", "label": "Sunflower (Sun)" }] }, "altAr": "أمثلة حركة النبات" },
+          "microCheck": { "kind": "confidence_wrap", "prompt": [{ "t": "ar", "v": "حفظتي الثلاث نباتات؟" }], "choices": [{ "id": "ok", "label": [{ "t": "ar", "v": "حفظتهم!" }], "isCorrect": true }] },
+          "deepAudio": { "src": "audio/u3-l2-c3.m4a", "durationSec": 39, "speechAr": "الجازانيا مع النهار والليل، والميموزا باللمس، وعباد الشمس بيتبع الشمس.", "transcript": [{ "t": "ar", "v": "جازانيا، ميموزا، وعباد الشمس." }] },
+          "altCardIds": ["u3-l2-c3-alt1", "u3-l2-c3-alt2"]
+        }
+      },
+      "practiceItems": [
+        {
+          "itemId": "u3-l2-p1",
+          "lessonId": "u3-l2",
+          "kcId": "u3.l2.nutrition_photosynthesis",
+          "format": "mcq",
+          "difficulty": 0.15,
+          "sourcePage": 71,
+          "prompt": [
+            { "t": "ar", "v": "ما المعادلة التي تمثل مدخلات ومخرجات عملية الـ " },
+            { "t": "en", "v": "Photosynthesis", "arGloss": "البناء الضوئي", "termKcId": "term.photosynthesis" },
+            { "t": "ar", "v": "؟" }
+          ],
+          "choices": [
+            { "id": "a", "label": [{ "t": "chem", "formula": "Glucose + O₂ → Water + CO₂", "spokenAr": "جلوكوز وأكسجين إلى ماء وثاني أكسيد كربون" }], "isCorrect": false, "errorCode": "CONCEPT" },
+            { "id": "b", "label": [{ "t": "chem", "formula": "Glucose + CO₂ → Water + O₂", "spokenAr": "جلوكوز وثاني أكسيد كربون" }], "isCorrect": false, "errorCode": "CONCEPT" },
+            { "id": "c", "label": [{ "t": "chem", "formula": "CO₂ + O₂ → Glucose + Water", "spokenAr": "ثاني أكسيد كربون وأكسجين" }], "isCorrect": false, "errorCode": "CONCEPT" },
+            { "id": "d", "label": [{ "t": "chem", "formula": "CO₂ + Water → Glucose + O₂", "spokenAr": "ثاني أكسيد كربون وماء إلى جلوكوز وأكسجين" }], "isCorrect": true }
+          ],
+          "interventionCardIds": ["u3-l2-c1"],
+          "spotlightHintAr": "النبات يمتص ثاني أكسيد الكربون والماء لينتج غذاءه (الجلوكوز) وغاز الأكسجين.",
+          "workedSolutionAr": [{ "t": "chem", "formula": "CO₂ + H₂O → Glucose + O₂", "spokenAr": "ثاني أكسيد الكربون وماء يعطي جلوكوز وأكسجين" }],
+          "explanationAr": "يستخدم النبات ثاني أكسيد الكربون والماء في وجود الضوء لإنتاج الجلوكوز والأكسجين."
+        },
+        {
+          "itemId": "u3-l2-p2",
+          "lessonId": "u3-l2",
+          "kcId": "u3.l2.excretion_and_movement",
+          "termKcId": "term.stomata",
+          "format": "scientific_term",
+          "difficulty": 0.2,
+          "sourcePage": 68,
+          "prompt": [
+            { "t": "en", "v": "Write the scientific term", "arGloss": "اكتب المصطلح العلمي", "termKcId": "term.cmd_scientific_term" },
+            { "t": "ar", "v": ": خلايا متخصصة تتحكم في فتح وإغلاق الثغور في أوراق النبات." }
+          ],
+          "acceptedAnswers": ["guard cells", "guard cell"],
+          "keypadMode": "term",
+          "interventionCardIds": ["u3-l2-c3"],
+          "spotlightHintAr": "الخلايا الحارسة بالإنجليزي: Guard ...",
+          "workedSolutionAr": [{ "t": "en", "v": "Guard cells", "arGloss": "الخلايا الحارسة", "termKcId": "term.stomata" }],
+          "explanationAr": "الخلايا الحارسة (Guard cells) هي المسؤولة عن فتح وإغلاق الثغور (Stomata)."
+        },
+        {
+          "itemId": "u3-l2-p3",
+          "lessonId": "u3-l2",
+          "kcId": "u3.l2.respiration_and_transport",
+          "format": "match",
+          "difficulty": 0.2,
+          "sourcePage": 70,
+          "prompt": [
+            { "t": "ar", "v": "وصّلي كل كائن وحيد الخلية بوسيلة حركته الصحيحة:" }
+          ],
+          "matchLeft": [
+            { "id": "l1", "label": [{ "t": "en", "v": "Amoeba", "arGloss": "الأميبا", "termKcId": "term.eukaryotes" }] },
+            { "id": "l2", "label": [{ "t": "en", "v": "Euglena", "arGloss": "اليوجلينا", "termKcId": "term.eukaryotes" }] },
+            { "id": "l3", "label": [{ "t": "en", "v": "Paramecium", "arGloss": "البراميسيوم", "termKcId": "term.eukaryotes" }] }
+          ],
+          "matchRight": [
+            { "id": "r2", "label": [{ "t": "en", "v": "Flagellum", "arGloss": "السوط", "termKcId": "term.eukaryotes" }] },
+            { "id": "r3", "label": [{ "t": "en", "v": "Cilia", "arGloss": "الأهداب", "termKcId": "term.eukaryotes" }] },
+            { "id": "r1", "label": [{ "t": "en", "v": "Pseudopodia", "arGloss": "الأقدام الكاذبة", "termKcId": "term.eukaryotes" }] }
+          ],
+          "matchPairs": { "l1": "r1", "l2": "r2", "l3": "r3" },
+          "interventionCardIds": ["u3-l2-c3"],
+          "spotlightHintAr": "الأميبا بالأقدام الكاذبة، اليوجلينا بالسوط، والبراميسيوم بالأهداب.",
+          "workedSolutionAr": [{ "t": "en", "v": "Amoeba -> Pseudopodia, Euglena -> Flagellum, Paramecium -> Cilia.", "arGloss": "إجابة نموذجية", "termKcId": "term.eukaryotes" }],
+          "explanationAr": "تتحرك الأميبا بالأقدام الكاذبة، واليوجلينا بالسوط، والبراميسيوم بالأهداب."
+        }
+      ]
+    },
+    {
+      "lessonId": "u3-l3",
+      "officialOrder": 3,
+      "officialTitleVerbatim": "Microbes",
+      "textbookPages": [72, 79],
+      "summaryAr": "تصنيف الميكروبات، البكتيريا النافعة (العقد الجذرية والتحلل وحمض اللاكتيك)، الفطريات النافعة (الركفورد والبنسلين والخميرة)، والميكروبات الضارة (الدوسنتاريا والتيفود).",
+      "cards": [
+        {
+          "cardId": "u3-l3-c1",
+          "lessonId": "u3-l3",
+          "kcId": "u3.l3.beneficial_bacteria",
+          "newAtoms": 1,
+          "kind": "hook",
+          "sourcePage": 74,
+          "estLines": 3,
+          "compound": {
+            "groupId": "u3-l3-microbes",
+            "topology": "AGGREGATED_HUB",
+            "role": "OVERVIEW",
+            "total": 3
+          },
+          "title": [
+            { "t": "ar", "v": "البكتيريا الصديقة: الـ " },
+            { "t": "en", "v": "Beneficial bacteria", "arGloss": "البكتيريا النافعة", "termKcId": "term.microbes" }
+          ],
+          "body": [
+            { "t": "ar", "v": "توفر بكتيريا الـ " },
+            { "t": "en", "v": "Root nodules", "arGloss": "العقد الجذرية", "termKcId": "term.microbes" },
+            { "t": "ar", "v": " النيتروجين للبقوليات، وتزيد بكتيريا التحلل خصوبة التربة، وتحوّل " },
+            { "t": "en", "v": "Lactic acid bacteria", "arGloss": "بكتيريا حمض اللاكتيك", "termKcId": "term.lactic_acid" },
+            { "t": "ar", "v": " اللاكتوز إلى حمض اللاكتيك لصناعة الزبادي." }
+          ],
+          "visual": {
+            "primitive": "HubMap",
+            "params": {
+              "center": "Useful Bacteria",
+              "nodes": [
+                { "id": "b1", "label": "Root nodules (N)", "active": true },
+                { "id": "b2", "label": "Decomposition", "active": true },
+                { "id": "b3", "label": "Lactic acid (Yogurt)", "active": true }
+              ]
+            },
+            "altAr": "أنواع البكتيريا النافعة الثلاثة في المنهج"
+          },
+          "microCheck": {
+            "kind": "pick_one",
+            "prompt": [
+              { "t": "ar", "v": "ماذا يحدث عند ترك الزبادي خارج الثلاجة؟" }
+            ],
+            "choices": [
+              {
+                "id": "a",
+                "label": [{ "t": "en", "v": "More lactic acid forms, increasing acidity", "arGloss": "يزداد حمض اللاكتيك والحموضة ويفسد طعمه", "termKcId": "term.lactic_acid" }],
+                "isCorrect": true,
+                "feedbackAr": "صح 100%! استمرار نشاط بكتيريا حمض اللاكتيك يزود الحموضة ويفسد طعم الزبادي."
+              },
+              {
+                "id": "b",
+                "label": [{ "t": "en", "v": "It turns back into fresh milk", "arGloss": "يعود لحليب طازج", "termKcId": "term.lactic_acid" }],
+                "isCorrect": false,
+                "errorTag": "CONCEPT",
+                "feedbackAr": "التبريد بيوقف نشاط البكتيريا، فلو اتساب بره الثلاجة البكتيريا بتكمل شغلها وبتزود الحموضة."
+              }
+            ]
+          },
+          "deepAudio": {
+            "src": "audio/u3-l3-c1.m4a",
+            "durationSec": 38,
+            "speechAr": "فاكرة إن كل الميكروبات وحشة يا سندريلا؟ لأ خالص! في ميكروبات نافعة جداً وحياتنا ما تمشيش من غيرها. أول مجموعة هي البكتيريا النافعة (ودي من أوليات النواة): أولاً بكتيريا العقد الجذرية <lang xml:lang=\"en-US\">Root nodule bacteria</lang> بتعيش على جذور البقوليات زي الفول والبرسيم والبسلة وتديها النيتروجين اللازم لصنع البروتين. ثانياً بكتيريا التحلل <lang xml:lang=\"en-US\">Decomposition bacteria</lang> اللي بتحلل جذور البقوليات بعد الحصاد لمركبات نيتروجينية تزيد خصوبة التربة. ثالثاً بكتيريا حمض اللاكتيك <lang xml:lang=\"en-US\">Lactic acid bacteria</lang>، ودي سر الزبادي والزيتون المخلل! بتحوّل سكر اللبن <lang xml:lang=\"en-US\">Lactose</lang> لحمض اللاكتيك اللي بيدي الزبادي طعمه وقوامه، وبنحفظه في التلاجة عشان البكتيريا ما تزودش الحموضة! وماما بتحط معلقة سكر في تخليل الزيتون عشان البكتيريا النافعة تحولها لحمض لاكتيك يقلل مرارة الزيتون.",
+            "transcript": [
+              { "t": "ar", "v": "البكتيريا النافعة: " },
+              { "t": "en", "v": "Root nodule bacteria", "arGloss": "بكتيريا العقد الجذرية", "termKcId": "term.microbes" },
+              { "t": "ar", "v": "، و" },
+              { "t": "en", "v": "Decomposition bacteria", "arGloss": "بكتيريا التحلل", "termKcId": "term.microbes" },
+              { "t": "ar", "v": "، و" },
+              { "t": "en", "v": "Lactic acid bacteria", "arGloss": "بكتيريا حمض اللاكتيك", "termKcId": "term.lactic_acid" },
+              { "t": "ar", "v": " لصناعة الزبادي والزيتون المخلل." }
+            ]
+          },
+          "altCardIds": ["u3-l3-c1-alt1", "u3-l3-c1-alt2"]
+        },
+        {
+          "cardId": "u3-l3-c2",
+          "lessonId": "u3-l3",
+          "kcId": "u3.l3.beneficial_fungi",
+          "newAtoms": 1,
+          "kind": "concept",
+          "sourcePage": 75,
+          "estLines": 3,
+          "compound": {
+            "groupId": "u3-l3-microbes",
+            "topology": "AGGREGATED_HUB",
+            "role": "PART",
+            "index": 2,
+            "total": 3
+          },
+          "title": [
+            { "t": "ar", "v": "الفطريات النافعة: البنسلين والجبن والخميرة" }
+          ],
+          "body": [
+            { "t": "ar", "v": "يُستخدم " },
+            { "t": "en", "v": "Penicillium Roqueforti", "arGloss": "بنسليوم ريكفورتي", "termKcId": "term.penicillin" },
+            { "t": "ar", "v": " في الجبن الريكفورد، ويُستخرج المضاد الحيوي " },
+            { "t": "en", "v": "Penicillin", "arGloss": "البنسلين", "termKcId": "term.penicillin" },
+            { "t": "ar", "v": " من " },
+            { "t": "en", "v": "Penicillium Notatum", "arGloss": "بنسليوم نوتاتوم", "termKcId": "term.penicillin" },
+            { "t": "ar", "v": "، وفطر الخميرة للخبز والكحول الإيثيلي." }
+          ],
+          "visual": {
+            "primitive": "ComparisonMini",
+            "params": {
+              "headers": ["P. Roqueforti", "P. Notatum", "Yeast Fungus"],
+              "rows": [
+                { "label": "الأهمية", "values": ["Roquefort cheese", "Penicillin antibiotic", "Bread & ethyl alcohol"] },
+                { "label": "النوع", "values": ["Multicellular", "Multicellular", "Unicellular"] }
+              ]
+            },
+            "altAr": "مقارنة الفطريات النافعة الثلاثة وأهميتها"
+          },
+          "microCheck": {
+            "kind": "pick_one",
+            "prompt": [
+              { "t": "ar", "v": "من العالم الذي اكتشف المضاد الحيوي " },
+              { "t": "en", "v": "Penicillin", "arGloss": "البنسلين", "termKcId": "term.penicillin" },
+              { "t": "ar", "v": " عام " },
+              { "t": "num", "v": "1928" },
+              { "t": "ar", "v": "؟" }
+            ],
+            "choices": [
+              {
+                "id": "a",
+                "label": [{ "t": "en", "v": "Alexander Fleming", "arGloss": "ألكسندر فلمنج", "termKcId": "term.penicillin" }],
+                "isCorrect": true,
+                "feedbackAr": "أحسنتِ! ألكسندر فلمنج استخلص البنسلين من فطر Penicillium Notatum وفاز بنوبل عام 1945."
+              },
+              {
+                "id": "b",
+                "label": [{ "t": "en", "v": "Isaac Newton", "arGloss": "إسحاق نيوتن", "termKcId": "term.gravitational_force" }],
+                "isCorrect": false,
+                "errorTag": "CONCEPT",
+                "feedbackAr": "نيوتن عالم الجاذبية في الوحدة التانية، أما مكتشف البنسلين فهو Alexander Fleming."
+              }
+            ]
+          },
+          "deepAudio": {
+            "src": "audio/u3-l3-c2.m4a",
+            "durationSec": 36,
+            "speechAr": "أما الفطريات النافعة (ودي من حقيقيات النواة) فعندنا تلات أبطال مهمين جداً في الامتحان: أول بطل هو فطر <lang xml:lang=\"en-US\">Penicillium Roqueforti</lang> وده اللي بيدي جبنة الريكفورد لونها الأخضر وطعمها المميز. تاني بطل هو فطر <lang xml:lang=\"en-US\">Penicillium Notatum</lang> اللي اكتشفه العالم الاسكتلندي <lang xml:lang=\"en-US\">Alexander Fleming</lang> سنة 1928 وخد عليه جايزة نوبل سنة 1945، لأنهم استخلصوا منه أول مضاد حيوي فعال وهو البنسلين <lang xml:lang=\"en-US\">Penicillin</lang> اللي بيقتل بكتيريا الدفتيريا والتهاب اللوزتين! وتالت بطل هو فطر الخميرة <lang xml:lang=\"en-US\">Yeast fungus</lang> وحيد الخلية، اللي بنعمل بيه العيش والكحول الإيثيلي وكمان غني بفيتامين بي المركب ومضادات الأكسدة.",
+            "transcript": [
+              { "t": "ar", "v": "يُستخلص " },
+              { "t": "en", "v": "Penicillin", "arGloss": "البنسلين", "termKcId": "term.penicillin" },
+              { "t": "ar", "v": " من " },
+              { "t": "en", "v": "Penicillium Notatum", "arGloss": "بنسليوم نوتاتوم", "termKcId": "term.penicillin" },
+              { "t": "ar", "v": " (اكتشفه ألكسندر فلمنج)، و" },
+              { "t": "en", "v": "Penicillium Roqueforti", "arGloss": "بنسليوم ريكفورتي", "termKcId": "term.penicillin" },
+              { "t": "ar", "v": " للجبن، والخميرة للخبز والكحول الإيثيلي." }
+            ]
+          },
+          "altCardIds": ["u3-l3-c2-alt1", "u3-l3-c2-alt2"]
+        },
+        {
+          "cardId": "u3-l3-c3",
+          "lessonId": "u3-l3",
+          "kcId": "u3.l3.harmful_microbes_diseases",
+          "newAtoms": 1,
+          "kind": "synthesis",
+          "sourcePage": 77,
+          "estLines": 3,
+          "compound": {
+            "groupId": "u3-l3-microbes",
+            "topology": "AGGREGATED_HUB",
+            "role": "SYNTHESIS",
+            "index": 3,
+            "total": 3
+          },
+          "title": [
+            { "t": "ar", "v": "أمراض تلوث الغذاء: " },
+            { "t": "en", "v": "Dysentery", "arGloss": "الدوسنتاريا", "termKcId": "term.dysentery_typhoid" },
+            { "t": "ar", "v": " و" },
+            { "t": "en", "v": "Typhoid", "arGloss": "التيفود", "termKcId": "term.dysentery_typhoid" }
+          ],
+          "body": [
+            { "t": "ar", "v": "تُسبب أوليات " },
+            { "t": "en", "v": "Entamoeba Histolytica", "arGloss": "إنتاميبا هستوليتيكا", "termKcId": "term.dysentery_typhoid" },
+            { "t": "ar", "v": " الدوسنتاريا وتعالج بمضادات الأوليات، وتُسبب بكتيريا " },
+            { "t": "en", "v": "Salmonella Typhi", "arGloss": "سالمونيلا تايفي", "termKcId": "term.dysentery_typhoid" },
+            { "t": "ar", "v": " حمى التيفود وتعالج بالمضادات الحيوية." }
+          ],
+          "visual": {
+            "primitive": "ComparisonMini",
+            "params": {
+              "headers": ["Dysentery", "Typhoid Fever"],
+              "rows": [
+                { "label": "الميكروب", "values": ["Entamoeba Histolytica (Protozoan)", "Salmonella Typhi (Bacteria)"] },
+                { "label": "المكان", "values": ["Large intestine", "Digestive tract"] },
+                { "label": "العلاج", "values": ["Antiprotozoal drugs", "Antibiotics"] }
+              ]
+            },
+            "altAr": "مقارنة كاملة بين مرض الدوسنتاريا وحمى التيفود"
+          },
+          "microCheck": {
+            "kind": "pick_one",
+            "prompt": [
+              { "t": "ar", "v": "مريض يعاني من حمى مرتفعة تصل إلى " },
+              { "t": "num", "v": "40", "unit": "°C" },
+              { "t": "ar", "v": " وصداع وانتفاخ وألم بالمعدة. ما المرض وعلاجه؟" }
+            ],
+            "choices": [
+              {
+                "id": "a",
+                "label": [{ "t": "en", "v": "Typhoid fever — Antibiotics", "arGloss": "حمى التيفود — مضادات حيوية", "termKcId": "term.dysentery_typhoid" }],
+                "isCorrect": true,
+                "feedbackAr": "برافو يا دكتورة سندريلا! الحرارة العالية 40°C والصداع والانتفاخ أعراض التيفود البكتيري، وعلاجه مضادات حيوية."
+              },
+              {
+                "id": "b",
+                "label": [{ "t": "en", "v": "Dysentery — Antiprotozoal drugs", "arGloss": "الدوسنتاريا — مضادات الأوليات", "termKcId": "term.dysentery_typhoid" }],
+                "isCorrect": false,
+                "errorTag": "CONCEPT",
+                "feedbackAr": "الدوسنتاريا عرضها المميز هو الإسهال الدموي المتكرر، أما الحمى 40°C والانتفاخ فدي أعراض التيفود."
+              }
+            ]
+          },
+          "deepAudio": {
+            "src": "audio/u3-l3-c3.m4a",
+            "durationSec": 39,
+            "speechAr": "ودلوقتي نروح للميكروبات الضارة اللي بتدخل جسمنا من الأكل الملوث يا سندريلا، ولازم تفرقي كويس قوي بين المرضين دول في جدول المقارنة: أول مرض هو الدوسنتاريا <lang xml:lang=\"en-US\">Dysentery</lang>، بيسببه كائن أولي وحيد الخلية (حقيقي النواة) اسمه <lang xml:lang=\"en-US\">Entamoeba Histolytica</lang>، بيعيش في الأمعاء الغليظة، وأعراضه إسهال دموي متكرر وألم معدة وفقدان شهية ووزن، وعلاجه أدوية مضادة للأوليات <lang xml:lang=\"en-US\">Antiprotozoal drugs</lang>. تاني مرض هو حمى التيفود <lang xml:lang=\"en-US\">Typhoid fever</lang>، وده مرض بكتيري بتسببه بكتيريا <lang xml:lang=\"en-US\">Salmonella Typhi</lang> (أولية النواة)، بتصيب القناة الهضمية، وأعراضها سخونية عالية جداً بتوصل 40 درجة مع صداع وانتفاخ وألم عضلات، وعلاجها مضادات حيوية <lang xml:lang=\"en-US\">Antibiotics</lang>! وعشان نحمي نفسنا: نغسل الخضار والفاكهة وإيدينا كويس، وما نسيبش الأكل مكشوف، ونغسل سنانا بعد الأكل ونشرب 3 لتر مية نقية يومياً.",
+            "transcript": [
+              { "t": "ar", "v": "الـ " },
+              { "t": "en", "v": "Dysentery", "arGloss": "الدوسنتاريا", "termKcId": "term.dysentery_typhoid" },
+              { "t": "ar", "v": " يسببها أولي " },
+              { "t": "en", "v": "Entamoeba Histolytica", "arGloss": "إنتاميبا هستوليتيكا", "termKcId": "term.dysentery_typhoid" },
+              { "t": "ar", "v": " (علاجها مضادات أوليات)، والـ " },
+              { "t": "en", "v": "Typhoid", "arGloss": "التيفود", "termKcId": "term.dysentery_typhoid" },
+              { "t": "ar", "v": " تسببها بكتيريا " },
+              { "t": "en", "v": "Salmonella Typhi", "arGloss": "سالمونيلا تايفي", "termKcId": "term.dysentery_typhoid" },
+              { "t": "ar", "v": " (علاجها مضادات حيوية)." }
+            ]
+          },
+          "altCardIds": ["u3-l3-c3-alt1", "u3-l3-c3-alt2"]
+        }
+      ],
+      "altCards": {
+        "u3-l3-c1-alt1": {
+          "cardId": "u3-l3-c1-alt1",
+          "lessonId": "u3-l3",
+          "kcId": "u3.l3.beneficial_bacteria",
+          "newAtoms": 1,
+          "kind": "alt",
+          "sourcePage": 74,
+          "estLines": 3,
+          "title": [{ "t": "ar", "v": "سؤال الزبادي والمضاد الحيوي!" }],
+          "body": [{ "t": "ar", "v": "لو أضفنا مضاداً حيوياً للحليب عند عمل الزبادي فسيقتل بكتيريا حمض اللاكتيك ولن يتكون الزبادي." }],
+          "visual": { "primitive": "CausalChain", "params": { "links": [{ "label": "Add Antibiotic" }, { "label": "Kills Lactic Bacteria" }, { "label": "No Yogurt Formed" }] }, "altAr": "أثر إضافة مضاد حيوي على صناعة الزبادي" },
+          "microCheck": { "kind": "confidence_wrap", "prompt": [{ "t": "ar", "v": "فكرة ذكية من أسئلة الكتاب صح؟" }], "choices": [{ "id": "ok", "label": [{ "t": "ar", "v": "ذكية جداً" }], "isCorrect": true }] },
+          "deepAudio": { "src": "audio/u3-l3-c1.m4a", "durationSec": 38, "speechAr": "المضاد الحيوي يقتل البكتيريا حتى النافعة، لذلك لن يتحول اللبن إلى زبادي!", "transcript": [{ "t": "ar", "v": "المضاد الحيوي يقتل بكتيريا حمض اللاكتيك فلا يتكون الزبادي." }] },
+          "altCardIds": ["u3-l3-c1-alt1", "u3-l3-c1-alt2"]
+        },
+        "u3-l3-c1-alt2": {
+          "cardId": "u3-l3-c1-alt2",
+          "lessonId": "u3-l3",
+          "kcId": "u3.l3.beneficial_bacteria",
+          "newAtoms": 1,
+          "kind": "alt",
+          "sourcePage": 75,
+          "estLines": 3,
+          "title": [{ "t": "ar", "v": "سر ملعقة السكر في الزيتون المخلل" }],
+          "body": [{ "t": "ar", "v": "السكر يعمل كغذاء للبكتيريا النافعة فتحوله إلى حمض اللاكتيك الذي يقلل المرارة ويحسن الطعم." }],
+          "visual": { "primitive": "CausalChain", "params": { "links": [{ "label": "Sugar" }, { "label": "Lactic Acid" }, { "label": "Less Bitterness" }] }, "altAr": "دور السكر في تخليل الزيتون" },
+          "microCheck": { "kind": "confidence_wrap", "prompt": [{ "t": "ar", "v": "مفهومة؟" }], "choices": [{ "id": "ok", "label": [{ "t": "ar", "v": "مفهومة!" }], "isCorrect": true }] },
+          "deepAudio": { "src": "audio/u3-l3-c1.m4a", "durationSec": 38, "speechAr": "السكر غذاء للبكتيريا النافعة بتحوله لحمض لاكتيك يقلل مرارة الزيتون.", "transcript": [{ "t": "ar", "v": "تحوّل البكتيريا السكر إلى حمض لاكتيك يقلل المرارة." }] },
+          "altCardIds": ["u3-l3-c1-alt1", "u3-l3-c1-alt2"]
+        },
+        "u3-l3-c2-alt1": {
+          "cardId": "u3-l3-c2-alt1",
+          "lessonId": "u3-l3",
+          "kcId": "u3.l3.beneficial_fungi",
+          "newAtoms": 1,
+          "kind": "alt",
+          "sourcePage": 75,
+          "estLines": 3,
+          "title": [{ "t": "ar", "v": "فرّقي بين نوعي البنسليوم" }],
+          "body": [{ "t": "en", "v": "Penicillium roqueforti", "arGloss": "فطر بنسيليوم روكفورتي", "termKcId": "term.penicillin" }, { "t": "ar", "v": " للطعم واللون الأخضر للجبن؛ أما " }, { "t": "en", "v": "Penicillium notatum", "arGloss": "فطر بنسيليوم نوتاتوم", "termKcId": "term.penicillin" }, { "t": "ar", "v": " فلاستخراج المضاد الحيوي " }, { "t": "en", "v": "Penicillin", "arGloss": "البنسلين", "termKcId": "term.penicillin" }, { "t": "ar", "v": "." }],
+          "visual": { "primitive": "ComparisonMini", "params": { "headers": ["P. Roqueforti", "P. Notatum"], "rows": [{ "label": "الاستخدام", "values": ["Roquefort cheese", "Penicillin (Medicine)"] }] }, "altAr": "مقارنة نوعي فطر البنسليوم" },
+          "microCheck": { "kind": "confidence_wrap", "prompt": [{ "t": "ar", "v": "مش هتتلخبطي بينهم تاني؟" }], "choices": [{ "id": "ok", "label": [{ "t": "ar", "v": "مستحيل أتلخبط!" }], "isCorrect": true }] },
+          "deepAudio": { "src": "audio/u3-l3-c2.m4a", "durationSec": 36, "speechAr": "ريكفورتي للجبنة الريكفورد، ونوتاتوم للمضاد الحيوي البنسلين!", "transcript": [{ "t": "en", "v": "Roqueforti", "arGloss": "روكفورتي", "termKcId": "term.penicillin" }, { "t": "ar", "v": " للجبنة، " }, { "t": "en", "v": "Notatum", "arGloss": "نوتاتوم", "termKcId": "term.penicillin" }, { "t": "ar", "v": " للبنسلين." }] },
+          "altCardIds": ["u3-l3-c2-alt1", "u3-l3-c2-alt2"]
+        },
+        "u3-l3-c2-alt2": {
+          "cardId": "u3-l3-c2-alt2",
+          "lessonId": "u3-l3",
+          "kcId": "u3.l3.beneficial_fungi",
+          "newAtoms": 1,
+          "kind": "alt",
+          "sourcePage": 78,
+          "estLines": 3,
+          "title": [{ "t": "ar", "v": "لغز الخميرة وبكتيريا التيفود" }],
+          "body": [{ "t": "ar", "v": "فطر الخميرة (للكحول الإيثيلي) حقيقي النواة له نواة حقيقية، بينما بكتيريا التيفود أولية النواة بلا نواة حقيقية." }],
+          "visual": { "primitive": "ComparisonMini", "params": { "headers": ["Yeast (Fungus)", "Salmonella (Bacteria)"], "rows": [{ "label": "النواة", "values": ["True Nucleus", "No Nuclear Membrane"] }] }, "altAr": "مقارنة الخميرة وبكتيريا التيفود" },
+          "microCheck": { "kind": "confidence_wrap", "prompt": [{ "t": "ar", "v": "سؤال مهم وواضح؟" }], "choices": [{ "id": "ok", "label": [{ "t": "ar", "v": "واضح جداً" }], "isCorrect": true }] },
+          "deepAudio": { "src": "audio/u3-l3-c2.m4a", "durationSec": 36, "speechAr": "الخميرة تختلف عن بكتيريا التيفود في وجود النواة الحقيقية (Nucleus)!", "transcript": [{ "t": "ar", "v": "الخميرة بها نواة حقيقية، وبكتيريا التيفود لا تحتوي عليها." }] },
+          "altCardIds": ["u3-l3-c2-alt1", "u3-l3-c2-alt2"]
+        },
+        "u3-l3-c3-alt1": {
+          "cardId": "u3-l3-c3-alt1",
+          "lessonId": "u3-l3",
+          "kcId": "u3.l3.harmful_microbes_diseases",
+          "newAtoms": 1,
+          "kind": "alt",
+          "sourcePage": 77,
+          "estLines": 3,
+          "title": [{ "t": "ar", "v": "علامة مميزة لكل مرض" }],
+          "body": [{ "t": "ar", "v": "الدوسنتاريا = أولي (أميبا) + إسهال دموي + مضاد أوليات. التيفود = بكتيريا + حرارة 40°C + مضاد حيوي." }],
+          "visual": { "primitive": "ComparisonMini", "params": { "headers": ["Dysentery", "Typhoid"], "rows": [{ "label": "أشهر عرض", "values": ["Bloody diarrhea", "40°C High fever"] }, { "label": "العلاج", "values": ["Antiprotozoal", "Antibiotics"] }] }, "altAr": "العلامة المميزة للدوسنتاريا والتيفود" },
+          "microCheck": { "kind": "confidence_wrap", "prompt": [{ "t": "ar", "v": "اتفرقت بينهم؟" }], "choices": [{ "id": "ok", "label": [{ "t": "ar", "v": "أيوه!" }], "isCorrect": true }] },
+          "deepAudio": { "src": "audio/u3-l3-c3.m4a", "durationSec": 39, "speechAr": "دوسنتاريا: إسهال دموي ومضاد أوليات؛ تيفود: حرارة 40 درجة ومضاد حيوي.", "transcript": [{ "t": "ar", "v": "الدوسنتاريا أوليات، والتيفود بكتيريا." }] },
+          "altCardIds": ["u3-l3-c3-alt1", "u3-l3-c3-alt2"]
+        },
+        "u3-l3-c3-alt2": {
+          "cardId": "u3-l3-c3-alt2",
+          "lessonId": "u3-l3",
+          "kcId": "u3.l3.harmful_microbes_diseases",
+          "newAtoms": 1,
+          "kind": "alt",
+          "sourcePage": 77,
+          "estLines": 3,
+          "title": [{ "t": "ar", "v": "العادات الصحية الخمس للوقاية" }],
+          "body": [{ "t": "ar", "v": "غسل الفاكهة والخضار، تغطية الطعام، غسل اليدين، غسل الأسنان بعد الأكل، وشرب 3 لتر ماء نقي يومياً." }],
+          "visual": { "primitive": "HubMap", "params": { "center": "Prevention", "nodes": [{ "id": "h1", "label": "Wash produce" }, { "id": "h2", "label": "Cover food" }, { "id": "h3", "label": "Wash hands" }, { "id": "h4", "label": "3L pure water" }] }, "altAr": "العادات الصحية للوقاية من الأمراض" },
+          "microCheck": { "kind": "confidence_wrap", "prompt": [{ "t": "ar", "v": "عادات جميلة وسهلة؟" }], "choices": [{ "id": "ok", "label": [{ "t": "ar", "v": "سهلة جداً" }], "isCorrect": true }] },
+          "deepAudio": { "src": "audio/u3-l3-c3.m4a", "durationSec": 39, "speechAr": "حفظ العادات الصحية الخمس مهم للامتحان ولصحتنا كل يوم.", "transcript": [{ "t": "ar", "v": "النظافة وتغطية الطعام وشرب 3 لتر ماء يومياً." }] },
+          "altCardIds": ["u3-l3-c3-alt1", "u3-l3-c3-alt2"]
+        }
+      },
+      "practiceItems": [
+        {
+          "itemId": "u3-l3-p1",
+          "lessonId": "u3-l3",
+          "kcId": "u3.l3.harmful_microbes_diseases",
+          "format": "mcq",
+          "difficulty": 0.15,
+          "sourcePage": 78,
+          "prompt": [
+            { "t": "ar", "v": "كائن الـ " },
+            { "t": "en", "v": "Entamoeba Histolytica", "arGloss": "إنتاميبا هستوليتيكا", "termKcId": "term.dysentery_typhoid" },
+            { "t": "ar", "v": " هو نوع من ..." }
+          ],
+          "choices": [
+            { "id": "a", "label": [{ "t": "en", "v": "Fungi", "arGloss": "فطريات", "termKcId": "term.microbes" }], "isCorrect": false, "errorCode": "CONCEPT" },
+            { "id": "b", "label": [{ "t": "en", "v": "Protozoa", "arGloss": "أوليات", "termKcId": "term.dysentery_typhoid" }], "isCorrect": true },
+            { "id": "c", "label": [{ "t": "en", "v": "Bacteria", "arGloss": "بكتيريا", "termKcId": "term.microbes" }], "isCorrect": false, "errorCode": "CONCEPT" },
+            { "id": "d", "label": [{ "t": "en", "v": "Algae", "arGloss": "طحالب", "termKcId": "term.photosynthesis" }], "isCorrect": false, "errorCode": "CONCEPT" }
+          ],
+          "interventionCardIds": ["u3-l3-c3"],
+          "spotlightHintAr": "تذكري أنها تسبب الدوسنتاريا وتعالج بمضادات الأوليات (Antiprotozoal).",
+          "workedSolutionAr": [{ "t": "en", "v": "Protozoa (unicellular eukaryotic protozoan).", "arGloss": "الأوليات", "termKcId": "term.dysentery_typhoid" }],
+          "explanationAr": "إنتاميبا هستوليتيكا من الأوليات وحيدة الخلية (Protozoa) وتسبب الدوسنتاريا."
+        },
+        {
+          "itemId": "u3-l3-p2",
+          "lessonId": "u3-l3",
+          "kcId": "u3.l3.beneficial_bacteria",
+          "format": "give_reason",
+          "difficulty": 0.25,
+          "sourcePage": 75,
+          "prompt": [
+            { "t": "en", "v": "Give Reason", "arGloss": "علّل", "termKcId": "term.cmd_give_reason" },
+            { "t": "ar", "v": ": إضافة ملعقة صغيرة من الزبادي المُعد مسبقاً إلى الحليب عند صناعة الزبادي." }
+          ],
+          "reasonFramePrefix": "Because ...",
+          "rubric": {
+            "requiredGroups": [
+              { "labelAr": "تحتوي على بكتيريا حمض اللاكتيك", "any": ["lactic", "bacteria", "بكتيريا", "لاكتيك"] },
+              { "labelAr": "تحول اللاكتوز إلى حمض اللاكتيك", "any": ["lactose", "acid", "ferment", "taste", "thickness", "لاكتوز", "حمض"] }
+            ],
+            "modelAnswerEn": "Because it contains lactic acid bacteria that convert lactose sugar into lactic acid, giving yogurt its taste and thickness.",
+            "modelAnswerAr": "لأنه يحتوي على بكتيريا حمض اللاكتيك التي تحول سكر اللاكتوز إلى حمض اللاكتيك فيعطي الزبادي طعمه وقوامه."
+          },
+          "interventionCardIds": ["u3-l3-c1"],
+          "spotlightHintAr": "اذكري بكتيريا حمض اللاكتيك وتحويل سكر اللاكتوز إلى حمض اللاكتيك.",
+          "workedSolutionAr": [{ "t": "en", "v": "Because it contains lactic acid bacteria which convert lactose into lactic acid.", "arGloss": "إجابة نموذجية", "termKcId": "term.lactic_acid" }],
+          "explanationAr": "لاحتوائه على بكتيريا حمض اللاكتيك التي تحوّل اللاكتوز إلى حمض اللاكتيك."
+        },
+        {
+          "itemId": "u3-l3-p3",
+          "lessonId": "u3-l3",
+          "kcId": "u3.l3.beneficial_fungi",
+          "format": "mcq",
+          "difficulty": 0.25,
+          "sourcePage": 78,
+          "prompt": [
+            { "t": "ar", "v": "يختلف الميكروب المستخدم في إنتاج الكحول الإيثيلي (الخميرة) عن الميكروب المسبب لحمى التيفود في احتوائه على ..." }
+          ],
+          "choices": [
+            { "id": "a", "label": [{ "t": "en", "v": "Plasma membrane", "arGloss": "غشاء بلازمي", "termKcId": "term.cell" }], "isCorrect": false, "errorCode": "CONCEPT" },
+            { "id": "b", "label": [{ "t": "en", "v": "Cytoplasm", "arGloss": "سيتوبلازم", "termKcId": "term.cell" }], "isCorrect": false, "errorCode": "CONCEPT" },
+            { "id": "c", "label": [{ "t": "en", "v": "Cell wall", "arGloss": "جدار خلوي", "termKcId": "term.cell" }], "isCorrect": false, "errorCode": "CONCEPT" },
+            { "id": "d", "label": [{ "t": "en", "v": "Nucleus", "arGloss": "نواة حقيقية", "termKcId": "term.eukaryotes" }], "isCorrect": true }
+          ],
+          "interventionCardIds": ["u3-l3-c2-alt2", "u3-l1-c2"],
+          "spotlightHintAr": "الخميرة حقيقي النواة وبكتيريا التيفود أولي النواة — ما الفرق الرئيسي؟",
+          "workedSolutionAr": [{ "t": "en", "v": "Nucleus (Yeast is a eukaryote while Salmonella is a prokaryote).", "arGloss": "النواة الحقيقية", "termKcId": "term.eukaryotes" }],
+          "explanationAr": "الخميرة من حقيقيات النواة فتحتوي على نواة حقيقية، بينما بكتيريا التيفود أولية النواة."
+        }
+      ]
+    }
+  ]
+}

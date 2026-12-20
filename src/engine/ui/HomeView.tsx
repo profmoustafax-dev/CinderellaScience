@@ -33,7 +33,11 @@ export const HomeView: React.FC = () => {
   const currentUnitData = units[currentUnitMeta.unitId];
   const isUnitReady = currentUnitMeta.status === 'ready' && Boolean(currentUnitData);
   const isUnitOffline = Boolean(offlineUnits[currentUnitMeta.unitId]);
-  const firstExam = manifest.exams[0];
+  const unitExam =
+    manifest.exams.find(
+      (e) => e.unitScope.length === 1 && e.unitScope.includes(currentUnitMeta.unitId)
+    ) ?? manifest.exams[0];
+  const comprehensiveExam = manifest.exams.find((e) => e.unitScope.length > 1);
 
   const handleStartStudy = () => {
     audioArbitrator.unlock();
@@ -68,19 +72,19 @@ export const HomeView: React.FC = () => {
               {snapshot.diagnosticCompleted ? 'ابدئي المذاكرة (12 دقيقة)' : 'ابدئي المذاكرة — خريطتك الذكية'}
             </button>
 
-            {firstExam && (
+            {unitExam && (
               <button
                 type="button"
                 onPointerDown={() => {
                   sfxEngine.unlock();
                   playTapSfx();
                 }}
-                onClick={() => navigate(`#/exam/${manifest.subjectId}/${firstExam.examId}`)}
-                data-guide="يدخلك في محاكي الامتحان الرسمي بدرجات الوزارة الحقيقية"
-                className="min-h-[52px] px-4 rounded-2xl bg-[var(--bg-subtle)] text-[var(--ink-primary)] font-bold text-xs flex items-center gap-1.5 border border-[var(--border-hairline)] tap-tactile shrink-0"
+                onClick={() => navigate(`#/exam/${manifest.subjectId}/${unitExam.examId}`)}
+                data-guide="يدخلك في محاكي الامتحان الرسمي لهذه الوحدة بدرجات الوزارة الحقيقية"
+                className="min-h-[52px] px-3.5 rounded-2xl bg-[var(--bg-subtle)] text-[var(--ink-primary)] font-bold text-xs flex items-center gap-1.5 border border-[var(--border-hairline)] tap-tactile shrink-0"
               >
                 <ClipboardCheck className="w-4 h-4 text-[var(--brand-rose)]" />
-                امتحان رسمي
+                امتحان U{currentUnitMeta.officialOrder}
               </button>
             )}
           </div>
@@ -103,7 +107,20 @@ export const HomeView: React.FC = () => {
             >
               <Award className="w-3.5 h-3.5" /> تقدمي والأوفلاين
             </button>
-            {!isInstalled && isInstallable ? (
+            {comprehensiveExam ? (
+              <button
+                type="button"
+                onPointerDown={() => {
+                  sfxEngine.unlock();
+                  playTapSfx();
+                }}
+                onClick={() => navigate(`#/exam/${manifest.subjectId}/${comprehensiveExam.examId}`)}
+                data-guide="امتحان شامل لكل وحدات الترم الأول من نماذج الوزارة الرسمية"
+                className="min-h-[34px] rounded-xl text-[11px] font-bold text-[var(--brand-rose)] bg-[var(--brand-rose)]/10 flex items-center justify-center gap-1 tap-tactile"
+              >
+                <Sparkles className="w-3.5 h-3.5" /> امتحان الترم
+              </button>
+            ) : !isInstalled && isInstallable ? (
               <button
                 type="button"
                 onClick={() => void install()}
