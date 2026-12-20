@@ -1,0 +1,116 @@
+{
+  "version": "1.0.0",
+  "voice": "ar-EG-SalmaNeural",
+  "phrases": {
+    "session_welcome": [
+      { "id": "sw1", "textAr": "أهلاً يا سندريلا! جاهزة لجولة علوم هادية ومركزة مع نورا؟", "audioSrc": "audio/coach/sw1.m4a" },
+      { "id": "sw2", "textAr": "نورتِ يا سندريلا! ربع ساعة بس وهتلاقي الدرس بقى أسهل بكتير.", "audioSrc": "audio/coach/sw2.m4a" },
+      { "id": "sw3", "textAr": "يلا بينا يا بطلة نبدأ بالراحة، خطوة خطوة لحد الامتياز.", "audioSrc": "audio/coach/sw3.m4a" }
+    ],
+    "gentle_retry": [
+      { "id": "gr1", "textAr": "قربتي جداً يا سندريلا! النقطة دي لسه مش ثابتة، تعالي نشوف مفتاحها سوا.", "audioSrc": "audio/coach/gr1.m4a" },
+      { "id": "gr2", "textAr": "ولا يهمك خالص، المحاولة دي عرّفتنا هنركز على إيه بالظبط.", "audioSrc": "audio/coach/gr2.m4a" },
+      { "id": "gr3", "textAr": "حلو إنك حاولتِ! بصي معايا على التوضيح السريع ده وبعدها جربي تاني.", "audioSrc": "audio/coach/gr3.m4a" }
+    ],
+    "slow_down": [
+      { "id": "sd1", "textAr": "استني ثانية يا سندريلا! واضح إنك استعجلتي شوية، اقرئي السؤال بهدوء.", "audioSrc": "audio/coach/sd1.m4a" },
+      { "id": "sd2", "textAr": "مفيش سباق هنا يا قمر، خدي وقتك الكامل في التفكير.", "audioSrc": "audio/coach/sd2.m4a" },
+      { "id": "sd3", "textAr": "أنتِ عارفة الإجابة بس صباعك كان أسرع من عينك، اقرئيها تاني بالراحة.", "audioSrc": "audio/coach/sd3.m4a" }
+    ],
+    "term_focus": [
+      { "id": "tf1", "textAr": "أنتِ فاهمة الفكرة صح! بس هنثبّت اسم المصطلح بالإنجليزي زي ما بيجي في الامتحان.", "audioSrc": "audio/coach/tf1.m4a" },
+      { "id": "tf2", "textAr": "الشرح عندك تمام، فاضل بس نربط المعنى بالكلمة الإنجليزي بتاعتها.", "audioSrc": "audio/coach/tf2.m4a" },
+      { "id": "tf3", "textAr": "اضغطي على المصطلح الإنجليزي شوفي معناه ونطقه وهيثبت في ذهنك فوراً.", "audioSrc": "audio/coach/tf3.m4a" }
+    ],
+    "hypercorrection_surprise": [
+      { "id": "hs1", "textAr": "خدي بالك! دي خدعة امتحان مشهورة جداً بتوقع ناس كتير، حلو إننا كشفناها دلوقتي.", "audioSrc": "audio/coach/hs1.m4a" },
+      { "id": "hs2", "textAr": "مفاجأة حلوة! طالما عرفتِ الفخ ده دلوقتي عمرك ما هتقعي فيه في الامتحان.", "audioSrc": "audio/coach/hs2.m4a" },
+      { "id": "hs3", "textAr": "تخيلي بقى إن دي أكتر فكرة بتركّز عليها امتحانات أولى إعدادي! تعالي نثبتها.", "audioSrc": "audio/coach/hs3.m4a" }
+    ],
+    "prereq_detour": [
+      { "id": "pd1", "textAr": "هرجعكِ لدرسِك بعد الكارتين دول، بس نثبّت الأساس الصغير ده الأول.", "audioSrc": "audio/coach/pd1.m4a" },
+      { "id": "pd2", "textAr": "استراحة دقيقتين نراجع قاعدة قديمة هتخلي السؤال ده سهل جداً عليكِ.", "audioSrc": "audio/coach/pd2.m4a" },
+      { "id": "pd3", "textAr": "نصلّح الطوبة اللي تحت الأول عشان البناء يطلع متين، وراجعين لدرسك فوراً.", "audioSrc": "audio/coach/pd3.m4a" }
+    ],
+    "return_from_detour": [
+      { "id": "rd1", "textAr": "رجعنا لدرسك الأساسي وأنتِ دلوقتي أقوى بكتير!", "audioSrc": "audio/coach/rd1.m4a" },
+      { "id": "rd2", "textAr": "تمام كده الأساس ثبت! يلا نرجع للسؤال اللي كنا عنده.", "audioSrc": "audio/coach/rd2.m4a" },
+      { "id": "rd3", "textAr": "برافو عليكِ، رجعنا لمكانك بالظبط عشان تكملي بثقة.", "audioSrc": "audio/coach/rd3.m4a" }
+    ],
+    "earned_self_correction": [
+      { "id": "sc1", "textAr": "شفتي بقى! لما فكرتِ فيها تاني جبتيها بنفسك، ده أقوى نوع من التعلم.", "audioSrc": "audio/coach/sc1.m4a" },
+      { "id": "sc2", "textAr": "عاش يا سندريلا! صححتيها لوحدك وده معناه إن الفكرة دخلت مخك بجد.", "audioSrc": "audio/coach/sc2.m4a" },
+      { "id": "sc3", "textAr": "تصحيح ممتاز بمجهودك! يلا نجرب مثال تاني مشابه نأكد بيه الإتقان.", "audioSrc": "audio/coach/sc3.m4a" }
+    ],
+    "idk_praise": [
+      { "id": "ik1", "textAr": "أحسنتِ إنك اخترتِ مش عارفة بدل التخمين، دي علامة ذكاء.", "audioSrc": "audio/coach/ik1.m4a" },
+      { "id": "ik2", "textAr": "صراحتك بتوفر علينا وقت كتير، تعالي نفهمها سوا في نص دقيقة.", "audioSrc": "audio/coach/ik2.m4a" },
+      { "id": "ik3", "textAr": "قرار ممتاز! مش عارفة دلوقتي معناها هتعرفيها صح للأبد بعد شوية.", "audioSrc": "audio/coach/ik3.m4a" }
+    ],
+    "compassion_break": [
+      { "id": "cb1", "textAr": "خدي نفس يا سندريلا، كفاية كده النهاردة ومخك هيرتب كل ده وأنتِ مرتاحة.", "audioSrc": "audio/coach/cb1.m4a" },
+      { "id": "cb2", "textAr": "مجهود رائع لحد هنا! خلينا نختم بسؤال خفيف ونكمل بكرة بنشاط.", "audioSrc": "audio/coach/cb2.m4a" },
+      { "id": "cb3", "textAr": "الراحة جزء مهم من المذاكرة الذكية، قومي اشربي مية وكملي بكرة.", "audioSrc": "audio/coach/cb3.m4a" }
+    ],
+    "sprint_complete": [
+      { "id": "sp1", "textAr": "عاش يا سندريلا! خلّصتِ جولة النهاردة وبكرة هنكمل بنفس الهدوء.", "audioSrc": "audio/coach/sp1.m4a" },
+      { "id": "sp2", "textAr": "فخورة بيكي! كل خطوة صغيرة النهاردة بتقربك للامتياز في امتحان العلوم.", "audioSrc": "audio/coach/sp2.m4a" },
+      { "id": "sp3", "textAr": "إنجاز جميل جداً! خطة بكرة جاهزة وأول ما تفتحي هتلاقيها مستنياكي.", "audioSrc": "audio/coach/sp3.m4a" }
+    ],
+    "mastery_unlocked": [
+      { "id": "mu1", "textAr": "نجمة جديدة في كوكبة الإتقان بتاعتك! المهارة دي بقت لعبتك.", "audioSrc": "audio/coach/mu1.m4a" },
+      { "id": "mu2", "textAr": "وصلتِ لمستوى الامتياز في الفكرة دي عن جدارة!", "audioSrc": "audio/coach/mu2.m4a" },
+      { "id": "mu3", "textAr": "برافو عليكِ! إتقان حقيقي بعد ما عدّيتِ التطبيق والمراجعة.", "audioSrc": "audio/coach/mu3.m4a" }
+    ],
+    "unit_missing_alert": [
+      { "id": "um1", "textAr": "خلي بالك، رقمك صح بس ناقص نكتب وحدة القياس عشان درجة الامتحان.", "audioSrc": "audio/coach/um1.m4a" },
+      { "id": "um2", "textAr": "الحساب مظبوط! زوّدي بس وحدة القياس جنب الرقم زي ما اتفقنا.", "audioSrc": "audio/coach/um2.m4a" },
+      { "id": "um3", "textAr": "في مسائل العلوم الرقم من غير وحدة بينقّص نص درجة، اوعي تنسيها!", "audioSrc": "audio/coach/um3.m4a" }
+    ],
+    "diag_start": [
+      { "id": "ds1", "textAr": "دي خريطتك الذكية، مش امتحان خالص — بس بتعرفنا تبدأي منين بأريحية.", "audioSrc": "audio/coach/ds1.m4a" },
+      { "id": "ds2", "textAr": "حلي اللي فاكراه بس، ولو حاجة ناسية اضغطي مش عارفة بكل بساطة.", "audioSrc": "audio/coach/ds2.m4a" },
+      { "id": "ds3", "textAr": "في ست دقايق بس هنرسم أحلى خطة مذاكرة مخصوصة ليكِ.", "audioSrc": "audio/coach/ds3.m4a" }
+    ],
+    "alt_explanation": [
+      { "id": "ae1", "textAr": "ولا يهمك، هشرحهالك بطريقة تانية خالص ومثال من حياتنا اليومية.", "audioSrc": "audio/coach/ae1.m4a" },
+      { "id": "ae2", "textAr": "تعالي نبص للفكرة دي من زاوية أبسط بكتير.", "audioSrc": "audio/coach/ae2.m4a" },
+      { "id": "ae3", "textAr": "المهم الفكرة توصلك بسهولة، جربي معايا الطريقة البديلة دي.", "audioSrc": "audio/coach/ae3.m4a" }
+    ],
+    "compound_overview": [
+      { "id": "co1", "textAr": "بصي على الصورة الكاملة الأول قبل ما نمسك كل جزء لوحده.", "audioSrc": "audio/coach/co1.m4a" },
+      { "id": "co2", "textAr": "الخريطة دي بتوريكِ إزاي الأفكار مربوطة ببعضها عشان عمرك ما تتلخبطي.", "audioSrc": "audio/coach/co2.m4a" },
+      { "id": "co3", "textAr": "ناخد نظرة من فوق الأول وبعدين ندخل في كل نقطة لوحدها.", "audioSrc": "audio/coach/co3.m4a" }
+    ],
+    "compound_synthesis": [
+      { "id": "cs1", "textAr": "دلوقتي جه الوقت نجمع الأجزاء اللي فهمناها في صورة واحدة كاملة.", "audioSrc": "audio/coach/cs1.m4a" },
+      { "id": "cs2", "textAr": "برافو خلّصتِ الأجزاء، يلا نربطهم مع بعض زي سؤال الامتحان.", "audioSrc": "audio/coach/cs2.m4a" },
+      { "id": "cs3", "textAr": "لما تجمّعي الخريطة بنفسك دلوقتي هتثبت في ذاكرتك طول الترم.", "audioSrc": "audio/coach/cs3.m4a" }
+    ],
+    "exam_handoff": [
+      { "id": "eh1", "textAr": "يلا نعالج النقاط اللي فاتتك في الامتحان واحدة واحدة ونحولها لنقاط قوة.", "audioSrc": "audio/coach/eh1.m4a" },
+      { "id": "eh2", "textAr": "كل غلطة في امتحان تدريبي بتنقذك من غلطة في امتحان آخر الترم.", "audioSrc": "audio/coach/eh2.m4a" },
+      { "id": "eh3", "textAr": "جبتلك بالظبط الأسئلة اللي محتاجة تثبيت عشان تقفليها المرة الجاية.", "audioSrc": "audio/coach/eh3.m4a" }
+    ],
+    "calculation_hint": [
+      { "id": "ch1", "textAr": "القانون بتاعك صح! راجعي بس الطرح أو القسمة في آخر خطوة.", "audioSrc": "audio/coach/ch1.m4a" },
+      { "id": "ch2", "textAr": "الفكرة العلمية ممتازة، خدي بالك بس من الحساب الرقمي.", "audioSrc": "audio/coach/ch2.m4a" },
+      { "id": "ch3", "textAr": "احسبيها بالراحة خطوة خطوة وهتطلع معاكي مظبوطة.", "audioSrc": "audio/coach/ch3.m4a" }
+    ],
+    "read_carefully": [
+      { "id": "rc1", "textAr": "اقرئي أول كلمتين في السؤال كويس عشان تعرفي هو عايز سبب ولا نتيجة.", "audioSrc": "audio/coach/rc1.m4a" },
+      { "id": "rc2", "textAr": "خلي بالك لو في كلمة نفي أو استثناء في رأس السؤال.", "audioSrc": "audio/coach/rc2.m4a" },
+      { "id": "rc3", "textAr": "نص الإجابة دايماً موجود في قراءة السؤال بهدوء.", "audioSrc": "audio/coach/rc3.m4a" }
+    ],
+    "diagram_tip": [
+      { "id": "dt1", "textAr": "اضغطي على زر التكبير فوق الرسم لو حابة تشوفي الأرقام أوضح.", "audioSrc": "audio/coach/dt1.m4a" },
+      { "id": "dt2", "textAr": "بصي على مكان السهم في الرسم قبل ما تختاري الاسم.", "audioSrc": "audio/coach/dt2.m4a" },
+      { "id": "dt3", "textAr": "الرسومات العلمية بتكرر كتير في الامتحان، ركزي في كل رقم عليها.", "audioSrc": "audio/coach/dt3.m4a" }
+    ],
+    "offline_ready": [
+      { "id": "or1", "textAr": "الوحدة دي بقت محفوظة على موبايلك وتقدري تذاكريها حتى من غير نت.", "audioSrc": "audio/coach/or1.m4a" },
+      { "id": "or2", "textAr": "تمام! كل دروسك وتدريباتك جاهزة أوفلاين في أي مكان.", "audioSrc": "audio/coach/or2.m4a" },
+      { "id": "or3", "textAr": "دلوقتي تقدري تذاكري في الطريق أو في أي وقت بدون إنترنت.", "audioSrc": "audio/coach/or3.m4a" }
+    ]
+  }
+}

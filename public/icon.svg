@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="duskBg" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#251F3B"/>
+      <stop offset="100%" stop-color="#6C5CE7"/>
+    </linearGradient>
+    <radialGradient id="lanternGlow" cx="50%" cy="50%" r="48%">
+      <stop offset="0%" stop-color="#F2A74B" stop-opacity="0.9"/>
+      <stop offset="60%" stop-color="#D95B72" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#6C5CE7" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#duskBg)"/>
+  <circle cx="64" cy="64" r="50" fill="url(#lanternGlow)"/>
+  <ellipse cx="64" cy="64" rx="40" ry="15" stroke="#FAF7F5" stroke-width="3.5" stroke-opacity="0.9"/>
+  <ellipse cx="64" cy="64" rx="40" ry="15" stroke="#FAF7F5" stroke-width="3.5" stroke-opacity="0.9" transform="rotate(60 64 64)"/>
+  <ellipse cx="64" cy="64" rx="40" ry="15" stroke="#FAF7F5" stroke-width="3.5" stroke-opacity="0.9" transform="rotate(-60 64 64)"/>
+  <circle cx="64" cy="64" r="10" fill="#F2A74B"/>
+  <circle cx="64" cy="64" r="5" fill="#FAF7F5"/>
+</svg>

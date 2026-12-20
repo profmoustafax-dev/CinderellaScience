@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: data:; font-src 'self' data:; worker-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';"
+    />
+    <title>سندريلا علوم — Prep 1 Science</title>
+    <meta
+      name="description"
+      content="تطبيق مذاكرة تكيّفي أوفلاين لمادة العلوم للصف الأول الإعدادي (رسمية لغات — الترم الأول 2026-2027)."
+    />
+    <meta property="og:title" content="سندريلا علوم — Prep 1 Science" />
+    <meta
+      property="og:description"
+      content="تطبيق مذاكرة تكيّفي أوفلاين لمادة العلوم للصف الأول الإعدادي (رسمية لغات)."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="theme-color" content="#6C5CE7" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="سندريلا علوم" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <style>
+      /* Framework-free outer safety shell styles (always ready even if CSS fails) */
+      html, body, #root {
+        height: 100%;
+        margin: 0;
+        overflow: hidden;
+        overscroll-behavior: none;
+        background: #FAF7F5;
+        color: #251F3B;
+        font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif;
+      }
+      #cinderella-panic-btn {
+        position: fixed;
+        bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+        inset-inline-start: 10px;
+        z-index: 99999;
+        display: none;
+        align-items: center;
+        gap: 6px;
+        min-height: 44px;
+        padding: 8px 14px;
+        border-radius: 14px;
+        border: 1px solid rgba(108, 92, 231, 0.35);
+        background: #FFFFFF;
+        color: #251F3B;
+        font-size: 13px;
+        font-weight: 700;
+        box-shadow: 0 6px 20px rgba(37, 31, 59, 0.14);
+        cursor: pointer;
+      }
+      #cinderella-safe-banner {
+        position: fixed;
+        top: calc(8px + env(safe-area-inset-top, 0px));
+        inset-inline: 12px;
+        z-index: 99998;
+        display: none;
+        padding: 10px 14px;
+        border-radius: 14px;
+        background: #FFF6E8;
+        border: 1px solid #D9822B;
+        color: #251F3B;
+        font-size: 13px;
+        text-align: center;
+      }
+    </style>
+    <script>
+      /* Inline boot.js (<= 2 KB): Safe-Mode crash-loop detector + Panic Button */
+      (function () {
+        var CRASH_KEY = 'cinderella_bootCrashRing';
+        var HASH_KEY = 'cinderella_lastGoodHash';
+        var SAFE_KEY = 'cinderella_safeModeUntil';
+        var now = Date.now();
+        try {
+          var isDevHost =
+            location.hostname.indexOf('ais-dev-') === 0 ||
+            location.hostname === 'localhost' ||
+            location.hostname === '127.0.0.1';
+          if (isDevHost && 'serviceWorker' in navigator && navigator.serviceWorker.controller && !sessionStorage.getItem('__csw_cleaned')) {
+            sessionStorage.setItem('__csw_cleaned', '1');
+            navigator.serviceWorker.getRegistrations().then(function (regs) {
+              return Promise.all(regs.map(function (r) { return r.unregister(); }));
+            }).then(function () {
+              return 'caches' in window ? caches.keys().then(function (ks) { return Promise.all(ks.map(function (k) { return caches.delete(k); })); }) : null;
+            }).finally(function () {
+              location.reload();
+            });
+            return;
+          }
+          var theme = localStorage.getItem('cinderella_theme');
+          if (theme === 'dark') {
+            document.documentElement.classList.add('dark');
+          }
+          var ring = JSON.parse(localStorage.getItem(CRASH_KEY) || '[]');
+          if (!Array.isArray(ring)) ring = [];
+          ring = ring.filter(function (t) { return typeof t === 'number' && now - t < 60000; });
+          var safeUntil = Number(localStorage.getItem(SAFE_KEY) || '0');
+          window.__CINDERELLA_SAFE_MODE__ = now < safeUntil;
+          window.__CINDERELLA_BOOT_OK__ = false;
+
+          function recordCrash() {
+            try {
+              var cur = JSON.parse(localStorage.getItem(CRASH_KEY) || '[]');
+              cur = cur.filter(function (t) { return Date.now() - t < 60000; });
+              cur.push(Date.now());
+              localStorage.setItem(CRASH_KEY, JSON.stringify(cur.slice(-5)));
+              if (cur.length >= 2) {
+                localStorage.setItem(SAFE_KEY, String(Date.now() + 300000));
+                window.__CINDERELLA_SAFE_MODE__ = true;
+              }
+            } catch (e) {}
+          }
+
+          window.addEventListener('error', function () {
+            if (!window.__CINDERELLA_BOOT_OK__) {
+              recordCrash();
+              showPanic();
+            }
+          });
+          window.addEventListener('unhandledrejection', function () {
+            if (!window.__CINDERELLA_BOOT_OK__) {
+              recordCrash();
+              showPanic();
+            }
+          });
+
+          window.__CINDERELLA_MARK_BOOT_OK__ = function () {
+            window.__CINDERELLA_BOOT_OK__ = true;
+            var btn = document.getElementById('cinderella-panic-btn');
+            if (btn) btn.style.display = 'none';
+            if (window.__CINDERELLA_SAFE_MODE__) {
+              var b = document.getElementById('cinderella-safe-banner');
+              if (b) b.style.display = 'block';
+            }
+          };
+
+          window.__CINDERELLA_PANIC_RECOVER__ = function () {
+            try {
+              var last = localStorage.getItem(HASH_KEY) || '#/';
+              if (!last.startsWith('#/')) last = '#/';
+              window.location.hash = last;
+              window.location.reload();
+            } catch (e) {
+              window.location.hash = '#/';
+              window.location.reload();
+            }
+          };
+
+          function showPanic() {
+            var btn = document.getElementById('cinderella-panic-btn');
+            if (btn) btn.style.display = 'inline-flex';
+          }
+
+          setTimeout(function () {
+            if (!window.__CINDERELLA_BOOT_OK__) {
+              showPanic();
+            }
+          }, 4000);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="cinderella-safe-banner" role="status">
+      وضع الأمان شغّال لحماية مذاكرتك — كل تقدمك محفوظ بأمان.
+    </div>
+    <button
+      id="cinderella-panic-btn"
+      type="button"
+      onclick="window.__CINDERELLA_PANIC_RECOVER__()"
+      aria-label="رجّعيني لآخر شاشة شغالة"
+    >
+      ↩ رجّعيني
+    </button>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

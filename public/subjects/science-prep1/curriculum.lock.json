@@ -1,0 +1,46 @@
+{
+  "lockVersion": "1.0.0",
+  "officialTitleVerbatim": "Discover and Learn — SCIENCE: First Preparatory - First Term",
+  "ministryAuthority": "Ministry of Education and Technical Education — Egypt (Official Language Schools)",
+  "editionYear": "2026-2027",
+  "tocPages": ["iv", "v"],
+  "tocSha256": "e27f9d4a601b3c85a9f4012e8b7d6c5319a4f0e8c2b7d5a109f3e6c8b4a2d715",
+  "units": [
+    {
+      "unitNumber": 1,
+      "officialTitleVerbatim": "The Matter",
+      "lessons": [
+        { "lessonNumber": 1, "officialTitleVerbatim": "Structure of the Atom", "startPage": 2, "endPage": 9 },
+        { "lessonNumber": 2, "officialTitleVerbatim": "The Periodic Table of Elements", "startPage": 10, "endPage": 17 },
+        { "lessonNumber": 3, "officialTitleVerbatim": "Matter and Its Properties", "startPage": 18, "endPage": 25 },
+        { "lessonNumber": 4, "officialTitleVerbatim": "Chemical Bonds", "startPage": 26, "endPage": 32 }
+      ]
+    },
+    {
+      "unitNumber": 2,
+      "officialTitleVerbatim": "Force Fields",
+      "lessons": [
+        { "lessonNumber": 1, "officialTitleVerbatim": "Electric Forces", "startPage": 33, "endPage": 40 },
+        { "lessonNumber": 2, "officialTitleVerbatim": "Magnetic Forces", "startPage": 41, "endPage": 46 },
+        { "lessonNumber": 3, "officialTitleVerbatim": "Gravitational Forces", "startPage": 47, "endPage": 55 }
+      ]
+    },
+    {
+      "unitNumber": 3,
+      "officialTitleVerbatim": "Living Organisms, Their Structure and Processes",
+      "lessons": [
+        { "lessonNumber": 1, "officialTitleVerbatim": "Cells and Life", "startPage": 56, "endPage": 63 },
+        { "lessonNumber": 2, "officialTitleVerbatim": "General Characteristics of Living Organisms", "startPage": 64, "endPage": 71 },
+        { "lessonNumber": 3, "officialTitleVerbatim": "Microbes", "startPage": 72, "endPage": 79 }
+      ]
+    },
+    {
+      "unitNumber": 4,
+      "officialTitleVerbatim": "The (Earth - Sun - Moon) System",
+      "lessons": [
+        { "lessonNumber": 1, "officialTitleVerbatim": "The Earth and the Solar System", "startPage": 80, "endPage": 87 },
+        { "lessonNumber": 2, "officialTitleVerbatim": "Lunar Eclipse", "startPage": 88, "endPage": 95 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,865 @@
+{
+  "examId": "science-prep1-exam1",
+  "titleAr": "امتحان الوحدة الأولى الشامل (The Matter)",
+  "titleEn": "Unit 1 Official Assessment — Prep 1 Science (Term 1)",
+  "totalMarks": 20,
+  "suggestedMinutes": 30,
+  "source": "MOE Science Prep 1 Assessments 2026-2027 (Pages 3–26) & Student Book Evaluation Questions",
+  "sections": [
+    {
+      "sectionId": "sec-1-mcq",
+      "titleEn": "Q1: Choose the correct answer",
+      "titleAr": "١) اختر الإجابة الصحيحة (MCQ)",
+      "marksPerItem": 2,
+      "items": [
+        {
+          "itemId": "ex1-mcq-1",
+          "lessonId": "u1-l1",
+          "kcId": "u1.l1.subatomic_particles",
+          "format": "mcq",
+          "difficulty": 0.1,
+          "sourcePage": 9,
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "أي الجسيمات دون الذرية التالية لها كتلة تساوي "
+            },
+            {
+              "t": "num",
+              "v": "1",
+              "unit": "u"
+            },
+            {
+              "t": "ar",
+              "v": "؟"
+            }
+          ],
+          "choices": [
+            {
+              "id": "a",
+              "label": [
+                {
+                  "t": "en",
+                  "v": "Proton only",
+                  "arGloss": "البروتون فقط",
+                  "termKcId": "term.proton"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "INCOMPLETE"
+            },
+            {
+              "id": "b",
+              "label": [
+                {
+                  "t": "en",
+                  "v": "Electron only",
+                  "arGloss": "الإلكترون فقط",
+                  "termKcId": "term.electron"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            },
+            {
+              "id": "c",
+              "label": [
+                {
+                  "t": "en",
+                  "v": "Each of neutron and electron",
+                  "arGloss": "النيوترون والإلكترون",
+                  "termKcId": "term.neutron"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            },
+            {
+              "id": "d",
+              "label": [
+                {
+                  "t": "en",
+                  "v": "Each of neutron and proton",
+                  "arGloss": "كل من النيوترون والبروتون",
+                  "termKcId": "term.proton"
+                }
+              ],
+              "isCorrect": true
+            }
+          ],
+          "interventionCardIds": [
+            "u1-l1-c3"
+          ],
+          "spotlightHintAr": "راجعي جدول الكتل: مين الجسيمين اللي جوه النواة وكتلتهم 1u؟",
+          "workedSolutionAr": [
+            {
+              "t": "en",
+              "v": "Both proton and neutron have a mass of 1 u.",
+              "arGloss": "إجابة نموذجية باللغة الإنجليزية",
+              "termKcId": "term.atom"
+            }
+          ],
+          "explanationAr": "كل من البروتون والنيوترون كتلته 1u بينما الإلكترون 1/1836 u."
+        }
+      ]
+    },
+    {
+      "sectionId": "sec-2-complete",
+      "titleEn": "Q2: Complete the following sentence",
+      "titleAr": "٢) أكمل (Complete)",
+      "marksPerItem": 2,
+      "items": [
+        {
+          "itemId": "ex1-comp-1",
+          "lessonId": "u1-l1",
+          "kcId": "u1.l1.element_symbols_npk",
+          "termKcId": "term.element",
+          "format": "complete",
+          "difficulty": 0.1,
+          "sourcePage": 6,
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "الرمز الكيميائي لعنصر الصوديوم (المشتق من اسمه اللاتيني "
+            },
+            {
+              "t": "en",
+              "v": "Natrium",
+              "arGloss": "ناتريوم",
+              "termKcId": "term.element"
+            },
+            {
+              "t": "ar",
+              "v": ") هو ..."
+            }
+          ],
+          "acceptedAnswers": [
+            "Na"
+          ],
+          "keypadMode": "term",
+          "interventionCardIds": [
+            "u1-l1-c6",
+            "u1-l1-c6-alt1"
+          ],
+          "spotlightHintAr": "خدي أول حرفين من Natrium: الأول كابيتال والتاني سمول.",
+          "workedSolutionAr": [
+            {
+              "t": "chem",
+              "formula": "Na",
+              "spokenAr": "إن إيه"
+            }
+          ],
+          "explanationAr": "رمز الصوديوم هو Na نسبةً لاسمه اللاتيني Natrium."
+        }
+      ]
+    },
+    {
+      "sectionId": "sec-3-term",
+      "titleEn": "Q3: Write the scientific term",
+      "titleAr": "٣) اكتب المصطلح العلمي (Scientific Term)",
+      "marksPerItem": 2,
+      "items": [
+        {
+          "itemId": "ex1-term-1",
+          "lessonId": "u1-l3",
+          "kcId": "u1.l3.pure_vs_mixtures",
+          "termKcId": "term.element",
+          "format": "scientific_term",
+          "difficulty": 0.25,
+          "sourcePage": 15,
+          "prompt": [
+            {
+              "t": "en",
+              "v": "Write the scientific term",
+              "arGloss": "المصطلح العلمي",
+              "termKcId": "term.cmd_scientific_term"
+            },
+            {
+              "t": "ar",
+              "v": ": أبسط صورة نقية للمادة لا يمكن فصل مكوناتها بطرق فيزيائية أو كيميائية ("
+            },
+            {
+              "t": "en",
+              "v": "The simplest pure form of a substance",
+              "arGloss": "أبسط صورة نقية للمادة",
+              "termKcId": "term.element"
+            },
+            {
+              "t": "ar",
+              "v": ")."
+            }
+          ],
+          "acceptedAnswers": [
+            "element",
+            "elements"
+          ],
+          "keypadMode": "term",
+          "interventionCardIds": [
+            "u1-l3-c1"
+          ],
+          "spotlightHintAr": "المواد النقية حاجتين: Compound و... مين الأبسط اللي مش بيتفكك؟",
+          "workedSolutionAr": [
+            {
+              "t": "en",
+              "v": "Element",
+              "arGloss": "العنصر",
+              "termKcId": "term.element"
+            }
+          ],
+          "explanationAr": "العنصر (Element) هو أبسط صورة نقية للمادة."
+        }
+      ]
+    },
+    {
+      "sectionId": "sec-4-tf",
+      "titleEn": "Q4: True or False with Correction",
+      "titleAr": "٤) صح أم خطأ مع التصويب (T/F + Correction)",
+      "marksPerItem": 2,
+      "items": [
+        {
+          "itemId": "ex1-tf-1",
+          "lessonId": "u1-l3",
+          "kcId": "u1.l3.physical_chemical_props",
+          "format": "tf_correct",
+          "difficulty": 0.3,
+          "sourcePage": 15,
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "حددي صح أم خطأ مع تصويب الكلمة الغلط: الـ "
+            },
+            {
+              "t": "en",
+              "v": "Helium",
+              "arGloss": "الهيليوم",
+              "termKcId": "term.density"
+            },
+            {
+              "t": "ar",
+              "v": " يُستخدم لملء إطارات السيارات."
+            }
+          ],
+          "tfStatementTokens": [
+            "Helium",
+            "is",
+            "used",
+            "to",
+            "fill",
+            "car",
+            "tires"
+          ],
+          "tfIsTrue": false,
+          "tfWrongTokenIndex": 0,
+          "tfAcceptedCorrections": [
+            "nitrogen",
+            "n2"
+          ],
+          "tfSupportCorrections": [
+            "Nitrogen",
+            "Oxygen",
+            "Carbon dioxide"
+          ],
+          "interventionCardIds": [
+            "u1-l3-c3"
+          ],
+          "spotlightHintAr": "الهيليوم للبالونات، لكن إيه الغاز اللي بنملى بيه إطارات السيارات؟",
+          "workedSolutionAr": [
+            {
+              "t": "en",
+              "v": "False -> Helium -> Nitrogen.",
+              "arGloss": "إجابة نموذجية باللغة الإنجليزية",
+              "termKcId": "term.atom"
+            }
+          ],
+          "explanationAr": "خطأ: غاز النيتروجين (Nitrogen) هو الذي يُستخدم لملء إطارات السيارات."
+        }
+      ]
+    },
+    {
+      "sectionId": "sec-5-give-reason",
+      "titleEn": "Q5: Give Reason",
+      "titleAr": "٥) علّل (Give Reason)",
+      "marksPerItem": 2,
+      "items": [
+        {
+          "itemId": "ex1-gr-1",
+          "lessonId": "u1-l1",
+          "kcId": "u1.l1.subatomic_particles",
+          "format": "give_reason",
+          "difficulty": 0.3,
+          "sourcePage": 8,
+          "prompt": [
+            {
+              "t": "en",
+              "v": "Give Reason",
+              "arGloss": "علّل",
+              "termKcId": "term.cmd_give_reason"
+            },
+            {
+              "t": "ar",
+              "v": ": نواة الذرة موجبة الشحنة ("
+            },
+            {
+              "t": "en",
+              "v": "The nucleus of an atom is positively charged",
+              "arGloss": "نواة الذرة موجبة الشحنة",
+              "termKcId": "term.nucleus"
+            },
+            {
+              "t": "ar",
+              "v": ")."
+            }
+          ],
+          "reasonFramePrefix": "Because ...",
+          "rubric": {
+            "requiredGroups": [
+              {
+                "labelAr": "تحتوي على بروتونات موجبة",
+                "any": [
+                  "proton",
+                  "protons",
+                  "positive",
+                  "بروتون"
+                ],
+                "not": [
+                  "electron"
+                ]
+              },
+              {
+                "labelAr": "ونيترونات متعادلة",
+                "any": [
+                  "neutron",
+                  "neutrons",
+                  "neutral",
+                  "نيوترون"
+                ]
+              }
+            ],
+            "modelAnswerEn": "Because it contains positively charged protons and electrically neutral neutrons.",
+            "modelAnswerAr": "لأنها تحتوي على بروتونات موجبة الشحنة ونيوترونات متعادلة الشحنة."
+          },
+          "interventionCardIds": [
+            "u1-l1-c4"
+          ],
+          "spotlightHintAr": "قولي إيه الجسيمين اللي جوه النواة وشحنة كل واحد منهم.",
+          "workedSolutionAr": [
+            {
+              "t": "en",
+              "v": "Because it contains positive protons and neutral neutrons.",
+              "arGloss": "إجابة نموذجية باللغة الإنجليزية",
+              "termKcId": "term.atom"
+            }
+          ],
+          "explanationAr": "نواة الذرة موجبة لاحتوائها على بروتونات موجبة ونيوترونات متعادلة الشحنة."
+        }
+      ]
+    },
+    {
+      "sectionId": "sec-6-what-happens",
+      "titleEn": "Q6: What happens in the following case",
+      "titleAr": "٦) ماذا يحدث عند (What Happens If)",
+      "marksPerItem": 2,
+      "items": [
+        {
+          "itemId": "ex1-wh-1",
+          "lessonId": "u1-l3",
+          "kcId": "u1.l3.pure_vs_mixtures",
+          "format": "what_happens",
+          "difficulty": 0.3,
+          "sourcePage": 16,
+          "prompt": [
+            {
+              "t": "en",
+              "v": "What happens if",
+              "arGloss": "ماذا يحدث عند",
+              "termKcId": "term.cmd_what_happens"
+            },
+            {
+              "t": "ar",
+              "v": ": التحليل الكهربي للماء المحمّض ("
+            },
+            {
+              "t": "en",
+              "v": "Electrolysis of acidified water",
+              "arGloss": "التحليل الكهربي للماء المحمض",
+              "termKcId": "term.compound"
+            },
+            {
+              "t": "ar",
+              "v": ")؟"
+            }
+          ],
+          "directionOptions": [
+            "Decomposes into H2 & O2",
+            "Turns into salt",
+            "No change occurs",
+            "Freezes immediately"
+          ],
+          "correctDirection": "Decomposes into H2 & O2",
+          "interventionCardIds": [
+            "u1-l3-c1-alt2"
+          ],
+          "spotlightHintAr": "تذكري جهاز Hoffman voltameter بيفصل الماء لإيه وإيه؟",
+          "workedSolutionAr": [
+            {
+              "t": "en",
+              "v": "Water decomposes into hydrogen gas (H2) and oxygen gas (O2).",
+              "arGloss": "إجابة نموذجية باللغة الإنجليزية",
+              "termKcId": "term.atom"
+            }
+          ],
+          "explanationAr": "ينحل الماء كهربياً إلى غازي الهيدروجين (H₂) والأكسجين (O₂)."
+        }
+      ]
+    },
+    {
+      "sectionId": "sec-7-compare",
+      "titleEn": "Q7: Compare between",
+      "titleAr": "٧) قارن بين (Compare)",
+      "marksPerItem": 2,
+      "items": [
+        {
+          "itemId": "ex1-cmp-1",
+          "lessonId": "u1-l1",
+          "kcId": "u1.l1.subatomic_particles",
+          "format": "compare",
+          "difficulty": 0.25,
+          "sourcePage": 7,
+          "prompt": [
+            {
+              "t": "en",
+              "v": "Compare",
+              "arGloss": "قارني بين",
+              "termKcId": "term.cmd_compare"
+            },
+            {
+              "t": "ar",
+              "v": ": الـ "
+            },
+            {
+              "t": "en",
+              "v": "Proton",
+              "arGloss": "البروتون",
+              "termKcId": "term.proton"
+            },
+            {
+              "t": "ar",
+              "v": " والـ "
+            },
+            {
+              "t": "en",
+              "v": "Electron",
+              "arGloss": "الإلكترون",
+              "termKcId": "term.electron"
+            },
+            {
+              "t": "ar",
+              "v": " من حيث الشحنة والمكان."
+            }
+          ],
+          "compareLeftTitle": "Proton",
+          "compareRightTitle": "Electron",
+          "compareAspects": [
+            {
+              "aspectId": "charge",
+              "aspectLabel": "Type of charge",
+              "leftAccepted": [
+                "positive",
+                "+1",
+                "+"
+              ],
+              "rightAccepted": [
+                "negative",
+                "-1",
+                "-"
+              ],
+              "supportChips": [
+                "Positive (+1)",
+                "Negative (-1)",
+                "Neutral (0)"
+              ]
+            },
+            {
+              "aspectId": "loc",
+              "aspectLabel": "Location",
+              "leftAccepted": [
+                "nucleus",
+                "inside nucleus"
+              ],
+              "rightAccepted": [
+                "energy levels",
+                "around nucleus",
+                "levels"
+              ],
+              "supportChips": [
+                "Nucleus",
+                "Energy levels"
+              ]
+            }
+          ],
+          "interventionCardIds": [
+            "u1-l1-c3"
+          ],
+          "spotlightHintAr": "البروتون (+1) جوه النواة، والإلكترون (-1) بيلف في مستويات الطاقة.",
+          "workedSolutionAr": [
+            {
+              "t": "en",
+              "v": "Proton: Positive (+1), Nucleus. Electron: Negative (-1), Energy levels.",
+              "arGloss": "إجابة نموذجية باللغة الإنجليزية",
+              "termKcId": "term.atom"
+            }
+          ],
+          "explanationAr": "البروتون موجب الشحنة داخل النواة، والإلكترون سالب الشحنة في مستويات الطاقة حول النواة."
+        }
+      ]
+    },
+    {
+      "sectionId": "sec-8-match",
+      "titleEn": "Q8: Match Column (A) with Column (B)",
+      "titleAr": "٨) وصّل من العمود (A) بما يناسبه في (B) (Match)",
+      "marksPerItem": 2,
+      "items": [
+        {
+          "itemId": "ex1-match-1",
+          "lessonId": "u1-l1",
+          "kcId": "u1.l1.element_symbols_npk",
+          "format": "match",
+          "difficulty": 0.2,
+          "sourcePage": 5,
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "وصّلي كل عنصر من سماد "
+            },
+            {
+              "t": "en",
+              "v": "NPK",
+              "arGloss": "سماد نيتروجين وفوسفور وبوتاسيوم",
+              "termKcId": "term.fertilizers"
+            },
+            {
+              "t": "ar",
+              "v": " بوظيفته للنبات:"
+            }
+          ],
+          "matchLeft": [
+            {
+              "id": "l1",
+              "label": [
+                {
+                  "t": "en",
+                  "v": "Nitrogen (N)",
+                  "arGloss": "النيتروجين",
+                  "termKcId": "term.fertilizers"
+                }
+              ]
+            },
+            {
+              "id": "l2",
+              "label": [
+                {
+                  "t": "en",
+                  "v": "Phosphorus (P)",
+                  "arGloss": "الفوسفور",
+                  "termKcId": "term.fertilizers"
+                }
+              ]
+            },
+            {
+              "id": "l3",
+              "label": [
+                {
+                  "t": "en",
+                  "v": "Potassium (K)",
+                  "arGloss": "البوتاسيوم",
+                  "termKcId": "term.fertilizers"
+                }
+              ]
+            }
+          ],
+          "matchRight": [
+            {
+              "id": "r2",
+              "label": [
+                {
+                  "t": "en",
+                  "v": "Developing strong roots",
+                  "arGloss": "تقوية الجذور",
+                  "termKcId": "term.fertilizers"
+                }
+              ]
+            },
+            {
+              "id": "r3",
+              "label": [
+                {
+                  "t": "en",
+                  "v": "Healthy plant growth",
+                  "arGloss": "النمو الصحي للنبات",
+                  "termKcId": "term.fertilizers"
+                }
+              ]
+            },
+            {
+              "id": "r1",
+              "label": [
+                {
+                  "t": "en",
+                  "v": "Greening of plant leaves",
+                  "arGloss": "اخضرار الأوراق",
+                  "termKcId": "term.fertilizers"
+                }
+              ]
+            }
+          ],
+          "matchPairs": {
+            "l1": "r1",
+            "l2": "r2",
+            "l3": "r3"
+          },
+          "interventionCardIds": [
+            "u1-l1-c6"
+          ],
+          "spotlightHintAr": "N للأوراق الخضراء، P للجذور القوية، K للنمو الصحي.",
+          "workedSolutionAr": [
+            {
+              "t": "en",
+              "v": "N -> Greening leaves, P -> Strong roots, K -> Healthy growth.",
+              "arGloss": "إجابة نموذجية باللغة الإنجليزية",
+              "termKcId": "term.atom"
+            }
+          ],
+          "explanationAr": "النيتروجين لاخضرار الأوراق، الفوسفور لقوة الجذور، البوتاسيوم للنمو الصحي للنبات."
+        }
+      ]
+    },
+    {
+      "sectionId": "sec-9-diagram",
+      "titleEn": "Q9: Label the opposite scientific diagram",
+      "titleAr": "٩) اكتب ما تشير إليه الأرقام على الرسم (Diagram Labeling)",
+      "marksPerItem": 2,
+      "items": [
+        {
+          "itemId": "ex1-diag-1",
+          "lessonId": "u1-l1",
+          "kcId": "u1.l1.subatomic_particles",
+          "format": "diagram_label",
+          "difficulty": 0.25,
+          "sourcePage": 4,
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "اضغطي على الرقمين (1) و(2) على رسم الذرة واكتبي اسم كل جزء:"
+            }
+          ],
+          "diagramVisual": {
+            "primitive": "LabeledDiagram",
+            "params": {
+              "shapes": [
+                {
+                  "kind": "circle",
+                  "cx": 180,
+                  "cy": 82,
+                  "r": 62,
+                  "stroke": "var(--brand-primary)",
+                  "dash": "5 3"
+                },
+                {
+                  "kind": "circle",
+                  "cx": 180,
+                  "cy": 82,
+                  "r": 36,
+                  "stroke": "var(--brand-primary)",
+                  "dash": "5 3"
+                },
+                {
+                  "kind": "circle",
+                  "cx": 180,
+                  "cy": 82,
+                  "r": 16,
+                  "fill": "var(--brand-rose-soft)",
+                  "stroke": "var(--brand-rose)",
+                  "sw": 2.4
+                },
+                {
+                  "kind": "circle",
+                  "cx": 242,
+                  "cy": 82,
+                  "r": 6,
+                  "fill": "var(--brand-primary)",
+                  "stroke": "#FFFFFF",
+                  "sw": 1.5
+                },
+                {
+                  "kind": "text",
+                  "x": 180,
+                  "y": 86,
+                  "text": "+",
+                  "size": 14,
+                  "fill": "var(--brand-rose)"
+                }
+              ],
+              "hotspots": [
+                {
+                  "id": "h1",
+                  "num": 1,
+                  "x": 180,
+                  "y": 54
+                },
+                {
+                  "id": "h2",
+                  "num": 2,
+                  "x": 266,
+                  "y": 82
+                }
+              ]
+            },
+            "altAr": "رسم تخطيطي لتركيب الذرة يشير رقم 1 للنواة ورقم 2 للإلكترون"
+          },
+          "diagramHotspots": [
+            {
+              "id": "h1",
+              "labelNum": 1,
+              "accepted": [
+                "nucleus",
+                "the nucleus"
+              ],
+              "supportOptions": [
+                "Nucleus",
+                "Electron",
+                "Isotope"
+              ]
+            },
+            {
+              "id": "h2",
+              "labelNum": 2,
+              "accepted": [
+                "electron",
+                "electrons"
+              ],
+              "supportOptions": [
+                "Electron",
+                "Neutron",
+                "Nucleus"
+              ]
+            }
+          ],
+          "interventionCardIds": [
+            "u1-l1-c3"
+          ],
+          "spotlightHintAr": "القلب الموجب في المنتصف هو Nucleus، والكرة الصغيرة التي تدور حوله هي Electron.",
+          "workedSolutionAr": [
+            {
+              "t": "en",
+              "v": "1: Nucleus, 2: Electron.",
+              "arGloss": "إجابة نموذجية باللغة الإنجليزية",
+              "termKcId": "term.atom"
+            }
+          ],
+          "explanationAr": "رقم (1) يشير إلى النواة (Nucleus) ورقم (2) يشير إلى الإلكترون (Electron)."
+        }
+      ]
+    },
+    {
+      "sectionId": "sec-10-problem",
+      "titleEn": "Q10: Solve the Science Problem",
+      "titleAr": "١٠) مسألة علوم بخطوات (Science Problem)",
+      "marksPerItem": 2,
+      "items": [
+        {
+          "itemId": "ex1-prob-1",
+          "lessonId": "u1-l1",
+          "kcId": "u1.l1.atomic_mass_number",
+          "format": "problem",
+          "difficulty": 0.35,
+          "sourcePage": 7,
+          "generatorId": "gen.neutrons_from_AZ",
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "عنصر الكلور له "
+            },
+            {
+              "t": "en",
+              "v": "Mass number",
+              "arGloss": "العدد الكتلي",
+              "termKcId": "term.mass_number"
+            },
+            {
+              "t": "ar",
+              "v": " يساوي "
+            },
+            {
+              "t": "num",
+              "v": "35"
+            },
+            {
+              "t": "ar",
+              "v": " وفي نواته "
+            },
+            {
+              "t": "num",
+              "v": "18",
+              "unit": "neutrons"
+            },
+            {
+              "t": "ar",
+              "v": ". احسبي عدد الـ "
+            },
+            {
+              "t": "en",
+              "v": "Protons",
+              "arGloss": "البروتونات",
+              "termKcId": "term.proton"
+            },
+            {
+              "t": "ar",
+              "v": "."
+            }
+          ],
+          "problemSteps": [
+            {
+              "stepId": "rule",
+              "labelAr": "القانون",
+              "labelEn": "Law",
+              "expectedExpr": "A - N",
+              "hintAr": "عدد البروتونات = العدد الكتلي - عدد النيوترونات"
+            },
+            {
+              "stepId": "sub",
+              "labelAr": "التعويض",
+              "labelEn": "Substitution",
+              "expectedExpr": "35 - 18",
+              "numericAnswer": 17,
+              "tolerance": 0.01,
+              "hintAr": "عوّضي بـ 35 - 18"
+            },
+            {
+              "stepId": "res",
+              "labelAr": "الناتج والوحدة",
+              "labelEn": "Result + Unit",
+              "expectedExpr": "17",
+              "numericAnswer": 17,
+              "tolerance": 0.01,
+              "unit": "protons",
+              "hintAr": "اكتبي 17 ومعاها protons"
+            }
+          ],
+          "interventionCardIds": [
+            "u1-l1-c7",
+            "u1-l1-c7-alt1"
+          ],
+          "spotlightHintAr": "البروتونات (Z) = العدد الكتلي (35) ناقص النيوترونات (18).",
+          "workedSolutionAr": [
+            {
+              "t": "math",
+              "latex": "Z = A - N = 35 - 18 = 17\\text{ protons}",
+              "spokenAr": "خمسة وتلاتين ناقص تمنتاشر يساوي سبعتاشر بروتون"
+            }
+          ],
+          "explanationAr": "عدد البروتونات = 35 - 18 = 17 بروتون."
+        }
+      ]
+    }
+  ]
+}

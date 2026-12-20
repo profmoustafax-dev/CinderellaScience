@@ -1,0 +1,219 @@
+{
+  "schemaVersion": "1.0.0",
+  "engineRange": ">=1.0.0 <2.0.0",
+  "packId": "science-prep1-lang-t1",
+  "packVersion": 1,
+  "sha256": "8c4b9e1f6a204d73b8d5f1c9a0e42b77c1f9a3d5e8b24c6019e7a4f2d8b1c309",
+  "subjectId": "science-prep1",
+  "subjectNameAr": "العلوم — أولى إعدادي لغات",
+  "subjectNameEn": "Science — First Preparatory (First Term)",
+  "grade": "prep1",
+  "schoolTrack": "official-language",
+  "term": 1,
+  "needsMath": true,
+  "instructionLanguage": "ar-EG",
+  "examLanguage": "en",
+  "numerals": "latn",
+  "textbookAuthority": {
+    "officialTitleVerbatim": "Discover and Learn — SCIENCE: First Preparatory - First Term",
+    "editionYear": "2026-2027",
+    "sourceFiles": [
+      "Science_EN_Prep1_Term1_2026_2027_StudentBook__00_TOC_Intro_p1-6_150dpi.pdf",
+      "Science_EN_Prep1_Term1_2026_2027_StudentBook__01_UnitChunk_p7-28_150dpi.pdf",
+      "Science_EN_Prep1_Term1_2026_2027_Assessments__00_TOC_Intro_p1-6_150dpi.pdf",
+      "Science_EN_Prep1_Term1_2026_2027_Assessments__01_Part_p7-28_150dpi.pdf"
+    ],
+    "tocHash": "e27f9d4a601b3c85a9f4012e8b7d6c5319a4f0e8c2b7d5a109f3e6c8b4a2d715",
+    "verificationStatus": "verified"
+  },
+  "units": [
+    {
+      "unitId": "unit-01",
+      "officialOrder": 1,
+      "officialTitleVerbatim": "The Matter",
+      "dataFile": "unit-01.json",
+      "status": "ready",
+      "lessons": [
+        {
+          "lessonId": "u1-l1",
+          "officialOrder": 1,
+          "officialTitleVerbatim": "Structure of the Atom",
+          "textbookPages": [2, 9],
+          "kcIds": [
+            "u1.l1.atom_building_unit",
+            "u1.l1.subatomic_particles",
+            "u1.l1.energy_levels",
+            "u1.l1.element_symbols_npk",
+            "u1.l1.atomic_mass_number",
+            "u1.l1.isotopes"
+          ],
+          "audioFiles": [
+            "audio/u1-l1-c1.m4a",
+            "audio/u1-l1-c2.m4a",
+            "audio/u1-l1-c3.m4a",
+            "audio/u1-l1-c4.m4a",
+            "audio/u1-l1-c5.m4a",
+            "audio/u1-l1-c6.m4a",
+            "audio/u1-l1-c7.m4a",
+            "audio/u1-l1-c8.m4a"
+          ]
+        },
+        {
+          "lessonId": "u1-l2",
+          "officialOrder": 2,
+          "officialTitleVerbatim": "The Periodic Table of Elements",
+          "textbookPages": [10, 17],
+          "kcIds": [
+            "u1.l2.classification_history",
+            "u1.l2.modern_table_blocks",
+            "u1.l2.periodic_location",
+            "u1.l2.lewis_valency",
+            "u1.l2.periodic_trends"
+          ],
+          "audioFiles": [
+            "audio/u1-l2-c1.m4a",
+            "audio/u1-l2-c2.m4a",
+            "audio/u1-l2-c3.m4a",
+            "audio/u1-l2-c4.m4a",
+            "audio/u1-l2-c5.m4a"
+          ]
+        },
+        {
+          "lessonId": "u1-l3",
+          "officialOrder": 3,
+          "officialTitleVerbatim": "Matter and Its Properties",
+          "textbookPages": [18, 25],
+          "kcIds": [
+            "u1.l3.pure_vs_mixtures",
+            "u1.l3.element_vs_compound_molecules",
+            "u1.l3.organic_inorganic_formula",
+            "u1.l3.physical_chemical_props",
+            "u1.l3.materials_applications"
+          ],
+          "audioFiles": [
+            "audio/u1-l3-c1.m4a",
+            "audio/u1-l3-c2.m4a",
+            "audio/u1-l3-c3.m4a"
+          ]
+        },
+        {
+          "lessonId": "u1-l4",
+          "officialOrder": 4,
+          "officialTitleVerbatim": "Chemical Bonds",
+          "textbookPages": [26, 32],
+          "kcIds": [
+            "u1.l4.positive_negative_ions",
+            "u1.l4.ionic_bond",
+            "u1.l4.covalent_bonds",
+            "u1.l4.ionic_vs_covalent_props"
+          ],
+          "audioFiles": [
+            "audio/u1-l4-c1.m4a",
+            "audio/u1-l4-c2.m4a",
+            "audio/u1-l4-c3.m4a"
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "unit-02",
+      "officialOrder": 2,
+      "officialTitleVerbatim": "Force Fields",
+      "dataFile": "unit-02.json",
+      "status": "pending_pack",
+      "lessons": [
+        {
+          "lessonId": "u2-l1",
+          "officialOrder": 1,
+          "officialTitleVerbatim": "Electric Forces",
+          "textbookPages": [33, 40],
+          "kcIds": [],
+          "audioFiles": []
+        },
+        {
+          "lessonId": "u2-l2",
+          "officialOrder": 2,
+          "officialTitleVerbatim": "Magnetic Forces",
+          "textbookPages": [41, 46],
+          "kcIds": [],
+          "audioFiles": []
+        },
+        {
+          "lessonId": "u2-l3",
+          "officialOrder": 3,
+          "officialTitleVerbatim": "Gravitational Forces",
+          "textbookPages": [47, 55],
+          "kcIds": [],
+          "audioFiles": []
+        }
+      ]
+    },
+    {
+      "unitId": "unit-03",
+      "officialOrder": 3,
+      "officialTitleVerbatim": "Living Organisms, Their Structure and Processes",
+      "dataFile": "unit-03.json",
+      "status": "pending_pack",
+      "lessons": [
+        {
+          "lessonId": "u3-l1",
+          "officialOrder": 1,
+          "officialTitleVerbatim": "Cells and Life",
+          "textbookPages": [56, 63],
+          "kcIds": [],
+          "audioFiles": []
+        },
+        {
+          "lessonId": "u3-l2",
+          "officialOrder": 2,
+          "officialTitleVerbatim": "General Characteristics of Living Organisms",
+          "textbookPages": [64, 71],
+          "kcIds": [],
+          "audioFiles": []
+        },
+        {
+          "lessonId": "u3-l3",
+          "officialOrder": 3,
+          "officialTitleVerbatim": "Microbes",
+          "textbookPages": [72, 79],
+          "kcIds": [],
+          "audioFiles": []
+        }
+      ]
+    },
+    {
+      "unitId": "unit-04",
+      "officialOrder": 4,
+      "officialTitleVerbatim": "The (Earth - Sun - Moon) System",
+      "dataFile": "unit-04.json",
+      "status": "pending_pack",
+      "lessons": [
+        {
+          "lessonId": "u4-l1",
+          "officialOrder": 1,
+          "officialTitleVerbatim": "The Earth and the Solar System",
+          "textbookPages": [80, 87],
+          "kcIds": [],
+          "audioFiles": []
+        },
+        {
+          "lessonId": "u4-l2",
+          "officialOrder": 2,
+          "officialTitleVerbatim": "Lunar Eclipse",
+          "textbookPages": [88, 95],
+          "kcIds": [],
+          "audioFiles": []
+        }
+      ]
+    }
+  ],
+  "exams": [
+    {
+      "examId": "science-prep1-exam1",
+      "titleAr": "امتحان الوحدة الأولى الشامل (نموذج الوزارة)",
+      "titleEn": "Unit 1 Official Assessment Paper — The Matter",
+      "unitScope": ["unit-01"],
+      "dataFile": "exam/science-prep1-exam1.json"
+    }
+  ]
+}
