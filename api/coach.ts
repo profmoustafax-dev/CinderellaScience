@@ -4,8 +4,8 @@ import {
   sendJson,
   type VercelLikeRequest,
   type VercelLikeResponse,
-} from './_cors';
-import { handleCoachRequest } from '../server/handlers/coachHandler';
+} from './_cors.ts';
+import { handleCoachRequest } from '../server/handlers/coachHandler.ts';
 
 export default async function handler(req: VercelLikeRequest, res: VercelLikeResponse) {
   if (!applyCorsAndAuth(req, res)) return;

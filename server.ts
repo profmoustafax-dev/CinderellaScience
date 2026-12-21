@@ -2,9 +2,9 @@ import express from 'express';
 import path from 'path';
 import fs from 'fs';
 import { fileURLToPath } from 'url';
-import { getTtsHealthInfo, handleTtsRequest } from './server/handlers/ttsHandler';
-import { getAiRouterHealth } from './server/handlers/aiRouter';
-import { handleCoachRequest } from './server/handlers/coachHandler';
+import { getTtsHealthInfo, handleTtsRequest } from './server/handlers/ttsHandler.ts';
+import { getAiRouterHealth } from './server/handlers/aiRouter.ts';
+import { handleCoachRequest } from './server/handlers/coachHandler.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);

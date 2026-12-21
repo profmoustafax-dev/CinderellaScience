@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { routeAiJsonCall, type CoachMode } from './aiRouter';
+import { routeAiJsonCall, type CoachMode } from './aiRouter.ts';
 
 /**
  * Shared Framework-Agnostic AI Coach Handler (`coachHandler.ts`)
