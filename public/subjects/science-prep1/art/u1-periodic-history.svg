@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" width="640" height="340" role="img">
+  <rect width="640" height="340" rx="22" fill="#FAF8FF"/>
+  
+    <text x="320" y="34" text-anchor="middle" font-family="system-ui" font-size="18" font-weight="800" fill="#251F3B">Evolution of the Periodic Table</text>
+    <g transform="translate(26,64)">
+      <rect width="178" height="236" rx="18" fill="#FFF4E6" stroke="#D9822B" stroke-width="2.4"/>
+      <text x="89" y="32" text-anchor="middle" font-family="system-ui" font-size="16" font-weight="900" fill="#A65E14">1. Mendeleev</text>
+      <text x="89" y="54" text-anchor="middle" font-family="system-ui" font-size="12" font-weight="700" fill="#5B5273">67 Elements</text>
+      <rect x="18" y="74" width="142" height="58" rx="12" fill="#FFFFFF"/>
+      <text x="89" y="98" text-anchor="middle" font-family="system-ui" font-size="12" font-weight="800" fill="#251F3B">Ascending</text>
+      <text x="89" y="118" text-anchor="middle" font-family="system-ui" font-size="13" font-weight="900" fill="#D9822B">Atomic Masses</text>
+      <text x="89" y="160" text-anchor="middle" font-family="system-ui" font-size="11.5" fill="#251F3B">+ Left gaps for</text>
+      <text x="89" y="177" text-anchor="middle" font-family="system-ui" font-size="11.5" fill="#251F3B">new elements</text>
+      <text x="89" y="208" text-anchor="middle" font-family="system-ui" font-size="11" font-weight="700" fill="#D95B72">- Broke order for Co/Ni</text>
+    </g>
+    <path d="M208 182 L226 182" stroke="#6C5CE7" stroke-width="4" stroke-linecap="round"/>
+    <polygon points="224,175 234,182 224,189" fill="#6C5CE7"/>
+    <g transform="translate(234,64)">
+      <rect width="176" height="236" rx="18" fill="#F2EDF8" stroke="#6C5CE7" stroke-width="2.4"/>
+      <text x="88" y="32" text-anchor="middle" font-family="system-ui" font-size="16" font-weight="900" fill="#6C5CE7">2. Moseley</text>
+      <text x="88" y="54" text-anchor="middle" font-family="system-ui" font-size="12" font-weight="700" fill="#5B5273">X-Ray Studies</text>
+      <rect x="16" y="74" width="144" height="58" rx="12" fill="#FFFFFF"/>
+      <text x="88" y="98" text-anchor="middle" font-family="system-ui" font-size="12" font-weight="800" fill="#251F3B">Ascending</text>
+      <text x="88" y="118" text-anchor="middle" font-family="system-ui" font-size="13" font-weight="900" fill="#6C5CE7">Atomic Numbers</text>
+      <text x="88" y="160" text-anchor="middle" font-family="system-ui" font-size="11.5" fill="#251F3B">+ Added Group Zero</text>
+      <text x="88" y="177" text-anchor="middle" font-family="system-ui" font-size="11.5" fill="#251F3B">(Noble Gases)</text>
+      <text x="88" y="208" text-anchor="middle" font-family="system-ui" font-size="11" font-weight="700" fill="#248F68">Each Z increases by +1</text>
+    </g>
+    <path d="M414 182 L432 182" stroke="#248F68" stroke-width="4" stroke-linecap="round"/>
+    <polygon points="430,175 440,182 430,189" fill="#248F68"/>
+    <g transform="translate(440,64)">
+      <rect width="174" height="236" rx="18" fill="#E8F8F1" stroke="#248F68" stroke-width="2.4"/>
+      <text x="87" y="32" text-anchor="middle" font-family="system-ui" font-size="16" font-weight="900" fill="#1D6F52">3. Modern Table</text>
+      <text x="87" y="54" text-anchor="middle" font-family="system-ui" font-size="12" font-weight="700" fill="#5B5273">118 Elements</text>
+      <rect x="14" y="74" width="146" height="58" rx="12" fill="#FFFFFF"/>
+      <text x="87" y="96" text-anchor="middle" font-family="system-ui" font-size="11.5" font-weight="800" fill="#251F3B">Atomic Number +</text>
+      <text x="87" y="116" text-anchor="middle" font-family="system-ui" font-size="12" font-weight="900" fill="#248F68">Energy Sublevels</text>
+      <text x="87" y="160" text-anchor="middle" font-family="system-ui" font-size="12" font-weight="700" fill="#251F3B">7 Periods · 18 Groups</text>
+      <text x="87" y="182" text-anchor="middle" font-family="system-ui" font-size="11.5" fill="#5B5273">4 Blocks: s, p, d, f</text>
+      <text x="87" y="210" text-anchor="middle" font-family="system-ui" font-size="11" font-weight="800" fill="#248F68">Current Standard ✓</text>
+    </g>
+  
+</svg>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" width="640" height="340" role="img">
+  <rect width="640" height="340" rx="22" fill="#FFFFFF"/>
+  
+    <text x="320" y="30" text-anchor="middle" font-family="system-ui" font-size="16" font-weight="800" fill="#251F3B">Electric Detector Device (Identify Parts 1, 2, 3)</text>
+    <!-- Glass bottle -->
+    <rect x="236" y="132" width="168" height="176" rx="22" fill="#EBF6FF" stroke="#4A90E2" stroke-width="3"/>
+    <!-- Insulator plug -->
+    <rect x="284" y="114" width="72" height="30" rx="6" fill="#4E4A63"/>
+    <!-- Copper rod -->
+    <rect x="315" y="76" width="10" height="148" fill="#D9822B"/>
+    <!-- Metal disc -->
+    <ellipse cx="320" cy="74" rx="44" ry="12" fill="#D95B72" stroke="#251F3B" stroke-width="2"/>
+    <!-- Two gold leaves diverged -->
+    <line x1="320" y1="222" x2="284" y2="274" stroke="#EAB308" stroke-width="7" stroke-linecap="round"/>
+    <line x1="320" y1="222" x2="356" y2="274" stroke="#EAB308" stroke-width="7" stroke-linecap="round"/>
+    <!-- Pointer lines only -->
+    <line x1="172" y1="74" x2="272" y2="74" stroke="#251F3B" stroke-width="2.2" stroke-dasharray="4 3"/>
+    <line x1="472" y1="162" x2="328" y2="162" stroke="#251F3B" stroke-width="2.2" stroke-dasharray="4 3"/>
+    <line x1="472" y1="262" x2="364" y2="262" stroke="#251F3B" stroke-width="2.2" stroke-dasharray="4 3"/>
+  
+</svg>

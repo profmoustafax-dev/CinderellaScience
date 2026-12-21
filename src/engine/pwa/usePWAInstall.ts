@@ -118,9 +118,9 @@ class OfflineManager {
     }
   }
 
-  public async cacheUnitForOffline(urls: string[], audioUrls: string[]): Promise<boolean> {
+  public async cacheUnitForOffline(urls: string[], _audioUrls: string[] = []): Promise<boolean> {
     if ('caches' in window) {
-      const packCache = await caches.open('cinderella-packs-v1');
+      const packCache = await caches.open('cinderella-packs-v4');
       for (const u of urls) {
         try {
           const res = await fetch(u);
@@ -137,7 +137,7 @@ class OfflineManager {
           window.clearTimeout(timer);
           resolve(true);
         };
-        ctrl.postMessage({ type: 'CACHE_UNIT', urls, audioUrls }, [ch.port2]);
+        ctrl.postMessage({ type: 'CACHE_UNIT', urls }, [ch.port2]);
       });
     }
     return true;
@@ -145,6 +145,9 @@ class OfflineManager {
 
   public async purgeAudioOnly(): Promise<boolean> {
     if ('caches' in window) {
+      await caches.delete('cinderella-tts-v1');
+      await caches.delete('cinderella-audio-v3');
+      await caches.delete('cinderella-audio-v2');
       await caches.delete('cinderella-audio-v1');
     }
     const ctrl = navigator.serviceWorker?.controller ?? this.swReg?.active;

@@ -18,6 +18,7 @@ interface VisualAnchorProps {
   packBasePath?: string;
   zoomable?: boolean;
   altAr: string;
+  overlayHotspots?: Array<{ id: string; num: number; xPct: number; yPct: number }>;
   onHotspotSelect?: (id: string) => void;
   selectedHotspotId?: string | null;
   labeledMap?: Record<string, string>;
@@ -171,7 +172,7 @@ const ComparisonMiniVisual: React.FC<{ params: Record<string, unknown> }> = ({ p
         className="grid bg-[var(--bg-subtle)] font-bold text-[var(--ink-primary)] border-b border-[var(--border-hairline)] min-w-0"
         style={{ gridTemplateColumns: `1.1fr repeat(${headers.length}, minmax(0, 1fr))` }}
       >
-        <div className="px-2 py-1.5 text-[11px]">المقارنة</div>
+        <div className="px-2 py-1.5 text-[11px]" dir="ltr">Compare</div>
         {headers.map((h, i) => (
           <div key={i} dir="ltr" className="px-2 py-1.5 text-center text-[11px] text-[var(--brand-primary)]">
             {h}
@@ -322,10 +323,10 @@ const LabeledDiagramVisual: React.FC<{
             playTapSfx();
             setZoomed((z) => !z);
           }}
-          data-guide="زرار تكبير وتصغير الرسم العلمي عشان تشوفي التفاصيل بوضوح"
+          data-guide="دوسي هنا عشان تكبّري أو تصغّري الرسم العلمي وتشوفي التفاصيل بوضوح"
           className="absolute top-1 inset-inline-end-1 min-h-[34px] px-2.5 rounded-lg bg-[var(--bg-surface)]/90 border border-[var(--border-hairline)] text-[11px] font-semibold text-[var(--ink-secondary)]"
         >
-          {zoomed ? 'تصغير' : 'تكبير'}
+          {zoomed ? 'Zoom Out' : 'Zoom In'}
         </button>
       )}
     </div>
@@ -340,6 +341,7 @@ export const VisualAnchor: React.FC<VisualAnchorProps> = ({
   packBasePath,
   zoomable,
   altAr,
+  overlayHotspots,
   onHotspotSelect,
   selectedHotspotId,
   labeledMap,
@@ -350,28 +352,62 @@ export const VisualAnchor: React.FC<VisualAnchorProps> = ({
 
   if (imageAsset) {
     const src = resolveAssetUrl(imageAsset, packBasePath);
+    const hasOverlayHotspots = Boolean(overlayHotspots && overlayHotspots.length > 0);
     return (
       <>
         <div className="relative w-full flex items-center justify-center rounded-2xl bg-white dark:bg-[#1C1830] p-1.5 border border-[var(--border-hairline)] overflow-hidden">
-          <button
-            type="button"
-            disabled={!canZoom}
-            onClick={() => {
-              if (!canZoom) return;
-              playTapSfx();
-              setLightboxOpen(true);
-            }}
-            aria-label={canZoom ? `كبّري الرسم العلمي: ${altAr}` : altAr}
-            className={`w-full flex items-center justify-center ${canZoom ? 'cursor-zoom-in' : 'cursor-default'}`}
-          >
+          <div className="relative inline-flex items-center justify-center max-w-full">
             <img
               src={src}
               alt={altAr}
               loading="eager"
               decoding="async"
-              className="w-full h-auto max-h-[var(--visual-max-h,175px)] object-contain select-none rounded-xl"
+              onClick={() => {
+                if (!canZoom || hasOverlayHotspots) return;
+                playTapSfx();
+                setLightboxOpen(true);
+              }}
+              className={`w-full h-auto max-h-[var(--visual-max-h,145px)] object-contain select-none rounded-xl ${
+                canZoom && !hasOverlayHotspots ? 'cursor-zoom-in' : ''
+              }`}
             />
-          </button>
+
+            {hasOverlayHotspots &&
+              overlayHotspots!.map((hs) => {
+                const isSelected = selectedHotspotId === hs.id;
+                const assigned = Boolean(labeledMap?.[hs.id]);
+                return (
+                  <button
+                    key={hs.id}
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      playTapSfx();
+                      onHotspotSelect?.(hs.id);
+                    }}
+                    aria-label={`Select part ${hs.num}`}
+                    style={{
+                      left: `${hs.xPct}%`,
+                      top: `${hs.yPct}%`,
+                      transform: 'translate(-50%, -50%)',
+                    }}
+                    className="absolute min-w-[44px] min-h-[44px] flex items-center justify-center cursor-pointer"
+                  >
+                    <span
+                      className={`w-7 h-7 rounded-full border-2 border-white shadow-md text-xs font-extrabold text-white flex items-center justify-center transition-transform ${
+                        isSelected
+                          ? 'bg-[var(--brand-rose)] scale-115 ring-4 ring-[var(--brand-rose)]/30'
+                          : assigned
+                            ? 'bg-[var(--state-mastery)]'
+                            : 'bg-[var(--brand-primary)]'
+                      }`}
+                    >
+                      {hs.num}
+                    </span>
+                  </button>
+                );
+              })}
+          </div>
 
           {canZoom && (
             <button
@@ -380,12 +416,12 @@ export const VisualAnchor: React.FC<VisualAnchorProps> = ({
                 playTapSfx();
                 setLightboxOpen(true);
               }}
-              aria-label="كبّري الرسم العلمي"
+              aria-label="Zoom scientific figure"
               data-guide="دوسي هنا عشان تكبّري الرسم العلمي وتملي بيه الشاشة"
-              className="absolute bottom-1.5 inset-inline-end-1.5 min-h-[30px] px-2 rounded-lg bg-[var(--ink-primary)]/80 text-[var(--bg-canvas)] text-[10px] font-bold flex items-center gap-1 shadow-sm tap-tactile"
+              className="absolute bottom-1.5 inset-inline-end-1.5 min-h-[30px] px-2.5 rounded-lg bg-[var(--ink-primary)]/85 text-[var(--bg-canvas)] text-[10px] font-bold flex items-center gap-1 shadow-sm tap-tactile"
             >
               <ZoomIn className="w-3.5 h-3.5" />
-              كبّري
+              Zoom
             </button>
           )}
         </div>
@@ -415,10 +451,11 @@ export const VisualAnchor: React.FC<VisualAnchorProps> = ({
                     playTapSfx();
                     setLightboxOpen(false);
                   }}
-                  aria-label="اقفلي التكبير"
-                  className="min-w-[44px] min-h-[44px] rounded-xl bg-[var(--bg-subtle)] text-[var(--ink-primary)] flex items-center justify-center shrink-0 tap-tactile"
+                  aria-label="Close zoom"
+                  className="min-w-[44px] min-h-[44px] px-3 rounded-xl bg-[var(--bg-subtle)] text-[var(--ink-primary)] text-xs font-bold flex items-center justify-center gap-1 shrink-0 tap-tactile"
                 >
-                  <X className="w-5 h-5" />
+                  <X className="w-4 h-4" />
+                  Close
                 </button>
               </div>
               <div className="flex-1 min-h-0 overflow-auto flex items-center justify-center rounded-2xl bg-[#FAF9FC] dark:bg-[#151226] p-2">
@@ -449,7 +486,7 @@ export const VisualAnchor: React.FC<VisualAnchorProps> = ({
                 playTapSfx();
                 setLightboxOpen(true);
               }}
-              className={`w-full flex items-center justify-center [&>svg]:w-full [&>svg]:h-auto [&>svg]:max-h-[var(--visual-max-h,175px)] ${canZoom ? 'cursor-zoom-in' : ''}`}
+              className={`w-full flex items-center justify-center [&>svg]:w-full [&>svg]:h-auto [&>svg]:max-h-[var(--visual-max-h,145px)] ${canZoom ? 'cursor-zoom-in' : ''}`}
               dangerouslySetInnerHTML={{ __html: clean }}
             />
             {canZoom && (
@@ -459,11 +496,11 @@ export const VisualAnchor: React.FC<VisualAnchorProps> = ({
                   playTapSfx();
                   setLightboxOpen(true);
                 }}
-                aria-label="كبّري الرسم العلمي"
-                className="absolute bottom-1.5 inset-inline-end-1.5 min-h-[30px] px-2 rounded-lg bg-[var(--ink-primary)]/80 text-[var(--bg-canvas)] text-[10px] font-bold flex items-center gap-1 shadow-sm tap-tactile"
+                aria-label="Zoom scientific figure"
+                className="absolute bottom-1.5 inset-inline-end-1.5 min-h-[30px] px-2.5 rounded-lg bg-[var(--ink-primary)]/85 text-[var(--bg-canvas)] text-[10px] font-bold flex items-center gap-1 shadow-sm tap-tactile"
               >
                 <ZoomIn className="w-3.5 h-3.5" />
-                كبّري
+                Zoom
               </button>
             )}
           </div>

@@ -19,7 +19,7 @@ import { usePWAInstall } from '../pwa/usePWAInstall';
 
 /**
  * Main Zero-Scroll Mobile Learning Studio Home
- * Clean, calm, editorial Dusk Lantern aesthetic tailored for a 13yo learner.
+ * Clean English Official Language School UI controls + warm Egyptian Arabic greeting.
  */
 
 export const HomeView: React.FC = () => {
@@ -40,6 +40,7 @@ export const HomeView: React.FC = () => {
   const comprehensiveExam = manifest.exams.find((e) => e.unitScope.length > 1);
 
   const handleStartStudy = () => {
+    sfxEngine.unlock();
     audioArbitrator.unlock();
     playTapSfx();
     if (!snapshot.diagnosticCompleted) {
@@ -52,41 +53,37 @@ export const HomeView: React.FC = () => {
 
   return (
     <Shell
-      title={manifest.subjectNameAr}
-      subtitle={`${manifest.subjectNameEn} · ${manifest.textbookAuthority.editionYear}`}
+      title={manifest.subjectNameEn}
+      subtitle={`Prep 1 · Term ${manifest.term} · ${manifest.textbookAuthority.editionYear}`}
       stageKey={`home-${currentUnitMeta.unitId}`}
       bottomZone={
-        <div className="space-y-1.5">
+        <div className="space-y-1.5" dir="ltr">
           <div className="flex items-center gap-2">
             <button
               type="button"
-              onPointerDown={() => {
-                sfxEngine.unlock();
-                playTapSfx();
-              }}
               onClick={handleStartStudy}
               data-guide="يبدأ جولتك الذكية اليومية لمدة 12 دقيقة أو خريطتك الذكية أول مرة"
               className="flex-1 min-h-[46px] px-3 rounded-2xl bg-[var(--brand-primary)] text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 tap-tactile min-w-0"
             >
               <Play className="w-4 h-4 fill-current shrink-0" />
               <span className="truncate">
-                {snapshot.diagnosticCompleted ? 'ابدئي المذاكرة (12 دقيقة)' : 'ابدئي المذاكرة — خريطتك الذكية'}
+                {snapshot.diagnosticCompleted ? 'Start Study (12m)' : 'Start My Map'}
               </span>
             </button>
 
             {unitExam && (
               <button
                 type="button"
-                onPointerDown={() => {
+                onClick={() => {
                   sfxEngine.unlock();
                   playTapSfx();
+                  navigate(`#/exam/${manifest.subjectId}/${unitExam.examId}`);
                 }}
-                onClick={() => navigate(`#/exam/${manifest.subjectId}/${unitExam.examId}`)}
-                data-guide="يدخلك على امتحان الوحدة الرسمي بدرجات الوزارة الحقيقية"
+                data-guide="يدخلك على امتحان الوحدة الرسمي بالإنجليزي بدرجات الوزارة الحقيقية"
                 className="min-h-[46px] px-3 rounded-2xl bg-[var(--bg-subtle)] text-[var(--ink-primary)] font-bold text-xs flex items-center gap-1.5 border border-[var(--border-hairline)] tap-tactile shrink-0"
               >
                 <ClipboardCheck className="w-4 h-4 text-[var(--brand-rose)] shrink-0" />
-                امتحان U{currentUnitMeta.officialOrder}
+                Exam U{currentUnitMeta.officialOrder}
               </button>
             )}
           </div>
@@ -94,50 +91,59 @@ export const HomeView: React.FC = () => {
           <div className="grid grid-cols-3 gap-1.5">
             <button
               type="button"
-              onPointerDown={() => playTapSfx()}
-              onClick={() => navigate('#/diagnostic')}
-              className="min-h-[32px] rounded-xl text-[11px] font-bold text-[var(--ink-secondary)] hover:bg-[var(--bg-subtle)] flex items-center justify-center gap-1"
+              onClick={() => {
+                playTapSfx();
+                navigate('#/diagnostic');
+              }}
+              className="min-h-[34px] rounded-xl text-[11px] font-bold text-[var(--ink-secondary)] hover:bg-[var(--bg-subtle)] flex items-center justify-center gap-1"
             >
-              <Compass className="w-3.5 h-3.5 shrink-0" /> خريطتك
+              <Compass className="w-3.5 h-3.5 shrink-0" /> My Map
             </button>
             <button
               type="button"
-              onPointerDown={() => playTapSfx()}
-              onClick={() => navigate('#/progress')}
+              onClick={() => {
+                playTapSfx();
+                navigate('#/progress');
+              }}
               data-guide="يورّيكِ تقدمك وإعدادات الأوفلاين والنسخة الاحتياطية"
-              className="min-h-[32px] rounded-xl text-[11px] font-bold text-[var(--ink-secondary)] hover:bg-[var(--bg-subtle)] flex items-center justify-center gap-1"
+              className="min-h-[34px] rounded-xl text-[11px] font-bold text-[var(--ink-secondary)] hover:bg-[var(--bg-subtle)] flex items-center justify-center gap-1"
             >
-              <Award className="w-3.5 h-3.5 shrink-0" /> تقدمي
+              <Award className="w-3.5 h-3.5 shrink-0" /> Progress
             </button>
             {comprehensiveExam ? (
               <button
                 type="button"
-                onPointerDown={() => {
+                onClick={() => {
                   sfxEngine.unlock();
                   playTapSfx();
+                  navigate(`#/exam/${manifest.subjectId}/${comprehensiveExam.examId}`);
                 }}
-                onClick={() => navigate(`#/exam/${manifest.subjectId}/${comprehensiveExam.examId}`)}
-                data-guide="امتحان شامل لكل وحدات الترم الأول من نماذج الوزارة الرسمية"
+                data-guide="امتحان شامل لكل وحدات الترم الأول بالإنجليزي من نماذج الوزارة الرسمية"
                 className="min-h-[34px] rounded-xl text-[11px] font-bold text-[var(--brand-rose)] bg-[var(--brand-rose)]/10 flex items-center justify-center gap-1 tap-tactile"
               >
-                <Sparkles className="w-3.5 h-3.5 shrink-0" /> امتحان الترم
+                <Sparkles className="w-3.5 h-3.5 shrink-0" /> Final Exam
               </button>
             ) : !isInstalled && isInstallable ? (
               <button
                 type="button"
-                onClick={() => void install()}
+                onClick={() => {
+                  playTapSfx();
+                  void install();
+                }}
                 className="min-h-[34px] rounded-xl text-[11px] font-bold text-[var(--brand-primary)] bg-[var(--brand-primary-soft)] flex items-center justify-center gap-1"
               >
-                <Download className="w-3.5 h-3.5 shrink-0" /> تثبيت التطبيق
+                <Download className="w-3.5 h-3.5 shrink-0" /> Install App
               </button>
             ) : (
               <button
                 type="button"
-                onPointerDown={() => playTapSfx()}
-                onClick={() => navigate('#/practice/sprint')}
+                onClick={() => {
+                  playTapSfx();
+                  navigate('#/practice/sprint');
+                }}
                 className="min-h-[34px] rounded-xl text-[11px] font-bold text-[var(--ink-secondary)] hover:bg-[var(--bg-subtle)] flex items-center justify-center gap-1"
               >
-                <Sparkles className="w-3.5 h-3.5 shrink-0" /> تدريب سريع
+                <Sparkles className="w-3.5 h-3.5 shrink-0" /> Quick Practice
               </button>
             )}
           </div>
@@ -145,37 +151,41 @@ export const HomeView: React.FC = () => {
       }
     >
       <div className="w-full space-y-2">
-        {/* Greeting + Honest Offline Status */}
-        <div className="flex items-center justify-between px-1">
+        {/* Warm Cairo Greeting + Clean English Status Badges */}
+        <div className="flex items-center justify-between px-1 gap-2">
           <div className="min-w-0">
             <h2 className="text-base sm:text-lg font-extrabold text-[var(--ink-primary)] leading-tight">
               أهلاً يا سندريلا
             </h2>
-            <p className="text-[11px] sm:text-xs text-[var(--ink-secondary)]">
-              المنهج الرسمي للوزارة · {manifest.units.length} وحدات
+            <p dir="ltr" className="text-[11px] sm:text-xs text-[var(--ink-secondary)] text-start">
+              Official MOE Curriculum · {manifest.units.length} Units
             </p>
           </div>
-          <div className="text-end text-[11px] font-bold">
+          <div className="text-end text-[11px] font-bold shrink-0" dir="ltr">
             <div className="text-[var(--state-mastery)]">
-              {isUnitOffline ? 'جاهز أوفلاين ✓' : 'أوفلاين مدعوم ✓'}
+              {isUnitOffline ? 'Offline Ready ✓' : 'Offline Supported ✓'}
             </div>
             {snapshot.examRemediationQueue.length > 0 && (
               <button
                 type="button"
-                onClick={() => navigate('#/practice/exam-remediation')}
+                onClick={() => {
+                  playTapSfx();
+                  navigate('#/practice/exam-remediation');
+                }}
                 className="text-[var(--brand-rose)] underline mt-0.5"
               >
-                علاج {snapshot.examRemediationQueue.length} أخطاء امتحان
+                Fix {snapshot.examRemediationQueue.length} Exam Mistakes
               </button>
             )}
           </div>
         </div>
 
-        {/* Unit Selector Tabs (All 4 Official MOE Units Verbatim) */}
+        {/* Unit Selector Tabs (All 4 Official MOE Units) */}
         <div
+          dir="ltr"
           className="grid grid-cols-4 gap-1.5"
           role="tablist"
-          aria-label="وحدات المنهج"
+          aria-label="Curriculum Units"
           data-guide="اختاري الوحدة اللي عايزة تذاكريها من منهج العلوم"
         >
           {manifest.units.map((u, idx) => {
@@ -186,8 +196,10 @@ export const HomeView: React.FC = () => {
                 type="button"
                 role="tab"
                 aria-selected={active}
-                onPointerDown={() => playTapSfx()}
-                onClick={() => setSelectedUnitIdx(idx)}
+                onClick={() => {
+                  playTapSfx();
+                  setSelectedUnitIdx(idx);
+                }}
                 className={`min-h-[40px] sm:min-h-[44px] px-2 rounded-2xl border text-xs font-bold flex flex-col items-center justify-center tap-tactile ${
                   active
                     ? 'bg-[var(--brand-primary)] text-white border-transparent'
@@ -196,7 +208,7 @@ export const HomeView: React.FC = () => {
               >
                 <span className="tabular-nums">Unit {u.officialOrder}</span>
                 {u.status !== 'ready' && (
-                  <span className="text-[9px] opacity-75">قريباً</span>
+                  <span className="text-[9px] opacity-75">Soon</span>
                 )}
               </button>
             );
@@ -205,18 +217,18 @@ export const HomeView: React.FC = () => {
 
         {/* Selected Unit Lesson List */}
         <div className="surface-card p-2.5 sm:p-3.5 space-y-1.5 sm:space-y-2">
-          <div className="flex items-center justify-between gap-2 border-b border-[var(--border-hairline)] pb-1.5">
+          <div className="flex items-center justify-between gap-2 border-b border-[var(--border-hairline)] pb-1.5" dir="ltr">
             <div className="min-w-0">
               <div className="text-[10.5px] text-[var(--ink-secondary)] leading-tight">
-                Unit {currentUnitMeta.officialOrder} · المنهج الرسمي
+                Unit {currentUnitMeta.officialOrder} · Official MOE
               </div>
-              <h3 dir="ltr" className="text-sm sm:text-base font-extrabold text-[var(--ink-primary)] truncate text-start leading-tight mt-0.5">
+              <h3 className="text-sm sm:text-base font-extrabold text-[var(--ink-primary)] truncate leading-tight mt-0.5">
                 {currentUnitMeta.officialTitleVerbatim}
               </h3>
             </div>
             {isUnitReady && (
               <span className="text-[11px] font-bold text-[var(--brand-primary)] shrink-0 tabular-nums">
-                {currentUnitMeta.lessons.length} دروس
+                {currentUnitMeta.lessons.length} Lessons
               </span>
             )}
           </div>
@@ -228,15 +240,16 @@ export const HomeView: React.FC = () => {
                 return (
                   <div
                     key={les.lessonId}
+                    dir="ltr"
                     className="flex items-center justify-between gap-1.5 rounded-2xl bg-[var(--bg-subtle)]/75 px-2.5 py-1.5"
                   >
                     <button
                       type="button"
-                      onPointerDown={() => {
+                      onClick={() => {
                         sfxEngine.unlock();
                         playTapSfx();
+                        navigate(`#/lesson/${currentUnitMeta.unitId}/${les.lessonId}`);
                       }}
-                      onClick={() => navigate(`#/lesson/${currentUnitMeta.unitId}/${les.lessonId}`)}
                       className="flex-1 min-w-0 flex items-center gap-2 text-start min-h-[40px]"
                     >
                       <span
@@ -249,11 +262,11 @@ export const HomeView: React.FC = () => {
                         {done ? <CheckCircle2 className="w-4 h-4" /> : les.officialOrder}
                       </span>
                       <div className="min-w-0">
-                        <div dir="ltr" className="text-xs sm:text-sm font-bold text-[var(--ink-primary)] truncate text-start leading-snug">
+                        <div className="text-xs sm:text-sm font-bold text-[var(--ink-primary)] truncate leading-snug">
                           {les.officialTitleVerbatim}
                         </div>
                         <div className="text-[10.5px] text-[var(--ink-secondary)] tabular-nums leading-tight">
-                          ص {les.textbookPages[0]}–{les.textbookPages[1]}
+                          p. {les.textbookPages[0]}–{les.textbookPages[1]}
                         </div>
                       </div>
                     </button>
@@ -261,29 +274,29 @@ export const HomeView: React.FC = () => {
                     <div className="flex items-center gap-1 shrink-0">
                       <button
                         type="button"
-                        onPointerDown={() => {
+                        onClick={() => {
                           sfxEngine.unlock();
                           playTapSfx();
+                          navigate(`#/lesson/${currentUnitMeta.unitId}/${les.lessonId}`);
                         }}
-                        onClick={() => navigate(`#/lesson/${currentUnitMeta.unitId}/${les.lessonId}`)}
-                        aria-label={`شرح ${les.officialTitleVerbatim}`}
+                        aria-label={`Explain ${les.officialTitleVerbatim}`}
                         className="min-h-[38px] px-2.5 rounded-xl bg-[var(--bg-surface)] text-[var(--brand-primary)] text-xs font-bold border border-[var(--border-hairline)] flex items-center gap-1 tap-tactile"
                       >
                         <BookOpen className="w-3.5 h-3.5" />
-                        شرح
+                        Explain
                       </button>
                       <button
                         type="button"
-                        onPointerDown={() => {
+                        onClick={() => {
                           sfxEngine.unlock();
                           playTapSfx();
+                          navigate(`#/practice/${les.lessonId}`);
                         }}
-                        onClick={() => navigate(`#/practice/${les.lessonId}`)}
-                        aria-label={`تدريب ${les.officialTitleVerbatim}`}
+                        aria-label={`Practice ${les.officialTitleVerbatim}`}
                         className="min-h-[38px] px-2.5 rounded-xl bg-[var(--brand-primary-soft)] text-[var(--brand-primary)] text-xs font-bold flex items-center gap-1 tap-tactile"
                       >
                         <Flame className="w-3.5 h-3.5" />
-                        تدريب
+                        Practice
                       </button>
                     </div>
                   </div>

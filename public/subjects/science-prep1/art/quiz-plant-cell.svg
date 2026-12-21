@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" width="640" height="340" role="img">
+  <rect width="640" height="340" rx="22" fill="#FFFFFF"/>
+  
+    <text x="320" y="30" text-anchor="middle" font-family="system-ui" font-size="16" font-weight="800" fill="#251F3B">Eukaryotic Plant Cell (Identify Parts 1, 2, 3)</text>
+    <!-- Outer rigid cell wall -->
+    <rect x="176" y="64" width="288" height="232" rx="34" fill="#DCFCE7" stroke="#15803D" stroke-width="9"/>
+    <!-- Inner plasma membrane -->
+    <rect x="190" y="78" width="260" height="204" rx="24" fill="#F0FDF4" stroke="#22C55E" stroke-width="2.5"/>
+    <!-- Large central vacuole -->
+    <path d="M236 122 Q324 102 364 148 Q384 218 318 244 Q246 250 226 198 Q216 150 236 122 Z" fill="#BAE6FD" stroke="#0284C7" stroke-width="2.5"/>
+    <!-- Nucleus -->
+    <circle cx="404" cy="134" r="30" fill="#DDD6FE" stroke="#6C5CE7" stroke-width="3"/>
+    <circle cx="404" cy="134" r="10" fill="#6C5CE7"/>
+    <!-- Green chloroplasts -->
+    <ellipse cx="238" cy="108" rx="20" ry="11" fill="#16A34A" stroke="#14532D" stroke-width="2"/>
+    <ellipse cx="394" cy="226" rx="22" ry="12" fill="#16A34A" stroke="#14532D" stroke-width="2"/>
+    <ellipse cx="256" cy="256" rx="20" ry="10" fill="#16A34A" stroke="#14532D" stroke-width="2"/>
+    <!-- Pointer lines only -->
+    <line x1="108" y1="120" x2="174" y2="120" stroke="#251F3B" stroke-width="2.2" stroke-dasharray="4 3"/>
+    <line x1="532" y1="134" x2="436" y2="134" stroke="#251F3B" stroke-width="2.2" stroke-dasharray="4 3"/>
+    <line x1="532" y1="226" x2="418" y2="226" stroke="#251F3B" stroke-width="2.2" stroke-dasharray="4 3"/>
+  
+</svg>

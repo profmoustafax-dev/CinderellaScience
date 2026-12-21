@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" width="640" height="340" role="img">
+  <rect width="640" height="340" rx="22" fill="#FAF8FF"/>
+  
+    <text x="320" y="32" text-anchor="middle" font-family="system-ui" font-size="18" font-weight="800" fill="#251F3B">Uses of Substances Based on Their Properties</text>
+    <g transform="translate(24,54)">
+      <rect width="140" height="256" rx="16" fill="#EBF4FF" stroke="#2B7DE9" stroke-width="2"/>
+      <ellipse cx="70" cy="74" rx="44" ry="34" fill="#2B7DE9"/>
+      <text x="70" y="80" text-anchor="middle" font-family="system-ui" font-size="22" font-weight="900" fill="#FFF">He</text>
+      <text x="70" y="138" text-anchor="middle" font-family="system-ui" font-size="13" font-weight="800" fill="#251F3B">Helium</text>
+      <text x="70" y="162" text-anchor="middle" font-family="system-ui" font-size="11.5" fill="#5B5273">Low density &amp;</text>
+      <text x="70" y="178" text-anchor="middle" font-family="system-ui" font-size="11.5" fill="#5B5273">non-flammable</text>
+      <rect x="12" y="202" width="116" height="38" rx="10" fill="#FFF"/>
+      <text x="70" y="226" text-anchor="middle" font-family="system-ui" font-size="12" font-weight="800" fill="#2B7DE9">Balloons</text>
+    </g>
+    <g transform="translate(174,54)">
+      <rect width="140" height="256" rx="16" fill="#F2EDF8" stroke="#6C5CE7" stroke-width="2"/>
+      <circle cx="70" cy="74" r="34" fill="#251F3B" stroke="#6C5CE7" stroke-width="8"/>
+      <text x="70" y="80" text-anchor="middle" font-family="system-ui" font-size="18" font-weight="900" fill="#FFF">N₂</text>
+      <text x="70" y="138" text-anchor="middle" font-family="system-ui" font-size="13" font-weight="800" fill="#251F3B">Nitrogen</text>
+      <text x="70" y="162" text-anchor="middle" font-family="system-ui" font-size="11.5" fill="#5B5273">Stable with heat,</text>
+      <text x="70" y="178" text-anchor="middle" font-family="system-ui" font-size="11.5" fill="#5B5273">no rubber reaction</text>
+      <rect x="12" y="202" width="116" height="38" rx="10" fill="#FFF"/>
+      <text x="70" y="226" text-anchor="middle" font-family="system-ui" font-size="12" font-weight="800" fill="#6C5CE7">Car Tires</text>
+    </g>
+    <g transform="translate(324,54)">
+      <rect width="140" height="256" rx="16" fill="#E8F8F1" stroke="#248F68" stroke-width="2"/>
+      <rect x="34" y="42" width="72" height="62" rx="12" fill="#8BE9FD" opacity="0.7" stroke="#248F68" stroke-width="2.5"/>
+      <text x="70" y="79" text-anchor="middle" font-family="system-ui" font-size="13" font-weight="900" fill="#1D6F52">99.8% Air</text>
+      <text x="70" y="138" text-anchor="middle" font-family="system-ui" font-size="13" font-weight="800" fill="#251F3B">Aerogel</text>
+      <text x="70" y="162" text-anchor="middle" font-family="system-ui" font-size="11.5" fill="#5B5273">Lightest solid &amp;</text>
+      <text x="70" y="178" text-anchor="middle" font-family="system-ui" font-size="11.5" fill="#5B5273">thermal insulator</text>
+      <rect x="12" y="202" width="116" height="38" rx="10" fill="#FFF"/>
+      <text x="70" y="226" text-anchor="middle" font-family="system-ui" font-size="11.5" font-weight="800" fill="#248F68">Polar Jackets</text>
+    </g>
+    <g transform="translate(474,54)">
+      <rect width="142" height="256" rx="16" fill="#FFF4E6" stroke="#D9822B" stroke-width="2"/>
+      <polygon points="71,40 108,96 34,96" fill="#D9822B"/>
+      <text x="71" y="84" text-anchor="middle" font-family="system-ui" font-size="13" font-weight="900" fill="#FFF">Al-Ti</text>
+      <text x="71" y="138" text-anchor="middle" font-family="system-ui" font-size="13" font-weight="800" fill="#251F3B">Alloys</text>
+      <text x="71" y="162" text-anchor="middle" font-family="system-ui" font-size="11.5" fill="#5B5273">Al-Ti: Aircrafts</text>
+      <text x="71" y="178" text-anchor="middle" font-family="system-ui" font-size="11.5" fill="#5B5273">Stainless: Cookware</text>
+      <rect x="12" y="202" width="118" height="38" rx="10" fill="#FFF"/>
+      <text x="71" y="226" text-anchor="middle" font-family="system-ui" font-size="11.5" font-weight="800" fill="#B75B00">Strong &amp; Rust-Free</text>
+    </g>
+  
+</svg>

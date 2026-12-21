@@ -58,6 +58,14 @@ export const RichText: React.FC<RichTextProps> = ({ spans, onTermTap, className 
           return <React.Fragment key={idx}>{span.v}</React.Fragment>;
         }
 
+        if (span.t === 'en_text') {
+          return (
+            <span key={idx} dir="ltr" lang="en" className="bidi-en-text">
+              {span.v}
+            </span>
+          );
+        }
+
         if (span.t === 'en') {
           return (
             <bdi
@@ -68,9 +76,9 @@ export const RichText: React.FC<RichTextProps> = ({ spans, onTermTap, className 
               role="button"
               tabIndex={0}
               data-guide-skip="decorative"
-              onPointerDown={() => playTapSfx()}
               onClick={(e) => {
                 e.stopPropagation();
+                playTapSfx();
                 onTermTap?.({ v: span.v, arGloss: span.arGloss, termKcId: span.termKcId });
               }}
               onKeyDown={(e) => {
@@ -80,7 +88,7 @@ export const RichText: React.FC<RichTextProps> = ({ spans, onTermTap, className 
                 }
               }}
               className="bidi-en-pill"
-              title="اضغطي لمعرفة المعنى والنطق"
+              title="Tap for meaning & pronunciation"
             >
               {span.v}
             </bdi>

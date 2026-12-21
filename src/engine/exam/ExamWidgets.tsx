@@ -16,9 +16,9 @@ import { audioArbitrator } from '../audio/AudioArbitrator';
 import { safeCommitGate } from '../adaptive/SafeCommitGate';
 
 /**
- * LAW 13 & 14 — All 10 Prep 1 Science Mobile-Native Question Widgets
- * Supports both EXAM_LEVEL (authentic recall, zero cause-count leaks) and SUPPORT_LEVEL (practice chips/scaffolds).
- * Zero drag-only interactions; 100% tap-first, zero long scroll.
+ * All 10 Prep 1 Science Mobile-Native Question Widgets
+ * - Clean English UI controls (100% pure LTR English in EXAM_LEVEL mode)
+ * - Supports scientific figureAsset on MCQ/Complete/What-Happens AND real SVG imageAsset + interactive hotspots on diagram_label
  */
 
 export interface WidgetSubmission {
@@ -29,6 +29,7 @@ export interface WidgetSubmission {
 interface ExamWidgetProps {
   item: PracticeItem;
   rigor: RigorLevel;
+  packBasePath?: string;
   disabled?: boolean;
   onTermTap?: (term: { v: string; arGloss: string; termKcId: string }) => void;
   onReadyChange?: (ready: boolean, getSubmission: () => WidgetSubmission) => void;
@@ -37,10 +38,13 @@ interface ExamWidgetProps {
 export const ExamWidget: React.FC<ExamWidgetProps> = ({
   item,
   rigor,
+  packBasePath,
   disabled = false,
   onTermTap,
   onReadyChange,
 }) => {
+  const isExam = rigor === 'EXAM_LEVEL';
+
   // 1. MCQ state
   const [mcqSelected, setMcqSelected] = useState<string | null>(null);
   const [crossedOut, setCrossedOut] = useState<string[]>([]);
@@ -62,11 +66,11 @@ export const ExamWidget: React.FC<ExamWidgetProps> = ({
   const [chosenDir, setChosenDir] = useState<string | null>(null);
   const [consequenceText, setConsequenceText] = useState('');
 
-  // 7. Compare Between state (1 aspect per viewport — zero horizontal scroll!)
+  // 7. Compare Between state
   const [compareAspectIdx, setCompareAspectIdx] = useState(0);
   const [compareAnswers, setCompareAnswers] = useState<Record<string, { left: string; right: string }>>({});
 
-  // 8. Match (Tap-to-Pair) state
+  // 8. Match state
   const [activeLeftId, setActiveLeftId] = useState<string | null>(null);
   const [matchMap, setMatchMap] = useState<Record<string, string>>({});
 
@@ -78,7 +82,6 @@ export const ExamWidget: React.FC<ExamWidgetProps> = ({
   const [activeStepId, setActiveStepId] = useState<string>(item.problemSteps?.[0]?.stepId ?? '');
   const [stepAnswers, setStepAnswers] = useState<Record<string, { value: string; unit?: string }>>({});
 
-  // Reset local state whenever item changes
   useEffect(() => {
     setMcqSelected(null);
     setCrossedOut([]);
@@ -290,10 +293,20 @@ export const ExamWidget: React.FC<ExamWidgetProps> = ({
     onReadyChange,
   ]);
 
+  const figureBanner = item.figureAsset ? (
+    <VisualAnchor
+      imageAsset={item.figureAsset}
+      packBasePath={packBasePath}
+      zoomable
+      altAr={item.figureAlt || 'Scientific figure'}
+    />
+  ) : null;
+
   // 1. MCQ WIDGET
   if (item.format === 'mcq') {
     return (
       <div className="space-y-2 w-full">
+        {figureBanner}
         {(item.choices ?? []).map((c, idx) => {
           const isSelected = mcqSelected === c.id;
           const isCrossed = crossedOut.includes(c.id);
@@ -302,10 +315,12 @@ export const ExamWidget: React.FC<ExamWidgetProps> = ({
               <button
                 type="button"
                 disabled={disabled}
-                onPointerDown={() => playTapSfx()}
-                onClick={() => setMcqSelected(c.id)}
+                onClick={() => {
+                  playTapSfx();
+                  setMcqSelected(c.id);
+                }}
                 data-guide={idx === 0 ? 'اضغطي على الاختيار الصحيح ثم أكّدي من تحت' : undefined}
-                className={`flex-1 min-h-[54px] px-3.5 py-2.5 rounded-2xl border text-start flex items-center gap-3 tap-tactile ${
+                className={`flex-1 min-h-[52px] px-3.5 py-2.5 rounded-2xl border text-start flex items-center gap-3 tap-tactile ${
                   isSelected
                     ? 'bg-[var(--brand-primary-soft)] border-[var(--brand-primary)] text-[var(--ink-primary)] font-bold'
                     : 'bg-[var(--bg-surface)] border-[var(--border-hairline)] text-[var(--ink-primary)]'
@@ -328,14 +343,14 @@ export const ExamWidget: React.FC<ExamWidgetProps> = ({
                 <button
                   type="button"
                   disabled={disabled}
-                  aria-label="استبعاد اختيار"
+                  aria-label="Eliminate option"
                   onClick={() => {
                     playTapSfx();
                     setCrossedOut((prev) =>
                       prev.includes(c.id) ? prev.filter((x) => x !== c.id) : [...prev, c.id]
                     );
                   }}
-                  className="min-w-[42px] min-h-[54px] rounded-2xl bg-[var(--bg-subtle)] text-[var(--ink-secondary)] flex items-center justify-center border border-[var(--border-hairline)]"
+                  className="min-w-[42px] min-h-[52px] rounded-2xl bg-[var(--bg-subtle)] text-[var(--ink-secondary)] flex items-center justify-center border border-[var(--border-hairline)]"
                 >
                   <Slash className="w-4 h-4" />
                 </button>
@@ -352,6 +367,7 @@ export const ExamWidget: React.FC<ExamWidgetProps> = ({
     const isMath = item.keypadMode === 'math';
     return (
       <div className="space-y-2.5 w-full">
+        {figureBanner}
         <div
           onClick={() => {
             playTapSfx();
@@ -389,18 +405,19 @@ export const ExamWidget: React.FC<ExamWidgetProps> = ({
           {textVal && !disabled && (
             <button
               type="button"
+              dir="ltr"
               onClick={(e) => {
                 e.stopPropagation();
+                playTapSfx();
                 setTextVal('');
               }}
               className="text-xs font-bold text-[var(--ink-secondary)] shrink-0 px-2"
             >
-              مسح
+              Clear
             </button>
           )}
         </div>
 
-        {/* Practice Mode scaffolds: Word bank chips or Syllable tiles */}
         {rigor === 'SUPPORT_LEVEL' && item.syllableTiles && item.syllableTiles.length > 0 && (
           <div dir="ltr" className="flex flex-wrap gap-1.5 justify-center">
             {item.syllableTiles.map((tile, i) => (
@@ -408,8 +425,10 @@ export const ExamWidget: React.FC<ExamWidgetProps> = ({
                 key={`${tile}-${i}`}
                 type="button"
                 disabled={disabled}
-                onPointerDown={() => playTapSfx()}
-                onClick={() => setTextVal((v) => `${v}${tile}`)}
+                onClick={() => {
+                  playTapSfx();
+                  setTextVal((v) => `${v}${tile}`);
+                }}
                 className="min-h-[40px] px-3 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-sm font-bold text-[var(--ink-primary)] tap-tactile"
               >
                 {tile}
@@ -425,8 +444,10 @@ export const ExamWidget: React.FC<ExamWidgetProps> = ({
                 key={chip}
                 type="button"
                 disabled={disabled}
-                onPointerDown={() => playTapSfx()}
-                onClick={() => setTextVal(chip)}
+                onClick={() => {
+                  playTapSfx();
+                  setTextVal(chip);
+                }}
                 className={`min-h-[42px] px-3.5 rounded-xl border text-sm font-bold tap-tactile ${
                   textVal === chip
                     ? 'bg-[var(--brand-primary)] text-white border-transparent'
@@ -439,8 +460,7 @@ export const ExamWidget: React.FC<ExamWidgetProps> = ({
           </div>
         )}
 
-        {/* Exam Mode authentic custom docked keypad (zero free answer banks!) */}
-        {(rigor === 'EXAM_LEVEL' || showKeypad) && !disabled && (
+        {(isExam || showKeypad) && !disabled && (
           isMath ? (
             <MathUnitKeypad
               onInsert={(tok) => setTextVal((v) => v + tok)}
@@ -459,49 +479,52 @@ export const ExamWidget: React.FC<ExamWidgetProps> = ({
     );
   }
 
-  // 4. TRUE / FALSE + CORRECTION WIDGET (3-part MOE rubric)
+  // 4. TRUE / FALSE + CORRECTION WIDGET
   if (item.format === 'tf_correct') {
     const tokens = item.tfStatementTokens ?? [];
     return (
-      <div className="space-y-3 w-full">
+      <div className="space-y-3 w-full" dir="ltr">
+        {figureBanner}
         <div className="grid grid-cols-2 gap-2.5">
           <button
             type="button"
             disabled={disabled}
-            onPointerDown={() => playTapSfx()}
             onClick={() => {
+              playTapSfx();
               setTfTruth(true);
               setTfWrongIdx(undefined);
               setTfCorrection('');
             }}
-            data-guide="اختاري صح إذا كانت الجملة سليمة أو خطأ لتصويب الكلمة"
-            className={`min-h-[54px] rounded-2xl border font-bold text-base tap-tactile ${
+            data-guide="اختاري True لو الجملة سليمة أو False عشان تصوّبي الكلمة الغلط"
+            className={`min-h-[52px] rounded-2xl border font-bold text-sm sm:text-base tap-tactile ${
               tfTruth === true
                 ? 'bg-[var(--state-mastery)] text-white border-transparent'
                 : 'bg-[var(--bg-surface)] text-[var(--ink-primary)] border-[var(--border-hairline)]'
             }`}
           >
-            True ✓ (صح)
+            True ✓
           </button>
           <button
             type="button"
             disabled={disabled}
-            onPointerDown={() => playTapSfx()}
-            onClick={() => setTfTruth(false)}
-            className={`min-h-[54px] rounded-2xl border font-bold text-base tap-tactile ${
+            onClick={() => {
+              playTapSfx();
+              setTfTruth(false);
+            }}
+            className={`min-h-[52px] rounded-2xl border font-bold text-sm sm:text-base tap-tactile ${
               tfTruth === false
                 ? 'bg-[var(--state-retry)] text-white border-transparent'
                 : 'bg-[var(--bg-surface)] text-[var(--ink-primary)] border-[var(--border-hairline)]'
             }`}
           >
-            False ✗ (خطأ + تصويب)
+            False ✗ (Correct)
           </button>
         </div>
 
         {tfTruth === false && (
           <div className="surface-card p-3 space-y-2.5">
             <p className="text-xs font-bold text-[var(--ink-secondary)]">
-              ١) اضغطي على الكلمة الغلط في الجملة:
+              1) Tap the wrong word in the statement:
             </p>
             <div dir="ltr" className="flex flex-wrap gap-1.5">
               {tokens.map((tok, i) => (
@@ -509,8 +532,10 @@ export const ExamWidget: React.FC<ExamWidgetProps> = ({
                   key={`${tok}-${i}`}
                   type="button"
                   disabled={disabled}
-                  onPointerDown={() => playTapSfx()}
-                  onClick={() => setTfWrongIdx(i)}
+                  onClick={() => {
+                    playTapSfx();
+                    setTfWrongIdx(i);
+                  }}
                   className={`min-h-[38px] px-2.5 rounded-xl text-sm font-semibold border tap-tactile ${
                     tfWrongIdx === i
                       ? 'bg-[var(--state-retry)] text-white border-transparent'
@@ -525,7 +550,7 @@ export const ExamWidget: React.FC<ExamWidgetProps> = ({
             {tfWrongIdx !== undefined && (
               <div className="space-y-2 pt-1">
                 <p className="text-xs font-bold text-[var(--ink-secondary)]">
-                  ٢) اكتبي أو اختاري التصويب الصحيح:
+                  2) Write the correct word:
                 </p>
                 {rigor === 'SUPPORT_LEVEL' && (item.tfSupportCorrections ?? []).length > 0 ? (
                   <div dir="ltr" className="flex flex-wrap gap-1.5">
@@ -534,8 +559,10 @@ export const ExamWidget: React.FC<ExamWidgetProps> = ({
                         key={opt}
                         type="button"
                         disabled={disabled}
-                        onPointerDown={() => playTapSfx()}
-                        onClick={() => setTfCorrection(opt)}
+                        onClick={() => {
+                          playTapSfx();
+                          setTfCorrection(opt);
+                        }}
                         className={`min-h-[40px] px-3 rounded-xl border text-sm font-bold ${
                           tfCorrection === opt
                             ? 'bg-[var(--brand-primary)] text-white border-transparent'
@@ -566,24 +593,25 @@ export const ExamWidget: React.FC<ExamWidgetProps> = ({
     );
   }
 
-  // 5. GIVE REASON WIDGET (Recall-First Frame in Exam; Causal Clause Builder in Practice)
+  // 5. GIVE REASON WIDGET
   if (item.format === 'give_reason') {
     return (
-      <div className="space-y-2.5 w-full">
+      <div className="space-y-2.5 w-full" dir="ltr">
+        {figureBanner}
         <div className="surface-card p-3 space-y-2">
-          <div dir="ltr" className="text-xs font-extrabold text-[var(--brand-primary)]">
+          <div className="text-xs font-extrabold text-[var(--brand-primary)]">
             {item.reasonFramePrefix ?? 'Because ...'}
           </div>
           {rigor === 'SUPPORT_LEVEL' && (item.supportClauseChips ?? []).length > 0 ? (
             <div className="space-y-2">
-              <div dir="ltr" className="min-h-[44px] p-2 rounded-xl bg-[var(--bg-subtle)] text-xs font-semibold text-[var(--ink-primary)]">
+              <div className="min-h-[44px] p-2 rounded-xl bg-[var(--bg-subtle)] text-xs font-semibold text-[var(--ink-primary)]">
                 {selectedClauses.length > 0
                   ? selectedClauses
                       .map((id) => item.supportClauseChips?.find((c) => c.id === id)?.text)
                       .join(' ')
                   : 'Tap the correct scientific cause chips below...'}
               </div>
-              <div dir="ltr" className="flex flex-wrap gap-1.5">
+              <div className="flex flex-wrap gap-1.5">
                 {(item.supportClauseChips ?? []).map((chip) => {
                   const active = selectedClauses.includes(chip.id);
                   return (
@@ -591,12 +619,12 @@ export const ExamWidget: React.FC<ExamWidgetProps> = ({
                       key={chip.id}
                       type="button"
                       disabled={disabled}
-                      onPointerDown={() => playTapSfx()}
-                      onClick={() =>
+                      onClick={() => {
+                        playTapSfx();
                         setSelectedClauses((prev) =>
                           prev.includes(chip.id) ? prev.filter((x) => x !== chip.id) : [...prev, chip.id]
-                        )
-                      }
+                        );
+                      }}
                       className={`min-h-[40px] px-3 py-1.5 rounded-xl border text-xs font-semibold text-start tap-tactile ${
                         active
                           ? 'bg-[var(--brand-primary)] text-white border-transparent'
@@ -625,7 +653,7 @@ export const ExamWidget: React.FC<ExamWidgetProps> = ({
                 audioArbitrator.setTypingActive(false);
               }}
               placeholder="Write your scientific reason clearly..."
-              data-guide="اكتبي السبب العلمي بجملة واضحة ومختصرة"
+              data-guide="اكتبي السبب العلمي بجملة إنجليزية واضحة ومختصرة"
               className="w-full p-2.5 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-hairline)] text-sm font-medium text-[var(--ink-primary)] outline-none focus:border-[var(--brand-primary)]"
             />
           )}
@@ -638,17 +666,20 @@ export const ExamWidget: React.FC<ExamWidgetProps> = ({
   if (item.format === 'what_happens') {
     const dirs = item.directionOptions ?? ['Increases', 'Decreases', 'Remains constant'];
     return (
-      <div className="space-y-2.5 w-full">
-        <p className="text-xs font-bold text-[var(--ink-secondary)]">اختاري النتيجة الأساسية:</p>
-        <div dir="ltr" className="grid grid-cols-2 gap-2">
+      <div className="space-y-2.5 w-full" dir="ltr">
+        {figureBanner}
+        <p className="text-xs font-bold text-[var(--ink-secondary)]">Choose the main outcome:</p>
+        <div className="grid grid-cols-2 gap-2">
           {dirs.map((d) => (
             <button
               key={d}
               type="button"
               disabled={disabled}
-              onPointerDown={() => playTapSfx()}
-              onClick={() => setChosenDir(d)}
-              data-guide="اختاري التغير أو النتيجة العلمية الصحيحة"
+              onClick={() => {
+                playTapSfx();
+                setChosenDir(d);
+              }}
+              data-guide="اختاري النتيجة العلمية الصحيحة"
               className={`min-h-[48px] px-3 rounded-2xl border text-sm font-bold tap-tactile ${
                 chosenDir === d
                   ? 'bg-[var(--brand-primary)] text-white border-transparent'
@@ -672,7 +703,7 @@ export const ExamWidget: React.FC<ExamWidgetProps> = ({
     );
   }
 
-  // 7. COMPARE BETWEEN WIDGET (1 aspect per viewport — zero horizontal scroll!)
+  // 7. COMPARE BETWEEN WIDGET
   if (item.format === 'compare') {
     const aspects = item.compareAspects ?? [];
     const current = aspects[compareAspectIdx];
@@ -687,43 +718,45 @@ export const ExamWidget: React.FC<ExamWidgetProps> = ({
     };
 
     return (
-      <div className="surface-card p-3 space-y-2.5 w-full">
+      <div className="surface-card p-3 space-y-2.5 w-full" dir="ltr">
         <div className="flex items-center justify-between gap-2">
           <button
             type="button"
             disabled={compareAspectIdx === 0}
+            aria-label="Previous aspect"
             onClick={() => {
               playTapSfx();
               setCompareAspectIdx((i) => Math.max(0, i - 1));
             }}
             className="min-w-[40px] min-h-[40px] rounded-xl bg-[var(--bg-subtle)] flex items-center justify-center disabled:opacity-35"
           >
-            <ChevronRight className="w-4 h-4" />
+            <ChevronLeft className="w-4 h-4" />
           </button>
           <div className="text-center">
             <div className="text-xs text-[var(--ink-secondary)] tabular-nums">
-              وجه المقارنة {compareAspectIdx + 1} من {aspects.length}
+              Point of Comparison {compareAspectIdx + 1} of {aspects.length}
             </div>
-            <div dir="ltr" className="text-sm font-extrabold text-[var(--brand-primary)]">
+            <div className="text-sm font-extrabold text-[var(--brand-primary)]">
               {current.aspectLabel}
             </div>
           </div>
           <button
             type="button"
             disabled={compareAspectIdx >= aspects.length - 1}
+            aria-label="Next aspect"
             onClick={() => {
               playTapSfx();
               setCompareAspectIdx((i) => Math.min(aspects.length - 1, i + 1));
             }}
             className="min-w-[40px] min-h-[40px] rounded-xl bg-[var(--bg-subtle)] flex items-center justify-center disabled:opacity-35"
           >
-            <ChevronLeft className="w-4 h-4" />
+            <ChevronRight className="w-4 h-4" />
           </button>
         </div>
 
         <div className="grid grid-cols-2 gap-2">
           <div className="space-y-1.5">
-            <div dir="ltr" className="text-xs font-bold text-center text-[var(--ink-primary)]">
+            <div className="text-xs font-bold text-center text-[var(--ink-primary)]">
               {item.compareLeftTitle}
             </div>
             {rigor === 'SUPPORT_LEVEL' ? (
@@ -733,8 +766,10 @@ export const ExamWidget: React.FC<ExamWidgetProps> = ({
                     key={`l-${chip}`}
                     type="button"
                     disabled={disabled}
-                    onPointerDown={() => playTapSfx()}
-                    onClick={() => setSide('left', chip)}
+                    onClick={() => {
+                      playTapSfx();
+                      setSide('left', chip);
+                    }}
                     className={`min-h-[38px] px-2 rounded-xl border text-xs font-semibold ${
                       ans.left === chip
                         ? 'bg-[var(--brand-primary)] text-white border-transparent'
@@ -759,7 +794,7 @@ export const ExamWidget: React.FC<ExamWidgetProps> = ({
           </div>
 
           <div className="space-y-1.5">
-            <div dir="ltr" className="text-xs font-bold text-center text-[var(--ink-primary)]">
+            <div className="text-xs font-bold text-center text-[var(--ink-primary)]">
               {item.compareRightTitle}
             </div>
             {rigor === 'SUPPORT_LEVEL' ? (
@@ -769,8 +804,10 @@ export const ExamWidget: React.FC<ExamWidgetProps> = ({
                     key={`r-${chip}`}
                     type="button"
                     disabled={disabled}
-                    onPointerDown={() => playTapSfx()}
-                    onClick={() => setSide('right', chip)}
+                    onClick={() => {
+                      playTapSfx();
+                      setSide('right', chip);
+                    }}
                     className={`min-h-[38px] px-2 rounded-xl border text-xs font-semibold ${
                       ans.right === chip
                         ? 'bg-[var(--brand-rose)] text-white border-transparent'
@@ -798,7 +835,7 @@ export const ExamWidget: React.FC<ExamWidgetProps> = ({
     );
   }
 
-  // 8. MATCH WIDGET (Tap-to-Pair, zero drag-only)
+  // 8. MATCH WIDGET
   if (item.format === 'match') {
     const leftList = item.matchLeft ?? [];
     const rightList = item.matchRight ?? [];
@@ -808,9 +845,9 @@ export const ExamWidget: React.FC<ExamWidgetProps> = ({
     };
 
     return (
-      <div className="space-y-2 w-full">
+      <div className="space-y-2 w-full" dir="ltr">
         <div className="flex items-center justify-between text-xs text-[var(--ink-secondary)]">
-          <span>اضغطي على عنصر من (A) ثم المناسب له في (B)</span>
+          <span>Tap an item in (A), then its match in (B)</span>
           {Object.keys(matchMap).length > 0 && !disabled && (
             <button
               type="button"
@@ -821,7 +858,7 @@ export const ExamWidget: React.FC<ExamWidgetProps> = ({
               }}
               className="flex items-center gap-1 text-[var(--brand-rose)] font-bold"
             >
-              <Undo2 className="w-3.5 h-3.5" /> إعادة التوصيل
+              <Undo2 className="w-3.5 h-3.5" /> Reset Pairs
             </button>
           )}
         </div>
@@ -835,8 +872,10 @@ export const ExamWidget: React.FC<ExamWidgetProps> = ({
                   key={l.id}
                   type="button"
                   disabled={disabled}
-                  onPointerDown={() => playTapSfx()}
-                  onClick={() => setActiveLeftId(l.id)}
+                  onClick={() => {
+                    playTapSfx();
+                    setActiveLeftId(l.id);
+                  }}
                   className={`w-full min-h-[48px] px-2.5 py-2 rounded-2xl border text-xs font-bold text-start flex items-center gap-2 tap-tactile ${
                     isAct
                       ? 'bg-[var(--brand-primary)] text-white border-transparent'
@@ -864,9 +903,9 @@ export const ExamWidget: React.FC<ExamWidgetProps> = ({
                   key={r.id}
                   type="button"
                   disabled={disabled || !activeLeftId}
-                  onPointerDown={() => playTapSfx()}
                   onClick={() => {
                     if (!activeLeftId) return;
+                    playTapSfx();
                     setMatchMap((prev) => ({ ...prev, [activeLeftId]: r.id }));
                     setActiveLeftId(null);
                   }}
@@ -895,17 +934,21 @@ export const ExamWidget: React.FC<ExamWidgetProps> = ({
     );
   }
 
-  // 9. DIAGRAM LABELING WIDGET (Zoomable SVG + >=44px hotspots + accessible list dock)
+  // 9. DIAGRAM LABELING WIDGET (Supports Real Scientific SVG imageAsset + interactive hotspots OR LabeledDiagram fallback)
   if (item.format === 'diagram_label') {
     const hsList = item.diagramHotspots ?? [];
     const activeHs = hsList.find((h) => h.id === selectedHotspot) ?? hsList[0];
 
     return (
-      <div className="space-y-2 w-full">
+      <div className="space-y-2 w-full" dir="ltr">
         {item.diagramVisual && (
           <VisualAnchor
-            primitive="LabeledDiagram"
+            primitive={item.diagramVisual.imageAsset ? undefined : 'LabeledDiagram'}
             params={item.diagramVisual.params}
+            imageAsset={item.diagramVisual.imageAsset}
+            packBasePath={packBasePath}
+            zoomable={item.diagramVisual.zoomable ?? true}
+            overlayHotspots={item.diagramVisual.hotspots}
             altAr={item.diagramVisual.altAr}
             selectedHotspotId={activeHs?.id}
             labeledMap={diagramLabels}
@@ -913,8 +956,7 @@ export const ExamWidget: React.FC<ExamWidgetProps> = ({
           />
         )}
 
-        {/* Accessible numbered list fallback + tap-to-label dock */}
-        <div className="flex items-center justify-center gap-1.5">
+        <div className="flex flex-wrap items-center justify-center gap-1.5">
           {hsList.map((h) => {
             const val = diagramLabels[h.id];
             const isSel = activeHs?.id === h.id;
@@ -922,9 +964,11 @@ export const ExamWidget: React.FC<ExamWidgetProps> = ({
               <button
                 key={h.id}
                 type="button"
-                onPointerDown={() => playTapSfx()}
-                onClick={() => setSelectedHotspot(h.id)}
-                className={`min-h-[40px] px-3 rounded-xl border text-xs font-bold tabular-nums ${
+                onClick={() => {
+                  playTapSfx();
+                  setSelectedHotspot(h.id);
+                }}
+                className={`min-h-[40px] px-3 rounded-xl border text-xs font-bold tabular-nums tap-tactile ${
                   isSel
                     ? 'bg-[var(--brand-rose)] text-white border-transparent'
                     : val
@@ -932,7 +976,7 @@ export const ExamWidget: React.FC<ExamWidgetProps> = ({
                       : 'bg-[var(--bg-surface)] border-[var(--border-hairline)] text-[var(--ink-primary)]'
                 }`}
               >
-                ({h.labelNum}) {val ? `✓ ${val}` : '؟'}
+                ({h.labelNum}) {val ? `✓ ${val}` : '?'}
               </button>
             );
           })}
@@ -941,20 +985,20 @@ export const ExamWidget: React.FC<ExamWidgetProps> = ({
         {activeHs && (
           <div className="surface-card p-2.5 space-y-2">
             <div className="text-xs font-bold text-[var(--ink-secondary)]">
-              اسم الجزء رقم ({activeHs.labelNum}):
+              Label for part ({activeHs.labelNum}):
             </div>
             {rigor === 'SUPPORT_LEVEL' ? (
-              <div dir="ltr" className="flex flex-wrap gap-1.5">
+              <div className="flex flex-wrap gap-1.5">
                 {activeHs.supportOptions.map((opt) => (
                   <button
                     key={opt}
                     type="button"
                     disabled={disabled}
-                    onPointerDown={() => playTapSfx()}
-                    onClick={() =>
-                      setDiagramLabels((prev) => ({ ...prev, [activeHs.id]: opt }))
-                    }
-                    className={`min-h-[40px] px-3 rounded-xl border text-xs font-bold ${
+                    onClick={() => {
+                      playTapSfx();
+                      setDiagramLabels((prev) => ({ ...prev, [activeHs.id]: opt }));
+                    }}
+                    className={`min-h-[40px] px-3 rounded-xl border text-xs font-bold tap-tactile ${
                       diagramLabels[activeHs.id] === opt
                         ? 'bg-[var(--brand-primary)] text-white border-transparent'
                         : 'bg-[var(--bg-subtle)] text-[var(--ink-primary)] border-[var(--border-hairline)]'
@@ -974,7 +1018,7 @@ export const ExamWidget: React.FC<ExamWidgetProps> = ({
                 onChange={(e) =>
                   setDiagramLabels((prev) => ({ ...prev, [activeHs.id]: e.target.value }))
                 }
-                placeholder={`Label for #${activeHs.labelNum}...`}
+                placeholder={`Type label for part #${activeHs.labelNum}...`}
                 className="w-full min-h-[44px] px-3 rounded-xl bg-[var(--bg-subtle)] border border-[var(--brand-primary)]/40 text-sm font-bold"
               />
             )}
@@ -984,7 +1028,7 @@ export const ExamWidget: React.FC<ExamWidgetProps> = ({
     );
   }
 
-  // 10. MULTI-STEP SCIENCE PROBLEMS WIDGET (Step Ladder + Math & SI Unit Keypad)
+  // 10. MULTI-STEP SCIENCE PROBLEMS WIDGET
   if (item.format === 'problem') {
     const steps = item.problemSteps ?? [];
     const currentStep = steps.find((s) => s.stepId === activeStepId) ?? steps[0];
@@ -999,8 +1043,8 @@ export const ExamWidget: React.FC<ExamWidgetProps> = ({
     };
 
     return (
-      <div className="space-y-2 w-full">
-        {/* Step Ladder Tabs */}
+      <div className="space-y-2 w-full" dir="ltr">
+        {figureBanner}
         <div className="flex items-center gap-1.5">
           {steps.map((st, idx) => {
             const filled = Boolean(stepAnswers[st.stepId]?.value);
@@ -1009,9 +1053,11 @@ export const ExamWidget: React.FC<ExamWidgetProps> = ({
               <button
                 key={st.stepId}
                 type="button"
-                onPointerDown={() => playTapSfx()}
-                onClick={() => setActiveStepId(st.stepId)}
-                className={`flex-1 min-h-[42px] px-2 rounded-xl border text-xs font-bold flex items-center justify-center gap-1 ${
+                onClick={() => {
+                  playTapSfx();
+                  setActiveStepId(st.stepId);
+                }}
+                className={`flex-1 min-h-[42px] px-2 rounded-xl border text-xs font-bold flex items-center justify-center gap-1 tap-tactile ${
                   active
                     ? 'bg-[var(--brand-primary)] text-white border-transparent'
                     : filled
@@ -1019,8 +1065,8 @@ export const ExamWidget: React.FC<ExamWidgetProps> = ({
                       : 'bg-[var(--bg-surface)] border-[var(--border-hairline)] text-[var(--ink-secondary)]'
                 }`}
               >
-                <span>{idx + 1}. {st.labelAr}</span>
-                {filled && <Check className="w-3.5 h-3.5" />}
+                <span className="truncate">{idx + 1}. {st.labelEn}</span>
+                {filled && <Check className="w-3.5 h-3.5 shrink-0" />}
               </button>
             );
           })}
@@ -1039,7 +1085,7 @@ export const ExamWidget: React.FC<ExamWidgetProps> = ({
                 disabled={disabled}
                 value={currentAns.value}
                 onChange={(e) => updateCurrent({ value: e.target.value })}
-                placeholder={currentStep.expectedExpr.includes('-') || currentStep.expectedExpr.includes('/') ? 'A - Z or number' : '0'}
+                placeholder={currentStep.expectedExpr.includes('-') || currentStep.expectedExpr.includes('/') ? 'Formula or number' : '0'}
                 className="flex-1 bg-transparent text-end font-bold text-base text-[var(--brand-primary)] tabular-nums outline-none"
               />
               {currentStep.unit && (
@@ -1050,19 +1096,21 @@ export const ExamWidget: React.FC<ExamWidgetProps> = ({
             </div>
 
             {rigor === 'SUPPORT_LEVEL' && (
-              <p className="text-[11px] text-[var(--ink-secondary)] px-1">{currentStep.hintAr}</p>
+              <p dir="rtl" className="text-[11px] text-[var(--ink-secondary)] px-1">{currentStep.hintAr}</p>
             )}
 
             {!disabled && (
               currentStep.stepId === 'rule' ? (
                 <div dir="ltr" className="flex flex-wrap gap-1.5 justify-center">
-                  {['A - Z', 'A - N', 'Z + N', '2n^2', 'M / V', 'D × V', 'M / D'].map((formula) => (
+                  {['A - Z', 'A - N', 'Z + N', '2n^2', 'M / V', 'D × V', 'M / D', 'm × g', 'W / g'].map((formula) => (
                     <button
                       key={formula}
                       type="button"
-                      onPointerDown={() => playTapSfx()}
-                      onClick={() => updateCurrent({ value: formula })}
-                      className={`min-h-[40px] px-3.5 rounded-xl border text-xs font-bold ${
+                      onClick={() => {
+                        playTapSfx();
+                        updateCurrent({ value: formula });
+                      }}
+                      className={`min-h-[40px] px-3.5 rounded-xl border text-xs font-bold tap-tactile ${
                         currentAns.value === formula
                           ? 'bg-[var(--brand-primary)] text-white border-transparent'
                           : 'bg-[var(--bg-surface)] text-[var(--ink-primary)] border-[var(--border-hairline)]'

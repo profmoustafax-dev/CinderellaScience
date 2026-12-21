@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" width="640" height="340" role="img">
+  <rect width="640" height="340" rx="22" fill="#FAF8FF"/>
+  
+    <text x="320" y="34" text-anchor="middle" font-family="system-ui" font-size="18" font-weight="800" fill="#251F3B">Magnetic vs. Non-Magnetic Materials &amp; Lodestone</text>
+    <g transform="translate(26,58)">
+      <rect width="284" height="248" rx="18" fill="#E8F8F1" stroke="#248F68" stroke-width="2.2"/>
+      <text x="142" y="30" text-anchor="middle" font-family="system-ui" font-size="15" font-weight="900" fill="#1D6F52">Magnetic Materials ✓</text>
+      <text x="142" y="50" text-anchor="middle" font-family="system-ui" font-size="12" fill="#5B5273">Attracted to a Magnet</text>
+      <rect x="22" y="70" width="112" height="62" rx="12" fill="#FFF"/><text x="78" y="106" text-anchor="middle" font-family="system-ui" font-size="14" font-weight="800" fill="#251F3B">Iron / Steel</text>
+      <rect x="150" y="70" width="112" height="62" rx="12" fill="#FFF"/><text x="206" y="106" text-anchor="middle" font-family="system-ui" font-size="14" font-weight="800" fill="#251F3B">Cobalt</text>
+      <rect x="22" y="148" width="112" height="62" rx="12" fill="#FFF"/><text x="78" y="184" text-anchor="middle" font-family="system-ui" font-size="14" font-weight="800" fill="#251F3B">Nickel</text>
+      <rect x="150" y="148" width="112" height="62" rx="12" fill="#FFF4E6" stroke="#D9822B"/><text x="206" y="176" text-anchor="middle" font-family="system-ui" font-size="12" font-weight="900" fill="#A65E14">Lodestone</text><text x="206" y="194" text-anchor="middle" font-family="system-ui" font-size="10.5" fill="#5B5273">Natural Rock</text>
+    </g>
+    <g transform="translate(330,58)">
+      <rect width="284" height="248" rx="18" fill="#FDECEF" stroke="#D95B72" stroke-width="2.2"/>
+      <text x="142" y="30" text-anchor="middle" font-family="system-ui" font-size="15" font-weight="900" fill="#A8384D">Non-Magnetic Materials ✗</text>
+      <text x="142" y="50" text-anchor="middle" font-family="system-ui" font-size="12" fill="#5B5273">NOT Attracted to a Magnet</text>
+      <rect x="22" y="70" width="112" height="52" rx="12" fill="#FFF"/><text x="78" y="101" text-anchor="middle" font-family="system-ui" font-size="14" font-weight="800" fill="#251F3B">Copper</text>
+      <rect x="150" y="70" width="112" height="52" rx="12" fill="#FFF"/><text x="206" y="101" text-anchor="middle" font-family="system-ui" font-size="14" font-weight="800" fill="#251F3B">Aluminum</text>
+      <rect x="22" y="134" width="112" height="52" rx="12" fill="#FFF"/><text x="78" y="165" text-anchor="middle" font-family="system-ui" font-size="14" font-weight="800" fill="#251F3B">Gold &amp; Silver</text>
+      <rect x="150" y="134" width="112" height="52" rx="12" fill="#FFF"/><text x="206" y="165" text-anchor="middle" font-family="system-ui" font-size="14" font-weight="800" fill="#251F3B">Wood / Plastic</text>
+      <text x="142" y="218" text-anchor="middle" font-family="system-ui" font-size="11.5" font-weight="800" fill="#A8384D">Compass box = Copper or Plastic!</text>
+    </g>
+  
+</svg>

@@ -227,7 +227,9 @@
               ],
               "activeIndex": -1
             },
-            "altAr": "ترتيب السلسلة الكهروستاتيكية من الزجاج الأسهل فقداً للإلكترونات حتى الإيبونيت"
+            "altAr": "ترتيب السلسلة الكهروستاتيكية من الزجاج الأسهل فقداً للإلكترونات حتى الإيبونيت",
+            "imageAsset": "art/u2-electrostatic-series.svg",
+            "zoomable": true
           },
           "microCheck": {
             "kind": "pick_one",
@@ -1672,6 +1674,137 @@
             }
           ],
           "explanationAr": "مانعة الصواعق (Lightning rod) تصرّف شحنات السحب المتراكمة إلى الأرض بأمان."
+        },
+        {
+          "itemId": "p-u2-fig-electroscope",
+          "lessonId": "u2-l1",
+          "kcId": "u2.l1.electroscope",
+          "format": "diagram_label",
+          "difficulty": -0.1,
+          "sourcePage": 39,
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "بصّي على جهاز الـ "
+            },
+            {
+              "t": "en",
+              "v": "Electroscope",
+              "arGloss": "الكشاف الكهربي",
+              "termKcId": "term.electroscope"
+            },
+            {
+              "t": "ar",
+              "v": " المقابل واكتبي أسماء الأجزاء "
+            },
+            {
+              "t": "num",
+              "v": "1"
+            },
+            {
+              "t": "ar",
+              "v": " و "
+            },
+            {
+              "t": "num",
+              "v": "2"
+            },
+            {
+              "t": "ar",
+              "v": " و "
+            },
+            {
+              "t": "num",
+              "v": "3"
+            },
+            {
+              "t": "ar",
+              "v": ":"
+            }
+          ],
+          "diagramVisual": {
+            "imageAsset": "art/quiz-electroscope.svg",
+            "zoomable": true,
+            "altAr": "رسم الكشاف الكهربي بـ 3 أجزاء مرقمة",
+            "hotspots": [
+              {
+                "id": "h1",
+                "num": 1,
+                "xPct": 27,
+                "yPct": 22
+              },
+              {
+                "id": "h2",
+                "num": 2,
+                "xPct": 74,
+                "yPct": 48
+              },
+              {
+                "id": "h3",
+                "num": 3,
+                "xPct": 74,
+                "yPct": 77
+              }
+            ]
+          },
+          "diagramHotspots": [
+            {
+              "id": "h1",
+              "labelNum": 1,
+              "accepted": [
+                "Metal disc",
+                "Disc",
+                "Metallic disc"
+              ],
+              "supportOptions": [
+                "Metal disc",
+                "Copper rod",
+                "Two gold leaves",
+                "Glass bottle"
+              ]
+            },
+            {
+              "id": "h2",
+              "labelNum": 2,
+              "accepted": [
+                "Copper rod",
+                "Metal rod",
+                "Rod"
+              ],
+              "supportOptions": [
+                "Copper rod",
+                "Insulator plug",
+                "Metal disc",
+                "Two gold leaves"
+              ]
+            },
+            {
+              "id": "h3",
+              "labelNum": 3,
+              "accepted": [
+                "Two gold leaves",
+                "Gold leaves",
+                "Leaves"
+              ],
+              "supportOptions": [
+                "Two gold leaves",
+                "Metal disc",
+                "Copper rod",
+                "Glass bottle"
+              ]
+            }
+          ],
+          "interventionCardIds": [
+            "u2-l1-c4"
+          ],
+          "spotlightHintAr": "من فوق لتحت: القرص المعدني Metal disc ← الساق النحاسية Copper rod ← الورقتين الذهبيتين Two gold leaves.",
+          "workedSolutionAr": [
+            {
+              "t": "ar",
+              "v": "1: Metal disc · 2: Copper rod · 3: Two gold leaves."
+            }
+          ],
+          "explanationAr": "الكشاف الكهربي يتكون من قرص معدني فوق (Metal disc) متوصل بساق نحاس (Copper rod) وتحتها ورقتين ذهب (Two gold leaves) بينفرجوا عند الشحن."
         }
       ]
     },
@@ -1765,7 +1898,9 @@
                 }
               ]
             },
-            "altAr": "مقارنة بين المواد المغناطيسية والمواد غير المغناطيسية"
+            "altAr": "مقارنة بين المواد المغناطيسية والمواد غير المغناطيسية",
+            "imageAsset": "art/u2-magnetic-materials.svg",
+            "zoomable": true
           },
           "microCheck": {
             "kind": "pick_one",
@@ -2912,6 +3047,89 @@
             }
           ],
           "explanationAr": "كل جزء يتكون له قطبان جديدان: شمالي وجنوبي، ولا يمكن الحصول على قطب منفرد."
+        },
+        {
+          "itemId": "p-u2-fig-magnet-mcq",
+          "lessonId": "u2-l2",
+          "kcId": "u2.l2.magnetic_field",
+          "format": "mcq",
+          "difficulty": 0,
+          "sourcePage": 44,
+          "figureAsset": "art/quiz-magnet-field.svg",
+          "figureAlt": "قضيب مغناطيسي وخطوط المجال المغناطيسي وبرادة الحديد عند القطبين",
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "بصّي على الشكل المقابل: خطوط الـ "
+            },
+            {
+              "t": "en",
+              "v": "Magnetic field lines",
+              "arGloss": "خطوط المجال المغناطيسي",
+              "termKcId": "term.magnetic_field"
+            },
+            {
+              "t": "ar",
+              "v": " خارج المغناطيس بتمشي من فين لفين؟"
+            }
+          ],
+          "choices": [
+            {
+              "id": "a",
+              "label": [
+                {
+                  "t": "en_text",
+                  "v": "From North pole (N) to South pole (S)"
+                }
+              ],
+              "isCorrect": true
+            },
+            {
+              "id": "b",
+              "label": [
+                {
+                  "t": "en_text",
+                  "v": "From South pole (S) to North pole (N)"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT",
+              "misconceptionAr": "بصّي على الأسهم فوق وتحت المغناطيس: خارجة من N وداخلة في S."
+            },
+            {
+              "id": "c",
+              "label": [
+                {
+                  "t": "en_text",
+                  "v": "From the middle of the magnet outward"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "REPRESENTATION"
+            },
+            {
+              "id": "d",
+              "label": [
+                {
+                  "t": "en_text",
+                  "v": "They intersect at the center"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            }
+          ],
+          "interventionCardIds": [
+            "u2-l2-c3"
+          ],
+          "spotlightHintAr": "دايماً خارج المغناطيس الخطوط بتخرج من القطب الشمالي N وتدخل في القطب الجنوبي S.",
+          "workedSolutionAr": [
+            {
+              "t": "ar",
+              "v": "From North pole (N) to South pole (S)."
+            }
+          ],
+          "explanationAr": "خطوط المجال المغناطيسي خطوط وهمية لا تتقاطع، وتخرج من القطب الشمالي (N) وتدخل القطب الجنوبي (S) وتكون أكثر كثافة عند القطبين."
         }
       ]
     },
@@ -3001,7 +3219,9 @@
                 }
               ]
             },
-            "altAr": "مقارنة بين قوى التلامس وقوى المجال"
+            "altAr": "مقارنة بين قوى التلامس وقوى المجال",
+            "imageAsset": "art/u2-contact-vs-field.svg",
+            "zoomable": true
           },
           "microCheck": {
             "kind": "pick_one",

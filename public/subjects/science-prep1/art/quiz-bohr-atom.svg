@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" width="640" height="340" role="img">
+  <rect width="640" height="340" rx="22" fill="#FFFFFF"/>
+  
+    <text x="320" y="30" text-anchor="middle" font-family="system-ui" font-size="16" font-weight="800" fill="#251F3B">Atomic Structure Model (Sodium ₁₁Na²³)</text>
+    <circle cx="320" cy="182" r="126" fill="none" stroke="#6C5CE7" stroke-width="2.4" stroke-dasharray="7 5"/>
+    <circle cx="320" cy="182" r="88" fill="none" stroke="#248F68" stroke-width="2.4"/>
+    <circle cx="320" cy="182" r="50" fill="none" stroke="#D9822B" stroke-width="2.4"/>
+    <circle cx="320" cy="182" r="26" fill="#D95B72" stroke="#251F3B" stroke-width="2"/>
+    <text x="320" y="178" text-anchor="middle" font-family="system-ui" font-size="11" font-weight="900" fill="#FFF">+11</text>
+    <text x="320" y="193" text-anchor="middle" font-family="system-ui" font-size="10.5" font-weight="700" fill="#FFF">±12</text>
+    <!-- K shell (2e) -->
+    <circle cx="320" cy="132" r="7" fill="#D9822B" stroke="#FFF" stroke-width="1.5"/>
+    <circle cx="320" cy="232" r="7" fill="#D9822B" stroke="#FFF" stroke-width="1.5"/>
+    <!-- L shell (8e) -->
+    <circle cx="232" cy="182" r="6.5" fill="#248F68" stroke="#FFF" stroke-width="1.5"/>
+    <circle cx="408" cy="182" r="6.5" fill="#248F68" stroke="#FFF" stroke-width="1.5"/>
+    <circle cx="320" cy="94" r="6.5" fill="#248F68" stroke="#FFF" stroke-width="1.5"/>
+    <circle cx="320" cy="270" r="6.5" fill="#248F68" stroke="#FFF" stroke-width="1.5"/>
+    <circle cx="258" cy="120" r="6.5" fill="#248F68" stroke="#FFF" stroke-width="1.5"/>
+    <circle cx="382" cy="120" r="6.5" fill="#248F68" stroke="#FFF" stroke-width="1.5"/>
+    <circle cx="258" cy="244" r="6.5" fill="#248F68" stroke="#FFF" stroke-width="1.5"/>
+    <circle cx="382" cy="244" r="6.5" fill="#248F68" stroke="#FFF" stroke-width="1.5"/>
+    <!-- M shell (1 valence e) -->
+    <circle cx="446" cy="182" r="9" fill="#6C5CE7" stroke="#FFF" stroke-width="2"/>
+    <!-- Clean Pointer Lines Only (Hotspot pins overlaid at xPct/yPct!) -->
+    <line x1="168" y1="182" x2="292" y2="182" stroke="#251F3B" stroke-width="2.2" stroke-dasharray="4 3"/>
+    <line x1="468" y1="92" x2="354" y2="146" stroke="#251F3B" stroke-width="2.2" stroke-dasharray="4 3"/>
+    <line x1="518" y1="210" x2="454" y2="186" stroke="#251F3B" stroke-width="2.2" stroke-dasharray="4 3"/>
+  
+</svg>

@@ -257,7 +257,9 @@
               ],
               "activeIndex": 1
             },
-            "altAr": "تغير طول ظل العصا خلال اليوم من الشروق حتى الظهر ثم الغروب"
+            "altAr": "تغير طول ظل العصا خلال اليوم من الشروق حتى الظهر ثم الغروب",
+            "imageAsset": "art/u4-earth-rotation-sundial.svg",
+            "zoomable": true
           },
           "microCheck": {
             "kind": "pick_one",
@@ -1211,6 +1213,87 @@
             }
           ],
           "explanationAr": "المزولة الشمسية (Sundial) ساعة شمسية قديمة تعتمد على طول واتجاه الظل."
+        },
+        {
+          "itemId": "p-u4-fig-sundial-mcq",
+          "lessonId": "u4-l1",
+          "kcId": "u4.l1.earth_rotation_shadows",
+          "format": "mcq",
+          "difficulty": -0.1,
+          "sourcePage": 82,
+          "figureAsset": "art/u4-earth-rotation-sundial.svg",
+          "figureAlt": "دوران الأرض من الغرب للشرق وظل المزولة الشمسية",
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "بصّي على الرسم المقابل للمزولة الشمسية "
+            },
+            {
+              "t": "en_text",
+              "v": "Sundial"
+            },
+            {
+              "t": "ar",
+              "v": ": إمتى بيكون ظل العمود أقصر ما يمكن في اليوم؟"
+            }
+          ],
+          "choices": [
+            {
+              "id": "a",
+              "label": [
+                {
+                  "t": "en_text",
+                  "v": "At noon (midday)"
+                }
+              ],
+              "isCorrect": true
+            },
+            {
+              "id": "b",
+              "label": [
+                {
+                  "t": "en_text",
+                  "v": "At sunrise"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT",
+              "misconceptionAr": "عند الشروق والغروب الشمس بتكون مايلة فالظل بيكون أطول ما يمكن."
+            },
+            {
+              "id": "c",
+              "label": [
+                {
+                  "t": "en_text",
+                  "v": "At sunset"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            },
+            {
+              "id": "d",
+              "label": [
+                {
+                  "t": "en_text",
+                  "v": "Shadow length never changes"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "REPRESENTATION"
+            }
+          ],
+          "interventionCardIds": [
+            "u4-l1-c2"
+          ],
+          "spotlightHintAr": "في وقت الضهر الشمس بتكون فوقنا تقريباً فالظل بيكون أقصر ما يمكن.",
+          "workedSolutionAr": [
+            {
+              "t": "en_text",
+              "v": "At noon (midday)."
+            }
+          ],
+          "explanationAr": "أقصر ظل بيكون وقت الضهر، وأطول ظل بيكون عند الشروق والغروب بسبب الحركة الظاهرية للشمس."
         }
       ]
     },
@@ -2084,6 +2167,126 @@
             }
           ],
           "explanationAr": "عند إتمام الربع الثاني (نصف المدار) في اليوم 14 يكون القمر بدراً (Full Moon)."
+        },
+        {
+          "itemId": "p-u4-fig-eclipse",
+          "lessonId": "u4-l2",
+          "kcId": "u4.l2.shadow_and_eclipse",
+          "format": "diagram_label",
+          "difficulty": -0.1,
+          "sourcePage": 91,
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "بصّي على شكل خسوف القمر المقابل وحددي أسماء المناطق "
+            },
+            {
+              "t": "num",
+              "v": "1"
+            },
+            {
+              "t": "ar",
+              "v": " و "
+            },
+            {
+              "t": "num",
+              "v": "2"
+            },
+            {
+              "t": "ar",
+              "v": " و "
+            },
+            {
+              "t": "num",
+              "v": "3"
+            },
+            {
+              "t": "ar",
+              "v": ":"
+            }
+          ],
+          "diagramVisual": {
+            "imageAsset": "art/quiz-lunar-eclipse.svg",
+            "zoomable": true,
+            "altAr": "رسم خسوف القمر يوضح الشمس والأرض ومنطقة الظل الكامل وشبه الظل",
+            "hotspots": [
+              {
+                "id": "h1",
+                "num": 1,
+                "xPct": 73,
+                "yPct": 76
+              },
+              {
+                "id": "h2",
+                "num": 2,
+                "xPct": 88,
+                "yPct": 33
+              },
+              {
+                "id": "h3",
+                "num": 3,
+                "xPct": 48,
+                "yPct": 27
+              }
+            ]
+          },
+          "diagramHotspots": [
+            {
+              "id": "h1",
+              "labelNum": 1,
+              "accepted": [
+                "Total lunar eclipse",
+                "Total eclipse",
+                "Umbra",
+                "Earth shadow"
+              ],
+              "supportOptions": [
+                "Total lunar eclipse",
+                "Penumbra",
+                "Earth",
+                "New Moon"
+              ]
+            },
+            {
+              "id": "h2",
+              "labelNum": 2,
+              "accepted": [
+                "Penumbra",
+                "Earth penumbra"
+              ],
+              "supportOptions": [
+                "Penumbra",
+                "Total lunar eclipse",
+                "Sun",
+                "Umbra"
+              ]
+            },
+            {
+              "id": "h3",
+              "labelNum": 3,
+              "accepted": [
+                "Earth",
+                "Planet Earth"
+              ],
+              "supportOptions": [
+                "Earth",
+                "Moon",
+                "Sun",
+                "Mars"
+              ]
+            }
+          ],
+          "interventionCardIds": [
+            "u4-l2-c3"
+          ],
+          "spotlightHintAr": "الرقم 1 جوه مخروط الظل الكامل (Total lunar eclipse)، ورقم 2 في المنطقة المضيئة جزئياً (Penumbra)، ورقم 3 هي الأرض في النص (Earth).",
+          "workedSolutionAr": [
+            {
+              "t": "ar",
+              "v": "1: Total lunar eclipse · 2: Penumbra · 3: Earth."
+            }
+          ],
+          "explanationAr": "عندما تقع الأرض بين الشمس والقمر البدر، يدخل القمر مخروط ظل الأرض (Umbra) فيحدث خسوف كلي (Total lunar eclipse)، وحواليه منطقة شبه الظل (Penumbra)."
         }
       ]
     }

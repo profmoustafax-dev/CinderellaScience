@@ -13,6 +13,14 @@ import type {
   UnitPack,
 } from '../types';
 import { createDefaultSnapshot, createInitialKcState } from '../adaptive/core';
+import {
+  buildLocalExcellencePlan,
+  collectCoachTelemetry,
+  requestAICoachPlan,
+  type AICoachPlan,
+  type AICoachTriggerReason,
+  type RecentMistakeRecord,
+} from '../adaptive/aiCoach';
 import { workerClient } from '../workers/workerClient';
 import { audioArbitrator } from '../audio/AudioArbitrator';
 import { sfxEngine } from '../audio/sfx';
@@ -38,6 +46,12 @@ interface EngineState {
   snapshot: LearnerSnapshot;
   offlineUnits: Record<string, boolean>;
   uiGuideOpen: boolean;
+  aiCoachOpen: boolean;
+  aiCoachPlan: AICoachPlan | null;
+  aiCoachLoading: boolean;
+  aiCoachHasNewInsight: boolean;
+  aiInjectedDrills: PracticeItem[];
+  recentMistakes: RecentMistakeRecord[];
   activeToast: ActiveToast | null;
   activeTermPopover: { v: string; arGloss: string; termKcId: string; extra?: GlossaryEntry } | null;
 
@@ -47,6 +61,12 @@ interface EngineState {
   toggleCoachMute: () => void;
   toggleSfxMute: () => void;
   setUiGuideOpen: (open: boolean) => void;
+  setAiCoachOpen: (open: boolean) => void;
+  triggerAiCoach: (
+    reason: AICoachTriggerReason,
+    opts?: { silent?: boolean; force?: boolean }
+  ) => Promise<AICoachPlan>;
+  consumeInjectedDrill: (itemId: string) => void;
   openTermPopover: (term: { v: string; arGloss: string; termKcId: string }) => void;
   closeTermPopover: () => void;
   dismissToast: () => void;
@@ -79,6 +99,7 @@ interface EngineState {
 }
 
 const HASH_KEY = 'cinderella_lastGoodHash';
+let lastCoachTriggerAt = 0;
 
 function getCurrentHash(): string {
   const h = window.location.hash;
@@ -98,6 +119,12 @@ export const useEngineStore = create<EngineState>((set, get) => ({
   snapshot: createDefaultSnapshot(),
   offlineUnits: {},
   uiGuideOpen: false,
+  aiCoachOpen: false,
+  aiCoachPlan: null,
+  aiCoachLoading: false,
+  aiCoachHasNewInsight: false,
+  aiInjectedDrills: [],
+  recentMistakes: [],
   activeToast: null,
   activeTermPopover: null,
 
@@ -135,7 +162,6 @@ export const useEngineStore = create<EngineState>((set, get) => ({
         audioArbitrator.setPhraseBank(bank);
       }
 
-      // Load all ready units & exams statically
       const units: Record<string, UnitPack> = {};
       const offlineUnits: Record<string, boolean> = {};
       for (const u of manifest.units) {
@@ -158,7 +184,6 @@ export const useEngineStore = create<EngineState>((set, get) => ({
         }
       }
 
-      // Apply persisted theme & audio settings
       if (snapshot.preferences.theme === 'dark') {
         document.documentElement.classList.add('dark');
       } else {
@@ -169,7 +194,6 @@ export const useEngineStore = create<EngineState>((set, get) => ({
       audioArbitrator.setSessionCount(snapshot.sessionsCompleted + 1);
       sfxEngine.setMuted(snapshot.preferences.sfxMuted);
 
-      // Register SafeCommitGate handler
       safeCommitGate.onCommit((dir: AdaptiveDirective) => {
         if (dir.action === 'COACH_SAY' && typeof dir.payload.phraseKey === 'string') {
           void audioArbitrator.coachSay(dir.payload.phraseKey, { eventKind: 'error' });
@@ -178,10 +202,14 @@ export const useEngineStore = create<EngineState>((set, get) => ({
         }
       });
 
-      // Request persistent storage after Session 1 (LAW 21)
       if (snapshot.sessionsCompleted >= 1) {
         void offlineManager.requestPersistentStorage();
       }
+
+      const initialPlan = buildLocalExcellencePlan(
+        collectCoachTelemetry(snapshot, kcGraph, manifest),
+        'on_demand'
+      );
 
       set({
         booted: true,
@@ -194,10 +222,10 @@ export const useEngineStore = create<EngineState>((set, get) => ({
         exams,
         snapshot,
         offlineUnits,
+        aiCoachPlan: initialPlan,
         route: getCurrentHash(),
       });
 
-      // Signal outer framework-free boot.js that React booted cleanly
       (window as unknown as { __CINDERELLA_MARK_BOOT_OK__?: () => void }).__CINDERELLA_MARK_BOOT_OK__?.();
     } catch (err) {
       set({
@@ -216,7 +244,7 @@ export const useEngineStore = create<EngineState>((set, get) => ({
         localStorage.setItem(HASH_KEY, clean);
       }
     } catch {}
-    set({ route: clean, uiGuideOpen: false, activeTermPopover: null });
+    set({ route: clean, uiGuideOpen: false, aiCoachOpen: false, activeTermPopover: null });
     safeCommitGate.flush('card-boundary');
   },
 
@@ -268,17 +296,96 @@ export const useEngineStore = create<EngineState>((set, get) => ({
 
   setUiGuideOpen: (open) => {
     audioArbitrator.bargeIn();
-    set({ uiGuideOpen: open });
+    set({ uiGuideOpen: open, aiCoachOpen: open ? false : get().aiCoachOpen });
+  },
+
+  setAiCoachOpen: (open) => {
+    audioArbitrator.bargeIn();
+    set({
+      aiCoachOpen: open,
+      uiGuideOpen: open ? false : get().uiGuideOpen,
+      aiCoachHasNewInsight: open ? false : get().aiCoachHasNewInsight,
+    });
+    if (open) {
+      void get().triggerAiCoach('on_demand', { force: false });
+    }
+  },
+
+  triggerAiCoach: async (reason, opts) => {
+    const st = get();
+    const now = Date.now();
+    // Avoid overlapping or spammy background triggers within 15s unless forced
+    if (!opts?.force && st.aiCoachLoading) {
+      return (
+        st.aiCoachPlan ??
+        buildLocalExcellencePlan(collectCoachTelemetry(st.snapshot, st.kcGraph, st.manifest), reason)
+      );
+    }
+    if (!opts?.force && reason === 'on_demand' && st.aiCoachPlan?.source === 'gemini-live' && now - lastCoachTriggerAt < 20_000) {
+      return st.aiCoachPlan;
+    }
+
+    lastCoachTriggerAt = now;
+    const instantLocal = buildLocalExcellencePlan(
+      collectCoachTelemetry(st.snapshot, st.kcGraph, st.manifest),
+      reason
+    );
+    set((s) => ({
+      aiCoachLoading: true,
+      aiCoachPlan: s.aiCoachPlan ?? instantLocal,
+    }));
+
+    try {
+      const fresh = await requestAICoachPlan({
+        snapshot: get().snapshot,
+        kcGraph: get().kcGraph,
+        manifest: get().manifest,
+        currentRoute: get().route,
+        triggerReason: reason,
+        recentMistakes: get().recentMistakes,
+      });
+
+      set((s) => {
+        const mergedDrills =
+          fresh.generatedDrills.length > 0
+            ? [...fresh.generatedDrills, ...s.aiInjectedDrills].slice(0, 6)
+            : s.aiInjectedDrills;
+        return {
+          aiCoachPlan: fresh,
+          aiCoachLoading: false,
+          aiInjectedDrills: mergedDrills,
+          aiCoachHasNewInsight:
+            !s.aiCoachOpen && (fresh.source === 'gemini-live' || fresh.generatedDrills.length > 0),
+        };
+      });
+
+      if (
+        opts?.silent &&
+        fresh.source === 'gemini-live' &&
+        fresh.generatedDrills.length > 0 &&
+        reason === 'two_consecutive_errors'
+      ) {
+        get().showToast(
+          `AI Coach ✨ جهّز لك ${fresh.generatedDrills.length} أسئلة تدريب مخصوصة وحطّها في جولتك دلوقتي!`
+        );
+      }
+      return fresh;
+    } catch {
+      set({ aiCoachLoading: false, aiCoachPlan: instantLocal });
+      return instantLocal;
+    }
+  },
+
+  consumeInjectedDrill: (itemId) => {
+    set((s) => ({
+      aiInjectedDrills: s.aiInjectedDrills.filter((d) => d.itemId !== itemId),
+    }));
   },
 
   openTermPopover: (term) => {
     const extra = get().glossary[term.termKcId];
     set({ activeTermPopover: { ...term, extra } });
-    if (extra?.audioSrc) {
-      void audioArbitrator.playTermPronunciation(term.v, `${get().packBasePath}/${extra.audioSrc}`);
-    } else {
-      void audioArbitrator.playTermPronunciation(term.v);
-    }
+    void audioArbitrator.playTermPronunciation(term.v);
   },
 
   closeTermPopover: () => set({ activeTermPopover: null }),
@@ -369,7 +476,20 @@ export const useEngineStore = create<EngineState>((set, get) => ({
       kcStates: nextKcStates,
     };
 
-    set({ snapshot: nextSnapshot });
+    const nextMistakes: RecentMistakeRecord[] = !correct
+      ? [
+          ...get().recentMistakes.slice(-11),
+          {
+            itemId: item.itemId,
+            kcId: item.kcId,
+            lessonId: item.lessonId,
+            errorCode: res.diagnosis?.errorCode ?? explicitErrorCode ?? 'CONCEPT',
+            ts: Date.now(),
+          },
+        ]
+      : get().recentMistakes;
+
+    set({ snapshot: nextSnapshot, recentMistakes: nextMistakes });
     void workerClient.commitSnapshot(nextSnapshot, {
       eventId: `att-${item.itemId}-${Date.now()}`,
       ts: Date.now(),
@@ -510,15 +630,14 @@ export const useEngineStore = create<EngineState>((set, get) => ({
     const u = manifest?.units.find((x) => x.unitId === unitId);
     if (!u) return;
     const urls = [`${packBasePath}/${u.dataFile}`, `${packBasePath}/manifest.json`, `${packBasePath}/glossary.json`];
-    const audioUrls = u.lessons.flatMap((l) => l.audioFiles.map((a) => `${packBasePath}/${a}`));
-    await offlineManager.cacheUnitForOffline(urls, audioUrls);
+    await offlineManager.cacheUnitForOffline(urls, []);
     set((s) => ({ offlineUnits: { ...s.offlineUnits, [unitId]: true } }));
     get().showToast('الوحدة جاهزة دلوقتي للمذاكرة أوفلاين بالكامل ✓');
   },
 
   purgeAudioCache: async () => {
     await offlineManager.purgeAudioOnly();
-    get().showToast('تم مسح الصوتيات لتوفير مساحة — كل درجاتك وتقدمك محفوظين بأمان ✓');
+    get().showToast('تم مسح كاش الصوتيات لتوفير مساحة — كل درجاتك وتقدمك محفوظين بأمان ✓');
   },
 
   importBackupJson: async (jsonText) => {

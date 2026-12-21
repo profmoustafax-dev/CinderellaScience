@@ -7,6 +7,7 @@ export const ENABLE_TIER2_PROXY = false as const;
 
 export type RichSpan =
   | { t: 'ar'; v: string }
+  | { t: 'en_text'; v: string }
   | { t: 'en'; v: string; arGloss: string; termKcId: string }
   | { t: 'term'; v: string; arGloss: string }
   | { t: 'math'; latex: string; spokenAr: string }
@@ -254,10 +255,16 @@ export interface PracticeItem {
   matchLeft?: Array<{ id: string; label: RichSpan[] }>;
   matchRight?: Array<{ id: string; label: RichSpan[] }>;
   matchPairs?: Record<string, string>;
+  // Optional scientific figure for "Look at the opposite figure and answer" questions
+  figureAsset?: string;
+  figureAlt?: string;
   // Diagram Labeling
   diagramVisual?: {
-    primitive: 'LabeledDiagram';
-    params: Record<string, unknown>;
+    primitive?: 'LabeledDiagram';
+    params?: Record<string, unknown>;
+    imageAsset?: string;
+    zoomable?: boolean;
+    hotspots?: Array<{ id: string; num: number; xPct: number; yPct: number }>;
     altAr: string;
   };
   diagramHotspots?: Array<{

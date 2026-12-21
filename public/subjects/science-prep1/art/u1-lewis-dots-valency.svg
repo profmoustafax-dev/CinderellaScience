@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" width="640" height="340" role="img">
+  <rect width="640" height="340" rx="22" fill="#FAF8FF"/>
+  
+    <text x="320" y="34" text-anchor="middle" font-family="system-ui" font-size="18" font-weight="800" fill="#251F3B">Lewis Dot Structure &amp; Valency (Single Outer Electrons)</text>
+    <g transform="translate(26,64)">
+      <rect width="184" height="236" rx="18" fill="#FFFFFF" stroke="#6C5CE7" stroke-width="2.2"/>
+      <text x="92" y="30" text-anchor="middle" font-family="system-ui" font-size="14" font-weight="800" fill="#6C5CE7">Sodium (₁₁Na: 2,8,1)</text>
+      <text x="92" y="114" text-anchor="middle" font-family="system-ui" font-size="36" font-weight="900" fill="#251F3B">Na</text>
+      <circle cx="128" cy="100" r="6" fill="#D95B72"/>
+      <rect x="20" y="156" width="144" height="62" rx="12" fill="#F2EDF8"/>
+      <text x="92" y="182" text-anchor="middle" font-family="system-ui" font-size="13" font-weight="800" fill="#251F3B">1 single dot</text>
+      <text x="92" y="204" text-anchor="middle" font-family="system-ui" font-size="13" font-weight="900" fill="#6C5CE7">Valency = 1 (Metal)</text>
+    </g>
+    <g transform="translate(228,64)">
+      <rect width="184" height="236" rx="18" fill="#FFFFFF" stroke="#248F68" stroke-width="2.2"/>
+      <text x="92" y="30" text-anchor="middle" font-family="system-ui" font-size="14" font-weight="800" fill="#1D6F52">Oxygen (₈O: 2,6)</text>
+      <text x="92" y="114" text-anchor="middle" font-family="system-ui" font-size="36" font-weight="900" fill="#251F3B">O</text>
+      <circle cx="84" cy="72" r="5" fill="#248F68"/><circle cx="100" cy="72" r="5" fill="#248F68"/>
+      <circle cx="84" cy="134" r="5" fill="#248F68"/><circle cx="100" cy="134" r="5" fill="#248F68"/>
+      <circle cx="58" cy="102" r="6" fill="#D95B72"/>
+      <circle cx="126" cy="102" r="6" fill="#D95B72"/>
+      <rect x="20" y="156" width="144" height="62" rx="12" fill="#E8F8F1"/>
+      <text x="92" y="182" text-anchor="middle" font-family="system-ui" font-size="13" font-weight="800" fill="#251F3B">2 pairs + 2 single</text>
+      <text x="92" y="204" text-anchor="middle" font-family="system-ui" font-size="13" font-weight="900" fill="#248F68">Valency = 2</text>
+    </g>
+    <g transform="translate(430,64)">
+      <rect width="184" height="236" rx="18" fill="#FFFFFF" stroke="#D9822B" stroke-width="2.2"/>
+      <text x="92" y="30" text-anchor="middle" font-family="system-ui" font-size="14" font-weight="800" fill="#B75B00">Neon (₁₀Ne: 2,8)</text>
+      <text x="92" y="114" text-anchor="middle" font-family="system-ui" font-size="36" font-weight="900" fill="#251F3B">Ne</text>
+      <circle cx="84" cy="72" r="5" fill="#D9822B"/><circle cx="100" cy="72" r="5" fill="#D9822B"/>
+      <circle cx="84" cy="134" r="5" fill="#D9822B"/><circle cx="100" cy="134" r="5" fill="#D9822B"/>
+      <circle cx="54" cy="95" r="5" fill="#D9822B"/><circle cx="54" cy="111" r="5" fill="#D9822B"/>
+      <circle cx="130" cy="95" r="5" fill="#D9822B"/><circle cx="130" cy="111" r="5" fill="#D9822B"/>
+      <rect x="20" y="156" width="144" height="62" rx="12" fill="#FFF4E6"/>
+      <text x="92" y="182" text-anchor="middle" font-family="system-ui" font-size="13" font-weight="800" fill="#251F3B">4 pairs · 0 single</text>
+      <text x="92" y="204" text-anchor="middle" font-family="system-ui" font-size="13" font-weight="900" fill="#D9822B">Valency = 0 (Inert)</text>
+    </g>
+  
+</svg>

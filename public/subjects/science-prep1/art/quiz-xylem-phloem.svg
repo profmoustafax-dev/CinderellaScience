@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" width="640" height="340" role="img">
+  <rect width="640" height="340" rx="22" fill="#FFFFFF"/>
+  
+    <text x="320" y="30" text-anchor="middle" font-family="system-ui" font-size="16" font-weight="800" fill="#251F3B">Transport Tissues in a Plant Stem</text>
+    <!-- Stem outline -->
+    <rect x="218" y="64" width="204" height="236" rx="24" fill="#F0FDF4" stroke="#16A34A" stroke-width="3"/>
+    <!-- Left tube (Xylem: UP arrows, water + salts) -->
+    <rect x="246" y="84" width="58" height="196" rx="14" fill="#DBEAFE" stroke="#2563EB" stroke-width="3"/>
+    <path d="M275 248 L275 112" stroke="#2563EB" stroke-width="5" stroke-linecap="round"/>
+    <polygon points="264,122 275,100 286,122" fill="#2563EB"/>
+    <text x="275" y="272" text-anchor="middle" font-family="system-ui" font-size="11" font-weight="800" fill="#1E40AF">H₂O + Salts</text>
+    <!-- Right tube (Phloem: DOWN arrows, food/glucose) -->
+    <rect x="336" y="84" width="58" height="196" rx="14" fill="#FEF3C7" stroke="#D97706" stroke-width="3"/>
+    <path d="M365 112 L365 248" stroke="#D97706" stroke-width="5" stroke-linecap="round"/>
+    <polygon points="354,238 365,260 376,238" fill="#D97706"/>
+    <text x="365" y="102" text-anchor="middle" font-family="system-ui" font-size="11" font-weight="800" fill="#92400E">Food</text>
+    <!-- Pointer lines -->
+    <line x1="128" y1="180" x2="244" y2="180" stroke="#251F3B" stroke-width="2.2" stroke-dasharray="4 3"/>
+    <line x1="512" y1="180" x2="396" y2="180" stroke="#251F3B" stroke-width="2.2" stroke-dasharray="4 3"/>
+  
+</svg>

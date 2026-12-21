@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" width="640" height="340" role="img">
+  <rect width="640" height="340" rx="22" fill="#FAF8FF"/>
+  
+    <text x="320" y="34" text-anchor="middle" font-family="system-ui,sans-serif" font-size="18" font-weight="800" fill="#251F3B">Chemical Symbols &amp; NPK Fertilizer</text>
+    <g transform="translate(26,56)">
+      <rect width="180" height="254" rx="16" fill="#FFFFFF" stroke="#6C5CE7" stroke-width="2.2"/>
+      <text x="90" y="28" text-anchor="middle" font-family="system-ui" font-size="13" font-weight="800" fill="#6C5CE7">Latin Symbols</text>
+      <rect x="16" y="42" width="148" height="44" rx="10" fill="#F2EDF8"/>
+      <text x="36" y="70" font-family="system-ui" font-size="20" font-weight="900" fill="#6C5CE7">Na</text>
+      <text x="76" y="61" font-family="system-ui" font-size="12" font-weight="700" fill="#251F3B">Sodium</text>
+      <text x="76" y="77" font-family="system-ui" font-size="11" fill="#5B5273">Natrium</text>
+      <rect x="16" y="96" width="148" height="44" rx="10" fill="#F2EDF8"/>
+      <text x="42" y="124" font-family="system-ui" font-size="20" font-weight="900" fill="#D95B72">K</text>
+      <text x="76" y="115" font-family="system-ui" font-size="12" font-weight="700" fill="#251F3B">Potassium</text>
+      <text x="76" y="131" font-family="system-ui" font-size="11" fill="#5B5273">Kalium</text>
+      <rect x="16" y="150" width="148" height="44" rx="10" fill="#F2EDF8"/>
+      <text x="36" y="178" font-family="system-ui" font-size="20" font-weight="900" fill="#248F68">Fe</text>
+      <text x="76" y="169" font-family="system-ui" font-size="12" font-weight="700" fill="#251F3B">Iron</text>
+      <text x="76" y="185" font-family="system-ui" font-size="11" fill="#5B5273">Ferrum</text>
+      <rect x="16" y="204" width="148" height="38" rx="10" fill="#FFF3E0"/>
+      <text x="90" y="228" text-anchor="middle" font-family="system-ui" font-size="12" font-weight="800" fill="#B75B00">1st CAPITAL, 2nd small</text>
+    </g>
+    <g transform="translate(226,56)">
+      <rect width="388" height="254" rx="16" fill="#FFFFFF" stroke="#248F68" stroke-width="2.2"/>
+      <text x="194" y="28" text-anchor="middle" font-family="system-ui" font-size="14" font-weight="800" fill="#248F68">NPK Fertilizer — 3 Essential Plant Elements</text>
+      <g transform="translate(18,48)">
+        <rect width="110" height="184" rx="14" fill="#E8F8F1" stroke="#248F68" stroke-width="2"/>
+        <circle cx="55" cy="48" r="28" fill="#248F68"/>
+        <text x="55" y="56" text-anchor="middle" font-family="system-ui" font-size="26" font-weight="900" fill="#FFF">N</text>
+        <text x="55" y="96" text-anchor="middle" font-family="system-ui" font-size="13" font-weight="800" fill="#251F3B">Nitrogen</text>
+        <text x="55" y="122" text-anchor="middle" font-family="system-ui" font-size="11.5" font-weight="700" fill="#1D6F52">Green Leaves</text>
+        <text x="55" y="140" text-anchor="middle" font-family="system-ui" font-size="11" fill="#5B5273">&amp; Stem Growth</text>
+        <path d="M55 152 C42 152 38 168 55 176 C72 168 68 152 55 152 Z" fill="#248F68"/>
+      </g>
+      <g transform="translate(139,48)">
+        <rect width="110" height="184" rx="14" fill="#FFF4E6" stroke="#D9822B" stroke-width="2"/>
+        <circle cx="55" cy="48" r="28" fill="#D9822B"/>
+        <text x="55" y="56" text-anchor="middle" font-family="system-ui" font-size="26" font-weight="900" fill="#FFF">P</text>
+        <text x="55" y="96" text-anchor="middle" font-family="system-ui" font-size="13" font-weight="800" fill="#251F3B">Phosphorus</text>
+        <text x="55" y="122" text-anchor="middle" font-family="system-ui" font-size="11.5" font-weight="700" fill="#A65E14">Strong Roots</text>
+        <text x="55" y="140" text-anchor="middle" font-family="system-ui" font-size="11" fill="#5B5273">Deep Absorption</text>
+        <path d="M55 150 L55 174 M55 158 L41 172 M55 158 L69 172" stroke="#D9822B" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <g transform="translate(260,48)">
+        <rect width="110" height="184" rx="14" fill="#FDECEF" stroke="#D95B72" stroke-width="2"/>
+        <circle cx="55" cy="48" r="28" fill="#D95B72"/>
+        <text x="55" y="56" text-anchor="middle" font-family="system-ui" font-size="26" font-weight="900" fill="#FFF">K</text>
+        <text x="55" y="96" text-anchor="middle" font-family="system-ui" font-size="13" font-weight="800" fill="#251F3B">Potassium</text>
+        <text x="55" y="122" text-anchor="middle" font-family="system-ui" font-size="11.5" font-weight="700" fill="#A8384D">Healthy Growth</text>
+        <text x="55" y="140" text-anchor="middle" font-family="system-ui" font-size="11" fill="#5B5273">Flowers &amp; Fruits</text>
+        <circle cx="55" cy="164" r="10" fill="#D95B72"/>
+      </g>
+    </g>
+  
+</svg>

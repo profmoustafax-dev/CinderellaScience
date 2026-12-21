@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" width="640" height="340" role="img">
+  <rect width="640" height="340" rx="22" fill="#FAF8FF"/>
+  
+    <text x="320" y="34" text-anchor="middle" font-family="system-ui" font-size="18" font-weight="800" fill="#251F3B">Levels of Organization in Living Organisms</text>
+    <g transform="translate(22,86)">
+      <rect x="0" y="0" width="104" height="148" rx="16" fill="#E8F8F1" stroke="#248F68" stroke-width="2.2"/>
+      <circle cx="52" cy="54" r="24" fill="#248F68" opacity="0.25" stroke="#248F68" stroke-width="2.5"/>
+      <circle cx="52" cy="54" r="9" fill="#248F68"/>
+      <text x="52" y="104" text-anchor="middle" font-family="system-ui" font-size="14" font-weight="900" fill="#1D6F52">1. Cell</text>
+      <text x="52" y="126" text-anchor="middle" font-family="system-ui" font-size="11" fill="#5B5273">Building unit</text>
+      <text x="115" y="78" text-anchor="middle" font-family="system-ui" font-size="22" font-weight="900" fill="#6C5CE7">→</text>
+
+      <rect x="126" y="0" width="104" height="148" rx="16" fill="#F2EDF8" stroke="#6C5CE7" stroke-width="2.2"/>
+      <rect x="146" y="34" width="64" height="40" rx="8" fill="#6C5CE7" opacity="0.2" stroke="#6C5CE7" stroke-width="2"/>
+      <line x1="168" y1="34" x2="168" y2="74" stroke="#6C5CE7"/><line x1="189" y1="34" x2="189" y2="74" stroke="#6C5CE7"/>
+      <text x="178" y="104" text-anchor="middle" font-family="system-ui" font-size="14" font-weight="900" fill="#6C5CE7">2. Tissue</text>
+      <text x="178" y="126" text-anchor="middle" font-family="system-ui" font-size="11" fill="#5B5273">Similar cells</text>
+      <text x="241" y="78" text-anchor="middle" font-family="system-ui" font-size="22" font-weight="900" fill="#6C5CE7">→</text>
+
+      <rect x="252" y="0" width="104" height="148" rx="16" fill="#FFF4E6" stroke="#D9822B" stroke-width="2.2"/>
+      <ellipse cx="304" cy="54" rx="26" ry="20" fill="#D9822B" opacity="0.3" stroke="#D9822B" stroke-width="2.5"/>
+      <text x="304" y="104" text-anchor="middle" font-family="system-ui" font-size="14" font-weight="900" fill="#A65E14">3. Organ</text>
+      <text x="304" y="126" text-anchor="middle" font-family="system-ui" font-size="11" fill="#5B5273">e.g. Heart/Leaf</text>
+      <text x="367" y="78" text-anchor="middle" font-family="system-ui" font-size="22" font-weight="900" fill="#6C5CE7">→</text>
+
+      <rect x="378" y="0" width="104" height="148" rx="16" fill="#FDECEF" stroke="#D95B72" stroke-width="2.2"/>
+      <circle cx="430" cy="44" r="12" fill="#D95B72"/><line x1="430" y1="56" x2="430" y2="76" stroke="#D95B72" stroke-width="4"/>
+      <text x="430" y="104" text-anchor="middle" font-family="system-ui" font-size="14" font-weight="900" fill="#A8384D">4. System</text>
+      <text x="430" y="126" text-anchor="middle" font-family="system-ui" font-size="11" fill="#5B5273">Group of organs</text>
+      <text x="493" y="78" text-anchor="middle" font-family="system-ui" font-size="22" font-weight="900" fill="#6C5CE7">→</text>
+
+      <rect x="504" y="0" width="94" height="148" rx="16" fill="#251F3B"/>
+      <circle cx="551" cy="48" r="16" fill="#9A8CFF"/>
+      <rect x="537" y="66" width="28" height="22" rx="8" fill="#43C697"/>
+      <text x="551" y="112" text-anchor="middle" font-family="system-ui" font-size="13" font-weight="900" fill="#FFF">5. Organism</text>
+      <text x="551" y="130" text-anchor="middle" font-family="system-ui" font-size="10.5" fill="#BDB4D6">Whole Body</text>
+    </g>
+    <text x="320" y="286" text-anchor="middle" font-family="system-ui" font-size="13" font-weight="700" fill="#5B5273">Unicellular (Bacteria, Amoeba) = 1 cell · Multicellular (Humans, Plants) = Organized Hierarchy</text>
+  
+</svg>

@@ -1,12 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import { Volume2, X } from 'lucide-react';
+import { Loader2, Volume2, X } from 'lucide-react';
 import { audioArbitrator } from '../audio/AudioArbitrator';
 import { playTapSfx } from '../audio/sfx';
 
 /**
- * LAW 18 — Permanent Offline-Ready `؟` UI Guide Overlay
- * Scans `[data-guide]` elements strictly on the CURRENT page only.
- * In Exam Mode, explains UI controls only — never scientific content.
+ * Permanent On-Demand UI Guide Overlay
+ * English UI buttons + warm Cairo Egyptian Arabic guide tips & live Gemini voice explanation.
  */
 
 interface GuideSpot {
@@ -24,10 +23,12 @@ interface UIGuideOverlayProps {
 export const UIGuideOverlay: React.FC<UIGuideOverlayProps> = ({ open, onClose, isExamMode }) => {
   const [spots, setSpots] = useState<GuideSpot[]>([]);
   const [isSpeakingGuide, setIsSpeakingGuide] = useState(false);
+  const [isLoadingGuide, setIsLoadingGuide] = useState(false);
 
   useEffect(() => {
     return audioArbitrator.subscribe((st) => {
       setIsSpeakingGuide(st.channel === 'guide' && st.isPlaying);
+      setIsLoadingGuide(st.channel === 'guide' && st.isLoading);
     });
   }, []);
 
@@ -39,7 +40,7 @@ export const UIGuideOverlay: React.FC<UIGuideOverlayProps> = ({ open, onClose, i
       const rect = el.getBoundingClientRect();
       if (rect.width > 0 && rect.height > 0 && rect.top >= 0 && rect.bottom <= window.innerHeight + 10) {
         const text = el.getAttribute('data-guide') || '';
-        const label = (el.getAttribute('aria-label') || el.innerText || 'زر').trim().slice(0, 26);
+        const label = (el.getAttribute('aria-label') || el.innerText || 'Button').trim().slice(0, 26);
         if (text) visible.push({ text, label, rect });
       }
       if (visible.length >= 4) break;
@@ -50,29 +51,21 @@ export const UIGuideOverlay: React.FC<UIGuideOverlayProps> = ({ open, onClose, i
   if (!open) return null;
 
   const handleClose = () => {
-    if (isSpeakingGuide) audioArbitrator.stopAll();
+    if (isSpeakingGuide || isLoadingGuide) audioArbitrator.stopAll();
     onClose();
   };
 
   const speakGuide = () => {
     playTapSfx();
-    if (isSpeakingGuide) {
+    if (isSpeakingGuide || isLoadingGuide) {
       audioArbitrator.stopAll();
       return;
     }
-    const h = window.location.hash || '#/';
-    const guideAudio = h.startsWith('#/lesson/')
-      ? 'audio/guide/lesson.m4a'
-      : h.startsWith('#/practice/')
-        ? 'audio/guide/practice.m4a'
-        : h.startsWith('#/exam/')
-          ? 'audio/guide/exam.m4a'
-          : 'audio/guide/home.m4a';
     const summary =
       spots.length > 0
-        ? spots.map((s) => `${s.label}: ${s.text}`).join('. ')
+        ? `بصي يا سندريلا، دي أهم الأزرار اللي قدامك دلوقتي: ${spots.map((s) => `${s.label}: ${s.text}`).join('. ')}`
         : 'أهلاً يا سندريلا! كل الأزرار اللي قدامك بسيطة — اختاري اللي عايزاه وهتلاقي الخطوة اللي بعدها واضحة.';
-    void audioArbitrator.playGuideLine(summary, guideAudio);
+    void audioArbitrator.playGuideLine(summary);
   };
 
   return (
@@ -81,9 +74,8 @@ export const UIGuideOverlay: React.FC<UIGuideOverlayProps> = ({ open, onClose, i
       onClick={handleClose}
       role="dialog"
       aria-modal="true"
-      aria-label="دليل الشاشة"
+      aria-label="Screen Guide"
     >
-      {/* Spotlight rings around live controls on current screen */}
       {spots.map((s, idx) => (
         <div
           key={idx}
@@ -105,10 +97,10 @@ export const UIGuideOverlay: React.FC<UIGuideOverlayProps> = ({ open, onClose, i
         className="surface-card w-full max-w-md max-h-[82dvh] overflow-y-auto mx-auto p-4 space-y-3"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-2">
           <div>
-            <h2 className="text-base font-bold text-[var(--ink-primary)]">
-              دليل الشاشة الحالية
+            <h2 dir="ltr" className="text-base font-extrabold text-[var(--ink-primary)] text-start">
+              Screen Guide
             </h2>
             <p className="text-xs text-[var(--ink-secondary)]">
               {isExamMode
@@ -122,7 +114,7 @@ export const UIGuideOverlay: React.FC<UIGuideOverlayProps> = ({ open, onClose, i
               playTapSfx();
               handleClose();
             }}
-            aria-label="اقفلي الدليل"
+            aria-label="Close Guide"
             className="min-w-[44px] min-h-[44px] rounded-xl flex items-center justify-center bg-[var(--bg-subtle)] text-[var(--ink-primary)]"
           >
             <X className="w-5 h-5" />
@@ -136,7 +128,8 @@ export const UIGuideOverlay: React.FC<UIGuideOverlayProps> = ({ open, onClose, i
                 {idx + 1}
               </span>
               <div className="min-w-0">
-                <span className="font-bold text-[var(--ink-primary)]">{s.label}: </span>
+                <bdi dir="ltr" className="font-bold text-[var(--ink-primary)]">{s.label}</bdi>
+                <span className="font-bold text-[var(--ink-primary)]">: </span>
                 <span className="text-[var(--ink-secondary)]">{s.text}</span>
               </div>
             </li>
@@ -148,15 +141,19 @@ export const UIGuideOverlay: React.FC<UIGuideOverlayProps> = ({ open, onClose, i
           )}
         </ol>
 
-        <div className="flex items-center gap-2 pt-1">
+        <div className="flex items-center gap-2 pt-1" dir="ltr">
           {!isExamMode && (
             <button
               type="button"
               onClick={speakGuide}
-              className="flex-1 min-h-[48px] rounded-2xl bg-[var(--brand-primary)] text-white font-bold text-sm flex items-center justify-center gap-2 tap-tactile"
+              className="flex-1 min-h-[48px] rounded-2xl bg-[var(--brand-primary)] text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 tap-tactile"
             >
-              <Volume2 className={`w-4 h-4 ${isSpeakingGuide ? 'animate-pulse' : ''}`} />
-              {isSpeakingGuide ? 'إيقاف القراءة' : 'اسمعي شرح الشاشة'}
+              {isLoadingGuide ? (
+                <Loader2 className="w-4 h-4 animate-spin" />
+              ) : (
+                <Volume2 className={`w-4 h-4 ${isSpeakingGuide ? 'animate-pulse' : ''}`} />
+              )}
+              {isLoadingGuide ? 'Loading Voice...' : isSpeakingGuide ? 'Stop Audio' : 'Listen to Guide'}
             </button>
           )}
           <button
@@ -165,9 +162,9 @@ export const UIGuideOverlay: React.FC<UIGuideOverlayProps> = ({ open, onClose, i
               playTapSfx();
               handleClose();
             }}
-            className="flex-1 min-h-[48px] rounded-2xl bg-[var(--bg-subtle)] text-[var(--ink-primary)] font-bold text-sm tap-tactile"
+            className="flex-1 min-h-[48px] rounded-2xl bg-[var(--bg-subtle)] text-[var(--ink-primary)] font-bold text-xs sm:text-sm tap-tactile"
           >
-            فهمت، كمّلي
+            Got It
           </button>
         </div>
       </div>

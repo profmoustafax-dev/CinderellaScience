@@ -8,9 +8,8 @@ import { sfxEngine, playTapSfx } from '../audio/sfx';
 import type { KcState, PracticeItem } from '../types';
 
 /**
- * 6-Minute Foundation Map Diagnostic ("خريطتك الذكية")
- * Probes Grade 5/6 foundations & Unit 1 prerequisites calmly with adaptive DAG descent.
- * Framed empowering — never a punitive remedial placement test.
+ * 6-Minute Foundation Map Diagnostic ("My Map")
+ * Clean English controls + warm Cairo Egyptian Arabic encouragement & explanation.
  */
 
 export const DiagnosticView: React.FC = () => {
@@ -29,7 +28,6 @@ export const DiagnosticView: React.FC = () => {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [results, setResults] = useState<Record<string, boolean>>({});
   const [kcUpdates, setKcUpdates] = useState<Record<string, KcState>>({});
-  const [consecutivePasses, setConsecutivePasses] = useState(0);
 
   const current = diagnosticItems[idx];
 
@@ -58,9 +56,6 @@ export const DiagnosticView: React.FC = () => {
     setResults(nextResults);
     setSelectedId(null);
 
-    const nextPasses = correct ? consecutivePasses + 1 : 0;
-    setConsecutivePasses(nextPasses);
-
     if (idx + 1 < diagnosticItems.length) {
       setIdx((i) => i + 1);
     } else {
@@ -73,23 +68,24 @@ export const DiagnosticView: React.FC = () => {
   if (step === 'intro') {
     return (
       <Shell
-        title="خريطتك الذكية"
-        subtitle="فحص هادي لمدة 6 دقايق"
+        title="My Map"
+        subtitle="6-min Foundation Check"
         showBack
         centerContent
         stageKey="diag-intro"
         bottomZone={
           <button
             type="button"
-            onPointerDown={() => {
+            dir="ltr"
+            onClick={() => {
               sfxEngine.unlock();
               playTapSfx();
+              setStep('active');
             }}
-            onClick={() => setStep('active')}
             data-guide="دوسي هنا عشان نرسم خريطتك الذكية ونعرف النقاط القوية والأساسيات"
-            className="w-full min-h-[54px] rounded-2xl bg-[var(--brand-primary)] text-white font-bold text-base tap-tactile"
+            className="w-full min-h-[52px] rounded-2xl bg-[var(--brand-primary)] text-white font-bold text-base tap-tactile"
           >
-            ابدئي رسم خريطتي
+            Start My Map
           </button>
         }
       >
@@ -101,7 +97,7 @@ export const DiagnosticView: React.FC = () => {
             تعالي نرسم خريطتك الذكية
           </h2>
           <p className="text-sm text-[var(--ink-secondary)] leading-relaxed">
-            دي مش امتحان خالص! دي {diagnosticItems.length} أسئلة سريعة بتعرفنا إيه الأساسيات اللي ثابتة عندك من سنة خامسة وسادسة وإيه اللي نبدأ بيه مع بعض بهدوء. لو مش متأكدة دوسي «مش عارفة» بكل راحة.
+            دي مش امتحان خالص! دي {diagnosticItems.length} أسئلة سريعة بتعرفنا إيه الأساسيات اللي ثابتة عندك من سنة خامسة وسادسة وإيه اللي نبدأ بيه مع بعض بهدوء. لو مش متأكدة دوسي <bdi dir="ltr" className="font-bold">I Don&apos;t Know</bdi> بكل راحة.
           </p>
         </div>
       </Shell>
@@ -115,18 +111,21 @@ export const DiagnosticView: React.FC = () => {
 
     return (
       <Shell
-        title="خريطتك جاهزة"
+        title="My Map Ready"
         showBack
         centerContent
         stageKey="diag-summary"
         bottomZone={
           <button
             type="button"
-            onPointerDown={() => playTapSfx()}
-            onClick={() => navigate('#/')}
-            className="w-full min-h-[54px] rounded-2xl bg-[var(--brand-primary)] text-white font-bold text-base tap-tactile"
+            dir="ltr"
+            onClick={() => {
+              playTapSfx();
+              navigate('#/');
+            }}
+            className="w-full min-h-[52px] rounded-2xl bg-[var(--brand-primary)] text-white font-bold text-base tap-tactile"
           >
-            يلا نبدأ المذاكرة دلوقتي
+            Start Studying
           </button>
         }
       >
@@ -136,23 +135,23 @@ export const DiagnosticView: React.FC = () => {
             <span>خريطتك الذكية اترسمت بنجاح!</span>
           </div>
           <p className="text-xs sm:text-sm text-[var(--ink-secondary)]">
-            أنتِ جاهزة على {strong.length} مهارات أساسية، وهنثبّت {focus.length} نقاط بالراحة أثناء الدروس.
+            إنتي جاهزة على {strong.length} مهارات أساسية، وهنثبّت {focus.length} نقاط بالراحة أثناء الدروس.
           </p>
-          <div className="space-y-1.5">
-            {entries.slice(0, 5).map(([kcId, ok]) => (
+          <div className="space-y-1.5" dir="ltr">
+            {entries.slice(0, 6).map(([kcId, ok]) => (
               <div
                 key={kcId}
                 className="flex items-center justify-between px-3 py-2 rounded-xl bg-[var(--bg-subtle)] text-xs"
               >
                 <span className="font-bold text-[var(--ink-primary)] truncate">
-                  {kcGraph[kcId]?.titleAr ?? kcId}
+                  {kcGraph[kcId]?.titleEn ?? kcId}
                 </span>
                 <span
                   className={`font-bold shrink-0 ${
                     ok ? 'text-[var(--state-mastery)]' : 'text-[var(--state-retry)]'
                   }`}
                 >
-                  {ok ? 'ثابتة ✓' : 'هنثبتها سوا'}
+                  {ok ? 'Solid ✓' : 'To Practice'}
                 </span>
               </div>
             ))}
@@ -166,34 +165,32 @@ export const DiagnosticView: React.FC = () => {
 
   return (
     <Shell
-      title="خريطتك الذكية"
-      subtitle={`سؤال ${idx + 1} من ${diagnosticItems.length}`}
+      title="My Map"
+      subtitle={`Question ${idx + 1} of ${diagnosticItems.length}`}
       showBack
       stageKey={`diag-q-${current.itemId}`}
       bottomZone={
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2" dir="ltr">
           <button
             type="button"
-            onPointerDown={() => playTapSfx()}
             onClick={() => handleAnswer(true)}
-            data-guide="لو السؤال جديد عليكي دوسي مش عارفة بكل راحة"
-            className="min-h-[52px] px-4 rounded-2xl bg-[var(--bg-subtle)] text-[var(--ink-secondary)] font-bold text-xs flex items-center gap-1"
+            data-guide="لو السؤال جديد عليكي دوسي I Don't Know بكل راحة"
+            className="min-h-[50px] px-4 rounded-2xl bg-[var(--bg-subtle)] text-[var(--ink-secondary)] font-bold text-xs flex items-center gap-1 border border-[var(--border-hairline)] tap-tactile"
           >
             <HelpCircle className="w-4 h-4" />
-            مش عارفة
+            I Don&apos;t Know
           </button>
           <button
             type="button"
             disabled={!selectedId}
-            onPointerDown={() => playTapSfx()}
             onClick={() => handleAnswer(false)}
-            className={`flex-1 min-h-[52px] rounded-2xl font-bold text-sm tap-tactile ${
+            className={`flex-1 min-h-[50px] rounded-2xl font-bold text-sm tap-tactile ${
               selectedId
                 ? 'bg-[var(--brand-primary)] text-white'
                 : 'bg-[var(--bg-subtle)] text-[var(--ink-secondary)] opacity-60'
             }`}
           >
-            اللي بعده
+            Next
           </button>
         </div>
       }
@@ -217,9 +214,11 @@ export const DiagnosticView: React.FC = () => {
             <button
               key={ch.id}
               type="button"
-              onPointerDown={() => playTapSfx()}
-              onClick={() => setSelectedId(ch.id)}
-              className={`w-full min-h-[52px] px-3.5 py-2.5 rounded-2xl border text-start flex items-center gap-3 tap-tactile ${
+              onClick={() => {
+                playTapSfx();
+                setSelectedId(ch.id);
+              }}
+              className={`w-full min-h-[50px] px-3.5 py-2.5 rounded-2xl border text-start flex items-center gap-3 tap-tactile ${
                 selectedId === ch.id
                   ? 'bg-[var(--brand-primary-soft)] border-[var(--brand-primary)] font-bold'
                   : 'bg-[var(--bg-surface)] border-[var(--border-hairline)]'

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" width="640" height="340" role="img">
+  <rect width="640" height="340" rx="22" fill="#FAF8FF"/>
+  
+    <text x="320" y="34" text-anchor="middle" font-family="system-ui" font-size="18" font-weight="800" fill="#251F3B">Food Contamination Diseases: Dysentery vs. Typhoid</text>
+    <g transform="translate(26,62)">
+      <rect width="284" height="242" rx="18" fill="#FDECEF" stroke="#D95B72" stroke-width="2.2"/>
+      <text x="142" y="32" text-anchor="middle" font-family="system-ui" font-size="16" font-weight="900" fill="#A8384D">Dysentery Disease</text>
+      <rect x="20" y="50" width="244" height="54" rx="12" fill="#FFF"/>
+      <text x="142" y="72" text-anchor="middle" font-family="system-ui" font-size="12" font-weight="800" fill="#5B5273">Causing Microbe (Protozoan):</text>
+      <text x="142" y="92" text-anchor="middle" font-family="system-ui" font-size="13.5" font-weight="900" fill="#D95B72">Entamoeba histolytica</text>
+      <rect x="20" y="116" width="244" height="48" rx="12" fill="#FFF"/>
+      <text x="142" y="136" text-anchor="middle" font-family="system-ui" font-size="11.5" font-weight="700" fill="#5B5273">Location in Human Body:</text>
+      <text x="142" y="154" text-anchor="middle" font-family="system-ui" font-size="13" font-weight="900" fill="#251F3B">Large Intestine</text>
+      <text x="142" y="192" text-anchor="middle" font-family="system-ui" font-size="12" fill="#251F3B">Symptoms: Bloody diarrhea,</text>
+      <text x="142" y="210" text-anchor="middle" font-family="system-ui" font-size="12" fill="#251F3B">stomach pain &amp; fatigue</text>
+    </g>
+    <g transform="translate(330,62)">
+      <rect width="284" height="242" rx="18" fill="#FFF4E6" stroke="#D9822B" stroke-width="2.2"/>
+      <text x="142" y="32" text-anchor="middle" font-family="system-ui" font-size="16" font-weight="900" fill="#A65E14">Typhoid Disease</text>
+      <rect x="20" y="50" width="244" height="54" rx="12" fill="#FFF"/>
+      <text x="142" y="72" text-anchor="middle" font-family="system-ui" font-size="12" font-weight="800" fill="#5B5273">Causing Microbe (Bacterium):</text>
+      <text x="142" y="92" text-anchor="middle" font-family="system-ui" font-size="13.5" font-weight="900" fill="#D9822B">Salmonella typhi</text>
+      <rect x="20" y="116" width="244" height="48" rx="12" fill="#FFF"/>
+      <text x="142" y="136" text-anchor="middle" font-family="system-ui" font-size="11.5" font-weight="700" fill="#5B5273">Location in Human Body:</text>
+      <text x="142" y="154" text-anchor="middle" font-family="system-ui" font-size="13" font-weight="900" fill="#251F3B">Digestive Canal (Small Intestine)</text>
+      <text x="142" y="192" text-anchor="middle" font-family="system-ui" font-size="12" fill="#251F3B">Symptoms: High fever (40°C),</text>
+      <text x="142" y="210" text-anchor="middle" font-family="system-ui" font-size="12" fill="#251F3B">headache &amp; exhaustion</text>
+    </g>
+  
+</svg>

@@ -2,6 +2,7 @@ import { z } from 'zod';
 
 const RichSpanSchema = z.discriminatedUnion('t', [
   z.object({ t: z.literal('ar'), v: z.string().min(1) }),
+  z.object({ t: z.literal('en_text'), v: z.string().min(1) }),
   z.object({ t: z.literal('en'), v: z.string().min(1), arGloss: z.string().min(1), termKcId: z.string().min(1) }),
   z.object({ t: z.literal('term'), v: z.string().min(1), arGloss: z.string().min(1) }),
   z.object({ t: z.literal('math'), latex: z.string().min(1), spokenAr: z.string().min(1) }),

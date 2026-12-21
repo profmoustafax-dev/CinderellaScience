@@ -1,8 +1,7 @@
-/* Project Cinderella — Audited Relative-Scoped Offline-First Service Worker (v4.0) */
-const SHELL_CACHE = 'cinderella-shell-v4';
-const PACK_CACHE = 'cinderella-packs-v2';
-const AUDIO_CACHE = 'cinderella-audio-v2';
-const AUDIO_LIMIT_BYTES = 60 * 1024 * 1024; // 60 MB LRU cap
+/* Project Cinderella — Audited Relative-Scoped Offline-First Service Worker (v6.0 — Live TTS Cache) */
+const SHELL_CACHE = 'cinderella-shell-v6';
+const PACK_CACHE = 'cinderella-packs-v4';
+const TTS_CACHE = 'cinderella-tts-v1';
 const IS_DEV_HOST =
   self.location.hostname.startsWith('ais-dev-') ||
   self.location.hostname === 'localhost' ||
@@ -29,36 +28,55 @@ const CORE_PRECACHE = [
   './subjects/science-prep1/exam/science-prep1-exam3.json',
   './subjects/science-prep1/exam/science-prep1-exam4.json',
   './subjects/science-prep1/exam/science-prep1-final.json',
-  './subjects/science-prep1/art/u1-matter-building-blocks.svg',
-  './subjects/science-prep1/art/u1-atomic-models.svg',
-  './subjects/science-prep1/art/u1-subatomic-particles.svg',
-  './subjects/science-prep1/art/u1-neutral-atom.svg',
-  './subjects/science-prep1/art/u1-bohr-shells.svg',
+  './subjects/science-prep1/art/quiz-bohr-atom.svg',
+  './subjects/science-prep1/art/quiz-electroscope.svg',
+  './subjects/science-prep1/art/quiz-lunar-eclipse.svg',
+  './subjects/science-prep1/art/quiz-magnet-field.svg',
+  './subjects/science-prep1/art/quiz-plant-cell.svg',
+  './subjects/science-prep1/art/quiz-xylem-phloem.svg',
   './subjects/science-prep1/art/u1-atomic-mass-number.svg',
+  './subjects/science-prep1/art/u1-atomic-models.svg',
+  './subjects/science-prep1/art/u1-bohr-shells.svg',
+  './subjects/science-prep1/art/u1-covalent-bonds.svg',
+  './subjects/science-prep1/art/u1-element-symbols-npk.svg',
   './subjects/science-prep1/art/u1-hydrogen-isotopes.svg',
-  './subjects/science-prep1/art/u1-periodic-table.svg',
-  './subjects/science-prep1/art/u1-periodic-trends.svg',
+  './subjects/science-prep1/art/u1-ion-formation.svg',
+  './subjects/science-prep1/art/u1-ionic-bond.svg',
+  './subjects/science-prep1/art/u1-lewis-dots-valency.svg',
+  './subjects/science-prep1/art/u1-matter-building-blocks.svg',
   './subjects/science-prep1/art/u1-matter-classification.svg',
   './subjects/science-prep1/art/u1-molecules-structures.svg',
-  './subjects/science-prep1/art/u1-ionic-bond.svg',
-  './subjects/science-prep1/art/u1-covalent-bonds.svg',
+  './subjects/science-prep1/art/u1-neutral-atom.svg',
+  './subjects/science-prep1/art/u1-period-group-address.svg',
+  './subjects/science-prep1/art/u1-periodic-history.svg',
+  './subjects/science-prep1/art/u1-periodic-table.svg',
+  './subjects/science-prep1/art/u1-periodic-trends.svg',
+  './subjects/science-prep1/art/u1-properties-applications.svg',
+  './subjects/science-prep1/art/u1-subatomic-particles.svg',
+  './subjects/science-prep1/art/u2-contact-vs-field.svg',
+  './subjects/science-prep1/art/u2-earth-moon-gravity.svg',
   './subjects/science-prep1/art/u2-electric-charges.svg',
   './subjects/science-prep1/art/u2-electric-field.svg',
   './subjects/science-prep1/art/u2-electroscope.svg',
-  './subjects/science-prep1/art/u2-magnetic-poles.svg',
+  './subjects/science-prep1/art/u2-electrostatic-series.svg',
   './subjects/science-prep1/art/u2-magnetic-field.svg',
-  './subjects/science-prep1/art/u2-earth-moon-gravity.svg',
+  './subjects/science-prep1/art/u2-magnetic-materials.svg',
+  './subjects/science-prep1/art/u2-magnetic-poles.svg',
   './subjects/science-prep1/art/u2-mass-weight.svg',
+  './subjects/science-prep1/art/u3-beneficial-fungi.svg',
+  './subjects/science-prep1/art/u3-dysentery-typhoid.svg',
+  './subjects/science-prep1/art/u3-microbes.svg',
+  './subjects/science-prep1/art/u3-organization-levels.svg',
+  './subjects/science-prep1/art/u3-photosynthesis.svg',
   './subjects/science-prep1/art/u3-plant-animal-cell.svg',
   './subjects/science-prep1/art/u3-stem-cells.svg',
-  './subjects/science-prep1/art/u3-photosynthesis.svg',
-  './subjects/science-prep1/art/u3-xylem-phloem.svg',
   './subjects/science-prep1/art/u3-unicellular-movement.svg',
-  './subjects/science-prep1/art/u3-microbes.svg',
-  './subjects/science-prep1/art/u4-solar-system.svg',
+  './subjects/science-prep1/art/u3-xylem-phloem.svg',
+  './subjects/science-prep1/art/u4-earth-rotation-sundial.svg',
   './subjects/science-prep1/art/u4-earth-seasons.svg',
+  './subjects/science-prep1/art/u4-lunar-eclipse.svg',
   './subjects/science-prep1/art/u4-moon-phases.svg',
-  './subjects/science-prep1/art/u4-lunar-eclipse.svg'
+  './subjects/science-prep1/art/u4-solar-system.svg'
 ];
 
 self.addEventListener('install', (event) => {
@@ -96,7 +114,7 @@ self.addEventListener('activate', (event) => {
     );
     return;
   }
-  const allowed = new Set([SHELL_CACHE, PACK_CACHE, AUDIO_CACHE]);
+  const allowed = new Set([SHELL_CACHE, PACK_CACHE, TTS_CACHE]);
   event.waitUntil(
     caches.keys().then((keys) =>
       Promise.all(
@@ -112,37 +130,15 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // NEVER intercept Vite dev server modules, virtual endpoints, or .vite/deps bundles
+  // NEVER intercept API routes or Vite dev server modules
   if (
+    url.pathname.startsWith('/api/') ||
     url.pathname.includes('/src/') ||
     url.pathname.includes('/@') ||
     url.pathname.includes('/node_modules/') ||
     url.searchParams.has('t') ||
     url.searchParams.has('v')
   ) {
-    return;
-  }
-
-  // Audio files: cache-first with network fallback + audio cache store
-  if (url.pathname.endsWith('.m4a') || url.pathname.includes('/audio/')) {
-    event.respondWith(
-      caches.open(AUDIO_CACHE).then(async (cache) => {
-        const cached = await cache.match(req);
-        if (cached) return cached;
-        try {
-          const res = await fetch(req);
-          if (res.ok && res.status === 200) {
-            const ct = res.headers.get('content-type') || '';
-            if (ct.includes('audio') || ct.includes('mp4') || ct.includes('octet-stream')) {
-              cache.put(req, res.clone());
-            }
-          }
-          return res;
-        } catch {
-          return new Response('', { status: 404, statusText: 'Offline Audio Unavailable' });
-        }
-      })
-    );
     return;
   }
 
@@ -168,7 +164,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // HTML navigations: Network-first with offline cache fallback (prevents stale shell bundles)
+  // HTML navigations: Network-first with offline cache fallback
   if (req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('/index.html')) {
     event.respondWith(
       fetch(req)
@@ -187,7 +183,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Immutable built production assets (/assets/*, icons, manifest): cache-first with runtime caching
+  // Immutable static assets (/assets/*, SVGs, icons, manifest)
   event.respondWith(
     caches.match(req).then(async (cached) => {
       if (cached) return cached;
@@ -205,38 +201,15 @@ self.addEventListener('fetch', (event) => {
   );
 });
 
-async function enforceAudioLru(masteredPrefixes) {
-  const cache = await caches.open(AUDIO_CACHE);
-  const requests = await cache.keys();
-  let total = 0;
-  const entries = [];
-  for (const r of requests) {
-    const resp = await cache.match(r);
-    const size = Number(resp?.headers.get('content-length') || 120000);
-    total += size;
-    const isMastered = (masteredPrefixes || []).some((p) => r.url.includes(p));
-    entries.push({ req: r, size, isMastered });
-  }
-  if (total <= AUDIO_LIMIT_BYTES) return;
-  entries.sort((a, b) => Number(b.isMastered) - Number(a.isMastered));
-  for (const e of entries) {
-    if (total <= AUDIO_LIMIT_BYTES * 0.8) break;
-    await cache.delete(e.req);
-    total -= e.size;
-  }
-}
-
 self.addEventListener('message', (event) => {
   const data = event.data || {};
   const port = event.ports && event.ports[0];
 
   if (data.type === 'CACHE_UNIT') {
     const urls = Array.isArray(data.urls) ? data.urls : [];
-    const audioUrls = Array.isArray(data.audioUrls) ? data.audioUrls : [];
     event.waitUntil(
       (async () => {
         const packCache = await caches.open(PACK_CACHE);
-        const audioCache = await caches.open(AUDIO_CACHE);
         let cachedCount = 0;
         for (const u of urls) {
           try {
@@ -247,30 +220,14 @@ self.addEventListener('message', (event) => {
             }
           } catch {}
         }
-        for (const a of audioUrls) {
-          try {
-            const res = await fetch(a);
-            if (res.ok) {
-              const ct = res.headers.get('content-type') || '';
-              if (ct.includes('audio') || ct.includes('mp4') || ct.includes('octet-stream')) {
-                await audioCache.put(a, res);
-              }
-            }
-          } catch {}
-        }
-        await enforceAudioLru(data.masteredPrefixes || []);
         if (port) port.postMessage({ ok: true, cachedCount });
       })()
     );
   } else if (data.type === 'PURGE_AUDIO_ONLY') {
     event.waitUntil(
-      caches.delete(AUDIO_CACHE).then(() => {
+      caches.delete(TTS_CACHE).then(() => {
         if (port) port.postMessage({ ok: true });
       })
-    );
-  } else if (data.type === 'PURGE_CORRUPT_URL' && data.url) {
-    event.waitUntil(
-      caches.open(AUDIO_CACHE).then((c) => c.delete(data.url))
     );
   } else if (data.type === 'CHECK_OFFLINE_URLS') {
     const urls = Array.isArray(data.urls) ? data.urls : [];

@@ -18,7 +18,7 @@ import { sigmoid } from '../adaptive/core';
 
 /**
  * Private Mastery Constellation + Offline Storage Manager + Backup/Restore + iOS Install Guide
- * Zero public leaderboards, zero punitive streaks — weekly rhythm & honest offline status.
+ * Clean English controls & badges.
  */
 
 export const ProgressHub: React.FC = () => {
@@ -74,71 +74,77 @@ export const ProgressHub: React.FC = () => {
 
   return (
     <Shell
-      title="تقدمي والأوفلاين"
-      subtitle="كوكبة الإتقان والنسخ الاحتياطي"
+      title="Progress & Offline"
+      subtitle="Mastery · Offline Storage · Backup"
       showBack
       stageKey={`progress-${tab}`}
       bottomZone={
-        <div className="grid grid-cols-3 gap-2">
+        <div className="grid grid-cols-3 gap-2" dir="ltr">
           <button
             type="button"
-            onPointerDown={() => playTapSfx()}
-            onClick={() => setTab('constellation')}
-            className={`min-h-[48px] rounded-2xl text-xs font-bold ${
+            onClick={() => {
+              playTapSfx();
+              setTab('constellation');
+            }}
+            className={`min-h-[48px] rounded-2xl text-xs font-bold tap-tactile ${
               tab === 'constellation'
                 ? 'bg-[var(--brand-primary)] text-white'
                 : 'bg-[var(--bg-subtle)] text-[var(--ink-primary)]'
             }`}
           >
-            كوكبة الإتقان
+            Mastery
           </button>
           <button
             type="button"
-            onPointerDown={() => playTapSfx()}
-            onClick={() => setTab('offline')}
-            className={`min-h-[48px] rounded-2xl text-xs font-bold ${
+            onClick={() => {
+              playTapSfx();
+              setTab('offline');
+            }}
+            className={`min-h-[48px] rounded-2xl text-xs font-bold tap-tactile ${
               tab === 'offline'
                 ? 'bg-[var(--brand-primary)] text-white'
                 : 'bg-[var(--bg-subtle)] text-[var(--ink-primary)]'
             }`}
           >
-            الأوفلاين والتثبيت
+            Offline &amp; App
           </button>
           <button
             type="button"
-            onPointerDown={() => playTapSfx()}
-            onClick={() => setTab('backup')}
-            className={`min-h-[48px] rounded-2xl text-xs font-bold ${
+            onClick={() => {
+              playTapSfx();
+              setTab('backup');
+            }}
+            className={`min-h-[48px] rounded-2xl text-xs font-bold tap-tactile ${
               tab === 'backup'
                 ? 'bg-[var(--brand-primary)] text-white'
                 : 'bg-[var(--bg-subtle)] text-[var(--ink-primary)]'
             }`}
           >
-            النسخ الاحتياطي
+            Backup
           </button>
         </div>
       }
     >
       {tab === 'constellation' && (
-        <div className="w-full space-y-3">
+        <div className="w-full space-y-3" dir="ltr">
           <div className="grid grid-cols-3 gap-2">
             <div className="surface-card p-3 text-center">
               <div className="text-xl font-extrabold text-[var(--brand-primary)] tabular-nums">
                 {snapshot.weeklyActiveDays.length}
               </div>
-              <div className="text-[11px] text-[var(--ink-secondary)]">أيام نشاط أسبوعي</div>
+              <div className="text-[11px] font-semibold text-[var(--ink-secondary)]">Active Days</div>
             </div>
             <div className="surface-card p-3 text-center">
               <div className="text-xl font-extrabold text-[var(--state-mastery)] tabular-nums">
                 {proceedCount}/{kcList.length || 1}
               </div>
-              <div className="text-[11px] text-[var(--ink-secondary)]">جاهزة للمتابعة</div>
+              <div className="text-[11px] font-semibold text-[var(--ink-secondary)]">Ready</div>
             </div>
             <div className="surface-card p-3 text-center">
               <div className="text-xl font-extrabold text-[var(--brand-rose)] tabular-nums">
                 {excellenceCount}
               </div>
-              <div className="text-[11px] text-[var(--ink-secondary)]">إتقان امتياز</div>
+              <div className="text-[11px] font-semibold text-[var(--ink-secondary)]">Excellence</div>
             </div>
           </div>
 
@@ -146,29 +152,29 @@ export const ProgressHub: React.FC = () => {
             <div className="flex items-center justify-between">
               <span className="text-xs font-extrabold text-[var(--ink-primary)] flex items-center gap-1.5">
                 <Sparkles className="w-4 h-4 text-[var(--brand-primary)]" />
-                نجوم مهارات المنهج
+                Curriculum Skills
               </span>
-              <span className="text-[11px] text-[var(--ink-secondary)]">بوابة المتابعة vs الامتياز</span>
+              <span className="text-[11px] text-[var(--ink-secondary)]">Proceed vs Excellence</span>
             </div>
 
-            <div className="space-y-1.5">
-              {kcList.slice(0, 6).map((kc) => {
+            <div className="space-y-2">
+              {kcList.slice(0, 8).map((kc) => {
                 const st = snapshot.kcStates[kc.kcId];
                 const pct = st ? Math.round(sigmoid(st.theta) * 100) : 0;
                 const gateText =
                   st?.gate === 'EXCELLENCE_MASTERED'
-                    ? 'امتياز ★'
+                    ? 'Excellence ★'
                     : st?.gate === 'PROCEED'
-                      ? 'جاهزة ✓'
+                      ? 'Ready ✓'
                       : st?.gate === 'GAP'
-                        ? 'محتاجة تثبيت'
+                        ? 'Needs Practice'
                         : st?.gate === 'LEARNING'
-                          ? 'في التقدم'
-                          : 'جديدة';
+                          ? 'In Progress'
+                          : 'New';
                 return (
                   <div key={kc.kcId} className="space-y-1">
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="font-bold text-[var(--ink-primary)] truncate">{kc.titleAr}</span>
+                    <div className="flex items-center justify-between text-xs gap-2">
+                      <span className="font-bold text-[var(--ink-primary)] truncate">{kc.titleEn}</span>
                       <span className="text-[11px] font-semibold text-[var(--ink-secondary)] shrink-0 tabular-nums">
                         {gateText} · {pct}%
                       </span>
@@ -188,15 +194,15 @@ export const ProgressHub: React.FC = () => {
       )}
 
       {tab === 'offline' && (
-        <div className="w-full space-y-3">
+        <div className="w-full space-y-3" dir="ltr">
           <div className="surface-card p-4 space-y-2.5">
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2 font-bold text-sm text-[var(--ink-primary)]">
                 <HardDrive className="w-4 h-4 text-[var(--brand-primary)]" />
-                <span>تحميل الوحدات للمذاكرة أوفلاين</span>
+                <span>Offline Units</span>
               </div>
               <span className="text-[11px] font-bold text-[var(--state-mastery)]">
-                100% يعمل بدون إنترنت
+                100% Offline Ready
               </span>
             </div>
 
@@ -211,21 +217,23 @@ export const ProgressHub: React.FC = () => {
                   >
                     <div className="min-w-0">
                       <div className="text-xs font-bold text-[var(--ink-primary)] truncate">
-                        {u.officialTitleVerbatim}
+                        Unit {u.officialOrder}: {u.officialTitleVerbatim}
                       </div>
                       <div className="text-[11px] text-[var(--ink-secondary)]">
-                        {isReady ? 'جاهزة أوفلاين ✓' : 'دوسي عشان تحمّليها (~3 MB)'}
+                        {isReady ? 'Cached Offline ✓' : 'Tap to save offline (~2 MB)'}
                       </div>
                     </div>
                     <button
                       type="button"
-                      onPointerDown={() => playTapSfx()}
-                      onClick={() => void downloadUnitOffline(u.unitId)}
+                      onClick={() => {
+                        playTapSfx();
+                        void downloadUnitOffline(u.unitId);
+                      }}
                       data-guide="يحفظ الوحدة كاملة على موبايلك لتشتغل بدون إنترنت"
-                      className="min-h-[42px] px-3 rounded-xl bg-[var(--brand-primary)] text-white text-xs font-bold flex items-center gap-1 shrink-0"
+                      className="min-h-[40px] px-3 rounded-xl bg-[var(--brand-primary)] text-white text-xs font-bold flex items-center gap-1 shrink-0 tap-tactile"
                     >
                       {isReady ? <CheckCircle2 className="w-4 h-4" /> : <Download className="w-4 h-4" />}
-                      {isReady ? 'تحديث' : 'حمّلي للأوفلاين'}
+                      {isReady ? 'Update' : 'Download'}
                     </button>
                   </div>
                 );
@@ -233,35 +241,39 @@ export const ProgressHub: React.FC = () => {
 
             <button
               type="button"
-              onPointerDown={() => playTapSfx()}
-              onClick={() => void purgeAudioCache()}
+              onClick={() => {
+                playTapSfx();
+                void purgeAudioCache();
+              }}
               data-guide="يمسح الملفات الصوتية فقط لتوفير المساحة مع الحفاظ على 100% من تقدمك"
-              className="w-full min-h-[46px] rounded-2xl bg-[var(--bg-subtle)] text-[var(--state-retry)] text-xs font-bold flex items-center justify-center gap-2 border border-[var(--border-hairline)]"
+              className="w-full min-h-[46px] rounded-2xl bg-[var(--bg-subtle)] text-[var(--state-retry)] text-xs font-bold flex items-center justify-center gap-2 border border-[var(--border-hairline)] tap-tactile"
             >
               <Trash2 className="w-4 h-4" />
-              حذف الصوتيات فقط (يحفظ كل درجاتك وتقدمك)
+              Clear Audio Cache (Keeps All Progress)
             </button>
           </div>
 
-          {/* PWA Install & iOS Add to Home Screen Guide Card */}
           <div className="surface-card p-4 space-y-2">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2 text-sm font-bold text-[var(--ink-primary)]">
                 <Smartphone className="w-4 h-4 text-[var(--brand-rose)]" />
-                <span>تثبيت التطبيق على الشاشة الرئيسية</span>
+                <span>Install App on Home Screen</span>
               </div>
               {isInstalled && (
-                <span className="text-xs font-bold text-[var(--state-mastery)]">مثبّت ✓</span>
+                <span className="text-xs font-bold text-[var(--state-mastery)]">Installed ✓</span>
               )}
             </div>
 
             {!isInstalled && isInstallable && (
               <button
                 type="button"
-                onClick={() => void install()}
-                className="w-full min-h-[48px] rounded-2xl bg-[var(--brand-primary)] text-white text-sm font-bold"
+                onClick={() => {
+                  playTapSfx();
+                  void install();
+                }}
+                className="w-full min-h-[48px] rounded-2xl bg-[var(--brand-primary)] text-white text-sm font-bold tap-tactile"
               >
-                ثبّتي تطبيق سندريلا دلوقتي
+                Install Cinderella App
               </button>
             )}
 
@@ -269,14 +281,17 @@ export const ProgressHub: React.FC = () => {
               <>
                 <button
                   type="button"
-                  onClick={() => setShowIOSCard((v) => !v)}
+                  onClick={() => {
+                    playTapSfx();
+                    setShowIOSCard((v) => !v);
+                  }}
                   className="w-full min-h-[44px] rounded-2xl bg-[var(--bg-subtle)] text-[var(--ink-primary)] text-xs font-bold flex items-center justify-center gap-2"
                 >
                   <Share className="w-4 h-4 text-[var(--brand-primary)]" />
-                  طريقة التثبيت على آيفون (Safari) لحفظ بياناتك للأبد
+                  iPhone (Safari) Install Guide
                 </button>
                 {showIOSCard && (
-                  <div className="rounded-xl bg-[var(--bg-subtle)] p-3 text-xs text-[var(--ink-secondary)] leading-relaxed">
+                  <div dir="rtl" className="rounded-xl bg-[var(--bg-subtle)] p-3 text-xs text-[var(--ink-secondary)] leading-relaxed">
                     ١) دوسي على زرار المشاركة <strong>Share</strong> تحت في متصفح Safari.<br />
                     ٢) اختاري <strong>Add to Home Screen</strong> (إضافة إلى الشاشة الرئيسية).<br />
                     ٣) افتحي التطبيق من الأيقونة الجديدة عشان بياناتك تفضل محفوظة أوفلاين دايماً.
@@ -289,12 +304,12 @@ export const ProgressHub: React.FC = () => {
       )}
 
       {tab === 'backup' && (
-        <div className="w-full space-y-3">
+        <div className="w-full space-y-3" dir="ltr">
           <div className="surface-card p-4 space-y-3">
             <h3 className="text-sm font-extrabold text-[var(--ink-primary)]">
-              نسخة احتياطية لتقدم سندريلا (JSON)
+              Progress Backup (JSON)
             </h3>
-            <p className="text-xs text-[var(--ink-secondary)] leading-relaxed">
+            <p dir="rtl" className="text-xs text-[var(--ink-secondary)] leading-relaxed">
               كل تقدمك محفوظ محلياً على الجهاز في قاعدة بيانات IndexedDB محمية بـ 5 لقطات CRC32. تقدري تحفظي ملف نسخة احتياطية في أي وقت وترجعيه بضغطة واحدة.
             </p>
             <div className="grid grid-cols-2 gap-2">
@@ -302,19 +317,19 @@ export const ProgressHub: React.FC = () => {
                 type="button"
                 onClick={() => void handleExport()}
                 data-guide="تصدير ملف نسخة احتياطية كامل لتقدمك"
-                className="min-h-[48px] rounded-2xl bg-[var(--brand-primary)] text-white text-xs font-bold flex items-center justify-center gap-1.5"
+                className="min-h-[48px] rounded-2xl bg-[var(--brand-primary)] text-white text-xs font-bold flex items-center justify-center gap-1.5 tap-tactile"
               >
                 <Download className="w-4 h-4" />
-                حفظ نسخة
+                Export Backup
               </button>
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
                 data-guide="استرجاع تقدمك من ملف نسخة احتياطية سابق"
-                className="min-h-[48px] rounded-2xl bg-[var(--bg-subtle)] text-[var(--ink-primary)] text-xs font-bold flex items-center justify-center gap-1.5 border border-[var(--border-hairline)]"
+                className="min-h-[48px] rounded-2xl bg-[var(--bg-subtle)] text-[var(--ink-primary)] text-xs font-bold flex items-center justify-center gap-1.5 border border-[var(--border-hairline)] tap-tactile"
               >
                 <Upload className="w-4 h-4" />
-                استرجاع نسخة
+                Restore Backup
               </button>
               <input
                 ref={fileInputRef}
@@ -328,10 +343,13 @@ export const ProgressHub: React.FC = () => {
 
           <button
             type="button"
-            onClick={() => navigate('#/diagnostic')}
-            className="w-full min-h-[48px] rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-xs font-bold text-[var(--ink-primary)]"
+            onClick={() => {
+              playTapSfx();
+              navigate('#/diagnostic');
+            }}
+            className="w-full min-h-[48px] rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-xs font-bold text-[var(--ink-primary)] tap-tactile"
           >
-            إعادة رسم خريطتك الذكية (فحص الأساسيات)
+            Retake My Map (Foundation Check)
           </button>
         </div>
       )}

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" width="640" height="340" role="img">
+  <rect width="640" height="340" rx="22" fill="#FFFFFF"/>
+  
+    <text x="320" y="30" text-anchor="middle" font-family="system-ui" font-size="16" font-weight="800" fill="#251F3B">Bar Magnet &amp; Magnetic Field Lines</text>
+    <!-- Field loops -->
+    <path d="M210 165 C150 66 490 66 430 165" fill="none" stroke="#6C5CE7" stroke-width="2.4"/>
+    <path d="M210 156 C100 22 540 22 430 156" fill="none" stroke="#6C5CE7" stroke-width="2" stroke-dasharray="6 4"/>
+    <path d="M210 195 C150 294 490 294 430 195" fill="none" stroke="#6C5CE7" stroke-width="2.4"/>
+    <path d="M210 204 C100 338 540 338 430 204" fill="none" stroke="#6C5CE7" stroke-width="2" stroke-dasharray="6 4"/>
+    <!-- Direction arrows from Left (N) to Right (S) -->
+    <polygon points="314,82 328,89 314,96" fill="#6C5CE7"/>
+    <polygon points="314,264 328,271 314,278" fill="#6C5CE7"/>
+    <!-- Bar Magnet -->
+    <rect x="200" y="150" width="120" height="60" rx="8" fill="#D95B72"/>
+    <rect x="320" y="150" width="120" height="60" rx="8" fill="#2B7DE9"/>
+    <text x="260" y="188" text-anchor="middle" font-family="system-ui" font-size="24" font-weight="900" fill="#FFF">N</text>
+    <text x="380" y="188" text-anchor="middle" font-family="system-ui" font-size="24" font-weight="900" fill="#FFF">S</text>
+    <!-- Iron filings clusters at poles -->
+    <circle cx="190" cy="166" r="4" fill="#251F3B"/><circle cx="185" cy="182" r="4" fill="#251F3B"/><circle cx="192" cy="196" r="4" fill="#251F3B"/>
+    <circle cx="450" cy="166" r="4" fill="#251F3B"/><circle cx="455" cy="182" r="4" fill="#251F3B"/><circle cx="448" cy="196" r="4" fill="#251F3B"/>
+    <!-- Pointer lines -->
+    <line x1="120" y1="180" x2="182" y2="180" stroke="#251F3B" stroke-width="2.2" stroke-dasharray="4 3"/>
+    <line x1="518" y1="180" x2="458" y2="180" stroke="#251F3B" stroke-width="2.2" stroke-dasharray="4 3"/>
+    <line x1="518" y1="88" x2="380" y2="92" stroke="#251F3B" stroke-width="2.2" stroke-dasharray="4 3"/>
+  
+</svg>

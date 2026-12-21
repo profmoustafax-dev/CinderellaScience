@@ -1,5 +1,16 @@
-import React, { useEffect, useState } from 'react';
-import { BookOpen, CheckCircle2, FileText, Headphones, RefreshCw, Volume2, X } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  BookOpen,
+  CheckCircle2,
+  FileText,
+  Headphones,
+  Loader2,
+  RefreshCw,
+  Volume2,
+  X,
+} from 'lucide-react';
 import { Shell } from './Shell';
 import { useEngineStore } from '../store/useEngineStore';
 import { RichText } from '../bidi/RichText';
@@ -10,11 +21,9 @@ import { ZoneErrorBoundary } from '../watchdog/Watchdog';
 import type { AtomicCard } from '../types';
 
 /**
- * LAW 01, 02, 04, 05, 06 — Zero-Scroll Atomic Lesson Stage
- * - One atomic concept per card (<= 30 AR words)
- * - Purposeful visual primitive / SVG + mandatory retrieval micro-check
- * - Deep Audio trigger + Synchronized Rich Transcript sheet
- * - 1-tap "اشرحيها بطريقة تانية" cycling 2 pre-authored offline alternates (altCardIds)
+ * Atomic Lesson Stage — Clean English UI Controls + Warm Cairo Egyptian Arabic Explanations
+ * - Working Previous & always-responsive Next Card buttons (never dead/unresponsive on mobile)
+ * - Gentle 1st-tap nudge to micro-check, clean 2nd-tap progression if learner wants to skip ahead
  */
 
 interface LessonStageProps {
@@ -27,6 +36,7 @@ export const LessonStage: React.FC<LessonStageProps> = ({ unitId, lessonId }) =>
     units,
     packBasePath,
     markCardCompleted,
+    triggerAiCoach,
     navigate,
     openTermPopover,
     showToast,
@@ -39,11 +49,15 @@ export const LessonStage: React.FC<LessonStageProps> = ({ unitId, lessonId }) =>
   const [selectedChoice, setSelectedChoice] = useState<string | null>(null);
   const [sliderVal, setSliderVal] = useState<number>(0);
   const [checkPassed, setCheckPassed] = useState(false);
+  const [nudgedSkip, setNudgedSkip] = useState(false);
+  const [pulseCheck, setPulseCheck] = useState(false);
   const [checkFeedback, setCheckFeedback] = useState<string | null>(null);
   const [showTranscript, setShowTranscript] = useState(false);
+  const microCheckRef = useRef<HTMLDivElement>(null);
   const [audioState, setAudioState] = useState<ActiveAudioState>({
     channel: null,
     captionAr: null,
+    isLoading: false,
     isPlaying: false,
     isTranscriptFallback: false,
     playbackMode: null,
@@ -68,6 +82,8 @@ export const LessonStage: React.FC<LessonStageProps> = ({ unitId, lessonId }) =>
   useEffect(() => {
     setSelectedChoice(null);
     setCheckPassed(false);
+    setNudgedSkip(false);
+    setPulseCheck(false);
     setCheckFeedback(null);
     setShowTranscript(false);
     setSliderVal(activeCard?.microCheck.min ?? 0);
@@ -78,7 +94,7 @@ export const LessonStage: React.FC<LessonStageProps> = ({ unitId, lessonId }) =>
   if (!lesson || !activeCard) {
     return (
       <Shell
-        title="الدرس مش موجود دلوقتي"
+        title="Lesson Unavailable"
         showBack
         centerContent
         stageKey="lesson-missing"
@@ -86,9 +102,9 @@ export const LessonStage: React.FC<LessonStageProps> = ({ unitId, lessonId }) =>
           <button
             type="button"
             onClick={() => navigate('#/')}
-            className="w-full min-h-[52px] rounded-2xl bg-[var(--brand-primary)] text-white font-bold"
+            className="w-full min-h-[50px] rounded-2xl bg-[var(--brand-primary)] text-white font-bold text-sm"
           >
-            ارجعي للرئيسية
+            Back Home
           </button>
         }
       >
@@ -98,16 +114,18 @@ export const LessonStage: React.FC<LessonStageProps> = ({ unitId, lessonId }) =>
   }
 
   const isDeepPlaying = audioState.channel === 'deep' && audioState.isPlaying;
+  const isDeepLoading = audioState.channel === 'deep' && audioState.isLoading;
 
   const handlePlayDeepAudio = () => {
+    sfxEngine.unlock();
+    audioArbitrator.unlock();
     playTapSfx();
-    if (isDeepPlaying) {
+    if (isDeepPlaying || isDeepLoading) {
       audioArbitrator.stopAll();
       return;
     }
     setShowTranscript(true);
     void audioArbitrator.playDeepExplanation({
-      src: `${packBasePath}/${activeCard.deepAudio.src}`,
       durationSec: activeCard.deepAudio.durationSec,
       captionAr: 'شرح نورا الصوتي المفصّل',
       speechAr: activeCard.deepAudio.speechAr,
@@ -146,6 +164,7 @@ export const LessonStage: React.FC<LessonStageProps> = ({ unitId, lessonId }) =>
   };
 
   const handleSliderSubmit = () => {
+    playTapSfx();
     const target = activeCard.microCheck.targetValue ?? 0;
     if (Math.abs(sliderVal - target) <= 0.5) {
       sfxEngine.playCorrect();
@@ -157,58 +176,86 @@ export const LessonStage: React.FC<LessonStageProps> = ({ unitId, lessonId }) =>
     }
   };
 
+  const handlePrevious = () => {
+    playTapSfx();
+    if (cardIdx > 0) {
+      setAltStep(0);
+      setCardIdx((i) => Math.max(0, i - 1));
+    }
+  };
+
   const handleNext = () => {
     playTapSfx();
+    if (!checkPassed && !nudgedSkip) {
+      setNudgedSkip(true);
+      setPulseCheck(true);
+      microCheckRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      showToast('جاوبي التأكيد السريع الأول أو دوسي Next Card تاني للتخطي');
+      window.setTimeout(() => setPulseCheck(false), 1200);
+      return;
+    }
+
     markCardCompleted(baseCard!.cardId, lesson.lessonId, lesson.cards.length);
     if (cardIdx + 1 < lesson.cards.length) {
       setAltStep(0);
       setCardIdx((i) => i + 1);
     } else {
       sfxEngine.playMastery();
+      void triggerAiCoach('lesson_complete', { silent: true });
       navigate(`#/practice/${lesson.lessonId}`);
     }
   };
 
   const compoundBadge = activeCard.compound
     ? activeCard.compound.role === 'OVERVIEW'
-      ? 'خريطة الصورة الكاملة'
+      ? 'Overview'
       : activeCard.compound.role === 'SYNTHESIS'
-        ? 'تجميع الصورة الكاملة'
-        : `الجزء ${activeCard.compound.index ?? 1} من ${activeCard.compound.total}`
+        ? 'Synthesis'
+        : `Part ${activeCard.compound.index ?? 1}/${activeCard.compound.total}`
     : null;
 
   return (
     <Shell
       title={lesson.officialTitleVerbatim}
-      subtitle={`صفحة ${activeCard.sourcePage} · كارت ${cardIdx + 1} من ${lesson.cards.length}${compoundBadge ? ` · ${compoundBadge}` : ''}`}
+      subtitle={`p. ${activeCard.sourcePage} · Card ${cardIdx + 1}/${lesson.cards.length}${compoundBadge ? ` · ${compoundBadge}` : ''}`}
       showBack
       stageKey={`lesson-${activeCard.cardId}`}
       bottomZone={
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5" dir="ltr">
           <button
             type="button"
-            onPointerDown={() => playTapSfx()}
-            onClick={handleCycleAlt}
-            data-guide="يعرضلك شرح تاني بنفس الفكرة ومثال مختلف 100% أوفلاين"
-            className="min-h-[50px] px-3.5 rounded-2xl bg-[var(--bg-subtle)] text-[var(--ink-primary)] font-bold text-xs flex items-center gap-1.5 tap-tactile shrink-0"
+            disabled={cardIdx === 0}
+            onClick={handlePrevious}
+            aria-label="Previous Card"
+            data-guide="ارجعي للكارت اللي قبله لو عايزة تراجعيه"
+            className="min-h-[48px] px-3 rounded-2xl bg-[var(--bg-subtle)] text-[var(--ink-primary)] font-bold text-xs flex items-center justify-center gap-1 border border-[var(--border-hairline)] tap-tactile disabled:opacity-40 shrink-0"
           >
-            <RefreshCw className="w-4 h-4 text-[var(--brand-primary)]" />
-            طريقة تانية
+            <ArrowLeft className="w-4 h-4 shrink-0" />
+            <span className="hidden xs:inline">Prev</span>
           </button>
 
           <button
             type="button"
-            disabled={!checkPassed}
-            onPointerDown={() => playTapSfx()}
+            onClick={handleCycleAlt}
+            data-guide="يعرضلك شرح تاني بنفس الفكرة ومثال مختلف 100% أوفلاين"
+            className="min-h-[48px] px-3 rounded-2xl bg-[var(--bg-subtle)] text-[var(--ink-primary)] font-bold text-xs flex items-center justify-center gap-1.5 border border-[var(--border-hairline)] tap-tactile shrink-0"
+          >
+            <RefreshCw className="w-3.5 h-3.5 text-[var(--brand-primary)] shrink-0" />
+            <span>Another Way</span>
+          </button>
+
+          <button
+            type="button"
             onClick={handleNext}
-            data-guide="حلّي التأكيد السريع فوق وبعدين دوسي هنا عشان تروحي للكارت اللي بعده"
-            className={`flex-1 min-h-[50px] rounded-2xl font-bold text-sm flex items-center justify-center gap-2 tap-tactile ${
+            data-guide="روحي للكارت اللي بعده — أو جاوبي التأكيد السريع الأول"
+            className={`flex-1 min-h-[48px] px-3 rounded-2xl font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 tap-tactile ${
               checkPassed
-                ? 'bg-[var(--brand-primary)] text-white'
-                : 'bg-[var(--bg-subtle)] text-[var(--ink-secondary)] opacity-60'
+                ? 'bg-[var(--brand-primary)] text-white shadow-sm'
+                : 'bg-[var(--brand-primary)]/85 text-white'
             }`}
           >
-            {cardIdx + 1 === lesson.cards.length ? 'ابدئي تدريب الدرس' : 'الكارت اللي بعده'}
+            <span>{cardIdx + 1 === lesson.cards.length ? 'Start Practice' : 'Next Card'}</span>
+            <ArrowRight className="w-4 h-4 shrink-0" />
           </button>
         </div>
       }
@@ -223,20 +270,24 @@ export const LessonStage: React.FC<LessonStageProps> = ({ unitId, lessonId }) =>
         </div>
 
         {/* Atomic Card Main Surface */}
-        <div className="surface-card p-[var(--card-pad,0.875rem)] space-y-2">
+        <div className="surface-card p-[var(--card-pad,0.78rem)] space-y-2">
           <div className="flex items-start justify-between gap-2">
             <h2 className="text-[15px] sm:text-lg font-extrabold text-[var(--ink-primary)] text-balance leading-snug min-w-0">
               <RichText spans={activeCard.title} onTermTap={openTermPopover} />
             </h2>
             <button
               type="button"
-              onPointerDown={() => playTapSfx()}
+              dir="ltr"
               onClick={handlePlayDeepAudio}
               data-guide="اسمعي شرح نورا العميق بالعامية المصرية مع مثال وتنبيه امتحان"
               className="shrink-0 min-h-[38px] px-2.5 sm:px-3 rounded-xl bg-[var(--brand-primary)] text-white text-xs font-bold flex items-center gap-1.5 tap-tactile"
             >
-              <Headphones className="w-4 h-4" />
-              {isDeepPlaying ? 'إيقاف الشرح' : 'اسمعي الشرح'}
+              {isDeepLoading ? (
+                <Loader2 className="w-4 h-4 shrink-0 animate-spin" />
+              ) : (
+                <Headphones className="w-4 h-4 shrink-0" />
+              )}
+              {isDeepLoading ? 'Loading...' : isDeepPlaying ? 'Stop Audio' : 'Listen'}
             </button>
           </div>
 
@@ -257,11 +308,23 @@ export const LessonStage: React.FC<LessonStageProps> = ({ unitId, lessonId }) =>
           </p>
         </div>
 
-        {/* Mandatory Retrieval Micro-Check (Zero Passive Slides — LAW 05) */}
-        <div className="surface-card p-[var(--card-pad,0.75rem)] space-y-1.5">
-          <div className="flex items-center gap-1.5 text-xs font-bold text-[var(--brand-rose)]">
-            <BookOpen className="w-3.5 h-3.5" />
-            <span>تأكيد سريع قبل ما نكمل:</span>
+        {/* Mandatory Retrieval Micro-Check */}
+        <div
+          ref={microCheckRef}
+          className={`surface-card p-[var(--card-pad,0.75rem)] space-y-1.5 transition-all ${
+            pulseCheck ? 'ring-2 ring-[var(--brand-rose)]' : ''
+          }`}
+        >
+          <div className="flex items-center justify-between gap-1.5">
+            <div className="flex items-center gap-1.5 text-xs font-bold text-[var(--brand-rose)]" dir="ltr">
+              <BookOpen className="w-3.5 h-3.5" />
+              <span>Quick Check</span>
+            </div>
+            {checkPassed && (
+              <span className="text-[11px] font-bold text-[var(--state-mastery)]" dir="ltr">
+                Done ✓
+              </span>
+            )}
           </div>
           <p className="text-xs sm:text-sm font-bold text-[var(--ink-primary)]">
             <RichText spans={activeCard.microCheck.prompt} onTermTap={openTermPopover} />
@@ -269,7 +332,7 @@ export const LessonStage: React.FC<LessonStageProps> = ({ unitId, lessonId }) =>
 
           {activeCard.microCheck.kind === 'slider' ? (
             <div className="space-y-2">
-              <div className="flex items-center justify-between text-xs font-bold tabular-nums">
+              <div className="flex items-center justify-between text-xs font-bold tabular-nums" dir="ltr">
                 <span>{activeCard.microCheck.min}</span>
                 <span className="text-[var(--brand-primary)] text-base">
                   {sliderVal} {activeCard.microCheck.unit ?? ''}
@@ -286,10 +349,11 @@ export const LessonStage: React.FC<LessonStageProps> = ({ unitId, lessonId }) =>
               />
               <button
                 type="button"
+                dir="ltr"
                 onClick={handleSliderSubmit}
-                className="w-full min-h-[42px] rounded-xl bg-[var(--brand-primary-soft)] text-[var(--brand-primary)] font-bold text-xs"
+                className="w-full min-h-[42px] rounded-xl bg-[var(--brand-primary-soft)] text-[var(--brand-primary)] font-bold text-xs tap-tactile"
               >
-                تحقق من القيمة
+                Check Value
               </button>
             </div>
           ) : (
@@ -302,9 +366,8 @@ export const LessonStage: React.FC<LessonStageProps> = ({ unitId, lessonId }) =>
                   <button
                     key={ch.id}
                     type="button"
-                    onPointerDown={() => playTapSfx()}
                     onClick={() => handleChoiceTap(ch.id)}
-                    className={`min-h-[46px] px-3 py-2 rounded-xl border text-xs sm:text-sm font-bold text-center tap-tactile ${
+                    className={`min-h-[44px] px-3 py-2 rounded-xl border text-xs sm:text-sm font-bold text-center tap-tactile ${
                       isOk
                         ? 'bg-[var(--state-mastery-soft)] border-[var(--state-mastery)] text-[var(--ink-primary)]'
                         : isRetry
@@ -334,7 +397,7 @@ export const LessonStage: React.FC<LessonStageProps> = ({ unitId, lessonId }) =>
         </div>
       </div>
 
-      {/* Deep Audio + Synchronized Rich Transcript Bottom Sheet (3-Step Offline Fallback) */}
+      {/* Deep Audio + Synchronized Rich Transcript Bottom Sheet */}
       {showTranscript && (
         <div
           className="fixed inset-0 z-40 bg-black/45 flex items-end justify-center p-3"
@@ -347,28 +410,40 @@ export const LessonStage: React.FC<LessonStageProps> = ({ unitId, lessonId }) =>
             className="surface-card w-full max-w-lg max-h-[82dvh] overflow-y-auto p-4 space-y-3"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <Volume2 className={`w-5 h-5 text-[var(--brand-primary)] ${isDeepPlaying ? 'animate-pulse' : ''}`} />
-                <div>
-                  <div className="text-sm font-bold text-[var(--ink-primary)]">شرح نورا المفصّل</div>
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2 min-w-0">
+                {isDeepLoading ? (
+                  <Loader2 className="w-5 h-5 text-[var(--brand-primary)] shrink-0 animate-spin" />
+                ) : (
+                  <Volume2 className={`w-5 h-5 text-[var(--brand-primary)] shrink-0 ${isDeepPlaying ? 'animate-pulse' : ''}`} />
+                )}
+                <div className="min-w-0">
+                  <div className="text-sm font-bold text-[var(--ink-primary)]" dir="ltr">Nora&apos;s Audio Guide</div>
                   <div className="text-[11px] text-[var(--ink-secondary)]">
-                    {isDeepPlaying
-                      ? audioState.playbackMode === 'm4a'
-                        ? 'جاري تشغيل شرح نورا باللهجة المصرية...'
-                        : 'النص التفاعلي الكامل (جاهز أوفلاين بدون إنترنت)'
-                      : 'اضغطي تشغيل لسماع الشرح مرة تانية'}
+                    {isDeepLoading
+                      ? 'بنجهّز صوت نورا بالعامية المصرية...'
+                      : isDeepPlaying
+                        ? audioState.playbackMode === 'gemini-tts'
+                          ? 'شغّال دلوقتي بصوت نورا بالعامية المصرية...'
+                          : audioState.quotaExceeded
+                            ? 'تم الوصول للحد اليومي المجاني للصوت — النص الكامل متاح تحت'
+                            : 'النص الكامل شغّال أوفلاين بدون إنترنت'
+                        : 'دوسي Play عشان تسمعي الشرح تاني'}
                   </div>
                 </div>
               </div>
-              <div className="flex items-center gap-1.5">
+              <div className="flex items-center gap-1.5 shrink-0" dir="ltr">
                 <button
                   type="button"
                   onClick={handlePlayDeepAudio}
                   className="min-h-[40px] px-3 rounded-xl bg-[var(--brand-primary)] text-white text-xs font-bold flex items-center gap-1.5 tap-tactile"
                 >
-                  <Volume2 className="w-4 h-4" />
-                  {isDeepPlaying ? 'إيقاف' : 'تشغيل'}
+                  {isDeepLoading ? (
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                  ) : (
+                    <Volume2 className="w-4 h-4" />
+                  )}
+                  {isDeepLoading ? 'Loading...' : isDeepPlaying ? 'Pause' : 'Play'}
                 </button>
                 <button
                   type="button"
@@ -376,13 +451,19 @@ export const LessonStage: React.FC<LessonStageProps> = ({ unitId, lessonId }) =>
                     audioArbitrator.stopAll();
                     setShowTranscript(false);
                   }}
-                  aria-label="إغلاق الشرح"
+                  aria-label="Close transcript"
                   className="min-w-[40px] min-h-[40px] rounded-xl bg-[var(--bg-subtle)] flex items-center justify-center"
                 >
                   <X className="w-4 h-4" />
                 </button>
               </div>
             </div>
+
+            {audioState.quotaExceeded && (
+              <div className="rounded-xl bg-[var(--state-retry-soft)] border border-[var(--state-retry)]/30 px-3 py-2 text-xs text-[var(--ink-primary)] leading-relaxed">
+                وصلنا للحد اليومي المجاني لتوليد صوت نورا (10 مقاطع يومياً على الباقة المجانية). تقدري تقرئي الشرح الكامل تحت، أو تزوّدي الحد باختيار مفتاح API مدفوع من <span dir="ltr" className="font-bold">Settings &gt; Secrets</span>.
+              </div>
+            )}
 
             <div className="h-1.5 w-full rounded-full bg-[var(--bg-subtle)] overflow-hidden">
               <div

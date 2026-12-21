@@ -12,29 +12,25 @@ import { sfxEngine, playTapSfx } from '../audio/sfx';
 import type { AtomicCard, ErrorCode, LoopStage, PracticeItem } from '../types';
 
 /**
- * LAW 08, 09, 10, 11 — Complete 8-Stage Error-Based Learning Loop FSM
- * 1. QUESTION -> 2. THINKING (optional "متأكدة؟" + honorable "مش عارفة")
- * -> 3. ERROR_DIAGNOSIS -> 4. COGNITIVE_INTERVENTION (NEVER reveals final answer!)
- * -> 5. SELF_CORRECTION (earned on original item, max 2 tries)
- * -> 6. INDEPENDENT_PRACTICE (fresh isomorphic variants)
- * -> 7. KNOWLEDGE_TRANSFER -> 8. DELAYED_MASTERY + Compassion Break + Peak-End Win
+ * 8-Stage Error-Based Learning Loop FSM
+ * Clean English UI controls + warm Cairo Egyptian Arabic coaching & explanations.
  */
 
 interface PracticeLoopViewProps {
-  lessonFilter?: string; // lessonId | 'sprint' | 'exam-remediation'
+  lessonFilter?: string; // lessonId | 'sprint' | 'exam-remediation' | 'ai-drills'
 }
 
-const ERROR_LABEL_AR: Record<ErrorCode, string> = {
-  CONCEPT: 'تثبيت الفكرة العلمية',
-  PREREQ: 'نراجع الأساس الأول',
-  PROC: 'ترتيب الخطوات والوحدة',
-  CALC: 'مراجعة الحساب الرقمي',
-  TERM: 'تثبيت المصطلح الإنجليزي',
-  LANG_READ: 'قراءة رأس السؤال بدقة',
-  REPRESENTATION: 'قراءة الرسم العلمي',
-  INCOMPLETE: 'تكملة باقي الفكرة',
-  IMPULSIVE_SLIP: 'ناخد ثانية زيادة للتفكير',
-  AMBIGUOUS: 'توضيح بسيط',
+const ERROR_LABEL_EN: Record<ErrorCode, string> = {
+  CONCEPT: 'Concept Check',
+  PREREQ: 'Foundation Review',
+  PROC: 'Steps & Units',
+  CALC: 'Calculation Check',
+  TERM: 'Exact English Term',
+  LANG_READ: 'Read Prompt Carefully',
+  REPRESENTATION: 'Diagram Reading',
+  INCOMPLETE: 'Complete Full Reason',
+  IMPULSIVE_SLIP: 'Take a Breath',
+  AMBIGUOUS: 'Quick Clarification',
 };
 
 export const PracticeLoopView: React.FC<PracticeLoopViewProps> = ({ lessonFilter }) => {
@@ -43,8 +39,11 @@ export const PracticeLoopView: React.FC<PracticeLoopViewProps> = ({ lessonFilter
     exams,
     packBasePath,
     snapshot,
+    aiInjectedDrills,
     recordAttempt,
     clearExamRemediationItem,
+    consumeInjectedDrill,
+    triggerAiCoach,
     finishSprint,
     navigate,
     openTermPopover,
@@ -58,7 +57,6 @@ export const PracticeLoopView: React.FC<PracticeLoopViewProps> = ({ lessonFilter
     const examItems = Object.values(exams).flatMap((ex) =>
       ex.sections.flatMap((s) => s.items)
     );
-    // Include fresh code-computed parametric items (LAW 07)
     const generated: PracticeItem[] = [
       generateScienceProblem('gen.neutrons_from_AZ', Date.now()),
       generateScienceProblem('gen.shell_2n2', Date.now() + 1),
@@ -99,8 +97,19 @@ export const PracticeLoopView: React.FC<PracticeLoopViewProps> = ({ lessonFilter
   useEffect(() => {
     audioArbitrator.resetSprintCounter();
     void (async () => {
+      if (lessonFilter === 'ai-drills' && aiInjectedDrills.length > 0) {
+        setQueue([...aiInjectedDrills]);
+        setIdx(0);
+        setStage('THINKING');
+        setCardStartedPerf(performance.now());
+        return;
+      }
+
       const targetLesson =
-        lessonFilter && lessonFilter !== 'sprint' && lessonFilter !== 'exam-remediation'
+        lessonFilter &&
+        lessonFilter !== 'sprint' &&
+        lessonFilter !== 'exam-remediation' &&
+        lessonFilter !== 'ai-drills'
           ? lessonFilter
           : undefined;
       const remIds = lessonFilter === 'exam-remediation' ? snapshot.examRemediationQueue : [];
@@ -117,6 +126,31 @@ export const PracticeLoopView: React.FC<PracticeLoopViewProps> = ({ lessonFilter
     })();
   }, [lessonFilter, allItems]);
 
+  // Real-time autonomous drill injection: splice freshly generated AI Coach drills
+  // immediately after the active question without interrupting the learner.
+  useEffect(() => {
+    if (aiInjectedDrills.length === 0 || stage === 'SPRINT_COMPLETE') return;
+    setQueue((prev) => {
+      if (prev.length === 0) return prev;
+      const existingIds = new Set(prev.map((it) => it.itemId));
+      const eligible = aiInjectedDrills.filter((d) => {
+        if (existingIds.has(d.itemId)) return false;
+        if (
+          !lessonFilter ||
+          lessonFilter === 'sprint' ||
+          lessonFilter === 'ai-drills' ||
+          lessonFilter === 'exam-remediation'
+        ) {
+          return true;
+        }
+        return d.lessonId === lessonFilter || d.lessonId === 'ai-coach';
+      });
+      if (eligible.length === 0) return prev;
+      const insertAt = Math.min(prev.length, idx + 1);
+      return [...prev.slice(0, insertAt), ...eligible, ...prev.slice(insertAt)];
+    });
+  }, [aiInjectedDrills, lessonFilter, stage, idx]);
+
   const currentItem = queue[idx];
 
   const handleReadyChange = useCallback(
@@ -128,6 +162,7 @@ export const PracticeLoopView: React.FC<PracticeLoopViewProps> = ({ lessonFilter
   );
 
   const advanceToNextItem = () => {
+    playTapSfx();
     setDiagnosisCode(null);
     setFeedbackAr(null);
     setHighConfidence(false);
@@ -155,7 +190,7 @@ export const PracticeLoopView: React.FC<PracticeLoopViewProps> = ({ lessonFilter
             correct: false,
             partialCredit: 0,
             errorCode: 'CONCEPT' as ErrorCode,
-            feedbackAr: 'شجاعة جداً إنك قلتِ مش عارفة! دي أفضل طريقة نتعلم بيها بسرعة.',
+            feedbackAr: 'شجاعة جداً إنك قلتِ مش عارفة! دي أحسن طريقة نتعلم بيها بسرعة.',
           },
           rawSummary: 'IDK',
         }
@@ -181,24 +216,29 @@ export const PracticeLoopView: React.FC<PracticeLoopViewProps> = ({ lessonFilter
       setCorrectCount((c) => c + 1);
       setFeedbackAr(sub.grade.feedbackAr);
       clearExamRemediationItem(currentItem.itemId);
+      if (currentItem.itemId.startsWith('ai-drill-')) {
+        consumeInjectedDrill(currentItem.itemId);
+      }
 
-      // If she earned Self-Correction (Stage 5), inject a fresh isomorphic parametric variant (Stage 6)
       if (stage === 'SELF_CORRECTION' && currentItem.generatorId) {
         const freshVariant = generateScienceProblem(currentItem.generatorId, Date.now() + 77);
         setQueue((q) => [...q.slice(0, idx + 1), freshVariant, ...q.slice(idx + 1)]);
-        showToast('ممتازة! أتقنتِ التصحيح — جربي مثال جديد بنفس الفكرة تثبتيها.');
+        showToast('ممتازة! صلّحتيها بنفسك — جربي مثال جديد بنفس الفكرة تثبتيها.');
       }
       setStage('INDEPENDENT_PRACTICE');
       return;
     }
 
-    // Wrong or IDK -> Stage 3 Diagnosis & Fatigue Check
     sfxEngine.playRetry();
     const nextMisses = consecutiveMisses + 1;
     setConsecutiveMisses(nextMisses);
     const errCode = diagnosis?.errorCode ?? sub.grade.errorCode ?? 'CONCEPT';
     setDiagnosisCode(errCode);
     setFeedbackAr(sub.grade.feedbackAr);
+
+    if (nextMisses === 2) {
+      void triggerAiCoach('two_consecutive_errors', { silent: true });
+    }
 
     if (nextMisses >= 3) {
       setStage('COMPASSION_BREAK');
@@ -210,13 +250,11 @@ export const PracticeLoopView: React.FC<PracticeLoopViewProps> = ({ lessonFilter
       const tries = selfCorrectionTries + 1;
       setSelfCorrectionTries(tries);
       if (tries >= 2) {
-        // Max 2 self-correction tries -> show worked example cleanly + move on with dignity
         setStage('INDEPENDENT_PRACTICE');
         return;
       }
     }
 
-    // Enter Stage 4: COGNITIVE_INTERVENTION (NEVER reveals the final answer!)
     setStage('COGNITIVE_INTERVENTION');
     void audioArbitrator.coachSay(
       errCode === 'IMPULSIVE_SLIP' ? 'slow_down' : errCode === 'TERM' ? 'term_focus' : 'gentle_retry',
@@ -227,28 +265,28 @@ export const PracticeLoopView: React.FC<PracticeLoopViewProps> = ({ lessonFilter
   if (stage === 'COMPASSION_BREAK') {
     return (
       <Shell
-        title="استراحة قصيرة"
+        title="Short Break"
         showBack
         centerContent
         stageKey="compassion-break"
         bottomZone={
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2" dir="ltr">
             <button
               type="button"
               onClick={() => {
                 setConsecutiveMisses(0);
                 advanceToNextItem();
               }}
-              className="flex-1 min-h-[52px] rounded-2xl bg-[var(--brand-primary)] text-white font-bold text-sm"
+              className="flex-1 min-h-[50px] rounded-2xl bg-[var(--brand-primary)] text-white font-bold text-sm tap-tactile"
             >
-              سؤال خفيف نختم بيه
+              Easy Finish
             </button>
             <button
               type="button"
               onClick={() => navigate('#/')}
-              className="px-5 min-h-[52px] rounded-2xl bg-[var(--bg-subtle)] text-[var(--ink-primary)] font-bold text-sm"
+              className="px-5 min-h-[50px] rounded-2xl bg-[var(--bg-subtle)] text-[var(--ink-primary)] font-bold text-sm tap-tactile"
             >
-              كفاية النهاردة
+              Done for Today
             </button>
           </div>
         }
@@ -269,18 +307,21 @@ export const PracticeLoopView: React.FC<PracticeLoopViewProps> = ({ lessonFilter
   if (stage === 'SPRINT_COMPLETE') {
     return (
       <Shell
-        title="جولة مذاكرة مكتملة"
+        title="Sprint Complete"
         showBack
         centerContent
         stageKey="sprint-done"
         bottomZone={
           <button
             type="button"
-            onPointerDown={() => playTapSfx()}
-            onClick={() => navigate('#/')}
-            className="w-full min-h-[54px] rounded-2xl bg-[var(--brand-primary)] text-white font-bold text-base tap-tactile"
+            dir="ltr"
+            onClick={() => {
+              playTapSfx();
+              navigate('#/');
+            }}
+            className="w-full min-h-[52px] rounded-2xl bg-[var(--brand-primary)] text-white font-bold text-base tap-tactile"
           >
-            ارجعي للرئيسية
+            Back Home
           </button>
         }
       >
@@ -303,17 +344,18 @@ export const PracticeLoopView: React.FC<PracticeLoopViewProps> = ({ lessonFilter
   if (!currentItem) {
     return (
       <Shell
-        title="التدريب الذكي"
+        title="Smart Practice"
         showBack
         centerContent
         stageKey="practice-loading"
         bottomZone={
           <button
             type="button"
+            dir="ltr"
             onClick={() => navigate('#/')}
-            className="w-full min-h-[52px] rounded-2xl bg-[var(--bg-subtle)] text-[var(--ink-primary)] font-bold"
+            className="w-full min-h-[50px] rounded-2xl bg-[var(--bg-subtle)] text-[var(--ink-primary)] font-bold text-sm"
           >
-            ارجعي للرئيسية
+            Back Home
           </button>
         }
       >
@@ -322,7 +364,7 @@ export const PracticeLoopView: React.FC<PracticeLoopViewProps> = ({ lessonFilter
     );
   }
 
-  // STAGE 4: COGNITIVE INTERVENTION (Error-Specific Atomic Card — NEVER reveals final answer!)
+  // STAGE 4: COGNITIVE INTERVENTION
   if (stage === 'COGNITIVE_INTERVENTION') {
     const interventionCard = currentItem.interventionCardIds
       .map((id) => allCardsMap[id])
@@ -330,23 +372,24 @@ export const PracticeLoopView: React.FC<PracticeLoopViewProps> = ({ lessonFilter
 
     return (
       <Shell
-        title="توضيح سريع قبل المحاولة التانية"
-        subtitle={diagnosisCode ? ERROR_LABEL_AR[diagnosisCode] : 'مراجعة سريعة'}
+        title="Quick Review"
+        subtitle={diagnosisCode ? ERROR_LABEL_EN[diagnosisCode] : 'Concept Hint'}
         showBack
         stageKey={`intervene-${currentItem.itemId}`}
         bottomZone={
           <button
             type="button"
-            onPointerDown={() => playTapSfx()}
+            dir="ltr"
             onClick={() => {
+              playTapSfx();
               setStage('SELF_CORRECTION');
               setCardStartedPerf(performance.now());
             }}
             data-guide="ارجعي لنفس السؤال وجربي تصححيه بنفسك بعد ما افتكرتِ القاعدة"
-            className="w-full min-h-[54px] rounded-2xl bg-[var(--brand-primary)] text-white font-bold text-sm flex items-center justify-center gap-2 tap-tactile"
+            className="w-full min-h-[52px] rounded-2xl bg-[var(--brand-primary)] text-white font-bold text-sm flex items-center justify-center gap-2 tap-tactile"
           >
             <RotateCcw className="w-4 h-4" />
-            فهمت! رجّعيني أصحح إجابتي بنفسي
+            Try Again Myself
           </button>
         }
       >
@@ -390,46 +433,43 @@ export const PracticeLoopView: React.FC<PracticeLoopViewProps> = ({ lessonFilter
 
   return (
     <Shell
-      title={stage === 'SELF_CORRECTION' ? 'فرصتك للتصحيح الذاتي' : 'جولة التدريب الذكي'}
-      subtitle={`سؤال ${idx + 1} من ${queue.length} · تدريب`}
+      title={stage === 'SELF_CORRECTION' ? 'Self-Correction' : 'Smart Practice'}
+      subtitle={`Question ${idx + 1} of ${queue.length} · Practice`}
       showBack
       stageKey={`practice-${currentItem.itemId}-${stage}`}
       bottomZone={
         isPostSubmit ? (
           <button
             type="button"
-            onPointerDown={() => playTapSfx()}
+            dir="ltr"
             onClick={advanceToNextItem}
-            className="w-full min-h-[54px] rounded-2xl bg-[var(--brand-primary)] text-white font-bold text-sm tap-tactile"
+            className="w-full min-h-[52px] rounded-2xl bg-[var(--brand-primary)] text-white font-bold text-sm tap-tactile"
           >
-            {idx + 1 === queue.length ? 'خلّصي الجولة' : 'السؤال اللي بعده'}
+            {idx + 1 === queue.length ? 'Finish Sprint' : 'Next Question'}
           </button>
         ) : (
-          <div className="flex items-center gap-2">
-            {/* LAW 11: Honorable "مش عارفة" option (zero penalty!) */}
+          <div className="flex items-center gap-2" dir="ltr">
             <button
               type="button"
-              onPointerDown={() => playTapSfx()}
               onClick={() => void handleSubmit(true)}
               data-guide="اختيار شجاع لما تكوني مش متأكدة — بيشرحلك القاعدة فوراً بدون أي خسارة"
-              className="min-h-[52px] px-3.5 rounded-2xl bg-[var(--bg-subtle)] text-[var(--ink-secondary)] font-bold text-xs flex items-center gap-1 tap-tactile shrink-0"
+              className="min-h-[50px] px-3.5 rounded-2xl bg-[var(--bg-subtle)] text-[var(--ink-secondary)] font-bold text-xs flex items-center gap-1 border border-[var(--border-hairline)] tap-tactile shrink-0"
             >
               <HelpCircle className="w-4 h-4" />
-              مش عارفة
+              I Don&apos;t Know
             </button>
             <button
               type="button"
               disabled={!currentReady}
-              onPointerDown={() => playTapSfx()}
               onClick={() => void handleSubmit(false)}
               data-guide="تأكيد إجابتك ومعرفة التقييم فوراً"
-              className={`flex-1 min-h-[52px] rounded-2xl font-bold text-sm tap-tactile ${
+              className={`flex-1 min-h-[50px] rounded-2xl font-bold text-sm tap-tactile ${
                 currentReady
                   ? 'bg-[var(--brand-primary)] text-white'
                   : 'bg-[var(--bg-subtle)] text-[var(--ink-secondary)] opacity-60'
               }`}
             >
-              تأكيد الإجابة
+              Check Answer
             </button>
           </div>
         )
@@ -443,22 +483,32 @@ export const PracticeLoopView: React.FC<PracticeLoopViewProps> = ({ lessonFilter
         )}
 
         <div className="surface-card p-3.5 space-y-2">
-          <div className="flex items-center justify-between gap-2">
-            <span className="text-[11px] font-semibold text-[var(--ink-secondary)]">
-              صفحة {currentItem.sourcePage} · {currentItem.isTransfer ? 'تطبيق جديد' : 'تدريب'}
-            </span>
+          <div className="flex items-center justify-between gap-2" dir="ltr">
+            <div className="flex items-center gap-1.5 flex-wrap">
+              <span className="text-[11px] font-semibold text-[var(--ink-secondary)]">
+                p. {currentItem.sourcePage} · {currentItem.isTransfer ? 'Transfer' : 'Practice'}
+              </span>
+              {currentItem.itemId.startsWith('ai-drill-') && (
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-[var(--brand-primary-soft)] text-[var(--brand-primary)] text-[10px] font-bold">
+                  <Sparkles className="w-3 h-3" />
+                  AI Tailored
+                </span>
+              )}
+            </div>
             {showConfidenceChip && (
               <button
                 type="button"
-                onPointerDown={() => playTapSfx()}
-                onClick={() => setHighConfidence((v) => !v)}
+                onClick={() => {
+                  playTapSfx();
+                  setHighConfidence((v) => !v);
+                }}
                 className={`px-2.5 py-1 rounded-xl text-[11px] font-bold border ${
                   highConfidence
                     ? 'bg-[var(--brand-rose-soft)] border-[var(--brand-rose)] text-[var(--brand-rose)]'
                     : 'bg-[var(--bg-subtle)] border-[var(--border-hairline)] text-[var(--ink-secondary)]'
                 }`}
               >
-                {highConfidence ? 'متأكدة ١٠٠٪ ✓' : 'متأكدة؟'}
+                {highConfidence ? 'Sure 100% ✓' : 'Confident?'}
               </button>
             )}
           </div>
@@ -471,6 +521,7 @@ export const PracticeLoopView: React.FC<PracticeLoopViewProps> = ({ lessonFilter
         <ExamWidget
           item={currentItem}
           rigor="SUPPORT_LEVEL"
+          packBasePath={packBasePath}
           disabled={isPostSubmit}
           onTermTap={openTermPopover}
           onReadyChange={handleReadyChange}

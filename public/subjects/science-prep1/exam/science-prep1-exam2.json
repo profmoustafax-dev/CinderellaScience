@@ -20,26 +20,75 @@
           "difficulty": 0.15,
           "sourcePage": 31,
           "prompt": [
-            { "t": "ar", "v": "عند دلك ساق من الـ " },
-            { "t": "en", "v": "Ebonite", "arGloss": "الإيبونيت", "termKcId": "term.electrostatic_series" },
-            { "t": "ar", "v": " بقطعة حرير، تنتقل ... من الحرير إلى الإيبونيت." }
+            {
+              "t": "en_text",
+              "v": "When an ebonite rod is rubbed with a piece of silk, .............. transfer from the silk to the ebonite rod."
+            }
           ],
           "choices": [
-            { "id": "a", "label": [{ "t": "en", "v": "Protons", "arGloss": "بروتونات", "termKcId": "term.proton" }], "isCorrect": false, "errorCode": "CONCEPT" },
-            { "id": "b", "label": [{ "t": "en", "v": "Electrons", "arGloss": "إلكترونات", "termKcId": "term.electron" }], "isCorrect": true },
-            { "id": "c", "label": [{ "t": "en", "v": "Neutrons", "arGloss": "نيوترونات", "termKcId": "term.neutron" }], "isCorrect": false, "errorCode": "CONCEPT" },
-            { "id": "d", "label": [{ "t": "en", "v": "Atoms", "arGloss": "ذرات", "termKcId": "term.atom" }], "isCorrect": false, "errorCode": "CONCEPT" }
+            {
+              "id": "a",
+              "label": [
+                {
+                  "t": "en_text",
+                  "v": "Protons"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            },
+            {
+              "id": "b",
+              "label": [
+                {
+                  "t": "en_text",
+                  "v": "Electrons"
+                }
+              ],
+              "isCorrect": true
+            },
+            {
+              "id": "c",
+              "label": [
+                {
+                  "t": "en_text",
+                  "v": "Neutrons"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            },
+            {
+              "id": "d",
+              "label": [
+                {
+                  "t": "en_text",
+                  "v": "Atoms"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            }
           ],
-          "interventionCardIds": ["u2-l1-c2"],
+          "interventionCardIds": [
+            "u2-l1-c2"
+          ],
           "spotlightHintAr": "أي الجسيمات تدور على السطح الخارجي للذرات وتنتقل بالدلك؟",
-          "workedSolutionAr": [{ "t": "en", "v": "Electrons transfer from silk to ebonite.", "arGloss": "تنتقل الإلكترونات من الحرير للإيبونيت", "termKcId": "term.electrostatic_series" }],
+          "workedSolutionAr": [
+            {
+              "t": "en",
+              "v": "Electrons transfer from silk to ebonite.",
+              "arGloss": "تنتقل الإلكترونات من الحرير للإيبونيت",
+              "termKcId": "term.electrostatic_series"
+            }
+          ],
           "explanationAr": "تنتقل الإلكترونات من سطح الحرير إلى سطح الإيبونيت فيُشحن الإيبونيت بشحنة سالبة."
         }
       ]
     },
     {
       "sectionId": "u2-sec-2-complete",
-      "titleEn": "Q2: Complete the following statement",
+      "titleEn": "Q2: Complete the following",
       "titleAr": "٢) أكمل (Complete)",
       "marksPerItem": 2,
       "items": [
@@ -52,13 +101,30 @@
           "difficulty": 0.15,
           "sourcePage": 36,
           "prompt": [
-            { "t": "ar", "v": "تُقاس الشحنات الكهربية الضعيفة بجهاز يُسمى ..." }
+            {
+              "t": "en_text",
+              "v": "Weak electric charges are measured using a device called a .............. ."
+            }
           ],
-          "acceptedAnswers": ["coulometer", "coulomb meter", "coulombmeter"],
+          "acceptedAnswers": [
+            "coulometer",
+            "coulomb meter",
+            "coulombmeter"
+          ],
           "keypadMode": "term",
-          "interventionCardIds": ["u2-l1-c2", "u2-l1-c4-alt2"],
+          "interventionCardIds": [
+            "u2-l1-c2",
+            "u2-l1-c4-alt2"
+          ],
           "spotlightHintAr": "مشتق من اسم العالم كولوم + meter.",
-          "workedSolutionAr": [{ "t": "en", "v": "Coulometer", "arGloss": "الكولوميتر", "termKcId": "term.coulometer" }],
+          "workedSolutionAr": [
+            {
+              "t": "en",
+              "v": "Coulometer",
+              "arGloss": "الكولوميتر",
+              "termKcId": "term.coulometer"
+            }
+          ],
           "explanationAr": "جهاز الكولوميتر (Coulometer) يُستخدم لقياس الشحنات الكهربية الضعيفة."
         }
       ]
@@ -78,21 +144,36 @@
           "difficulty": 0.2,
           "sourcePage": 42,
           "prompt": [
-            { "t": "en", "v": "Write the scientific term", "arGloss": "المصطلح العلمي", "termKcId": "term.cmd_scientific_term" },
-            { "t": "ar", "v": ": حجر طبيعي له القدرة على جذب الأجسام المصنوعة من الحديد." }
+            {
+              "t": "en_text",
+              "v": "A natural magnetic rock that has the ability to attract objects made of iron."
+            }
           ],
-          "acceptedAnswers": ["lodestone", "natural magnet", "magnet stone"],
+          "acceptedAnswers": [
+            "lodestone",
+            "natural magnet",
+            "magnet stone"
+          ],
           "keypadMode": "term",
-          "interventionCardIds": ["u2-l2-c1"],
+          "interventionCardIds": [
+            "u2-l2-c1"
+          ],
           "spotlightHintAr": "اسمه بالإنجليزي Lodestone.",
-          "workedSolutionAr": [{ "t": "en", "v": "Lodestone", "arGloss": "حجر المغناطيس الطبيعي", "termKcId": "term.lodestone" }],
+          "workedSolutionAr": [
+            {
+              "t": "en",
+              "v": "Lodestone",
+              "arGloss": "حجر المغناطيس الطبيعي",
+              "termKcId": "term.lodestone"
+            }
+          ],
           "explanationAr": "حجر المغناطيس الطبيعي (Lodestone) صخر طبيعي يجذب الحديد."
         }
       ]
     },
     {
       "sectionId": "u2-sec-4-tf",
-      "titleEn": "Q4: True or False with Correction",
+      "titleEn": "Q4: Put (✓) or (✗) and correct the underlined word",
       "titleAr": "٤) صح أم خطأ مع التصويب (T/F + Correction)",
       "marksPerItem": 2,
       "items": [
@@ -104,23 +185,51 @@
           "difficulty": 0.25,
           "sourcePage": 37,
           "prompt": [
-            { "t": "ar", "v": "حددي صح أم خطأ مع تصويب الكلمة الغلط: خطوط القوة الكهربية حقيقية ولا تتقاطع." }
+            {
+              "t": "en_text",
+              "v": "Electric force lines are real lines that do not intersect each other."
+            }
           ],
-          "tfStatementTokens": ["Electric", "force", "lines", "are", "real", "and", "never", "intersect"],
+          "tfStatementTokens": [
+            "Electric",
+            "force",
+            "lines",
+            "are",
+            "real",
+            "and",
+            "never",
+            "intersect"
+          ],
           "tfIsTrue": false,
           "tfWrongTokenIndex": 4,
-          "tfAcceptedCorrections": ["imaginary"],
-          "tfSupportCorrections": ["Imaginary", "Visible", "Metallic"],
-          "interventionCardIds": ["u2-l1-c3", "u2-l1-c3-alt2"],
+          "tfAcceptedCorrections": [
+            "imaginary"
+          ],
+          "tfSupportCorrections": [
+            "Imaginary",
+            "Visible",
+            "Metallic"
+          ],
+          "interventionCardIds": [
+            "u2-l1-c3",
+            "u2-l1-c3-alt2"
+          ],
           "spotlightHintAr": "هل نرى خطوط المجال الكهربي بأعيننا؟ لا، إنها وهمية (Imaginary)!",
-          "workedSolutionAr": [{ "t": "en", "v": "False -> real -> imaginary.", "arGloss": "خطأ: خطوط وهمية", "termKcId": "term.electric_field" }],
+          "workedSolutionAr": [
+            {
+              "t": "en",
+              "v": "False -> real -> imaginary.",
+              "arGloss": "خطأ: خطوط وهمية",
+              "termKcId": "term.electric_field"
+            }
+          ],
           "explanationAr": "خطوط المجال الكهربي خطوط وهمية (Imaginary) لا تتقاطع."
         }
       ]
     },
     {
       "sectionId": "u2-sec-5-give-reason",
-      "titleEn": "Q5: Give Reason",
+      "titleEn": "Q5: Give reason for",
       "titleAr": "٥) علّل (Give Reason)",
       "marksPerItem": 2,
       "items": [
@@ -132,28 +241,61 @@
           "difficulty": 0.25,
           "sourcePage": 34,
           "prompt": [
-            { "t": "en", "v": "Give Reason", "arGloss": "علّل", "termKcId": "term.cmd_give_reason" },
-            { "t": "ar", "v": ": تتدلى سلاسل معدنية تلامس الأرض من سيارات نقل الوقود." }
+            {
+              "t": "en_text",
+              "v": "Fuel transport vehicles have metal chains dangling to touch the ground."
+            }
           ],
           "reasonFramePrefix": "Because ...",
           "rubric": {
             "requiredGroups": [
-              { "labelAr": "تفريغ الشحنات الساكنة للأرض", "any": ["discharge", "ground", "earth", "leak", "static", "تفريغ", "الأرض"] },
-              { "labelAr": "تجنب الاشتعال أو الشرارة", "any": ["spark", "fire", "explosion", "prevent", "شرارة", "حريق", "أمان"] }
+              {
+                "labelAr": "تفريغ الشحنات الساكنة للأرض",
+                "any": [
+                  "discharge",
+                  "ground",
+                  "earth",
+                  "leak",
+                  "static",
+                  "تفريغ",
+                  "الأرض"
+                ]
+              },
+              {
+                "labelAr": "تجنب الاشتعال أو الشرارة",
+                "any": [
+                  "spark",
+                  "fire",
+                  "explosion",
+                  "prevent",
+                  "شرارة",
+                  "حريق",
+                  "أمان"
+                ]
+              }
             ],
             "modelAnswerEn": "To discharge the accumulated static electric charges to the ground to prevent sparks and fire.",
             "modelAnswerAr": "لتفريغ الشحنات الكهربية الساكنة المتراكمة إلى الأرض منعاً لحدوث شرارة أو اشتعال."
           },
-          "interventionCardIds": ["u2-l1-c1"],
+          "interventionCardIds": [
+            "u2-l1-c1"
+          ],
           "spotlightHintAr": "اذكري تفريغ الشحنات الساكنة للأرض ومنع حدوث شرارة.",
-          "workedSolutionAr": [{ "t": "en", "v": "To discharge static electric charges to the ground and prevent fire.", "arGloss": "إجابة نموذجية", "termKcId": "term.static_electricity" }],
+          "workedSolutionAr": [
+            {
+              "t": "en",
+              "v": "To discharge static electric charges to the ground and prevent fire.",
+              "arGloss": "إجابة نموذجية",
+              "termKcId": "term.static_electricity"
+            }
+          ],
           "explanationAr": "لتسريب وتفريغ الشحنات الساكنة إلى الأرض لمنع حدوث شرارة واشتعال الوقود."
         }
       ]
     },
     {
       "sectionId": "u2-sec-6-what-happens",
-      "titleEn": "Q6: What happens in the following case",
+      "titleEn": "Q6: What happens when",
       "titleAr": "٦) ماذا يحدث عند (What Happens If)",
       "marksPerItem": 2,
       "items": [
@@ -165,8 +307,10 @@
           "difficulty": 0.2,
           "sourcePage": 44,
           "prompt": [
-            { "t": "en", "v": "What happens if", "arGloss": "ماذا يحدث عند", "termKcId": "term.cmd_what_happens" },
-            { "t": "ar", "v": ": تقريب القطب الجنوبي لمغناطيس من القطب الجنوبي لمغناطيس آخر حر الحركة؟" }
+            {
+              "t": "en_text",
+              "v": "The south pole of a magnet is brought close to the south pole of another freely suspended magnet."
+            }
           ],
           "directionOptions": [
             "They repel each other",
@@ -175,9 +319,18 @@
             "Nothing happens"
           ],
           "correctDirection": "They repel each other",
-          "interventionCardIds": ["u2-l2-c2"],
+          "interventionCardIds": [
+            "u2-l2-c2"
+          ],
           "spotlightHintAr": "الأقطاب المتشابهة تتنافر (Repel)!",
-          "workedSolutionAr": [{ "t": "en", "v": "They repel each other because like magnetic poles repel.", "arGloss": "يتنافران لأن الأقطاب المتشابهة تتنافر", "termKcId": "term.magnetic_poles" }],
+          "workedSolutionAr": [
+            {
+              "t": "en",
+              "v": "They repel each other because like magnetic poles repel.",
+              "arGloss": "يتنافران لأن الأقطاب المتشابهة تتنافر",
+              "termKcId": "term.magnetic_poles"
+            }
+          ],
           "explanationAr": "يتنافر القطبان لأن الأقطاب المغناطيسية المتشابهة تتنافر."
         }
       ]
@@ -196,12 +349,10 @@
           "difficulty": 0.2,
           "sourcePage": 53,
           "prompt": [
-            { "t": "en", "v": "Compare", "arGloss": "قارني بين", "termKcId": "term.cmd_compare" },
-            { "t": "ar", "v": ": الـ " },
-            { "t": "en", "v": "Mass", "arGloss": "الكتلة", "termKcId": "term.mass_weight" },
-            { "t": "ar", "v": " والـ " },
-            { "t": "en", "v": "Weight", "arGloss": "الوزن", "termKcId": "term.mass_weight" },
-            { "t": "ar", "v": " من حيث وحدة القياس والتغير بتغير المكان." }
+            {
+              "t": "en_text",
+              "v": "Compare between Mass and Weight in terms of measuring unit and change with location."
+            }
           ],
           "compareLeftTitle": "Mass",
           "compareRightTitle": "Weight",
@@ -209,28 +360,55 @@
             {
               "aspectId": "unit",
               "aspectLabel": "Measuring unit",
-              "leftAccepted": ["kg", "kilogram"],
-              "rightAccepted": ["n", "newton"],
-              "supportChips": ["Kilogram (kg)", "Newton (N)"]
+              "leftAccepted": [
+                "kg",
+                "kilogram"
+              ],
+              "rightAccepted": [
+                "n",
+                "newton"
+              ],
+              "supportChips": [
+                "Kilogram (kg)",
+                "Newton (N)"
+              ]
             },
             {
               "aspectId": "pos",
               "aspectLabel": "Change with position",
-              "leftAccepted": ["constant", "does not change"],
-              "rightAccepted": ["changes", "varies"],
-              "supportChips": ["Constant", "Changes"]
+              "leftAccepted": [
+                "constant",
+                "does not change"
+              ],
+              "rightAccepted": [
+                "changes",
+                "varies"
+              ],
+              "supportChips": [
+                "Constant",
+                "Changes"
+              ]
             }
           ],
-          "interventionCardIds": ["u2-l3-c3"],
+          "interventionCardIds": [
+            "u2-l3-c3"
+          ],
           "spotlightHintAr": "الكتلة kg وثابتة، الوزن N ويتغير بتغير المكان.",
-          "workedSolutionAr": [{ "t": "en", "v": "Mass: kg, constant. Weight: N, changes with position.", "arGloss": "إجابة نموذجية", "termKcId": "term.mass_weight" }],
+          "workedSolutionAr": [
+            {
+              "t": "en",
+              "v": "Mass: kg, constant. Weight: N, changes with position.",
+              "arGloss": "إجابة نموذجية",
+              "termKcId": "term.mass_weight"
+            }
+          ],
           "explanationAr": "الكتلة تقاس بالكيلوجرام وثابتة بكل مكان، والوزن بالنيوتن ويتغير بتغير المكان."
         }
       ]
     },
     {
       "sectionId": "u2-sec-8-match",
-      "titleEn": "Q8: Match Column (A) with Column (B)",
+      "titleEn": "Q8: Match column (A) with column (B)",
       "titleAr": "٨) وصّل من العمود (A) بما يناسبه في (B) (Match)",
       "marksPerItem": 2,
       "items": [
@@ -242,29 +420,95 @@
           "difficulty": 0.2,
           "sourcePage": 48,
           "prompt": [
-            { "t": "ar", "v": "وصّلي كل جهاز أو ظاهرة بوظيفتها الصحيحة:" }
+            {
+              "t": "en_text",
+              "v": "Match each scientific device in Column (A) with its correct function in Column (B):"
+            }
           ],
           "matchLeft": [
-            { "id": "l1", "label": [{ "t": "en", "v": "Lightning rod", "arGloss": "مانعة الصواعق", "termKcId": "term.lightning_rod" }] },
-            { "id": "l2", "label": [{ "t": "en", "v": "Compass", "arGloss": "البوصلة", "termKcId": "term.compass" }] },
-            { "id": "l3", "label": [{ "t": "en", "v": "Spring balance", "arGloss": "الميزان الزنبركي", "termKcId": "term.mass_weight" }] }
+            {
+              "id": "l1",
+              "label": [
+                {
+                  "t": "en_text",
+                  "v": "Lightning rod"
+                }
+              ]
+            },
+            {
+              "id": "l2",
+              "label": [
+                {
+                  "t": "en_text",
+                  "v": "Compass"
+                }
+              ]
+            },
+            {
+              "id": "l3",
+              "label": [
+                {
+                  "t": "en_text",
+                  "v": "Spring balance"
+                }
+              ]
+            }
           ],
           "matchRight": [
-            { "id": "r2", "label": [{ "t": "en", "v": "Determines four geographical directions", "arGloss": "تحديد الاتجاهات الأربعة", "termKcId": "term.compass" }] },
-            { "id": "r3", "label": [{ "t": "en", "v": "Measures object weight in Newtons", "arGloss": "قياس وزن الجسم بالنيوتن", "termKcId": "term.mass_weight" }] },
-            { "id": "r1", "label": [{ "t": "en", "v": "Protects buildings from lightning", "arGloss": "حماية المباني من الصواعق", "termKcId": "term.lightning_rod" }] }
+            {
+              "id": "r2",
+              "label": [
+                {
+                  "t": "en_text",
+                  "v": "Determines four geographical directions"
+                }
+              ]
+            },
+            {
+              "id": "r3",
+              "label": [
+                {
+                  "t": "en_text",
+                  "v": "Measures object weight in Newtons"
+                }
+              ]
+            },
+            {
+              "id": "r1",
+              "label": [
+                {
+                  "t": "en_text",
+                  "v": "Protects buildings from lightning"
+                }
+              ]
+            }
           ],
-          "matchPairs": { "l1": "r1", "l2": "r2", "l3": "r3" },
-          "interventionCardIds": ["u2-l1-c3-alt1", "u2-l2-c1", "u2-l3-c3"],
+          "matchPairs": {
+            "l1": "r1",
+            "l2": "r2",
+            "l3": "r3"
+          },
+          "interventionCardIds": [
+            "u2-l1-c3-alt1",
+            "u2-l2-c1",
+            "u2-l3-c3"
+          ],
           "spotlightHintAr": "مانعة الصواعق للمباني، البوصلة للاتجاهات، الميزان الزنبركي للوزن.",
-          "workedSolutionAr": [{ "t": "en", "v": "Lightning rod -> Buildings, Compass -> Directions, Spring balance -> Weight.", "arGloss": "إجابة نموذجية", "termKcId": "term.field_forces" }],
+          "workedSolutionAr": [
+            {
+              "t": "en",
+              "v": "Lightning rod -> Buildings, Compass -> Directions, Spring balance -> Weight.",
+              "arGloss": "إجابة نموذجية",
+              "termKcId": "term.field_forces"
+            }
+          ],
           "explanationAr": "مانعة الصواعق تحمي المباني، والبوصلة تحدد الاتجاهات الأربعة، والميزان الزنبركي يقيس الوزن."
         }
       ]
     },
     {
       "sectionId": "u2-sec-9-diagram",
-      "titleEn": "Q9: Label the opposite scientific diagram",
+      "titleEn": "Q9: Look at the opposite figure and answer",
       "titleAr": "٩) اكتب ما تشير إليه الأرقام على الرسم (Diagram Labeling)",
       "marksPerItem": 2,
       "items": [
@@ -276,42 +520,102 @@
           "difficulty": 0.25,
           "sourcePage": 39,
           "prompt": [
-            { "t": "ar", "v": "اضغطي على الرقمين (1) و(2) على رسم الـ " },
-            { "t": "en", "v": "Electroscope", "arGloss": "الكشاف الكهربي", "termKcId": "term.electroscope" },
-            { "t": "ar", "v": " واكتبي اسم كل جزء:" }
+            {
+              "t": "en_text",
+              "v": "Look at the opposite figure of an electroscope. Tap numbers (1), (2), and (3) to identify each part:"
+            }
           ],
           "diagramVisual": {
-            "primitive": "LabeledDiagram",
-            "params": {
-              "shapes": [
-                { "kind": "rect", "x": 140, "y": 55, "w": 80, "h": 92, "rx": 12, "fill": "var(--bg-subtle)", "stroke": "var(--brand-primary)", "sw": 2 },
-                { "kind": "rect", "x": 162, "y": 40, "w": 36, "h": 18, "rx": 4, "fill": "var(--ink-secondary)", "stroke": "var(--ink-primary)", "sw": 1.5 },
-                { "kind": "rect", "x": 152, "y": 22, "w": 56, "h": 10, "rx": 5, "fill": "var(--brand-rose)", "stroke": "var(--brand-rose)", "sw": 1.5 },
-                { "kind": "line", "x1": 180, "y1": 32, "x2": 180, "y2": 108, "stroke": "var(--brand-amber)", "sw": 3 },
-                { "kind": "line", "x1": 180, "y1": 108, "x2": 162, "y2": 134, "stroke": "var(--brand-amber)", "sw": 2.5 },
-                { "kind": "line", "x1": 180, "y1": 108, "x2": 198, "y2": 134, "stroke": "var(--brand-amber)", "sw": 2.5 }
-              ],
-              "hotspots": [
-                { "id": "h1", "num": 1, "x": 228, "y": 27 },
-                { "id": "h2", "num": 2, "x": 228, "y": 126 }
-              ]
-            },
-            "altAr": "رسم الكشاف الكهربي يشير رقم 1 للقرص المعدني ورقم 2 لورقتي الذهب"
+            "imageAsset": "art/quiz-electroscope.svg",
+            "zoomable": true,
+            "altAr": "Gold-leaf electroscope scientific diagram",
+            "hotspots": [
+              {
+                "id": "h1",
+                "num": 1,
+                "xPct": 27,
+                "yPct": 22
+              },
+              {
+                "id": "h2",
+                "num": 2,
+                "xPct": 74,
+                "yPct": 48
+              },
+              {
+                "id": "h3",
+                "num": 3,
+                "xPct": 74,
+                "yPct": 77
+              }
+            ]
           },
           "diagramHotspots": [
-            { "id": "h1", "labelNum": 1, "accepted": ["disc", "metal disc"], "supportOptions": ["Metal disc", "Gold leaves", "Glass bottle"] },
-            { "id": "h2", "labelNum": 2, "accepted": ["gold leaves", "two gold leaves", "leaves"], "supportOptions": ["Two gold leaves", "Metal disc", "Insulator plug"] }
+            {
+              "id": "h1",
+              "labelNum": 1,
+              "accepted": [
+                "Metal disc",
+                "Disc",
+                "Metallic disc"
+              ],
+              "supportOptions": [
+                "Metal disc",
+                "Copper rod",
+                "Two gold leaves",
+                "Glass bottle"
+              ]
+            },
+            {
+              "id": "h2",
+              "labelNum": 2,
+              "accepted": [
+                "Copper rod",
+                "Metal rod",
+                "Rod"
+              ],
+              "supportOptions": [
+                "Copper rod",
+                "Insulator plug",
+                "Metal disc",
+                "Two gold leaves"
+              ]
+            },
+            {
+              "id": "h3",
+              "labelNum": 3,
+              "accepted": [
+                "Two gold leaves",
+                "Gold leaves",
+                "Leaves"
+              ],
+              "supportOptions": [
+                "Two gold leaves",
+                "Metal disc",
+                "Copper rod",
+                "Glass bottle"
+              ]
+            }
           ],
-          "interventionCardIds": ["u2-l1-c4"],
+          "interventionCardIds": [
+            "u2-l1-c4"
+          ],
           "spotlightHintAr": "الجزء العلوي هو القرص المعدني (Metal disc) والورقتان بالأسفل هما ورقتا الذهب (Two gold leaves).",
-          "workedSolutionAr": [{ "t": "en", "v": "1: Metal disc, 2: Two gold leaves.", "arGloss": "1: القرص المعدني، 2: ورقتا الذهب", "termKcId": "term.electroscope" }],
+          "workedSolutionAr": [
+            {
+              "t": "en",
+              "v": "1: Metal disc, 2: Two gold leaves.",
+              "arGloss": "1: القرص المعدني، 2: ورقتا الذهب",
+              "termKcId": "term.electroscope"
+            }
+          ],
           "explanationAr": "رقم (1) القرص المعدني (Metal disc)، ورقم (2) ورقتا الذهب (Two gold leaves)."
         }
       ]
     },
     {
       "sectionId": "u2-sec-10-problem",
-      "titleEn": "Q10: Solve the Science Problem",
+      "titleEn": "Q10: Solve the following problem",
       "titleAr": "١٠) مسألة علوم بخطوات (Science Problem)",
       "marksPerItem": 2,
       "items": [
@@ -323,20 +627,68 @@
           "difficulty": 0.3,
           "sourcePage": 41,
           "prompt": [
-            { "t": "ar", "v": "جسم وزنه على سطح الأرض " },
-            { "t": "num", "v": "50", "unit": "N" },
-            { "t": "ar", "v": " وشدة مجال الجاذبية " },
-            { "t": "math", "latex": "g = 10\\text{ N/kg}", "spokenAr": "شدة الجاذبية 10 نيوتن لكل كيلوجرام" },
-            { "t": "ar", "v": ". احسبي كتلة الجسم." }
+            {
+              "t": "en_text",
+              "v": "An object has a weight of "
+            },
+            {
+              "t": "num",
+              "v": "50",
+              "unit": "N"
+            },
+            {
+              "t": "en_text",
+              "v": " on Earth’s surface where gravitational field intensity "
+            },
+            {
+              "t": "math",
+              "latex": "g = 10\\text{ N/kg}",
+              "spokenAr": "g يساوي 10 نيوتن لكل كيلوجرام"
+            },
+            {
+              "t": "en_text",
+              "v": ". Calculate the mass of the object."
+            }
           ],
           "problemSteps": [
-            { "stepId": "rule", "labelAr": "القانون", "labelEn": "Law", "expectedExpr": "w / g", "hintAr": "الكتلة = الوزن ÷ شدة مجال الجاذبية (w / g)" },
-            { "stepId": "sub", "labelAr": "التعويض", "labelEn": "Substitution", "expectedExpr": "50 / 10", "numericAnswer": 5, "tolerance": 0.01, "hintAr": "عوّضي بـ 50 / 10" },
-            { "stepId": "res", "labelAr": "الناتج والوحدة", "labelEn": "Result + Unit", "expectedExpr": "5", "numericAnswer": 5, "tolerance": 0.01, "unit": "kg", "hintAr": "اكتبي 5 ووحدة kg" }
+            {
+              "stepId": "rule",
+              "labelAr": "القانون",
+              "labelEn": "Law",
+              "expectedExpr": "w / g",
+              "hintAr": "الكتلة = الوزن ÷ شدة مجال الجاذبية (w / g)"
+            },
+            {
+              "stepId": "sub",
+              "labelAr": "التعويض",
+              "labelEn": "Substitution",
+              "expectedExpr": "50 / 10",
+              "numericAnswer": 5,
+              "tolerance": 0.01,
+              "hintAr": "عوّضي بـ 50 / 10"
+            },
+            {
+              "stepId": "res",
+              "labelAr": "الناتج والوحدة",
+              "labelEn": "Result + Unit",
+              "expectedExpr": "5",
+              "numericAnswer": 5,
+              "tolerance": 0.01,
+              "unit": "kg",
+              "hintAr": "اكتبي 5 ووحدة kg"
+            }
           ],
-          "interventionCardIds": ["u2-l3-c3"],
+          "interventionCardIds": [
+            "u2-l3-c3"
+          ],
           "spotlightHintAr": "الكتلة (m) = الوزن (50) ÷ شدة مجال الجاذبية (10).",
-          "workedSolutionAr": [{ "t": "math", "latex": "m = \\frac{w}{g} = \\frac{50}{10} = 5\\text{ kg}", "spokenAr": "خمسين على عشرة يساوي خمسة كيلوجرام" }],
+          "workedSolutionAr": [
+            {
+              "t": "math",
+              "latex": "m = \\frac{w}{g} = \\frac{50}{10} = 5\\text{ kg}",
+              "spokenAr": "خمسين على عشرة يساوي خمسة كيلوجرام"
+            }
+          ],
           "explanationAr": "كتلة الجسم = 50 ÷ 10 = 5 كيلوجرام."
         }
       ]

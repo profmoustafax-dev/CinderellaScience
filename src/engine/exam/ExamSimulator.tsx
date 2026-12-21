@@ -10,11 +10,9 @@ import { safeCommitGate } from '../adaptive/SafeCommitGate';
 import type { PracticeItem } from '../types';
 
 /**
- * LAW 12 — Hermetically Isolated Official Exam Simulator (#/exam/:subjectId/:paperId)
- * - ExamSessionGuard locks out hints, Voice Coach, adaptive directives, and right/wrong SFX
- * - 30-second Pre-Exam Reappraisal Card ("التوتر طاقة، مش عدو")
- * - Anxiety-smart optional timer (OFF by default for first 2-3 papers; pauses on background)
- * - Post-Exam Debrief Handoff: (1) What went well -> (2) Where to grow -> (3) Mark -> "عالج أخطاء الامتحان"
+ * Hermetically Isolated Official Language School Exam Simulator (#/exam/:subjectId/:paperId)
+ * - Active Exam Paper is 100% pure authentic Official Language School English (dir="ltr", zero Arabic question text)
+ * - ExamSessionGuard locks out hints, Voice Coach, AI Coach, and right/wrong SFX during active exam
  */
 
 interface ExamSimulatorProps {
@@ -29,8 +27,16 @@ interface FlatExamEntry {
 }
 
 export const ExamSimulator: React.FC<ExamSimulatorProps> = ({ examId }) => {
-  const { exams, snapshot, submitExamResult, queueExamRemediation, navigate, openTermPopover } =
-    useEngineStore();
+  const {
+    exams,
+    packBasePath,
+    snapshot,
+    submitExamResult,
+    queueExamRemediation,
+    triggerAiCoach,
+    navigate,
+    openTermPopover,
+  } = useEngineStore();
   const blueprint = exams[examId];
 
   const flatEntries = useMemo<FlatExamEntry[]>(() => {
@@ -54,7 +60,6 @@ export const ExamSimulator: React.FC<ExamSimulatorProps> = ({ examId }) => {
   const [currentReady, setCurrentReady] = useState(false);
   const getterRef = useRef<(() => WidgetSubmission) | null>(null);
 
-  // ExamSessionGuard: Hermetically isolate Exam Mode on mount & restore on unmount
   useEffect(() => {
     safeCommitGate.setExamMode(true);
     audioArbitrator.setExamMode(true);
@@ -66,7 +71,6 @@ export const ExamSimulator: React.FC<ExamSimulatorProps> = ({ examId }) => {
     };
   }, []);
 
-  // Anxiety-smart timer: pauses cleanly if app is backgrounded
   useEffect(() => {
     if (phase !== 'active' || !useTimer) return;
     const onVis = () => {
@@ -95,7 +99,7 @@ export const ExamSimulator: React.FC<ExamSimulatorProps> = ({ examId }) => {
   if (!blueprint || flatEntries.length === 0) {
     return (
       <Shell
-        title="الامتحان الرسمي"
+        title="Official Exam"
         showBack
         isExamMode
         centerContent
@@ -103,10 +107,11 @@ export const ExamSimulator: React.FC<ExamSimulatorProps> = ({ examId }) => {
         bottomZone={
           <button
             type="button"
+            dir="ltr"
             onClick={() => navigate('#/')}
-            className="w-full min-h-[52px] rounded-2xl bg-[var(--brand-primary)] text-white font-bold text-sm"
+            className="w-full min-h-[50px] rounded-2xl bg-[var(--brand-primary)] text-white font-bold text-sm"
           >
-            ارجعي للرئيسية
+            Back Home
           </button>
         }
       >
@@ -145,6 +150,7 @@ export const ExamSimulator: React.FC<ExamSimulatorProps> = ({ examId }) => {
       strongKcs: Array.from(strongKcs),
       weakKcs: Array.from(weakKcs),
     });
+    void triggerAiCoach('exam_complete', { silent: true });
     setPhase('debrief');
   };
 
@@ -163,11 +169,11 @@ export const ExamSimulator: React.FC<ExamSimulatorProps> = ({ examId }) => {
     }
   };
 
-  // PHASE 1: 30-second Pre-Exam Reappraisal Card
+  // PHASE 1: Pre-Exam Calm Reappraisal Card
   if (phase === 'reappraisal') {
     return (
       <Shell
-        title="امتحان رسمي"
+        title="Official Exam"
         subtitle={blueprint.titleEn}
         showBack
         isExamMode
@@ -176,12 +182,15 @@ export const ExamSimulator: React.FC<ExamSimulatorProps> = ({ examId }) => {
         bottomZone={
           <button
             type="button"
-            onPointerDown={() => playTapSfx()}
-            onClick={() => setPhase('active')}
-            data-guide="دوسي هنا عشان تبدئي ورقة الامتحان الرسمية دلوقتي من غير مقاطعة"
-            className="w-full min-h-[54px] rounded-2xl bg-[var(--brand-primary)] text-white font-bold text-base tap-tactile"
+            dir="ltr"
+            onClick={() => {
+              playTapSfx();
+              setPhase('active');
+            }}
+            data-guide="دوسي هنا عشان تبدئي ورقة الامتحان الرسمية بالإنجليزي من غير مقاطعة"
+            className="w-full min-h-[52px] rounded-2xl bg-[var(--brand-primary)] text-white font-bold text-base tap-tactile"
           >
-            ابدئي الامتحان بثقة
+            Start Official Exam
           </button>
         }
       >
@@ -194,25 +203,27 @@ export const ExamSimulator: React.FC<ExamSimulatorProps> = ({ examId }) => {
               التوتر طاقة، مش عدو
             </h2>
             <p className="text-sm text-[var(--ink-secondary)] leading-relaxed">
-              دقات القلب السريعة معناها إن مخك بيجهّز نفسه يفتكر المعلومات أسرع. خدي نفس هادي — الورقة دي مساحة آمنة تتدربي فيها زي الامتحان الرسمي بالظبط.
+              خدي نفس هادي يا سندريلا — ورقة الامتحان دي بالإنجليزي بالكامل زي امتحان المدرسة الرسمية للغات بالظبط، بدون تلميحات عشان تقيسي مستواكي الحقيقي بثقة.
             </p>
           </div>
 
-          <div className="flex items-center justify-center gap-4 text-xs text-[var(--ink-secondary)] tabular-nums border-y border-[var(--border-hairline)] py-2.5">
-            <span>{flatEntries.length} أسئلة</span>
+          <div dir="ltr" className="flex items-center justify-center gap-3 text-xs font-semibold text-[var(--ink-secondary)] tabular-nums border-y border-[var(--border-hairline)] py-2.5">
+            <span>{flatEntries.length} Questions</span>
             <span aria-hidden="true">·</span>
-            <span>{blueprint.totalMarks} درجة</span>
+            <span>{blueprint.totalMarks} Marks</span>
             <span aria-hidden="true">·</span>
-            <span>بدون تلميحات أو مقاطعة</span>
+            <span>100% English Paper</span>
           </div>
 
-          <label className="flex items-center justify-between gap-3 rounded-2xl bg-[var(--bg-subtle)] px-4 py-3 text-start cursor-pointer">
+          <label dir="ltr" className="flex items-center justify-between gap-3 rounded-2xl bg-[var(--bg-subtle)] px-4 py-3 text-start cursor-pointer">
             <div>
-              <div className="text-sm font-bold text-[var(--ink-primary)]">مؤقت اختياري ({blueprint.suggestedMinutes} دقيقة)</div>
+              <div className="text-sm font-bold text-[var(--ink-primary)]">
+                Optional Timer ({blueprint.suggestedMinutes} min)
+              </div>
               <div className="text-xs text-[var(--ink-secondary)]">
                 {snapshot.examHistory.length < 3
-                  ? 'مقفول افتراضياً في أول امتحانات عشان تحلي بهدوء'
-                  : 'تقدري تشغليه للتعود على وقت اللجنة'}
+                  ? 'Off by default on your first exams for calm focus'
+                  : 'Turn on to simulate timed exam conditions'}
               </div>
             </div>
             <input
@@ -238,41 +249,42 @@ export const ExamSimulator: React.FC<ExamSimulatorProps> = ({ examId }) => {
 
     return (
       <Shell
-        title="نتيجة الامتحان الرسمي"
-        subtitle={blueprint.titleAr}
+        title="Exam Result"
+        subtitle={blueprint.titleEn}
         showBack
         centerContent
         stageKey={`exam-debrief-${examId}`}
         bottomZone={
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2" dir="ltr">
             {missedIds.length > 0 && (
               <button
                 type="button"
-                onPointerDown={() => playTapSfx()}
                 onClick={() => {
+                  playTapSfx();
                   queueExamRemediation(missedIds);
                   navigate('#/practice/exam-remediation');
                 }}
                 data-guide="هياخد الأسئلة اللي محتاجة مراجعة على طول لحلقة التدريب الذكية"
-                className="flex-1 min-h-[54px] rounded-2xl bg-[var(--brand-primary)] text-white font-bold text-sm flex items-center justify-center gap-2 tap-tactile"
+                className="flex-1 min-h-[52px] rounded-2xl bg-[var(--brand-primary)] text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 tap-tactile"
               >
-                <Wrench className="w-4 h-4" />
-                صلّحي أخطاء الامتحان ({missedIds.length})
+                <Wrench className="w-4 h-4 shrink-0" />
+                Fix Exam Mistakes ({missedIds.length})
               </button>
             )}
             <button
               type="button"
-              onPointerDown={() => playTapSfx()}
-              onClick={() => navigate('#/')}
-              className={`${missedIds.length > 0 ? 'px-5' : 'flex-1'} min-h-[54px] rounded-2xl bg-[var(--bg-subtle)] text-[var(--ink-primary)] font-bold text-sm tap-tactile`}
+              onClick={() => {
+                playTapSfx();
+                navigate('#/');
+              }}
+              className={`${missedIds.length > 0 ? 'px-5' : 'flex-1'} min-h-[52px] rounded-2xl bg-[var(--bg-subtle)] text-[var(--ink-primary)] font-bold text-sm tap-tactile`}
             >
-              الرئيسية
+              Home
             </button>
           </div>
         }
       >
         <div className="surface-card p-4 space-y-3.5">
-          {/* 1. What went well */}
           <div className="rounded-2xl bg-[var(--state-mastery-soft)] p-3 flex items-start gap-2.5">
             <CheckCircle2 className="w-5 h-5 text-[var(--state-mastery)] shrink-0 mt-0.5" />
             <div className="text-xs sm:text-sm">
@@ -283,7 +295,6 @@ export const ExamSimulator: React.FC<ExamSimulatorProps> = ({ examId }) => {
             </div>
           </div>
 
-          {/* 2. Where to grow */}
           <div className="rounded-2xl bg-[var(--state-retry-soft)] p-3 flex items-start gap-2.5">
             <Award className="w-5 h-5 text-[var(--state-retry)] shrink-0 mt-0.5" />
             <div className="text-xs sm:text-sm">
@@ -296,14 +307,13 @@ export const ExamSimulator: React.FC<ExamSimulatorProps> = ({ examId }) => {
             </div>
           </div>
 
-          {/* 3. Official Mark */}
-          <div className="text-center py-2 border-t border-[var(--border-hairline)]">
-            <div className="text-xs text-[var(--ink-secondary)]">الدرجة الرسمية</div>
+          <div className="text-center py-2 border-t border-[var(--border-hairline)]" dir="ltr">
+            <div className="text-xs font-bold text-[var(--ink-secondary)]">Official Score</div>
             <div className="text-3xl font-extrabold text-[var(--brand-primary)] tabular-nums mt-0.5">
               {score} / {total} <span className="text-base font-bold text-[var(--ink-secondary)]">({pct}%)</span>
             </div>
             <div className="text-[11px] text-[var(--ink-secondary)] mt-1">
-              المرجع: {blueprint.source}
+              Source: {blueprint.source}
             </div>
           </div>
         </div>
@@ -311,7 +321,7 @@ export const ExamSimulator: React.FC<ExamSimulatorProps> = ({ examId }) => {
     );
   }
 
-  // PHASE 2: Active Hermetically Isolated Exam Paper
+  // PHASE 2: Active Hermetically Isolated Official English Exam Paper (100% LTR English!)
   const entry = flatEntries[currentIdx];
   const mins = Math.floor(secondsLeft / 60);
   const secs = String(secondsLeft % 60).padStart(2, '0');
@@ -319,44 +329,45 @@ export const ExamSimulator: React.FC<ExamSimulatorProps> = ({ examId }) => {
 
   return (
     <Shell
-      title="امتحان رسمي"
-      subtitle={`${entry.sectionTitleEn} · سؤال ${currentIdx + 1} من ${flatEntries.length}`}
+      title="Official Exam"
+      subtitle={`Question ${currentIdx + 1} of ${flatEntries.length} · ${blueprint.titleEn}`}
       showBack
       onBack={() => navigate('#/')}
       isExamMode
       stageKey={`exam-q-${entry.item.itemId}`}
       bottomZone={
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2" dir="ltr">
           <button
             type="button"
             disabled={currentIdx === 0}
-            onPointerDown={() => playTapSfx()}
-            onClick={() => setCurrentIdx((i) => Math.max(0, i - 1))}
-            className="min-h-[52px] px-4 rounded-2xl bg-[var(--bg-subtle)] text-[var(--ink-primary)] font-bold text-sm disabled:opacity-40"
+            onClick={() => {
+              playTapSfx();
+              setCurrentIdx((i) => Math.max(0, i - 1));
+            }}
+            className="min-h-[50px] px-4 rounded-2xl bg-[var(--bg-subtle)] text-[var(--ink-primary)] font-bold text-sm disabled:opacity-40 tap-tactile"
           >
-            السابق
+            Previous
           </button>
           <button
             type="button"
-            onPointerDown={() => playTapSfx()}
             onClick={lockAndNext}
             data-guide="ثبّتي إجابتك وروحي للسؤال اللي بعده في الورقة"
-            className={`flex-1 min-h-[52px] rounded-2xl font-bold text-sm tap-tactile ${
+            className={`flex-1 min-h-[50px] rounded-2xl font-bold text-sm tap-tactile ${
               currentReady
                 ? 'bg-[var(--brand-primary)] text-white'
                 : 'bg-[var(--bg-subtle)] text-[var(--ink-secondary)]'
             }`}
           >
-            {currentIdx + 1 === flatEntries.length ? 'تسليم ورقة الامتحان' : 'ثبّتي وروحي للي بعده'}
+            {currentIdx + 1 === flatEntries.length ? 'Submit Exam' : 'Next Question'}
           </button>
         </div>
       }
     >
-      <div className="space-y-3 w-full">
-        <div className="flex items-center justify-between text-xs text-[var(--ink-secondary)]">
-          <span className="font-bold text-[var(--ink-primary)]">{entry.sectionTitleAr}</span>
-          <div className="flex items-center gap-2 tabular-nums">
-            <span>{entry.marks} درجة</span>
+      <div dir="ltr" lang="en" className="space-y-3 w-full text-left">
+        <div className="flex items-center justify-between gap-2 text-xs text-[var(--ink-secondary)]">
+          <span className="font-extrabold text-[var(--brand-primary)]">{entry.sectionTitleEn}</span>
+          <div className="flex items-center gap-2 tabular-nums shrink-0">
+            <span className="font-bold">{entry.marks} {entry.marks === 1 ? 'pt' : 'pts'}</span>
             {useTimer && (
               <span
                 className={`inline-flex items-center gap-1 font-bold ${
@@ -379,6 +390,7 @@ export const ExamSimulator: React.FC<ExamSimulatorProps> = ({ examId }) => {
         <ExamWidget
           item={entry.item}
           rigor="EXAM_LEVEL"
+          packBasePath={packBasePath}
           onTermTap={openTermPopover}
           onReadyChange={handleReadyChange}
         />

@@ -20,24 +20,75 @@
           "difficulty": 0.2,
           "sourcePage": 93,
           "prompt": [
-            { "t": "ar", "v": "يحدث الخسوف الجزئي للقمر عندما ..." }
+            {
+              "t": "en_text",
+              "v": "A partial lunar eclipse occurs when the .............. ."
+            }
           ],
           "choices": [
-            { "id": "a", "label": [{ "t": "en", "v": "Moon is in both Earth's shadow and penumbra", "arGloss": "يقع القمر في ظل وشبه ظل الأرض معاً", "termKcId": "term.lunar_eclipse" }], "isCorrect": true },
-            { "id": "b", "label": [{ "t": "en", "v": "Moon is in Earth's penumbra only", "arGloss": "يقع في شبه الظل فقط", "termKcId": "term.penumbra" }], "isCorrect": false, "errorCode": "CONCEPT" },
-            { "id": "c", "label": [{ "t": "en", "v": "Moon is in Waxing Crescent phase", "arGloss": "في طور الهلال الأول", "termKcId": "term.moon_phases" }], "isCorrect": false, "errorCode": "CONCEPT" },
-            { "id": "d", "label": [{ "t": "en", "v": "Moon is in New Moon phase", "arGloss": "في طور المحاق", "termKcId": "term.moon_phases" }], "isCorrect": false, "errorCode": "CONCEPT" }
+            {
+              "id": "a",
+              "label": [
+                {
+                  "t": "en_text",
+                  "v": "Moon is in both Earth's shadow and penumbra"
+                }
+              ],
+              "isCorrect": true
+            },
+            {
+              "id": "b",
+              "label": [
+                {
+                  "t": "en_text",
+                  "v": "Moon is in Earth's penumbra only"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            },
+            {
+              "id": "c",
+              "label": [
+                {
+                  "t": "en_text",
+                  "v": "Moon is in Waxing Crescent phase"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            },
+            {
+              "id": "d",
+              "label": [
+                {
+                  "t": "en_text",
+                  "v": "Moon is in New Moon phase"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            }
           ],
-          "interventionCardIds": ["u4-l2-c2"],
+          "interventionCardIds": [
+            "u4-l2-c2"
+          ],
           "spotlightHintAr": "في الخسوف الجزئي يكون جزء من القمر داخل ظل الأرض وجزء في شبه الظل.",
-          "workedSolutionAr": [{ "t": "en", "v": "When the Moon is in both Earth's shadow and penumbra.", "arGloss": "عندما يقع القمر في الظل وشبه الظل معاً", "termKcId": "term.lunar_eclipse" }],
+          "workedSolutionAr": [
+            {
+              "t": "en",
+              "v": "When the Moon is in both Earth's shadow and penumbra.",
+              "arGloss": "عندما يقع القمر في الظل وشبه الظل معاً",
+              "termKcId": "term.lunar_eclipse"
+            }
+          ],
           "explanationAr": "يحدث الخسوف الجزئي عندما يقع جزء من القمر في ظل الأرض والجزء الآخر في شبه الظل."
         }
       ]
     },
     {
       "sectionId": "u4-sec-2-complete",
-      "titleEn": "Q2: Complete the following statement",
+      "titleEn": "Q2: Complete the following",
       "titleAr": "٢) أكمل (Complete)",
       "marksPerItem": 2,
       "items": [
@@ -50,13 +101,29 @@
           "difficulty": 0.15,
           "sourcePage": 81,
           "prompt": [
-            { "t": "ar", "v": "يُعرف كوكب نبتون باسم الكوكب الأزرق، بينما يُعرف كوكب المريخ باسم الكوكب ... (بالإنجليزية)" }
+            {
+              "t": "en_text",
+              "v": "Neptune is called the blue planet, while Mars is called the .............. planet."
+            }
           ],
-          "acceptedAnswers": ["red", "red planet", "the red planet"],
+          "acceptedAnswers": [
+            "red",
+            "red planet",
+            "the red planet"
+          ],
           "keypadMode": "term",
-          "interventionCardIds": ["u4-l1-c1"],
+          "interventionCardIds": [
+            "u4-l1-c1"
+          ],
           "spotlightHintAr": "اللون الأحمر بالإنجليزي: Red.",
-          "workedSolutionAr": [{ "t": "en", "v": "Red planet", "arGloss": "الكوكب الأحمر", "termKcId": "term.solar_system" }],
+          "workedSolutionAr": [
+            {
+              "t": "en",
+              "v": "Red planet",
+              "arGloss": "الكوكب الأحمر",
+              "termKcId": "term.solar_system"
+            }
+          ],
           "explanationAr": "يُعرف المريخ باسم الكوكب الأحمر (Red planet)."
         }
       ]
@@ -76,21 +143,36 @@
           "difficulty": 0.2,
           "sourcePage": 91,
           "prompt": [
-            { "t": "en", "v": "Write the scientific term", "arGloss": "المصطلح العلمي", "termKcId": "term.cmd_scientific_term" },
-            { "t": "ar", "v": ": المنطقة شبه المضاءة التي تحيط بظل الجسم المعتم." }
+            {
+              "t": "en_text",
+              "v": "The partially illuminated area that surrounds the dark shadow of an opaque object."
+            }
           ],
-          "acceptedAnswers": ["penumbra", "the penumbra", "semi-shadow"],
+          "acceptedAnswers": [
+            "penumbra",
+            "the penumbra",
+            "semi-shadow"
+          ],
           "keypadMode": "term",
-          "interventionCardIds": ["u4-l2-c2"],
+          "interventionCardIds": [
+            "u4-l2-c2"
+          ],
           "spotlightHintAr": "شبه الظل بالإنجليزي: Pen...",
-          "workedSolutionAr": [{ "t": "en", "v": "Penumbra", "arGloss": "شبه الظل", "termKcId": "term.penumbra" }],
+          "workedSolutionAr": [
+            {
+              "t": "en",
+              "v": "Penumbra",
+              "arGloss": "شبه الظل",
+              "termKcId": "term.penumbra"
+            }
+          ],
           "explanationAr": "شبه الظل (Penumbra) هو المنطقة المضاءة جزئياً المحيطة بالظل."
         }
       ]
     },
     {
       "sectionId": "u4-sec-4-tf",
-      "titleEn": "Q4: True or False with Correction",
+      "titleEn": "Q4: Put (✓) or (✗) and correct the underlined word",
       "titleAr": "٤) صح أم خطأ مع التصويب (T/F + Correction)",
       "marksPerItem": 2,
       "items": [
@@ -102,23 +184,51 @@
           "difficulty": 0.2,
           "sourcePage": 81,
           "prompt": [
-            { "t": "ar", "v": "حددي صح أم خطأ مع التصويب: تدور الكواكب حول الشمس في مدارات دائرية." }
+            {
+              "t": "en_text",
+              "v": "Planets revolve around the Sun in circular orbits."
+            }
           ],
-          "tfStatementTokens": ["Planets", "revolve", "around", "the", "Sun", "in", "circular", "orbits"],
+          "tfStatementTokens": [
+            "Planets",
+            "revolve",
+            "around",
+            "the",
+            "Sun",
+            "in",
+            "circular",
+            "orbits"
+          ],
           "tfIsTrue": false,
           "tfWrongTokenIndex": 6,
-          "tfAcceptedCorrections": ["elliptical", "oval"],
-          "tfSupportCorrections": ["Elliptical", "Square", "Straight"],
-          "interventionCardIds": ["u4-l1-c1"],
+          "tfAcceptedCorrections": [
+            "elliptical",
+            "oval"
+          ],
+          "tfSupportCorrections": [
+            "Elliptical",
+            "Square",
+            "Straight"
+          ],
+          "interventionCardIds": [
+            "u4-l1-c1"
+          ],
           "spotlightHintAr": "مدارات الكواكب بيضاوية أو إهليلجية (Elliptical)!",
-          "workedSolutionAr": [{ "t": "en", "v": "False -> circular -> elliptical.", "arGloss": "خطأ: مدارات إهليلجية", "termKcId": "term.solar_system" }],
+          "workedSolutionAr": [
+            {
+              "t": "en",
+              "v": "False -> circular -> elliptical.",
+              "arGloss": "خطأ: مدارات إهليلجية",
+              "termKcId": "term.solar_system"
+            }
+          ],
           "explanationAr": "تدور الكواكب حول الشمس في مدارات إهليلجية (Elliptical) وليست دائرية."
         }
       ]
     },
     {
       "sectionId": "u4-sec-5-give-reason",
-      "titleEn": "Q5: Give Reason",
+      "titleEn": "Q5: Give reason for",
       "titleAr": "٥) علّل (Give Reason)",
       "marksPerItem": 2,
       "items": [
@@ -130,28 +240,57 @@
           "difficulty": 0.25,
           "sourcePage": 81,
           "prompt": [
-            { "t": "en", "v": "Give Reason", "arGloss": "علّل", "termKcId": "term.cmd_give_reason" },
-            { "t": "ar", "v": ": لا تتصادم كواكب المجموعة الشمسية معاً أثناء دورانها حول الشمس." }
+            {
+              "t": "en_text",
+              "v": "Planets of the solar system do not collide with each other while revolving around the Sun."
+            }
           ],
           "reasonFramePrefix": "Because ...",
           "rubric": {
             "requiredGroups": [
-              { "labelAr": "مدارات إهليلجية محددة", "any": ["elliptical", "orbit", "orbits", "paths", "مدار", "مدارات"] },
-              { "labelAr": "على مسافات مختلفة من الشمس", "any": ["different", "distances", "مسافات", "مختلفة"] }
+              {
+                "labelAr": "مدارات إهليلجية محددة",
+                "any": [
+                  "elliptical",
+                  "orbit",
+                  "orbits",
+                  "paths",
+                  "مدار",
+                  "مدارات"
+                ]
+              },
+              {
+                "labelAr": "على مسافات مختلفة من الشمس",
+                "any": [
+                  "different",
+                  "distances",
+                  "مسافات",
+                  "مختلفة"
+                ]
+              }
             ],
             "modelAnswerEn": "Because they orbit the Sun in elliptical paths at different distances from it.",
             "modelAnswerAr": "لأنها تدور حول الشمس في مدارات إهليلجية وعلى مسافات مختلفة منها."
           },
-          "interventionCardIds": ["u4-l1-c1"],
+          "interventionCardIds": [
+            "u4-l1-c1"
+          ],
           "spotlightHintAr": "اذكري المدارات الإهليلجية (elliptical paths) وعلى مسافات مختلفة (different distances).",
-          "workedSolutionAr": [{ "t": "en", "v": "Because they orbit the Sun in elliptical paths at different distances from it.", "arGloss": "إجابة نموذجية", "termKcId": "term.solar_system" }],
+          "workedSolutionAr": [
+            {
+              "t": "en",
+              "v": "Because they orbit the Sun in elliptical paths at different distances from it.",
+              "arGloss": "إجابة نموذجية",
+              "termKcId": "term.solar_system"
+            }
+          ],
           "explanationAr": "تدور الكواكب في مدارات إهليلجية محددة وعلى مسافات مختلفة من الشمس فلا تتصادم."
         }
       ]
     },
     {
       "sectionId": "u4-sec-6-what-happens",
-      "titleEn": "Q6: What happens in the following case",
+      "titleEn": "Q6: What happens when",
       "titleAr": "٦) ماذا يحدث عند (What Happens If)",
       "marksPerItem": 2,
       "items": [
@@ -163,8 +302,10 @@
           "difficulty": 0.2,
           "sourcePage": 82,
           "prompt": [
-            { "t": "en", "v": "What happens if", "arGloss": "ماذا يحدث عند", "termKcId": "term.cmd_what_happens" },
-            { "t": "ar", "v": ": إتمام الأرض دورة كاملة حول محورها أمام الشمس؟" }
+            {
+              "t": "en_text",
+              "v": "Earth completes one full rotation around its axis in front of the Sun."
+            }
           ],
           "directionOptions": [
             "Day and night cycle and apparent motion of the Sun occur",
@@ -173,9 +314,19 @@
             "Shadows stop forming"
           ],
           "correctDirection": "Day and night cycle and apparent motion of the Sun occur",
-          "interventionCardIds": ["u4-l1-c2", "u4-l1-c2-alt2"],
+          "interventionCardIds": [
+            "u4-l1-c2",
+            "u4-l1-c2-alt2"
+          ],
           "spotlightHintAr": "الدوران حول المحور = ليل ونهار وحركة ظاهرية للشمس.",
-          "workedSolutionAr": [{ "t": "en", "v": "Day and night cycle and the apparent motion of the Sun occur.", "arGloss": "تعاقب الليل والنهار والحركة الظاهرية للشمس", "termKcId": "term.apparent_motion" }],
+          "workedSolutionAr": [
+            {
+              "t": "en",
+              "v": "Day and night cycle and the apparent motion of the Sun occur.",
+              "arGloss": "تعاقب الليل والنهار والحركة الظاهرية للشمس",
+              "termKcId": "term.apparent_motion"
+            }
+          ],
           "explanationAr": "ينتج عن دوران الأرض حول محورها تعاقب الليل والنهار والحركة الظاهرية للشمس."
         }
       ]
@@ -194,8 +345,10 @@
           "difficulty": 0.25,
           "sourcePage": 81,
           "prompt": [
-            { "t": "en", "v": "Compare", "arGloss": "قارني بين", "termKcId": "term.cmd_compare" },
-            { "t": "ar", "v": ": كوكب الأرض وكوكب نبتون من حيث القشرة والنشاط البركاني." }
+            {
+              "t": "en_text",
+              "v": "Compare between planet Earth and planet Neptune in terms of crust composition and volcanic activity."
+            }
           ],
           "compareLeftTitle": "Earth",
           "compareRightTitle": "Neptune",
@@ -203,28 +356,63 @@
             {
               "aspectId": "crust",
               "aspectLabel": "Crust",
-              "leftAccepted": ["thick", "thicker", "rocky", "has crust", "present"],
-              "rightAccepted": ["no crust", "gaseous", "none", "absent"],
-              "supportChips": ["Thick rocky crust", "No crust (gaseous)"]
+              "leftAccepted": [
+                "thick",
+                "thicker",
+                "rocky",
+                "has crust",
+                "present"
+              ],
+              "rightAccepted": [
+                "no crust",
+                "gaseous",
+                "none",
+                "absent"
+              ],
+              "supportChips": [
+                "Thick rocky crust",
+                "No crust (gaseous)"
+              ]
             },
             {
               "aspectId": "volcano",
               "aspectLabel": "Volcanic activity",
-              "leftAccepted": ["many active volcanoes", "active", "active volcanoes", "yes"],
-              "rightAccepted": ["no volcanoes", "none", "no"],
-              "supportChips": ["Many active volcanoes", "No volcanoes"]
+              "leftAccepted": [
+                "many active volcanoes",
+                "active",
+                "active volcanoes",
+                "yes"
+              ],
+              "rightAccepted": [
+                "no volcanoes",
+                "none",
+                "no"
+              ],
+              "supportChips": [
+                "Many active volcanoes",
+                "No volcanoes"
+              ]
             }
           ],
-          "interventionCardIds": ["u4-l1-c1"],
+          "interventionCardIds": [
+            "u4-l1-c1"
+          ],
           "spotlightHintAr": "الأرض كوكب صخري به قشرة وبراكين نشطة كثيرة، ونبتون غازي بلا قشرة ولا براكين.",
-          "workedSolutionAr": [{ "t": "en", "v": "Earth: Thick crust, many active volcanoes. Neptune: No crust, no volcanoes.", "arGloss": "إجابة نموذجية", "termKcId": "term.solar_system" }],
+          "workedSolutionAr": [
+            {
+              "t": "en",
+              "v": "Earth: Thick crust, many active volcanoes. Neptune: No crust, no volcanoes.",
+              "arGloss": "إجابة نموذجية",
+              "termKcId": "term.solar_system"
+            }
+          ],
           "explanationAr": "الأرض لها قشرة سميكة وبراكين نشطة كثيرة، ونبتون كوكب غازي بلا قشرة ولا براكين."
         }
       ]
     },
     {
       "sectionId": "u4-sec-8-match",
-      "titleEn": "Q8: Match Column (A) with Column (B)",
+      "titleEn": "Q8: Match column (A) with column (B)",
       "titleAr": "٨) وصّل من العمود (A) بما يناسبه في (B) (Match)",
       "marksPerItem": 2,
       "items": [
@@ -236,29 +424,94 @@
           "difficulty": 0.2,
           "sourcePage": 89,
           "prompt": [
-            { "t": "ar", "v": "وصّلي كل طور من أطوار القمر بيومه في الشهر العربي:" }
+            {
+              "t": "en_text",
+              "v": "Match each Moon phase in Column (A) with its timing in the Arabic (lunar) month in Column (B):"
+            }
           ],
           "matchLeft": [
-            { "id": "l1", "label": [{ "t": "en", "v": "First Quarter", "arGloss": "تربيع أول", "termKcId": "term.moon_phases" }] },
-            { "id": "l2", "label": [{ "t": "en", "v": "Full Moon", "arGloss": "بدر كامل", "termKcId": "term.moon_phases" }] },
-            { "id": "l3", "label": [{ "t": "en", "v": "Last (Third) Quarter", "arGloss": "تربيع أخير", "termKcId": "term.moon_phases" }] }
+            {
+              "id": "l1",
+              "label": [
+                {
+                  "t": "en_text",
+                  "v": "First Quarter"
+                }
+              ]
+            },
+            {
+              "id": "l2",
+              "label": [
+                {
+                  "t": "en_text",
+                  "v": "Full Moon"
+                }
+              ]
+            },
+            {
+              "id": "l3",
+              "label": [
+                {
+                  "t": "en_text",
+                  "v": "Last (Third) Quarter"
+                }
+              ]
+            }
           ],
           "matchRight": [
-            { "id": "r2", "label": [{ "t": "en", "v": "After 14 days (½ orbit)", "arGloss": "بعد 14 يوماً", "termKcId": "term.moon_phases" }] },
-            { "id": "r3", "label": [{ "t": "en", "v": "After 21 days (¾ orbit)", "arGloss": "بعد 21 يوماً", "termKcId": "term.moon_phases" }] },
-            { "id": "r1", "label": [{ "t": "en", "v": "After 7 days (¼ orbit)", "arGloss": "بعد 7 أيام", "termKcId": "term.moon_phases" }] }
+            {
+              "id": "r2",
+              "label": [
+                {
+                  "t": "en_text",
+                  "v": "After 14 days (½ orbit)"
+                }
+              ]
+            },
+            {
+              "id": "r3",
+              "label": [
+                {
+                  "t": "en_text",
+                  "v": "After 21 days (¾ orbit)"
+                }
+              ]
+            },
+            {
+              "id": "r1",
+              "label": [
+                {
+                  "t": "en_text",
+                  "v": "After 7 days (¼ orbit)"
+                }
+              ]
+            }
           ],
-          "matchPairs": { "l1": "r1", "l2": "r2", "l3": "r3" },
-          "interventionCardIds": ["u4-l2-c1", "u4-l2-c1-alt1"],
+          "matchPairs": {
+            "l1": "r1",
+            "l2": "r2",
+            "l3": "r3"
+          },
+          "interventionCardIds": [
+            "u4-l2-c1",
+            "u4-l2-c1-alt1"
+          ],
           "spotlightHintAr": "7 أيام ربع، 14 يوم بدر، 21 يوم ثلاثة أرباع.",
-          "workedSolutionAr": [{ "t": "en", "v": "First Quarter -> 7 days, Full Moon -> 14 days, Last Quarter -> 21 days.", "arGloss": "إجابة نموذجية", "termKcId": "term.moon_phases" }],
+          "workedSolutionAr": [
+            {
+              "t": "en",
+              "v": "First Quarter -> 7 days, Full Moon -> 14 days, Last Quarter -> 21 days.",
+              "arGloss": "إجابة نموذجية",
+              "termKcId": "term.moon_phases"
+            }
+          ],
           "explanationAr": "التربيع الأول بعد 7 أيام، البدر بعد 14 يوماً، والتربيع الأخير بعد 21 يوماً."
         }
       ]
     },
     {
       "sectionId": "u4-sec-9-diagram",
-      "titleEn": "Q9: Label the opposite scientific diagram",
+      "titleEn": "Q9: Look at the opposite figure and answer",
       "titleAr": "٩) اكتب ما تشير إليه الأرقام على الرسم (Diagram Labeling)",
       "marksPerItem": 2,
       "items": [
@@ -270,43 +523,101 @@
           "difficulty": 0.25,
           "sourcePage": 91,
           "prompt": [
-            { "t": "ar", "v": "اضغطي على الرقمين (1) و(2) على رسم خسوف القمر واكتبي اسم كل منطقة:" }
+            {
+              "t": "en_text",
+              "v": "Look at the opposite figure showing the lunar eclipse. Tap numbers (1), (2), and (3) to identify each region:"
+            }
           ],
           "diagramVisual": {
-            "primitive": "LabeledDiagram",
-            "params": {
-              "shapes": [
-                { "kind": "circle", "cx": 42, "cy": 82, "r": 34, "fill": "var(--brand-amber)", "stroke": "var(--brand-amber)", "sw": 2 },
-                { "kind": "circle", "cx": 175, "cy": 82, "r": 20, "fill": "var(--brand-primary)", "stroke": "var(--brand-primary)", "sw": 2 },
-                { "kind": "line", "x1": 74, "y1": 52, "x2": 330, "y2": 82, "stroke": "var(--ink-secondary)", "sw": 1.5, "dash": "4 3" },
-                { "kind": "line", "x1": 74, "y1": 112, "x2": 330, "y2": 82, "stroke": "var(--ink-secondary)", "sw": 1.5, "dash": "4 3" },
-                { "kind": "line", "x1": 74, "y1": 52, "x2": 330, "y2": 135, "stroke": "var(--border-hairline)", "sw": 1.2 },
-                { "kind": "line", "x1": 74, "y1": 112, "x2": 330, "y2": 29, "stroke": "var(--border-hairline)", "sw": 1.2 },
-                { "kind": "circle", "cx": 258, "cy": 82, "r": 8, "fill": "var(--ink-primary)", "stroke": "#FFFFFF", "sw": 1.5 },
-                { "kind": "text", "x": 42, "y": 86, "text": "Sun", "size": 10, "fill": "#FFFFFF" },
-                { "kind": "text", "x": 175, "y": 86, "text": "Earth", "size": 9, "fill": "#FFFFFF" }
-              ],
-              "hotspots": [
-                { "id": "h1", "num": 1, "x": 258, "y": 54 },
-                { "id": "h2", "num": 2, "x": 286, "y": 118 }
-              ]
-            },
-            "altAr": "رسم خسوف القمر يشير رقم 1 لمنطقة ظل الأرض ورقم 2 لمنطقة شبه ظل الأرض"
+            "imageAsset": "art/quiz-lunar-eclipse.svg",
+            "zoomable": true,
+            "altAr": "Lunar eclipse Earth shadow and penumbra diagram",
+            "hotspots": [
+              {
+                "id": "h1",
+                "num": 1,
+                "xPct": 73,
+                "yPct": 76
+              },
+              {
+                "id": "h2",
+                "num": 2,
+                "xPct": 88,
+                "yPct": 33
+              },
+              {
+                "id": "h3",
+                "num": 3,
+                "xPct": 48,
+                "yPct": 27
+              }
+            ]
           },
           "diagramHotspots": [
-            { "id": "h1", "labelNum": 1, "accepted": ["shadow", "earth's shadow", "umbra"], "supportOptions": ["Earth's shadow", "Penumbra", "Sun"] },
-            { "id": "h2", "labelNum": 2, "accepted": ["penumbra", "earth's penumbra", "semi-shadow"], "supportOptions": ["Penumbra", "Earth's shadow", "Orbit"] }
+            {
+              "id": "h1",
+              "labelNum": 1,
+              "accepted": [
+                "Total lunar eclipse",
+                "Total eclipse",
+                "Umbra",
+                "Earth shadow"
+              ],
+              "supportOptions": [
+                "Total lunar eclipse",
+                "Penumbra",
+                "Earth",
+                "New Moon"
+              ]
+            },
+            {
+              "id": "h2",
+              "labelNum": 2,
+              "accepted": [
+                "Penumbra",
+                "Earth penumbra"
+              ],
+              "supportOptions": [
+                "Penumbra",
+                "Total lunar eclipse",
+                "Sun",
+                "Umbra"
+              ]
+            },
+            {
+              "id": "h3",
+              "labelNum": 3,
+              "accepted": [
+                "Earth",
+                "Planet Earth"
+              ],
+              "supportOptions": [
+                "Earth",
+                "Moon",
+                "Sun",
+                "Mars"
+              ]
+            }
           ],
-          "interventionCardIds": ["u4-l2-c2"],
+          "interventionCardIds": [
+            "u4-l2-c2"
+          ],
           "spotlightHintAr": "المنطقة المظلمة خلف الأرض هي Shadow، والمضاءة جزئياً حولها هي Penumbra.",
-          "workedSolutionAr": [{ "t": "en", "v": "1: Earth's shadow, 2: Penumbra.", "arGloss": "1: ظل الأرض، 2: شبه الظل", "termKcId": "term.penumbra" }],
+          "workedSolutionAr": [
+            {
+              "t": "en",
+              "v": "1: Earth's shadow, 2: Penumbra.",
+              "arGloss": "1: ظل الأرض، 2: شبه الظل",
+              "termKcId": "term.penumbra"
+            }
+          ],
           "explanationAr": "رقم (1) ظل الأرض (Earth's shadow)، ورقم (2) شبه الظل (Penumbra)."
         }
       ]
     },
     {
       "sectionId": "u4-sec-10-mcq2",
-      "titleEn": "Q10: Choose the correct answer (Lunar Month)",
+      "titleEn": "Q10: Choose the correct answer",
       "titleAr": "١٠) اختر الإجابة الصحيحة (الشهر العربي)",
       "marksPerItem": 2,
       "items": [
@@ -318,21 +629,76 @@
           "difficulty": 0.2,
           "sourcePage": 64,
           "prompt": [
-            { "t": "ar", "v": "إذا بدأ شهر رمضان يوم " },
-            { "t": "num", "v": "11" },
-            { "t": "ar", "v": " مارس، فمتى يصبح القمر في طور التربيع الأول ( " },
-            { "t": "en", "v": "First Quarter", "arGloss": "التربيع الأول", "termKcId": "term.moon_phases" },
-            { "t": "ar", "v": " )؟" }
+            {
+              "t": "en_text",
+              "v": "If the month of Ramadan begins on "
+            },
+            {
+              "t": "num",
+              "v": "11"
+            },
+            {
+              "t": "en_text",
+              "v": " March, on which date will the Moon be in the First Quarter phase?"
+            }
           ],
           "choices": [
-            { "id": "a", "label": [{ "t": "en", "v": "18 March", "arGloss": "18 مارس", "termKcId": "term.moon_phases" }], "isCorrect": true },
-            { "id": "b", "label": [{ "t": "en", "v": "22 March", "arGloss": "22 مارس", "termKcId": "term.moon_phases" }], "isCorrect": false, "errorCode": "CALC" },
-            { "id": "c", "label": [{ "t": "en", "v": "25 March", "arGloss": "25 مارس", "termKcId": "term.moon_phases" }], "isCorrect": false, "errorCode": "CALC" },
-            { "id": "d", "label": [{ "t": "en", "v": "28 March", "arGloss": "28 مارس", "termKcId": "term.moon_phases" }], "isCorrect": false, "errorCode": "CALC" }
+            {
+              "id": "a",
+              "label": [
+                {
+                  "t": "en_text",
+                  "v": "18 March"
+                }
+              ],
+              "isCorrect": true
+            },
+            {
+              "id": "b",
+              "label": [
+                {
+                  "t": "en_text",
+                  "v": "22 March"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CALC"
+            },
+            {
+              "id": "c",
+              "label": [
+                {
+                  "t": "en_text",
+                  "v": "25 March"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CALC"
+            },
+            {
+              "id": "d",
+              "label": [
+                {
+                  "t": "en_text",
+                  "v": "28 March"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CALC"
+            }
           ],
-          "interventionCardIds": ["u4-l2-c1", "u4-l2-c1-alt1"],
+          "interventionCardIds": [
+            "u4-l2-c1",
+            "u4-l2-c1-alt1"
+          ],
           "spotlightHintAr": "التربيع الأول بعد 7 أيام: 11 + 7 = 18 مارس!",
-          "workedSolutionAr": [{ "t": "math", "latex": "11 + 7 = 18\\text{ March}", "spokenAr": "حداشر زائد سبعة يساوي تمنتاشر مارس" }],
+          "workedSolutionAr": [
+            {
+              "t": "math",
+              "latex": "11 + 7 = 18\\text{ March}",
+              "spokenAr": "حداشر زائد سبعة يساوي تمنتاشر مارس"
+            }
+          ],
           "explanationAr": "يظهر التربيع الأول بعد 7 أيام من بداية الشهر العربي: 11 + 7 = 18 مارس."
         }
       ]

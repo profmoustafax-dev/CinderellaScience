@@ -78,7 +78,9 @@
               ],
               "activeIndex": -1
             },
-            "altAr": "التدرج البنائي في الكائن الحي من الخلية إلى النسيج ثم العضو ثم الجهاز"
+            "altAr": "التدرج البنائي في الكائن الحي من الخلية إلى النسيج ثم العضو ثم الجهاز",
+            "imageAsset": "art/u3-organization-levels.svg",
+            "zoomable": true
           },
           "microCheck": {
             "kind": "pick_one",
@@ -1234,6 +1236,134 @@
             }
           ],
           "explanationAr": "الخلية النباتية تحتوي على جدار خلوي وبلاستيدات خضراء، بينما لا توجد في الخلية الحيوانية."
+        },
+        {
+          "itemId": "p-u3-fig-plant-cell",
+          "lessonId": "u3-l1",
+          "kcId": "u3.l1.prokaryotes_vs_eukaryotes",
+          "format": "diagram_label",
+          "difficulty": -0.1,
+          "sourcePage": 56,
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "بصّي على رسم الـ "
+            },
+            {
+              "t": "en",
+              "v": "Plant cell",
+              "arGloss": "الخلية النباتية",
+              "termKcId": "term.cell"
+            },
+            {
+              "t": "ar",
+              "v": " المقابل وحددي أسماء الأجزاء "
+            },
+            {
+              "t": "num",
+              "v": "1"
+            },
+            {
+              "t": "ar",
+              "v": " و "
+            },
+            {
+              "t": "num",
+              "v": "2"
+            },
+            {
+              "t": "ar",
+              "v": " و "
+            },
+            {
+              "t": "num",
+              "v": "3"
+            },
+            {
+              "t": "ar",
+              "v": ":"
+            }
+          ],
+          "diagramVisual": {
+            "imageAsset": "art/quiz-plant-cell.svg",
+            "zoomable": true,
+            "altAr": "رسم الخلية النباتية بـ 3 أجزاء مرقمة",
+            "hotspots": [
+              {
+                "id": "h1",
+                "num": 1,
+                "xPct": 17,
+                "yPct": 35
+              },
+              {
+                "id": "h2",
+                "num": 2,
+                "xPct": 83,
+                "yPct": 39
+              },
+              {
+                "id": "h3",
+                "num": 3,
+                "xPct": 83,
+                "yPct": 66
+              }
+            ]
+          },
+          "diagramHotspots": [
+            {
+              "id": "h1",
+              "labelNum": 1,
+              "accepted": [
+                "Cell wall",
+                "Wall"
+              ],
+              "supportOptions": [
+                "Cell wall",
+                "Nucleus",
+                "Chloroplast",
+                "Vacuole"
+              ]
+            },
+            {
+              "id": "h2",
+              "labelNum": 2,
+              "accepted": [
+                "Nucleus"
+              ],
+              "supportOptions": [
+                "Nucleus",
+                "Cell wall",
+                "Chloroplast",
+                "Cytoplasm"
+              ]
+            },
+            {
+              "id": "h3",
+              "labelNum": 3,
+              "accepted": [
+                "Chloroplast",
+                "Green plastid",
+                "Plastid"
+              ],
+              "supportOptions": [
+                "Chloroplast",
+                "Nucleus",
+                "Cell wall",
+                "Mitochondria"
+              ]
+            }
+          ],
+          "interventionCardIds": [
+            "u3-l1-c3"
+          ],
+          "spotlightHintAr": "الجدار الخارجي التخين هو Cell wall، والدايرة البنفسجي هي Nucleus، والبيضاوية الخضرا هي Chloroplast.",
+          "workedSolutionAr": [
+            {
+              "t": "ar",
+              "v": "1: Cell wall · 2: Nucleus · 3: Chloroplast."
+            }
+          ],
+          "explanationAr": "الخلية النباتية تتميز بوجود جدار خلوي صلب (Cell wall) وبلاستيدات خضراء (Chloroplast) للبناء الضوئي، ونواة (Nucleus) منظمة للعمليات الحيوية."
         }
       ]
     },
@@ -2535,6 +2665,79 @@
             }
           ],
           "explanationAr": "تتحرك الأميبا بالأقدام الكاذبة، واليوجلينا بالسوط، والبراميسيوم بالأهداب."
+        },
+        {
+          "itemId": "p-u3-fig-xylem-mcq",
+          "lessonId": "u3-l2",
+          "kcId": "u3.l2.respiration_and_transport",
+          "format": "mcq",
+          "difficulty": 0,
+          "sourcePage": 63,
+          "figureAsset": "art/quiz-xylem-phloem.svg",
+          "figureAlt": "أنسجة النقل في ساق النبات: أنبوب صاعد للماء وأنبوب هابط للغذاء",
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "بصّي على الشكل المقابل: النسيج اللي على الشمال بينقل الماء والأملاح من الجذر لفوق للأوراق — اسمه إيه بالإنجليزي؟"
+            }
+          ],
+          "choices": [
+            {
+              "id": "a",
+              "label": [
+                {
+                  "t": "en_text",
+                  "v": "Xylem tissue"
+                }
+              ],
+              "isCorrect": true
+            },
+            {
+              "id": "b",
+              "label": [
+                {
+                  "t": "en_text",
+                  "v": "Phloem tissue"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "TERM",
+              "misconceptionAr": "الـ Phloem بينقل الغذاء الجاهز من الأوراق لباقي النبات (السهم اللي نازل)."
+            },
+            {
+              "id": "c",
+              "label": [
+                {
+                  "t": "en_text",
+                  "v": "Stomata"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            },
+            {
+              "id": "d",
+              "label": [
+                {
+                  "t": "en_text",
+                  "v": "Chloroplast"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            }
+          ],
+          "interventionCardIds": [
+            "u3-l2-c2"
+          ],
+          "spotlightHintAr": "افتكري دايماً: Xylem = ماء وأملاح طالعين لفوق، Phloem = Food نازل من الورقة لكل أجزاء النبات.",
+          "workedSolutionAr": [
+            {
+              "t": "ar",
+              "v": "Xylem tissue."
+            }
+          ],
+          "explanationAr": "نسيج الخشب (Xylem) ينقل الماء والأملاح من الجذر إلى الساق والأوراق، بينما اللحاء (Phloem) ينقل الغذاء."
         }
       ]
     },
@@ -2794,7 +2997,9 @@
                 }
               ]
             },
-            "altAr": "مقارنة الفطريات النافعة الثلاثة وأهميتها"
+            "altAr": "مقارنة الفطريات النافعة الثلاثة وأهميتها",
+            "imageAsset": "art/u3-beneficial-fungi.svg",
+            "zoomable": true
           },
           "microCheck": {
             "kind": "pick_one",
@@ -2992,7 +3197,9 @@
                 }
               ]
             },
-            "altAr": "مقارنة كاملة بين مرض الدوسنتاريا وحمى التيفود"
+            "altAr": "مقارنة كاملة بين مرض الدوسنتاريا وحمى التيفود",
+            "imageAsset": "art/u3-dysentery-typhoid.svg",
+            "zoomable": true
           },
           "microCheck": {
             "kind": "pick_one",

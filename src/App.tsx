@@ -34,7 +34,7 @@ function RouteFallback() {
 }
 
 export default function App() {
-  const { booted, loadingError, route, boot, navigate } = useEngineStore();
+  const { booted, loadingError, route, manifest, exams, boot, navigate } = useEngineStore();
 
   useEffect(() => {
     void boot(ACTIVE_SUBJECT_ID);
@@ -80,12 +80,23 @@ export default function App() {
   const clean = route.replace(/^#\/?/, '');
   const segments = clean.split('/').filter(Boolean);
 
-  if (segments[0] === 'lesson' && segments[1] && segments[2]) {
-    return (
-      <Suspense fallback={<RouteFallback />}>
-        <LessonStage unitId={segments[1]} lessonId={segments[2]} />
-      </Suspense>
-    );
+  if (segments[0] === 'lesson' && segments[1]) {
+    let unitId = segments[1];
+    let lessonId = segments[2];
+    if (!lessonId) {
+      lessonId = segments[1];
+      const ownerUnit = manifest?.units.find((u) =>
+        u.lessons.some((l) => l.lessonId === lessonId)
+      );
+      unitId = ownerUnit?.unitId ?? '';
+    }
+    if (unitId && lessonId) {
+      return (
+        <Suspense fallback={<RouteFallback />}>
+          <LessonStage unitId={unitId} lessonId={lessonId} />
+        </Suspense>
+      );
+    }
   }
 
   if (segments[0] === 'practice') {
@@ -96,12 +107,18 @@ export default function App() {
     );
   }
 
-  if (segments[0] === 'exam' && segments[2]) {
-    return (
-      <Suspense fallback={<RouteFallback />}>
-        <ExamSimulator examId={segments[2]} />
-      </Suspense>
-    );
+  if (segments[0] === 'exam' && segments[1]) {
+    const requestedExamId = segments[2] ?? segments[1];
+    const resolvedExamId = exams[requestedExamId]
+      ? requestedExamId
+      : Object.keys(exams).find((id) => id.includes('final')) ?? Object.keys(exams)[0];
+    if (resolvedExamId) {
+      return (
+        <Suspense fallback={<RouteFallback />}>
+          <ExamSimulator examId={resolvedExamId} />
+        </Suspense>
+      );
+    }
   }
 
   if (segments[0] === 'diagnostic') {

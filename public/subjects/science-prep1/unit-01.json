@@ -1078,7 +1078,9 @@
                 }
               ]
             },
-            "altAr": "خريطة عناصر سماد NPK: النيتروجين للأوراق والفوسفور للجذور والبوتاسيوم لنمو النبات"
+            "altAr": "خريطة عناصر سماد NPK: النيتروجين للأوراق والفوسفور للجذور والبوتاسيوم لنمو النبات",
+            "imageAsset": "art/u1-element-symbols-npk.svg",
+            "zoomable": true
           },
           "microCheck": {
             "kind": "pick_one",
@@ -3868,6 +3870,129 @@
             }
           ],
           "explanationAr": "الذرة متعادلة كهربياً لأن عدد البروتونات الموجبة يساوي عدد الإلكترونات السالبة."
+        },
+        {
+          "itemId": "p-u1-fig-bohr",
+          "lessonId": "u1-l1",
+          "kcId": "u1.l1.energy_levels",
+          "format": "diagram_label",
+          "difficulty": -0.2,
+          "sourcePage": 10,
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "بصّي على نموذج ذرة الصوديوم اللي قدامك وحددي أجزاء الرسم "
+            },
+            {
+              "t": "num",
+              "v": "1"
+            },
+            {
+              "t": "ar",
+              "v": " و "
+            },
+            {
+              "t": "num",
+              "v": "2"
+            },
+            {
+              "t": "ar",
+              "v": " و "
+            },
+            {
+              "t": "num",
+              "v": "3"
+            },
+            {
+              "t": "ar",
+              "v": " بالإنجليزي:"
+            }
+          ],
+          "diagramVisual": {
+            "imageAsset": "art/quiz-bohr-atom.svg",
+            "zoomable": true,
+            "altAr": "نموذج بور لذرة الصوديوم 11Na23 مع 3 أجزاء مرقمة",
+            "hotspots": [
+              {
+                "id": "h1",
+                "num": 1,
+                "xPct": 26,
+                "yPct": 54
+              },
+              {
+                "id": "h2",
+                "num": 2,
+                "xPct": 73,
+                "yPct": 27
+              },
+              {
+                "id": "h3",
+                "num": 3,
+                "xPct": 81,
+                "yPct": 62
+              }
+            ]
+          },
+          "diagramHotspots": [
+            {
+              "id": "h1",
+              "labelNum": 1,
+              "accepted": [
+                "Nucleus",
+                "The nucleus"
+              ],
+              "supportOptions": [
+                "Nucleus",
+                "Electron",
+                "K shell",
+                "Valence electron"
+              ]
+            },
+            {
+              "id": "h2",
+              "labelNum": 2,
+              "accepted": [
+                "K shell",
+                "K level",
+                "First energy level",
+                "K"
+              ],
+              "supportOptions": [
+                "K shell",
+                "M shell",
+                "Nucleus",
+                "Proton"
+              ]
+            },
+            {
+              "id": "h3",
+              "labelNum": 3,
+              "accepted": [
+                "Valence electron",
+                "Outer electron",
+                "M electron",
+                "Electron"
+              ],
+              "supportOptions": [
+                "Valence electron",
+                "Neutron",
+                "Nucleus",
+                "K shell"
+              ]
+            }
+          ],
+          "interventionCardIds": [
+            "u1-l1-c2",
+            "u1-l1-c5"
+          ],
+          "spotlightHintAr": "المركز الموجب اسمه Nucleus، وأقرب مستوى ليه اسمه K shell، والإلكترون اللي في المستوى الأخير M اسمه Valence electron.",
+          "workedSolutionAr": [
+            {
+              "t": "ar",
+              "v": "1: Nucleus · 2: K shell · 3: Valence electron."
+            }
+          ],
+          "explanationAr": "الذرة بتتكون من نواة موجبة في المركز (Nucleus) وحواليها مستويات الطاقة K, L, M، والإلكترون الأخير في M هو إلكترون التكافؤ (Valence electron)."
         }
       ]
     },
@@ -3961,7 +4086,9 @@
                 }
               ]
             },
-            "altAr": "مقارنة أساس التصنيف في جدول مندليف وجدول موزلي والجدول الدوري الحديث"
+            "altAr": "مقارنة أساس التصنيف في جدول مندليف وجدول موزلي والجدول الدوري الحديث",
+            "imageAsset": "art/u1-periodic-history.svg",
+            "zoomable": true
           },
           "microCheck": {
             "kind": "pick_one",
@@ -4354,7 +4481,9 @@
                 }
               ]
             },
-            "altAr": "خطوات تحديد موقع الكلور 17 في الدورة الثالثة والمجموعة 7A"
+            "altAr": "خطوات تحديد موقع الكلور 17 في الدورة الثالثة والمجموعة 7A",
+            "imageAsset": "art/u1-period-group-address.svg",
+            "zoomable": true
           },
           "microCheck": {
             "kind": "pick_one",
@@ -4525,7 +4654,9 @@
                 }
               ]
             },
-            "altAr": "جدول تكافؤ المجموعات من 1A إلى المجموعة الصفرية"
+            "altAr": "جدول تكافؤ المجموعات من 1A إلى المجموعة الصفرية",
+            "imageAsset": "art/u1-lewis-dots-valency.svg",
+            "zoomable": true
           },
           "microCheck": {
             "kind": "pick_one",
@@ -6528,7 +6659,9 @@
                 }
               ]
             },
-            "altAr": "تطبيقات الخواص الفيزيائية والكيميائية للمواد في حياتنا"
+            "altAr": "تطبيقات الخواص الفيزيائية والكيميائية للمواد في حياتنا",
+            "imageAsset": "art/u1-properties-applications.svg",
+            "zoomable": true
           },
           "microCheck": {
             "kind": "pick_one",
@@ -7484,7 +7617,9 @@
                 }
               ]
             },
-            "altAr": "مقارنة الأيون الموجب والأيون السالب من حيث الفقد والاكتساب وعدد البروتونات والمستويات"
+            "altAr": "مقارنة الأيون الموجب والأيون السالب من حيث الفقد والاكتساب وعدد البروتونات والمستويات",
+            "imageAsset": "art/u1-ion-formation.svg",
+            "zoomable": true
           },
           "microCheck": {
             "kind": "pick_one",
@@ -8715,6 +8850,102 @@
             }
           ],
           "explanationAr": "تتكون رابطة أيونية بالتجاذب الكهربي بين أيون الصوديوم الموجب وأيون الكلور السالب."
+        },
+        {
+          "itemId": "p-u1-fig-ionic-mcq",
+          "lessonId": "u1-l4",
+          "kcId": "u1.l4.ionic_bond",
+          "format": "mcq",
+          "difficulty": 0.1,
+          "sourcePage": 28,
+          "figureAsset": "art/u1-ion-formation.svg",
+          "figureAlt": "تكوين الأيون الموجب والأيون السالب في الصوديوم والكلور",
+          "prompt": [
+            {
+              "t": "ar",
+              "v": "بصّي على الرسم المقابل: ذرة الصوديوم "
+            },
+            {
+              "t": "chem",
+              "formula": "Na",
+              "spokenAr": "صوديوم"
+            },
+            {
+              "t": "ar",
+              "v": " لما فقدت إلكترون واحد اتحولت لـ "
+            },
+            {
+              "t": "en",
+              "v": "Positive ion (Cation)",
+              "arGloss": "أيون موجب",
+              "termKcId": "term.positive_ion"
+            },
+            {
+              "t": "ar",
+              "v": " تركيبه الإلكتروني يشبه أقرب غاز خامل وهو:"
+            }
+          ],
+          "choices": [
+            {
+              "id": "a",
+              "label": [
+                {
+                  "t": "chem",
+                  "formula": "_{10}Ne",
+                  "spokenAr": "نيون عشرة"
+                }
+              ],
+              "isCorrect": true
+            },
+            {
+              "id": "b",
+              "label": [
+                {
+                  "t": "chem",
+                  "formula": "_{18}Ar",
+                  "spokenAr": "أرجون تمنتاشر"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT",
+              "misconceptionAr": "ده الغاز الخامل اللي شبه الكلور السالب Cl- (18 إلكترون)، لكن Na+ فيه 10 إلكترونات بس."
+            },
+            {
+              "id": "c",
+              "label": [
+                {
+                  "t": "chem",
+                  "formula": "_{2}He",
+                  "spokenAr": "هيليوم اتنين"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CALC"
+            },
+            {
+              "id": "d",
+              "label": [
+                {
+                  "t": "chem",
+                  "formula": "_{17}Cl",
+                  "spokenAr": "كلور سبعتاشر"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            }
+          ],
+          "interventionCardIds": [
+            "u1-l4-c1"
+          ],
+          "spotlightHintAr": "الصوديوم كان عنده 11 إلكترون، ولما فقد 1 بقى عنده 10 إلكترونات زي النيون Ne.",
+          "workedSolutionAr": [
+            {
+              "t": "ar",
+              "v": "11 - 1 = 10 إلكترونات ← شبه النيون 10Ne."
+            }
+          ],
+          "explanationAr": "أيون الصوديوم الموجب Na+ عنده 10 إلكترونات (2, 8) فبيشبه أقرب غاز خامل ليه وهو النيون 10Ne."
         }
       ]
     }

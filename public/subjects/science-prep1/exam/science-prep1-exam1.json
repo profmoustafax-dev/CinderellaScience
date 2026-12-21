@@ -21,17 +21,16 @@
           "sourcePage": 9,
           "prompt": [
             {
-              "t": "ar",
-              "v": "أي الجسيمات دون الذرية التالية لها كتلة تساوي "
+              "t": "en_text",
+              "v": "Which of the following subatomic particles has a relative mass equal to "
             },
             {
               "t": "num",
-              "v": "1",
-              "unit": "u"
+              "v": "1"
             },
             {
-              "t": "ar",
-              "v": "؟"
+              "t": "en_text",
+              "v": " atomic mass unit?"
             }
           ],
           "choices": [
@@ -39,10 +38,8 @@
               "id": "a",
               "label": [
                 {
-                  "t": "en",
-                  "v": "Proton only",
-                  "arGloss": "البروتون فقط",
-                  "termKcId": "term.proton"
+                  "t": "en_text",
+                  "v": "Proton only"
                 }
               ],
               "isCorrect": false,
@@ -52,10 +49,8 @@
               "id": "b",
               "label": [
                 {
-                  "t": "en",
-                  "v": "Electron only",
-                  "arGloss": "الإلكترون فقط",
-                  "termKcId": "term.electron"
+                  "t": "en_text",
+                  "v": "Electron only"
                 }
               ],
               "isCorrect": false,
@@ -65,10 +60,8 @@
               "id": "c",
               "label": [
                 {
-                  "t": "en",
-                  "v": "Each of neutron and electron",
-                  "arGloss": "النيوترون والإلكترون",
-                  "termKcId": "term.neutron"
+                  "t": "en_text",
+                  "v": "Each of neutron and electron"
                 }
               ],
               "isCorrect": false,
@@ -78,10 +71,8 @@
               "id": "d",
               "label": [
                 {
-                  "t": "en",
-                  "v": "Each of neutron and proton",
-                  "arGloss": "كل من النيوترون والبروتون",
-                  "termKcId": "term.proton"
+                  "t": "en_text",
+                  "v": "Each of neutron and proton"
                 }
               ],
               "isCorrect": true
@@ -105,7 +96,7 @@
     },
     {
       "sectionId": "sec-2-complete",
-      "titleEn": "Q2: Complete the following sentence",
+      "titleEn": "Q2: Complete the following",
       "titleAr": "٢) أكمل (Complete)",
       "marksPerItem": 2,
       "items": [
@@ -119,18 +110,8 @@
           "sourcePage": 6,
           "prompt": [
             {
-              "t": "ar",
-              "v": "الرمز الكيميائي لعنصر الصوديوم (المشتق من اسمه اللاتيني "
-            },
-            {
-              "t": "en",
-              "v": "Natrium",
-              "arGloss": "ناتريوم",
-              "termKcId": "term.element"
-            },
-            {
-              "t": "ar",
-              "v": ") هو ..."
+              "t": "en_text",
+              "v": "The chemical symbol of sodium (derived from its Latin name Natrium) is .............. ."
             }
           ],
           "acceptedAnswers": [
@@ -169,24 +150,8 @@
           "sourcePage": 15,
           "prompt": [
             {
-              "t": "en",
-              "v": "Write the scientific term",
-              "arGloss": "المصطلح العلمي",
-              "termKcId": "term.cmd_scientific_term"
-            },
-            {
-              "t": "ar",
-              "v": ": أبسط صورة نقية للمادة لا يمكن فصل مكوناتها بطرق فيزيائية أو كيميائية ("
-            },
-            {
-              "t": "en",
-              "v": "The simplest pure form of a substance",
-              "arGloss": "أبسط صورة نقية للمادة",
-              "termKcId": "term.element"
-            },
-            {
-              "t": "ar",
-              "v": ")."
+              "t": "en_text",
+              "v": "The simplest pure form of a substance whose components cannot be separated by physical or chemical methods."
             }
           ],
           "acceptedAnswers": [
@@ -212,7 +177,7 @@
     },
     {
       "sectionId": "sec-4-tf",
-      "titleEn": "Q4: True or False with Correction",
+      "titleEn": "Q4: Put (✓) or (✗) and correct the underlined word",
       "titleAr": "٤) صح أم خطأ مع التصويب (T/F + Correction)",
       "marksPerItem": 2,
       "items": [
@@ -225,18 +190,8 @@
           "sourcePage": 15,
           "prompt": [
             {
-              "t": "ar",
-              "v": "حددي صح أم خطأ مع تصويب الكلمة الغلط: الـ "
-            },
-            {
-              "t": "en",
-              "v": "Helium",
-              "arGloss": "الهيليوم",
-              "termKcId": "term.density"
-            },
-            {
-              "t": "ar",
-              "v": " يُستخدم لملء إطارات السيارات."
+              "t": "en_text",
+              "v": "Helium is used in filling car tires instead of air."
             }
           ],
           "tfStatementTokens": [
@@ -277,7 +232,7 @@
     },
     {
       "sectionId": "sec-5-give-reason",
-      "titleEn": "Q5: Give Reason",
+      "titleEn": "Q5: Give reason for",
       "titleAr": "٥) علّل (Give Reason)",
       "marksPerItem": 2,
       "items": [
@@ -290,24 +245,8 @@
           "sourcePage": 8,
           "prompt": [
             {
-              "t": "en",
-              "v": "Give Reason",
-              "arGloss": "علّل",
-              "termKcId": "term.cmd_give_reason"
-            },
-            {
-              "t": "ar",
-              "v": ": نواة الذرة موجبة الشحنة ("
-            },
-            {
-              "t": "en",
-              "v": "The nucleus of an atom is positively charged",
-              "arGloss": "نواة الذرة موجبة الشحنة",
-              "termKcId": "term.nucleus"
-            },
-            {
-              "t": "ar",
-              "v": ")."
+              "t": "en_text",
+              "v": "The nucleus of an atom is positively charged."
             }
           ],
           "reasonFramePrefix": "Because ...",
@@ -356,7 +295,7 @@
     },
     {
       "sectionId": "sec-6-what-happens",
-      "titleEn": "Q6: What happens in the following case",
+      "titleEn": "Q6: What happens when",
       "titleAr": "٦) ماذا يحدث عند (What Happens If)",
       "marksPerItem": 2,
       "items": [
@@ -369,24 +308,8 @@
           "sourcePage": 16,
           "prompt": [
             {
-              "t": "en",
-              "v": "What happens if",
-              "arGloss": "ماذا يحدث عند",
-              "termKcId": "term.cmd_what_happens"
-            },
-            {
-              "t": "ar",
-              "v": ": التحليل الكهربي للماء المحمّض ("
-            },
-            {
-              "t": "en",
-              "v": "Electrolysis of acidified water",
-              "arGloss": "التحليل الكهربي للماء المحمض",
-              "termKcId": "term.compound"
-            },
-            {
-              "t": "ar",
-              "v": ")؟"
+              "t": "en_text",
+              "v": "Electrolysis of acidified water is performed using Hoffmann voltameter."
             }
           ],
           "directionOptions": [
@@ -427,34 +350,8 @@
           "sourcePage": 7,
           "prompt": [
             {
-              "t": "en",
-              "v": "Compare",
-              "arGloss": "قارني بين",
-              "termKcId": "term.cmd_compare"
-            },
-            {
-              "t": "ar",
-              "v": ": الـ "
-            },
-            {
-              "t": "en",
-              "v": "Proton",
-              "arGloss": "البروتون",
-              "termKcId": "term.proton"
-            },
-            {
-              "t": "ar",
-              "v": " والـ "
-            },
-            {
-              "t": "en",
-              "v": "Electron",
-              "arGloss": "الإلكترون",
-              "termKcId": "term.electron"
-            },
-            {
-              "t": "ar",
-              "v": " من حيث الشحنة والمكان."
+              "t": "en_text",
+              "v": "Compare between Proton and Electron in terms of electric charge and location inside the atom."
             }
           ],
           "compareLeftTitle": "Proton",
@@ -515,7 +412,7 @@
     },
     {
       "sectionId": "sec-8-match",
-      "titleEn": "Q8: Match Column (A) with Column (B)",
+      "titleEn": "Q8: Match column (A) with column (B)",
       "titleAr": "٨) وصّل من العمود (A) بما يناسبه في (B) (Match)",
       "marksPerItem": 2,
       "items": [
@@ -528,18 +425,8 @@
           "sourcePage": 5,
           "prompt": [
             {
-              "t": "ar",
-              "v": "وصّلي كل عنصر من سماد "
-            },
-            {
-              "t": "en",
-              "v": "NPK",
-              "arGloss": "سماد نيتروجين وفوسفور وبوتاسيوم",
-              "termKcId": "term.fertilizers"
-            },
-            {
-              "t": "ar",
-              "v": " بوظيفته للنبات:"
+              "t": "en_text",
+              "v": "Match each element in NPK fertilizer from Column (A) with its correct function for plants in Column (B):"
             }
           ],
           "matchLeft": [
@@ -547,10 +434,8 @@
               "id": "l1",
               "label": [
                 {
-                  "t": "en",
-                  "v": "Nitrogen (N)",
-                  "arGloss": "النيتروجين",
-                  "termKcId": "term.fertilizers"
+                  "t": "en_text",
+                  "v": "Nitrogen (N)"
                 }
               ]
             },
@@ -558,10 +443,8 @@
               "id": "l2",
               "label": [
                 {
-                  "t": "en",
-                  "v": "Phosphorus (P)",
-                  "arGloss": "الفوسفور",
-                  "termKcId": "term.fertilizers"
+                  "t": "en_text",
+                  "v": "Phosphorus (P)"
                 }
               ]
             },
@@ -569,10 +452,8 @@
               "id": "l3",
               "label": [
                 {
-                  "t": "en",
-                  "v": "Potassium (K)",
-                  "arGloss": "البوتاسيوم",
-                  "termKcId": "term.fertilizers"
+                  "t": "en_text",
+                  "v": "Potassium (K)"
                 }
               ]
             }
@@ -582,10 +463,8 @@
               "id": "r2",
               "label": [
                 {
-                  "t": "en",
-                  "v": "Developing strong roots",
-                  "arGloss": "تقوية الجذور",
-                  "termKcId": "term.fertilizers"
+                  "t": "en_text",
+                  "v": "Developing strong roots"
                 }
               ]
             },
@@ -593,10 +472,8 @@
               "id": "r3",
               "label": [
                 {
-                  "t": "en",
-                  "v": "Healthy plant growth",
-                  "arGloss": "النمو الصحي للنبات",
-                  "termKcId": "term.fertilizers"
+                  "t": "en_text",
+                  "v": "Healthy plant growth"
                 }
               ]
             },
@@ -604,10 +481,8 @@
               "id": "r1",
               "label": [
                 {
-                  "t": "en",
-                  "v": "Greening of plant leaves",
-                  "arGloss": "اخضرار الأوراق",
-                  "termKcId": "term.fertilizers"
+                  "t": "en_text",
+                  "v": "Greening of plant leaves"
                 }
               ]
             }
@@ -635,7 +510,7 @@
     },
     {
       "sectionId": "sec-9-diagram",
-      "titleEn": "Q9: Label the opposite scientific diagram",
+      "titleEn": "Q9: Look at the opposite figure and answer",
       "titleAr": "٩) اكتب ما تشير إليه الأرقام على الرسم (Diagram Labeling)",
       "marksPerItem": 2,
       "items": [
@@ -648,99 +523,89 @@
           "sourcePage": 4,
           "prompt": [
             {
-              "t": "ar",
-              "v": "اضغطي على الرقمين (1) و(2) على رسم الذرة واكتبي اسم كل جزء:"
+              "t": "en_text",
+              "v": "Look at the opposite Bohr model of Sodium ("
+            },
+            {
+              "t": "chem",
+              "formula": "_{11}^{23}Na",
+              "spokenAr": "صوديوم"
+            },
+            {
+              "t": "en_text",
+              "v": "). Tap numbers (1), (2), and (3) to label each part:"
             }
           ],
           "diagramVisual": {
-            "primitive": "LabeledDiagram",
-            "params": {
-              "shapes": [
-                {
-                  "kind": "circle",
-                  "cx": 180,
-                  "cy": 82,
-                  "r": 62,
-                  "stroke": "var(--brand-primary)",
-                  "dash": "5 3"
-                },
-                {
-                  "kind": "circle",
-                  "cx": 180,
-                  "cy": 82,
-                  "r": 36,
-                  "stroke": "var(--brand-primary)",
-                  "dash": "5 3"
-                },
-                {
-                  "kind": "circle",
-                  "cx": 180,
-                  "cy": 82,
-                  "r": 16,
-                  "fill": "var(--brand-rose-soft)",
-                  "stroke": "var(--brand-rose)",
-                  "sw": 2.4
-                },
-                {
-                  "kind": "circle",
-                  "cx": 242,
-                  "cy": 82,
-                  "r": 6,
-                  "fill": "var(--brand-primary)",
-                  "stroke": "#FFFFFF",
-                  "sw": 1.5
-                },
-                {
-                  "kind": "text",
-                  "x": 180,
-                  "y": 86,
-                  "text": "+",
-                  "size": 14,
-                  "fill": "var(--brand-rose)"
-                }
-              ],
-              "hotspots": [
-                {
-                  "id": "h1",
-                  "num": 1,
-                  "x": 180,
-                  "y": 54
-                },
-                {
-                  "id": "h2",
-                  "num": 2,
-                  "x": 266,
-                  "y": 82
-                }
-              ]
-            },
-            "altAr": "رسم تخطيطي لتركيب الذرة يشير رقم 1 للنواة ورقم 2 للإلكترون"
+            "imageAsset": "art/quiz-bohr-atom.svg",
+            "zoomable": true,
+            "altAr": "Bohr atomic model of Sodium 11Na23",
+            "hotspots": [
+              {
+                "id": "h1",
+                "num": 1,
+                "xPct": 26,
+                "yPct": 54
+              },
+              {
+                "id": "h2",
+                "num": 2,
+                "xPct": 73,
+                "yPct": 27
+              },
+              {
+                "id": "h3",
+                "num": 3,
+                "xPct": 81,
+                "yPct": 62
+              }
+            ]
           },
           "diagramHotspots": [
             {
               "id": "h1",
               "labelNum": 1,
               "accepted": [
-                "nucleus",
-                "the nucleus"
+                "Nucleus",
+                "The nucleus"
               ],
               "supportOptions": [
                 "Nucleus",
                 "Electron",
-                "Isotope"
+                "K shell",
+                "Valence electron"
               ]
             },
             {
               "id": "h2",
               "labelNum": 2,
               "accepted": [
-                "electron",
-                "electrons"
+                "K shell",
+                "K level",
+                "First energy level",
+                "K"
               ],
               "supportOptions": [
+                "K shell",
+                "M shell",
+                "Nucleus",
+                "Proton"
+              ]
+            },
+            {
+              "id": "h3",
+              "labelNum": 3,
+              "accepted": [
+                "Valence electron",
+                "Outer electron",
                 "Electron",
+                "M electron"
+              ],
+              "supportOptions": [
+                "Valence electron",
                 "Neutron",
-                "Nucleus"
+                "Nucleus",
+                "K shell"
               ]
             }
           ],
@@ -762,7 +627,7 @@
     },
     {
       "sectionId": "sec-10-problem",
-      "titleEn": "Q10: Solve the Science Problem",
+      "titleEn": "Q10: Solve the following problem",
       "titleAr": "١٠) مسألة علوم بخطوات (Science Problem)",
       "marksPerItem": 2,
       "items": [
@@ -776,45 +641,24 @@
           "generatorId": "gen.neutrons_from_AZ",
           "prompt": [
             {
-              "t": "ar",
-              "v": "عنصر الكلور له "
-            },
-            {
-              "t": "en",
-              "v": "Mass number",
-              "arGloss": "العدد الكتلي",
-              "termKcId": "term.mass_number"
-            },
-            {
-              "t": "ar",
-              "v": " يساوي "
+              "t": "en_text",
+              "v": "A chlorine atom has a mass number equal to "
             },
             {
               "t": "num",
               "v": "35"
             },
             {
-              "t": "ar",
-              "v": " وفي نواته "
+              "t": "en_text",
+              "v": " and "
             },
             {
               "t": "num",
-              "v": "18",
-              "unit": "neutrons"
+              "v": "18"
             },
             {
-              "t": "ar",
-              "v": ". احسبي عدد الـ "
-            },
-            {
-              "t": "en",
-              "v": "Protons",
-              "arGloss": "البروتونات",
-              "termKcId": "term.proton"
-            },
-            {
-              "t": "ar",
-              "v": "."
+              "t": "en_text",
+              "v": " neutrons in its nucleus. Calculate its number of protons (atomic number)."
             }
           ],
           "problemSteps": [

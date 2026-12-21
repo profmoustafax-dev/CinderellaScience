@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" width="640" height="340" role="img">
+  <rect width="640" height="340" rx="22" fill="#131026"/>
+  
+    <rect width="640" height="340" rx="22" fill="#131026"/>
+    <text x="320" y="30" text-anchor="middle" font-family="system-ui" font-size="16" font-weight="800" fill="#F4EFFA">Sun — Earth — Moon Alignment (Identify Regions 1, 2, 3)</text>
+    <!-- Sun -->
+    <circle cx="88" cy="182" r="56" fill="#F59E0B"/>
+    <circle cx="88" cy="182" r="46" fill="#FBBF24"/>
+    <text x="88" y="187" text-anchor="middle" font-family="system-ui" font-size="14" font-weight="900" fill="#78350F">Sun</text>
+    <!-- Penumbra cone -->
+    <polygon points="310,144 590,74 590,290 310,220" fill="#6366F1" opacity="0.28"/>
+    <!-- Umbra dark shadow cone -->
+    <polygon points="310,144 576,182 310,220" fill="#090714" opacity="0.92" stroke="#9A8CFF" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <!-- Earth -->
+    <circle cx="310" cy="182" r="38" fill="#2563EB" stroke="#93C5FD" stroke-width="2.5"/>
+    <path d="M294 166 Q312 158 326 172 Q316 192 296 194 Z" fill="#22C55E"/>
+    <text x="310" y="240" text-anchor="middle" font-family="system-ui" font-size="12" font-weight="800" fill="#93C5FD">Earth</text>
+    <!-- Moon inside dark shadow cone -->
+    <circle cx="468" cy="182" r="15" fill="#991B1B" stroke="#FCA5A5" stroke-width="2"/>
+    <!-- Moon in penumbra -->
+    <circle cx="496" cy="126" r="12" fill="#CBD5E1" opacity="0.65"/>
+    <!-- Pointer lines -->
+    <line x1="468" y1="258" x2="468" y2="200" stroke="#F4EFFA" stroke-width="2" stroke-dasharray="4 3"/>
+    <line x1="560" y1="112" x2="512" y2="124" stroke="#F4EFFA" stroke-width="2" stroke-dasharray="4 3"/>
+    <line x1="310" y1="92" x2="310" y2="142" stroke="#F4EFFA" stroke-width="2" stroke-dasharray="4 3"/>
+  
+</svg>

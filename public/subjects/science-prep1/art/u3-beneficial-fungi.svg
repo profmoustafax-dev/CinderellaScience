@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" width="640" height="340" role="img">
+  <rect width="640" height="340" rx="22" fill="#FAF8FF"/>
+  
+    <text x="320" y="34" text-anchor="middle" font-family="system-ui" font-size="18" font-weight="800" fill="#251F3B">Beneficial Fungi in Food &amp; Medicine</text>
+    <g transform="translate(24,62)">
+      <rect width="186" height="242" rx="18" fill="#E8F8F1" stroke="#248F68" stroke-width="2.2"/>
+      <circle cx="93" cy="68" r="32" fill="#248F68"/>
+      <text x="93" y="74" text-anchor="middle" font-family="system-ui" font-size="14" font-weight="900" fill="#FFF">Penicillin</text>
+      <text x="93" y="128" text-anchor="middle" font-family="system-ui" font-size="13" font-weight="900" fill="#1D6F52">Penicillium notatum</text>
+      <text x="93" y="156" text-anchor="middle" font-family="system-ui" font-size="12" fill="#251F3B">Produces Penicillin</text>
+      <text x="93" y="176" text-anchor="middle" font-family="system-ui" font-size="12" fill="#251F3B">antibiotic (kills bacteria)</text>
+      <text x="93" y="214" text-anchor="middle" font-family="system-ui" font-size="11.5" font-weight="800" fill="#6C5CE7">Alexander Fleming</text>
+    </g>
+    <g transform="translate(227,62)">
+      <rect width="186" height="242" rx="18" fill="#F2EDF8" stroke="#6C5CE7" stroke-width="2.2"/>
+      <polygon points="48,96 138,96 124,44 62,44" fill="#F5D76E" stroke="#D9822B" stroke-width="2"/>
+      <circle cx="80" cy="70" r="5" fill="#248F68"/><circle cx="106" cy="76" r="6" fill="#248F68"/>
+      <text x="93" y="128" text-anchor="middle" font-family="system-ui" font-size="13" font-weight="900" fill="#6C5CE7">Penicillium roqueforti</text>
+      <text x="93" y="156" text-anchor="middle" font-family="system-ui" font-size="12" fill="#251F3B">Makes Roquefort Cheese</text>
+      <text x="93" y="176" text-anchor="middle" font-family="system-ui" font-size="12" fill="#251F3B">Distinctive green-blue</text>
+      <text x="93" y="196" text-anchor="middle" font-family="system-ui" font-size="12" fill="#251F3B">flavor &amp; aroma</text>
+    </g>
+    <g transform="translate(430,62)">
+      <rect width="186" height="242" rx="18" fill="#FFF4E6" stroke="#D9822B" stroke-width="2.2"/>
+      <ellipse cx="93" cy="70" rx="34" ry="22" fill="#D9822B"/>
+      <circle cx="122" cy="58" r="10" fill="#F2A74B"/>
+      <text x="93" y="128" text-anchor="middle" font-family="system-ui" font-size="13.5" font-weight="900" fill="#A65E14">Yeast Fungus</text>
+      <text x="93" y="156" text-anchor="middle" font-family="system-ui" font-size="12" fill="#251F3B">Unicellular eukaryote</text>
+      <text x="93" y="176" text-anchor="middle" font-family="system-ui" font-size="12" fill="#251F3B">Releases CO₂ gas →</text>
+      <text x="93" y="196" text-anchor="middle" font-family="system-ui" font-size="12" font-weight="800" fill="#A65E14">Bread &amp; Ethyl Alcohol</text>
+    </g>
+  
+</svg>
