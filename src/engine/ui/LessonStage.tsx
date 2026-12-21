@@ -49,8 +49,6 @@ export const LessonStage: React.FC<LessonStageProps> = ({ unitId, lessonId }) =>
   const [selectedChoice, setSelectedChoice] = useState<string | null>(null);
   const [sliderVal, setSliderVal] = useState<number>(0);
   const [checkPassed, setCheckPassed] = useState(false);
-  const [nudgedSkip, setNudgedSkip] = useState(false);
-  const [pulseCheck, setPulseCheck] = useState(false);
   const [checkFeedback, setCheckFeedback] = useState<string | null>(null);
   const [showTranscript, setShowTranscript] = useState(false);
   const microCheckRef = useRef<HTMLDivElement>(null);
@@ -59,6 +57,7 @@ export const LessonStage: React.FC<LessonStageProps> = ({ unitId, lessonId }) =>
     captionAr: null,
     isLoading: false,
     isPlaying: false,
+    readyToTapPlay: false,
     isTranscriptFallback: false,
     playbackMode: null,
     progress: 0,
@@ -82,8 +81,6 @@ export const LessonStage: React.FC<LessonStageProps> = ({ unitId, lessonId }) =>
   useEffect(() => {
     setSelectedChoice(null);
     setCheckPassed(false);
-    setNudgedSkip(false);
-    setPulseCheck(false);
     setCheckFeedback(null);
     setShowTranscript(false);
     setSliderVal(activeCard?.microCheck.min ?? 0);
@@ -115,11 +112,16 @@ export const LessonStage: React.FC<LessonStageProps> = ({ unitId, lessonId }) =>
 
   const isDeepPlaying = audioState.channel === 'deep' && audioState.isPlaying;
   const isDeepLoading = audioState.channel === 'deep' && audioState.isLoading;
+  const isDeepReadyToTap = audioState.channel === 'deep' && audioState.readyToTapPlay;
 
   const handlePlayDeepAudio = () => {
     sfxEngine.unlock();
     audioArbitrator.unlock();
     playTapSfx();
+    if (isDeepReadyToTap) {
+      void audioArbitrator.resumePendingPlayback();
+      return;
+    }
     if (isDeepPlaying || isDeepLoading) {
       audioArbitrator.stopAll();
       return;
@@ -187,22 +189,13 @@ export const LessonStage: React.FC<LessonStageProps> = ({ unitId, lessonId }) =>
 
   const handleNext = () => {
     playTapSfx();
-    if (!checkPassed && !nudgedSkip) {
-      setNudgedSkip(true);
-      setPulseCheck(true);
-      microCheckRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      showToast('جاوبي التأكيد السريع الأول أو دوسي Next Card تاني للتخطي');
-      window.setTimeout(() => setPulseCheck(false), 1200);
-      return;
-    }
-
     markCardCompleted(baseCard!.cardId, lesson.lessonId, lesson.cards.length);
     if (cardIdx + 1 < lesson.cards.length) {
       setAltStep(0);
       setCardIdx((i) => i + 1);
     } else {
       sfxEngine.playMastery();
-      void triggerAiCoach('lesson_complete', { silent: true });
+      void triggerAiCoach('lesson_complete', { silent: true, mode: 'fast_nudge' });
       navigate(`#/practice/${lesson.lessonId}`);
     }
   };
@@ -288,7 +281,13 @@ export const LessonStage: React.FC<LessonStageProps> = ({ unitId, lessonId }) =>
               ) : (
                 <Headphones className="w-4 h-4 shrink-0" />
               )}
-              {isDeepLoading ? 'Loading...' : isDeepPlaying ? 'Stop Audio' : 'Listen'}
+              {isDeepReadyToTap
+                ? '▶ Tap to Play'
+                : isDeepLoading
+                  ? 'Loading...'
+                  : isDeepPlaying
+                    ? 'Stop Audio'
+                    : 'Listen'}
             </button>
           </div>
 
@@ -312,9 +311,7 @@ export const LessonStage: React.FC<LessonStageProps> = ({ unitId, lessonId }) =>
         {/* Mandatory Retrieval Micro-Check */}
         <div
           ref={microCheckRef}
-          className={`surface-card p-[var(--card-pad,0.75rem)] space-y-1.5 transition-all ${
-            pulseCheck ? 'ring-2 ring-[var(--brand-rose)]' : ''
-          }`}
+          className="surface-card p-[var(--card-pad,0.75rem)] space-y-1.5 transition-all"
         >
           <div className="flex items-center justify-between gap-1.5">
             <div className="flex items-center gap-1.5 text-xs font-bold text-[var(--brand-rose)]" dir="ltr">
@@ -421,14 +418,16 @@ export const LessonStage: React.FC<LessonStageProps> = ({ unitId, lessonId }) =>
                 <div className="min-w-0">
                   <div className="text-sm font-bold text-[var(--ink-primary)]" dir="ltr">Nora&apos;s Audio Guide</div>
                   <div className="text-[11px] text-[var(--ink-secondary)]">
-                    {isDeepLoading
-                      ? 'بنجهّز صوت نورا بالعامية المصرية...'
-                      : isDeepPlaying
-                        ? audioState.playbackMode === 'static-m4a' ||
-                          audioState.playbackMode === 'live-tts'
-                          ? 'شغّال دلوقتي بصوت نورا بالعامية المصرية...'
-                          : 'النص الكامل شغّال أوفلاين بدون إنترنت'
-                        : 'دوسي Play عشان تسمعي الشرح تاني'}
+                    {isDeepReadyToTap
+                      ? 'الصوت جاهز — دوسي Tap to Play عشان يشتغل فوراً'
+                      : isDeepLoading
+                        ? 'بنجهّز صوت نورا بالعامية المصرية...'
+                        : isDeepPlaying
+                          ? audioState.playbackMode === 'static-m4a' ||
+                            audioState.playbackMode === 'live-tts'
+                            ? 'شغّال دلوقتي بصوت نورا بالعامية المصرية...'
+                            : 'النص الكامل شغّال أوفلاين بدون إنترنت'
+                          : 'دوسي Play عشان تسمعي الشرح تاني'}
                   </div>
                 </div>
               </div>
@@ -443,7 +442,13 @@ export const LessonStage: React.FC<LessonStageProps> = ({ unitId, lessonId }) =>
                   ) : (
                     <Volume2 className="w-4 h-4" />
                   )}
-                  {isDeepLoading ? 'Loading...' : isDeepPlaying ? 'Pause' : 'Play'}
+                  {isDeepReadyToTap
+                    ? '▶ Tap to Play'
+                    : isDeepLoading
+                      ? 'Loading...'
+                      : isDeepPlaying
+                        ? 'Pause'
+                        : 'Play'}
                 </button>
                 <button
                   type="button"

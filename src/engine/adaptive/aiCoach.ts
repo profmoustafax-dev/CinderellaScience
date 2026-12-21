@@ -6,10 +6,14 @@ import type {
   RichSpan,
   SubjectPackManifest,
 } from '../types';
+import { apiHeaders, apiUrl } from '../../lib/apiConfig';
+
+export type AICoachMode = 'fast_nudge' | 'deep_diagnosis';
 
 export type AICoachTriggerReason =
   | 'on_demand'
   | 'two_consecutive_errors'
+  | 'practice_penultimate'
   | 'lesson_complete'
   | 'exam_complete';
 
@@ -367,6 +371,7 @@ export async function requestAICoachPlan(params: {
   currentRoute: string;
   triggerReason: AICoachTriggerReason;
   recentMistakes: RecentMistakeRecord[];
+  mode?: AICoachMode;
 }): Promise<AICoachPlan> {
   const telemetry = collectCoachTelemetry(params.snapshot, params.kcGraph, params.manifest);
   const localPlan = buildLocalExcellencePlan(telemetry, params.triggerReason);
@@ -384,15 +389,20 @@ export async function requestAICoachPlan(params: {
       }))
     ) ?? [];
 
+  const resolvedMode: AICoachMode =
+    params.mode ?? (params.triggerReason === 'exam_complete' ? 'deep_diagnosis' : 'fast_nudge');
+
   const controller = new AbortController();
-  const timer = window.setTimeout(() => controller.abort(), 14000);
+  const timer = window.setTimeout(() => controller.abort(), 22000);
 
   try {
-    const res = await fetch('/api/coach', {
+    const res = await fetch(apiUrl('/api/coach'), {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: apiHeaders(),
       signal: controller.signal,
       body: JSON.stringify({
+        subjectId: params.manifest?.subjectId ?? 'science-prep1',
+        mode: resolvedMode,
         telemetry,
         currentRoute: params.currentRoute,
         triggerReason: params.triggerReason,
@@ -405,12 +415,15 @@ export async function requestAICoachPlan(params: {
     if (!res.ok) return localPlan;
 
     const data = (await res.json()) as Partial<{
+      fallback: boolean;
       headlineAr: string;
       adviceAr: string;
       roadmapAr: string[];
       recommendedAction: { labelEn: string; route: string; reasonAr: string };
       generatedDrills: RawGeminiDrill[];
     }>;
+
+    if (data.fallback) return localPlan;
 
     if (
       typeof data.headlineAr === 'string' &&

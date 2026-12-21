@@ -1,16 +1,17 @@
 import type { CoachPhraseBank, RichSpan } from '../types';
 import { sfxEngine } from './sfx';
 import { safeCommitGate } from '../adaptive/SafeCommitGate';
+import { apiHeaders, apiUrl, assetUrl } from '../../lib/apiConfig';
 
 /**
- * Unlimited Live Egyptian Arabic Neural TTS AudioArbitrator
+ * Zero-Hang Hybrid Egyptian Arabic AudioArbitrator (V2 Constitution)
  * Priority: Deep Explanation Audio > UI Guide > Proactive Egyptian Arabic Voice Coach
- * - Synthesizes natural Cairo Egyptian female speech (ar-EG-SalmaNeural) and English terms
- *   (en-US-JennyNeural) on demand via /api/tts (msedge-tts, audio/mpeg)
- * - Accepts & caches audio/mpeg and audio/wav Blobs in browser Cache Storage (`cinderella-tts-v2`)
- *   so any replayed card, guide, coach line, or term plays instantly (0ms) and works offline
- * - Exposes `isLoading` for a clean spinner on `Listen` buttons while fetching
- * - Falls back cleanly to Synchronized Egyptian Arabic Rich Transcript Card if offline
+ * - Step 1: Instant 0ms pre-recorded Cairo Egyptian Arabic .m4a (resolved via assetUrl for GitHub Pages subpath safety)
+ * - Step 2: Live online Cairo Egyptian Arabic TTS via apiUrl('/api/tts') (gemini-4-live ar-eg-training-5 / msedge-tts en-US)
+ * - Unmuted first-gesture silent-WAV unlocker (`audio.muted = false`) on pointerdown/keydown (iOS WebKit compliant)
+ * - Bounded timeouts: 8s static .m4a, 20s live /api/tts, 6s playback readiness watchdog
+ * - Catches autoplay NotAllowedError -> exposes `readyToTapPlay: true` ("▶ Tap to Play") instead of stuck "Loading..."
+ * - Step 3: Synchronized Egyptian Arabic Rich Transcript Card fallback (100% offline guaranteed)
  */
 
 export type AudioChannel = 'deep' | 'guide' | 'coach';
@@ -22,6 +23,7 @@ export interface ActiveAudioState {
   transcriptSpans?: RichSpan[];
   isLoading: boolean;
   isPlaying: boolean;
+  readyToTapPlay: boolean;
   isTranscriptFallback: boolean;
   playbackMode: AudioPlaybackMode;
   progress: number; // 0..1
@@ -31,6 +33,13 @@ type AudioListener = (state: ActiveAudioState) => void;
 
 const STATIC_AUDIO_CACHE_NAME = 'cinderella-audio-v4';
 const TTS_CACHE_NAME = 'cinderella-tts-v3';
+const STATIC_FETCH_TIMEOUT_MS = 8000;
+const LIVE_TTS_TIMEOUT_MS = 20000;
+const PLAYBACK_WATCHDOG_MS = 6000;
+
+// Tiny valid 24kHz 16-bit mono silent WAV (~20ms) for unmuted iOS WebKit gesture unlock
+const SILENT_WAV_DATA_URI =
+  'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
 
 function hashTextKey(input: string): string {
   let h1 = 0x811c9dc5;
@@ -52,6 +61,18 @@ function getCacheUrl(text: string, mode: 'ar-EG' | 'en-US'): string {
   }
 }
 
+function isAutoplayBlockedError(err: unknown): boolean {
+  if (!err || typeof err !== 'object') return false;
+  const name = String((err as { name?: string }).name || '');
+  const msg = String((err as { message?: string }).message || '').toLowerCase();
+  return (
+    name === 'NotAllowedError' ||
+    msg.includes('notallowederror') ||
+    msg.includes('user gesture') ||
+    msg.includes('play() failed because the user')
+  );
+}
+
 class AudioArbitrator {
   private audioEl: HTMLAudioElement | null = null;
   private state: ActiveAudioState = {
@@ -59,6 +80,7 @@ class AudioArbitrator {
     captionAr: null,
     isLoading: false,
     isPlaying: false,
+    readyToTapPlay: false,
     isTranscriptFallback: false,
     playbackMode: null,
     progress: 0,
@@ -74,30 +96,98 @@ class AudioArbitrator {
   private muted = false;
   private examMode = false;
   private typingActive = false;
+  private gestureUnlocked = false;
+  private gestureListenersBound = false;
   private captionTimer: number | null = null;
   private fallbackTimer: number | null = null;
+  private readinessWatchdog: number | null = null;
   private currentBlobUrl: string | null = null;
   private activeFetchAbort: AbortController | null = null;
   private playToken = 0;
+  private pendingFallbackInfo: {
+    token: number;
+    channel: AudioChannel;
+    captionAr: string;
+    transcript?: RichSpan[];
+    durationSec: number;
+  } | null = null;
 
-  public setPackBasePath(_basePath: string): void {
-    // Live on-demand TTS uses /api/tts + browser Cache Storage (cinderella-tts-v2)
+  constructor() {
+    this.bindFirstGestureUnlocker();
   }
 
+  private bindFirstGestureUnlocker(): void {
+    if (typeof window === 'undefined' || this.gestureListenersBound) return;
+    this.gestureListenersBound = true;
+    const onGesture = () => {
+      this.unlock();
+      if (this.gestureUnlocked) {
+        window.removeEventListener('pointerdown', onGesture);
+        window.removeEventListener('keydown', onGesture);
+      }
+    };
+    window.addEventListener('pointerdown', onGesture, { passive: true });
+    window.addEventListener('keydown', onGesture, { passive: true });
+  }
+
+  public setPackBasePath(_basePath: string): void {
+    // Subpath resolution handled cleanly via assetUrl()
+  }
+
+  /**
+   * Unmuted first-gesture silent-WAV unlocker (iOS WebKit & Android Chrome compliant)
+   */
   public unlock(): void {
     sfxEngine.unlock();
-    this.getAudioElement();
+    const el = this.getAudioElement();
+    el.muted = false;
+    el.volume = 1;
+
+    if (this.gestureUnlocked) return;
+    // Only prime the element if it is currently idle so we never interrupt active playback
+    if (this.state.isPlaying || this.state.isLoading || this.state.readyToTapPlay) {
+      this.gestureUnlocked = true;
+      return;
+    }
+
+    try {
+      el.muted = false;
+      el.src = SILENT_WAV_DATA_URI;
+      const p = el.play();
+      if (p && typeof p.then === 'function') {
+        p.then(() => {
+          this.gestureUnlocked = true;
+          try {
+            el.pause();
+            el.currentTime = 0;
+          } catch {}
+        }).catch(() => {
+          // Will retry automatically on next user gesture
+        });
+      } else {
+        this.gestureUnlocked = true;
+      }
+    } catch {
+      // Safe no-op
+    }
   }
 
   public subscribe(fn: AudioListener): () => void {
     this.listeners.add(fn);
-    fn(this.state);
+    fn({ ...this.state });
     return () => this.listeners.delete(fn);
   }
 
   private emit(): void {
     for (const l of this.listeners) {
       l({ ...this.state });
+    }
+  }
+
+  private clearReadinessWatchdog(): void {
+    if (this.readinessWatchdog !== null) {
+      window.clearTimeout(this.readinessWatchdog);
+      this.readinessWatchdog = null;
     }
   }
 
@@ -147,6 +237,9 @@ class AudioArbitrator {
 
   public stopAll(): void {
     this.playToken += 1;
+    this.pendingFallbackInfo = null;
+    this.clearReadinessWatchdog();
+
     if (this.activeFetchAbort) {
       try {
         this.activeFetchAbort.abort();
@@ -160,6 +253,10 @@ class AudioArbitrator {
 
     if (this.audioEl) {
       try {
+        this.audioEl.onplaying = null;
+        this.audioEl.ontimeupdate = null;
+        this.audioEl.onended = null;
+        this.audioEl.onerror = null;
         this.audioEl.pause();
         this.audioEl.currentTime = 0;
       } catch {}
@@ -178,6 +275,7 @@ class AudioArbitrator {
       transcriptSpans: undefined,
       isLoading: false,
       isPlaying: false,
+      readyToTapPlay: false,
       isTranscriptFallback: false,
       playbackMode: null,
       progress: 0,
@@ -185,36 +283,159 @@ class AudioArbitrator {
     this.emit();
   }
 
+  /**
+   * Resumes buffered audio immediately on direct tap after an autoplay NotAllowedError.
+   */
+  public async resumePendingPlayback(): Promise<void> {
+    if (!this.state.readyToTapPlay || !this.audioEl) return;
+    const el = this.audioEl;
+    const token = this.playToken;
+    el.muted = false;
+    el.volume = 1;
+    try {
+      await el.play();
+      if (this.playToken !== token) return;
+      this.gestureUnlocked = true;
+      this.state = {
+        ...this.state,
+        isLoading: false,
+        isPlaying: true,
+        readyToTapPlay: false,
+      };
+      this.emit();
+    } catch {
+      const info = this.pendingFallbackInfo;
+      if (info && info.token === token) {
+        this.activateTranscriptFallback(info.token, info.channel, info.captionAr, info.transcript, info.durationSec);
+      } else {
+        this.stopAll();
+      }
+    }
+  }
+
   private getAudioElement(): HTMLAudioElement {
     if (!this.audioEl) {
       this.audioEl = new Audio();
       this.audioEl.preload = 'auto';
+      this.audioEl.muted = false;
+      this.audioEl.volume = 1;
+      this.audioEl.setAttribute('playsinline', 'true');
     }
     return this.audioEl;
   }
 
   /**
+   * Attempts playback with a 6s readiness watchdog + NotAllowedError recovery.
+   * Returns true if playback started OR paused cleanly in `readyToTapPlay` state.
+   */
+  private async playElementWithWatchdog(params: {
+    url: string;
+    token: number;
+    channel: AudioChannel;
+    captionAr: string;
+    transcript?: RichSpan[];
+    durationSec: number;
+    playbackMode: 'static-m4a' | 'live-tts';
+    onErrorFallback: () => void;
+  }): Promise<boolean> {
+    const { url, token, channel, captionAr, transcript, durationSec, playbackMode, onErrorFallback } = params;
+    const el = this.getAudioElement();
+    el.muted = false;
+    el.volume = 1;
+    el.src = url;
+    el.load();
+
+    this.pendingFallbackInfo = { token, channel, captionAr, transcript, durationSec };
+
+    let confirmedPlaying = false;
+    this.clearReadinessWatchdog();
+
+    const markPlaying = () => {
+      if (this.playToken !== token) return;
+      confirmedPlaying = true;
+      this.clearReadinessWatchdog();
+      this.state = {
+        ...this.state,
+        isLoading: false,
+        isPlaying: true,
+        readyToTapPlay: false,
+        playbackMode,
+      };
+      this.emit();
+    };
+
+    el.onplaying = markPlaying;
+    el.ontimeupdate = () => {
+      if (this.playToken !== token) return;
+      if (!confirmedPlaying && el.currentTime > 0) markPlaying();
+      if (el.duration > 0) {
+        this.state = { ...this.state, progress: Math.min(1, el.currentTime / el.duration) };
+        this.emit();
+      }
+    };
+    el.onended = () => {
+      this.clearReadinessWatchdog();
+      if (this.playToken === token) this.stopAll();
+    };
+    el.onerror = () => {
+      this.clearReadinessWatchdog();
+      if (this.playToken === token) onErrorFallback();
+    };
+
+    this.readinessWatchdog = window.setTimeout(() => {
+      if (this.playToken !== token || confirmedPlaying || this.state.readyToTapPlay) return;
+      try {
+        el.pause();
+      } catch {}
+      onErrorFallback();
+    }, PLAYBACK_WATCHDOG_MS);
+
+    try {
+      await el.play();
+      if (this.playToken !== token) return false;
+      this.gestureUnlocked = true;
+      markPlaying();
+      return true;
+    } catch (err) {
+      this.clearReadinessWatchdog();
+      if (this.playToken !== token) return false;
+      if (isAutoplayBlockedError(err)) {
+        // Expose clean "▶ Tap to Play" state instead of stuck "Loading..." or silent drop
+        this.state = {
+          channel,
+          captionAr,
+          transcriptSpans: transcript,
+          isLoading: false,
+          isPlaying: false,
+          readyToTapPlay: true,
+          isTranscriptFallback: false,
+          playbackMode,
+          progress: 0,
+        };
+        this.emit();
+        return true;
+      }
+      return false;
+    }
+  }
+
+  /**
    * Hybrid Step 1 — Pre-recorded static Egyptian Arabic lesson audio (.m4a):
-   * Instant 0ms playback from Cache Storage (`cinderella-audio-v4`) or static asset fetch.
+   * Uses assetUrl() so GitHub Pages subpaths (/CinderellaScience/) resolve accurately.
    */
   private async resolveStaticAudioUrl(src: string, token: number): Promise<string | null> {
     if (!src) return null;
-    const absUrl = (() => {
-      try {
-        return new URL(src, window.location.href).href;
-      } catch {
-        return src;
-      }
-    })();
+    const absUrl = assetUrl(src);
+    if (!absUrl) return null;
 
-    // 1) Check Cache Storage first (works 100% offline)
+    // 1) Check Cache Storage first (0ms offline playback)
     if ('caches' in window) {
       try {
         const cache = await caches.open(STATIC_AUDIO_CACHE_NAME);
         const hit = (await cache.match(absUrl)) || (await cache.match(src));
         if (hit && hit.ok) {
           const ct = (hit.headers.get('content-type') || '').toLowerCase();
-          if (!ct.includes('text/html')) {
+          if (!ct.includes('text/html') && !ct.includes('application/json')) {
             const blob = await hit.blob();
             if (blob.size > 4096) {
               if (this.playToken !== token) return null;
@@ -226,10 +447,10 @@ class AudioArbitrator {
       } catch {}
     }
 
-    // 2) Fetch bundled static .m4a file and cache it permanently for offline replay
+    // 2) Fetch bundled static .m4a (bounded to 8s) and verify MIME is audio (never index.html)
     const controller = new AbortController();
     this.activeFetchAbort = controller;
-    const timer = window.setTimeout(() => controller.abort(), 10000);
+    const timer = window.setTimeout(() => controller.abort(), STATIC_FETCH_TIMEOUT_MS);
     try {
       const res = await fetch(absUrl, { signal: controller.signal });
       window.clearTimeout(timer);
@@ -238,7 +459,7 @@ class AudioArbitrator {
       if (!res.ok) return null;
 
       const ct = (res.headers.get('content-type') || '').toLowerCase();
-      if (ct.includes('text/html')) return null;
+      if (ct.includes('text/html') || ct.includes('application/json')) return null;
 
       const blob = await res.blob();
       if (blob.size <= 4096) return null;
@@ -264,9 +485,8 @@ class AudioArbitrator {
   }
 
   /**
-   * 2-step Live TTS Resolver with instant 0ms Cache Storage replay (`cinderella-tts-v3`):
-   * 1) Browser Cache Storage (`cinderella-tts-v3`) -> instant 0ms Blob URL (works offline!)
-   * 2) Online `POST /api/tts` (gemini-4-live / msedge-tts) -> caches Blob & returns Blob URL
+   * Hybrid Step 2 — Live Neural TTS via apiUrl('/api/tts') + apiHeaders() (bounded to 20s)
+   * Caches generated WAV/MP3 Blobs in Cache Storage (`cinderella-tts-v3`) for 0ms repeat replay.
    */
   private async resolveLiveTtsUrl(
     text: string,
@@ -279,7 +499,7 @@ class AudioArbitrator {
 
     const cacheUrl = getCacheUrl(clean, mode);
 
-    // Step 1: Instant 0ms replay from browser Cache Storage (works offline)
+    // Step 1: Instant 0ms replay from browser Cache Storage
     if ('caches' in window) {
       try {
         const cache = await caches.open(TTS_CACHE_NAME);
@@ -299,15 +519,15 @@ class AudioArbitrator {
       return null;
     }
 
-    // Step 2: Live Neural TTS via server endpoint (/api/tts -> gemini-4-live ar-eg-training-5 / msedge-tts)
+    // Step 2: Live Neural TTS via dual-deployment apiUrl('/api/tts') (20s timeout)
     const controller = new AbortController();
     this.activeFetchAbort = controller;
-    const timer = window.setTimeout(() => controller.abort(), 35000);
+    const timer = window.setTimeout(() => controller.abort(), LIVE_TTS_TIMEOUT_MS);
 
     try {
-      const res = await fetch('/api/tts', {
+      const res = await fetch(apiUrl('/api/tts'), {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: apiHeaders(),
         body: JSON.stringify({ text: clean, mode }),
         signal: controller.signal,
       });
@@ -318,11 +538,13 @@ class AudioArbitrator {
       if (!res.ok) return null;
       const rawCt = (res.headers.get('content-type') || '').toLowerCase();
       const isSupportedAudio =
-        rawCt.includes('audio/mpeg') ||
         rawCt.includes('audio/wav') ||
-        rawCt.includes('audio/') ||
-        rawCt.includes('octet-stream');
-      if (!isSupportedAudio) return null;
+        rawCt.includes('audio/mpeg') ||
+        rawCt.includes('audio/mp4') ||
+        rawCt.includes('audio/');
+      if (!isSupportedAudio || rawCt.includes('text/html') || rawCt.includes('application/json')) {
+        return null;
+      }
 
       const mimeType = rawCt.includes('audio/wav') ? 'audio/wav' : 'audio/mpeg';
       const rawBlob = await res.blob();
@@ -330,7 +552,6 @@ class AudioArbitrator {
 
       const typedBlob = rawBlob.type ? rawBlob : new Blob([rawBlob], { type: mimeType });
 
-      // Persist in browser Cache Storage (`cinderella-tts-v2`) for instant 0ms & offline replay
       if ('caches' in window) {
         try {
           const cache = await caches.open(TTS_CACHE_NAME);
@@ -372,6 +593,7 @@ class AudioArbitrator {
       transcriptSpans: params.transcript,
       isLoading: true,
       isPlaying: false,
+      readyToTapPlay: false,
       isTranscriptFallback: false,
       playbackMode: null,
       progress: 0,
@@ -379,16 +601,14 @@ class AudioArbitrator {
     this.emit();
 
     let url: string | null = null;
-    let modeUsed: AudioPlaybackMode = null;
+    let modeUsed: 'static-m4a' | 'live-tts' | null = null;
 
-    // Hybrid Step 1: Instant pre-recorded Cairo Egyptian Arabic lesson file (.m4a)
     if (params.src) {
       url = await this.resolveStaticAudioUrl(params.src, token);
       if (this.playToken !== token) return;
       if (url) modeUsed = 'static-m4a';
     }
 
-    // Hybrid Step 2: Live online Cairo Egyptian TTS fallback (sentence-chunked, never truncates)
     if (!url) {
       url = await this.resolveLiveTtsUrl(speechText, 'ar-EG', token);
       if (this.playToken !== token) return;
@@ -396,40 +616,18 @@ class AudioArbitrator {
     }
 
     if (url && modeUsed) {
-      const el = this.getAudioElement();
-      el.src = url;
-      this.state = {
+      const ok = await this.playElementWithWatchdog({
+        url,
+        token,
         channel: 'deep',
         captionAr: params.captionAr,
-        transcriptSpans: params.transcript,
-        isLoading: false,
-        isPlaying: true,
-        isTranscriptFallback: false,
+        transcript: params.transcript,
+        durationSec: params.durationSec,
         playbackMode: modeUsed,
-        progress: 0,
-      };
-      this.emit();
-
-      el.ontimeupdate = () => {
-        if (this.playToken !== token) return;
-        if (el.duration > 0) {
-          this.state = { ...this.state, progress: Math.min(1, el.currentTime / el.duration) };
-          this.emit();
-        }
-      };
-      el.onended = () => {
-        if (this.playToken === token) this.stopAll();
-      };
-      el.onerror = () => {
-        this.activateTranscriptFallback(token, 'deep', params.captionAr, params.transcript, params.durationSec);
-      };
-
-      try {
-        await el.play();
-        return;
-      } catch {
-        // Fall through cleanly to transcript card
-      }
+        onErrorFallback: () =>
+          this.activateTranscriptFallback(token, 'deep', params.captionAr, params.transcript, params.durationSec),
+      });
+      if (ok) return;
     }
 
     this.activateTranscriptFallback(token, 'deep', params.captionAr, params.transcript, params.durationSec);
@@ -443,12 +641,14 @@ class AudioArbitrator {
     durationSec: number
   ): void {
     if (this.playToken !== token) return;
+    this.clearReadinessWatchdog();
     this.state = {
       channel,
       captionAr,
       transcriptSpans: transcript,
       isLoading: false,
       isPlaying: true,
+      readyToTapPlay: false,
       isTranscriptFallback: true,
       playbackMode: 'transcript',
       progress: 0,
@@ -483,6 +683,7 @@ class AudioArbitrator {
       captionAr: textAr,
       isLoading: true,
       isPlaying: false,
+      readyToTapPlay: false,
       isTranscriptFallback: false,
       playbackMode: null,
       progress: 0,
@@ -493,26 +694,16 @@ class AudioArbitrator {
     if (this.playToken !== token) return;
 
     if (url) {
-      this.state = {
+      const ok = await this.playElementWithWatchdog({
+        url,
+        token,
         channel: 'guide',
         captionAr: textAr,
-        isLoading: false,
-        isPlaying: true,
-        isTranscriptFallback: false,
+        durationSec: 12,
         playbackMode: 'live-tts',
-        progress: 0,
-      };
-      this.emit();
-      const el = this.getAudioElement();
-      el.src = url;
-      el.onended = () => {
-        if (this.playToken === token) this.stopAll();
-      };
-      el.onerror = () => this.scheduleCaptionClear(3200);
-      try {
-        await el.play();
-        return;
-      } catch {}
+        onErrorFallback: () => this.scheduleCaptionClear(3200),
+      });
+      if (ok) return;
     }
 
     this.state = {
@@ -520,6 +711,7 @@ class AudioArbitrator {
       captionAr: textAr,
       isLoading: false,
       isPlaying: true,
+      readyToTapPlay: false,
       isTranscriptFallback: true,
       playbackMode: 'transcript',
       progress: 0,
@@ -575,26 +767,16 @@ class AudioArbitrator {
     if (this.playToken !== token) return false;
 
     if (url) {
-      this.state = {
+      const ok = await this.playElementWithWatchdog({
+        url,
+        token,
         channel: 'coach',
         captionAr: chosen.textAr,
-        isLoading: false,
-        isPlaying: true,
-        isTranscriptFallback: false,
+        durationSec: 6,
         playbackMode: 'live-tts',
-        progress: 0,
-      };
-      this.emit();
-      const el = this.getAudioElement();
-      el.src = url;
-      el.onended = () => {
-        if (this.playToken === token) this.stopAll();
-      };
-      el.onerror = () => this.scheduleCaptionClear(2800);
-      try {
-        await el.play();
-        return true;
-      } catch {}
+        onErrorFallback: () => this.scheduleCaptionClear(2800),
+      });
+      if (ok) return true;
     }
 
     this.state = {
@@ -602,6 +784,7 @@ class AudioArbitrator {
       captionAr: chosen.textAr,
       isLoading: false,
       isPlaying: true,
+      readyToTapPlay: false,
       isTranscriptFallback: true,
       playbackMode: 'transcript',
       progress: 0,
@@ -622,6 +805,7 @@ class AudioArbitrator {
       captionAr: `نطق المصطلح: ${termEn}`,
       isLoading: true,
       isPlaying: false,
+      readyToTapPlay: false,
       isTranscriptFallback: false,
       playbackMode: null,
       progress: 0,
@@ -632,25 +816,16 @@ class AudioArbitrator {
     if (this.playToken !== token) return;
 
     if (url) {
-      const el = this.getAudioElement();
-      el.src = url;
-      this.state = {
+      const ok = await this.playElementWithWatchdog({
+        url,
+        token,
         channel: 'guide',
         captionAr: `نطق المصطلح: ${termEn}`,
-        isLoading: false,
-        isPlaying: true,
-        isTranscriptFallback: false,
+        durationSec: 4,
         playbackMode: 'live-tts',
-        progress: 0,
-      };
-      this.emit();
-      el.onended = () => {
-        if (this.playToken === token) this.stopAll();
-      };
-      try {
-        await el.play();
-        return;
-      } catch {}
+        onErrorFallback: () => this.scheduleCaptionClear(2200),
+      });
+      if (ok) return;
     }
 
     this.state = {
@@ -659,6 +834,7 @@ class AudioArbitrator {
       captionAr: `نطق المصطلح: ${termEn}`,
       isLoading: false,
       isPlaying: false,
+      readyToTapPlay: false,
       isTranscriptFallback: true,
       playbackMode: 'transcript',
     };

@@ -1,5 +1,5 @@
-/* Project Cinderella — Audited Relative-Scoped Offline-First Service Worker (v6.3 — Hybrid Egyptian Audio + Live TTS) */
-const SHELL_CACHE = 'cinderella-shell-v6';
+/* Project Cinderella — Audited Relative-Scoped Offline-First Service Worker (v6.4 — Dual-Deploy Safe Audio) */
+const SHELL_CACHE = 'cinderella-shell-v7';
 const PACK_CACHE = 'cinderella-packs-v4';
 const AUDIO_CACHE = 'cinderella-audio-v4';
 const TTS_CACHE = 'cinderella-tts-v3';
@@ -127,13 +127,15 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   const req = event.request;
-  if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  if (url.origin !== self.location.origin) return;
+
+  // NEVER intercept cross-origin requests (e.g. Vercel Hobby fra1 API bridge) or non-GET methods
+  if (req.method !== 'GET' || url.origin !== self.location.origin) return;
 
   // NEVER intercept API routes or Vite dev server modules
   if (
     url.pathname.startsWith('/api/') ||
+    url.pathname.includes('/api/') ||
     url.pathname.includes('/src/') ||
     url.pathname.includes('/@') ||
     url.pathname.includes('/node_modules/') ||
@@ -143,16 +145,25 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Pre-recorded Egyptian Arabic lesson audio (.m4a): cache-first for instant offline playback
-  if (url.pathname.includes('/subjects/') && url.pathname.endsWith('.m4a')) {
+  // Pre-recorded Egyptian Arabic lesson audio (.m4a): cache-first, NEVER return index.html
+  if (url.pathname.endsWith('.m4a')) {
     event.respondWith(
       caches.open(AUDIO_CACHE).then(async (audioCache) => {
         const cached = await audioCache.match(req);
-        if (cached) return cached;
+        if (cached) {
+          const cachedCt = (cached.headers.get('content-type') || '').toLowerCase();
+          if (!cachedCt.includes('text/html')) return cached;
+          await audioCache.delete(req);
+        }
         try {
           const res = await fetch(req);
-          if (res.ok && res.status === 200) {
+          const ct = (res.headers.get('content-type') || '').toLowerCase();
+          if (res.ok && res.status === 200 && !ct.includes('text/html')) {
             audioCache.put(req, res.clone());
+            return res;
+          }
+          if (ct.includes('text/html')) {
+            return new Response('Audio not found', { status: 404 });
           }
           return res;
         } catch {

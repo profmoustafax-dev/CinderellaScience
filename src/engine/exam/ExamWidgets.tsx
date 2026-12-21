@@ -133,8 +133,19 @@ export const ExamWidget: React.FC<ExamWidgetProps> = ({
       }
 
       if (item.format === 'tf_correct') {
+        if (tfTruth === null) {
+          return {
+            grade: {
+              correct: false,
+              partialCredit: 0,
+              errorCode: 'INCOMPLETE',
+              feedbackAr: 'اختاري True أو False الأول.',
+            },
+            rawSummary: '',
+          };
+        }
         const g = gradeTrueFalseCorrection(item, {
-          chosenTruth: Boolean(tfTruth),
+          chosenTruth: tfTruth,
           wrongTokenIdx: tfWrongIdx,
           correctionText: tfCorrection,
         });
@@ -155,7 +166,18 @@ export const ExamWidget: React.FC<ExamWidgetProps> = ({
       }
 
       if (item.format === 'what_happens') {
-        const dirOk = chosenDir === item.correctDirection;
+        if (chosenDir === null && !consequenceText.trim()) {
+          return {
+            grade: {
+              correct: false,
+              partialCredit: 0,
+              errorCode: 'INCOMPLETE',
+              feedbackAr: 'اختاري النتيجة الأول.',
+            },
+            rawSummary: '',
+          };
+        }
+        const dirOk = chosenDir !== null && chosenDir === item.correctDirection;
         const rubricRes = item.rubric ? gradeRubric(consequenceText || chosenDir || '', item.rubric) : null;
         if (dirOk && (!rubricRes || rubricRes.partialCredit >= 0.5)) {
           return {

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { X, ZoomIn } from 'lucide-react';
 import type { VisualPrimitiveKind } from '../types';
 import { playTapSfx } from '../audio/sfx';
+import { assetUrl } from '../../lib/apiConfig';
 
 /**
  * LAW 05 (v1.2) — Scientific Illustration Renderer + Parameterized Core Visual Primitives
@@ -33,11 +34,14 @@ function sanitizeSvg(raw: string): string | null {
 
 function resolveAssetUrl(asset: string, packBasePath?: string): string {
   if (!asset) return '';
-  if (asset.startsWith('http') || asset.startsWith('./') || asset.startsWith('/') || asset.startsWith('data:')) {
+  if (/^(https?:|data:|blob:)/i.test(asset)) {
     return asset;
   }
+  if (asset.startsWith('./') || asset.startsWith('/')) {
+    return assetUrl(asset);
+  }
   const base = (packBasePath || './subjects/science-prep1').replace(/\/+$/, '');
-  return `${base}/${asset.replace(/^\/+/, '')}`;
+  return assetUrl(`${base}/${asset.replace(/^\/+/, '')}`);
 }
 
 const HubMapVisual: React.FC<{ params: Record<string, unknown> }> = ({ params }) => {
@@ -412,15 +416,16 @@ export const VisualAnchor: React.FC<VisualAnchorProps> = ({
           {canZoom && (
             <button
               type="button"
+              dir="ltr"
               onClick={() => {
                 playTapSfx();
                 setLightboxOpen(true);
               }}
               aria-label="Zoom scientific figure"
               data-guide="دوسي هنا عشان تكبّري الرسم العلمي وتملي بيه الشاشة"
-              className="absolute bottom-1.5 inset-inline-end-1.5 min-h-[30px] px-2.5 rounded-lg bg-[var(--ink-primary)]/85 text-[var(--bg-canvas)] text-[10px] font-bold flex items-center gap-1 shadow-sm tap-tactile"
+              className="absolute top-2 right-2 min-h-[26px] px-2 rounded-lg bg-[var(--ink-primary)]/80 text-[var(--bg-canvas)] text-[10px] font-bold flex items-center gap-1 shadow-sm tap-tactile"
             >
-              <ZoomIn className="w-3.5 h-3.5" />
+              <ZoomIn className="w-3 h-3" />
               Zoom
             </button>
           )}
@@ -492,14 +497,15 @@ export const VisualAnchor: React.FC<VisualAnchorProps> = ({
             {canZoom && (
               <button
                 type="button"
+                dir="ltr"
                 onClick={() => {
                   playTapSfx();
                   setLightboxOpen(true);
                 }}
                 aria-label="Zoom scientific figure"
-                className="absolute bottom-1.5 inset-inline-end-1.5 min-h-[30px] px-2.5 rounded-lg bg-[var(--ink-primary)]/85 text-[var(--bg-canvas)] text-[10px] font-bold flex items-center gap-1 shadow-sm tap-tactile"
+                className="absolute top-2 right-2 min-h-[26px] px-2 rounded-lg bg-[var(--ink-primary)]/80 text-[var(--bg-canvas)] text-[10px] font-bold flex items-center gap-1 shadow-sm tap-tactile"
               >
-                <ZoomIn className="w-3.5 h-3.5" />
+                <ZoomIn className="w-3 h-3" />
                 Zoom
               </button>
             )}
@@ -530,7 +536,7 @@ export const VisualAnchor: React.FC<VisualAnchorProps> = ({
                       playTapSfx();
                       setLightboxOpen(false);
                     }}
-                    aria-label="اقفلي التكبير"
+                    aria-label="Close zoom"
                     className="min-w-[44px] min-h-[44px] rounded-xl bg-[var(--bg-subtle)] text-[var(--ink-primary)] flex items-center justify-center shrink-0 tap-tactile"
                   >
                     <X className="w-5 h-5" />

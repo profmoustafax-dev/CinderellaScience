@@ -150,15 +150,26 @@ export const ExamSimulator: React.FC<ExamSimulatorProps> = ({ examId }) => {
       strongKcs: Array.from(strongKcs),
       weakKcs: Array.from(weakKcs),
     });
-    void triggerAiCoach('exam_complete', { silent: true });
+    void triggerAiCoach('exam_complete', { silent: true, force: true, mode: 'deep_diagnosis' });
     setPhase('debrief');
   };
 
   const lockAndNext = () => {
     playTapSfx();
     const curEntry = flatEntries[currentIdx];
-    const sub = getterRef.current ? getterRef.current() : undefined;
-    const nextAnswers = sub ? { ...answers, [curEntry.item.itemId]: sub } : answers;
+    const sub: WidgetSubmission =
+      currentReady && getterRef.current
+        ? getterRef.current()
+        : {
+            grade: {
+              correct: false,
+              partialCredit: 0,
+              errorCode: 'INCOMPLETE',
+              feedbackAr: '',
+            },
+            rawSummary: '',
+          };
+    const nextAnswers = { ...answers, [curEntry.item.itemId]: sub };
     setAnswers(nextAnswers);
 
     if (currentIdx + 1 < flatEntries.length) {

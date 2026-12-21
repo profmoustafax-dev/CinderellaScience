@@ -86,13 +86,13 @@ export const MathUnitKeypad: React.FC<MathUnitKeypadProps> = ({
           onClick={onClear}
           className="min-h-[38px] rounded-xl bg-[var(--bg-surface)] text-[var(--state-retry)] font-bold text-xs border border-[var(--border-hairline)]"
         >
-          مسح
+          Clear
         </button>
         <button
           type="button"
           onPointerDown={() => playTapSfx()}
           onClick={onBackspace}
-          aria-label="حذف رقم"
+          aria-label="Backspace"
           className="min-h-[38px] rounded-xl bg-[var(--bg-surface)] text-[var(--ink-primary)] flex items-center justify-center border border-[var(--border-hairline)]"
         >
           <Delete className="w-4 h-4" />
@@ -180,7 +180,7 @@ export const TermKeyboard: React.FC<TermKeyboardProps> = ({
           type="button"
           onPointerDown={() => playTapSfx()}
           onClick={onBackspace}
-          aria-label="حذف حرف"
+          aria-label="Backspace"
           className="min-w-[44px] min-h-[36px] rounded-lg bg-[var(--bg-surface)] text-[var(--state-retry)] flex items-center justify-center border border-[var(--border-hairline)]"
         >
           <Delete className="w-4 h-4" />
@@ -193,7 +193,7 @@ export const TermKeyboard: React.FC<TermKeyboardProps> = ({
           onClick={onSpace}
           className="w-2/3 min-h-[34px] rounded-lg bg-[var(--bg-surface)] text-[var(--ink-secondary)] text-xs font-semibold border border-[var(--border-hairline)]"
         >
-          مسافة (Space)
+          Space
         </button>
       </div>
     </div>

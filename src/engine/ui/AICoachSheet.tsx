@@ -20,6 +20,7 @@ export const AICoachSheet: React.FC = () => {
     captionAr: null,
     isLoading: false,
     isPlaying: false,
+    readyToTapPlay: false,
     isTranscriptFallback: false,
     playbackMode: null,
     progress: 0,
@@ -31,9 +32,14 @@ export const AICoachSheet: React.FC = () => {
 
   const isListeningCoach = audioState.channel === 'guide' && audioState.isPlaying;
   const isLoadingVoice = audioState.channel === 'guide' && audioState.isLoading;
+  const isTapToPlayCoach = audioState.channel === 'guide' && audioState.readyToTapPlay;
 
   const handleListenAdvice = () => {
     playTapSfx();
+    if (isTapToPlayCoach) {
+      void audioArbitrator.resumePendingPlayback();
+      return;
+    }
     if (isListeningCoach || isLoadingVoice) {
       audioArbitrator.stopAll();
       return;
@@ -70,7 +76,7 @@ export const AICoachSheet: React.FC = () => {
                   {aiCoachLoading
                     ? 'Analyzing...'
                     : aiCoachPlan.source === 'gemini-live'
-                      ? 'Live Gemini'
+                      ? 'Live AI Coach'
                       : 'Local Adaptive'}
                 </span>
               </div>
@@ -85,9 +91,10 @@ export const AICoachSheet: React.FC = () => {
               type="button"
               onClick={() => {
                 playTapSfx();
-                void triggerAiCoach('on_demand', { force: true });
+                void triggerAiCoach('on_demand', { force: true, mode: 'deep_diagnosis' });
               }}
-              aria-label="Refresh AI Coach"
+              aria-label="Refresh Analysis"
+              title="Refresh Analysis"
               className="min-w-[40px] min-h-[40px] rounded-xl bg-[var(--bg-subtle)] text-[var(--ink-secondary)] flex items-center justify-center tap-tactile"
             >
               <RefreshCw className={`w-4 h-4 ${aiCoachLoading ? 'animate-spin' : ''}`} />
@@ -147,7 +154,13 @@ export const AICoachSheet: React.FC = () => {
                 ) : (
                   <Volume2 className={`w-3.5 h-3.5 ${isListeningCoach ? 'animate-pulse' : ''}`} />
                 )}
-                {isLoadingVoice ? 'Loading...' : isListeningCoach ? 'Stop' : 'Listen'}
+                {isTapToPlayCoach
+                  ? '▶ Tap to Play'
+                  : isLoadingVoice
+                    ? 'Loading...'
+                    : isListeningCoach
+                      ? 'Stop'
+                      : 'Listen'}
               </button>
             </div>
             <p className="text-xs sm:text-sm text-[var(--ink-primary)]/90 leading-relaxed">

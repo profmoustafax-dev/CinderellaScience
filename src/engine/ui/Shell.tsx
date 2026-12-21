@@ -60,6 +60,7 @@ export const Shell: React.FC<ShellProps> = ({
     captionAr: null,
     isLoading: false,
     isPlaying: false,
+    readyToTapPlay: false,
     isTranscriptFallback: false,
     playbackMode: null,
     progress: 0,
@@ -85,9 +86,9 @@ export const Shell: React.FC<ShellProps> = ({
   }, []);
 
   return (
-    <div className="cinderella-shell min-h-[100dvh] flex flex-col">
+    <div className="cinderella-shell w-full max-w-[100vw] overflow-x-clip min-h-[100dvh] flex flex-col">
       {/* ZONE 1: Sticky Top Header Bar */}
-      <header className="sticky top-0 z-30 flex items-center justify-between gap-1.5 px-2.5 sm:px-5 py-2 min-h-[52px] border-b border-[var(--border-hairline)] bg-[var(--bg-surface)]/95 backdrop-blur-sm">
+      <header className="sticky top-0 z-30 w-full max-w-full min-w-0 flex items-center justify-between gap-1.5 px-2.5 sm:px-5 py-2 min-h-[52px] border-b border-[var(--border-hairline)] bg-[var(--bg-surface)]/95 backdrop-blur-sm">
         <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
           {showBack && (
             <button
@@ -197,8 +198,8 @@ export const Shell: React.FC<ShellProps> = ({
       </header>
 
       {/* ZONE 2: Flexible Auto-Fitting Central Stage (Zero Clipped Content, Full Native Pinch-to-Zoom) */}
-      <main className="stage-scroll-area relative flex-1 w-full px-3 sm:px-5 py-2.5 sm:py-3 flex flex-col items-center justify-start">
-        <div className={`stage-fit-content w-full max-w-2xl py-0.5 ${centerContent ? 'my-auto' : ''}`}>
+      <main className="stage-scroll-area relative flex-1 w-full max-w-full min-w-0 px-3 sm:px-5 py-2.5 sm:py-3 flex flex-col items-center justify-start">
+        <div className={`stage-fit-content w-full max-w-2xl min-w-0 py-0.5 ${centerContent ? 'my-auto' : ''}`}>
           <ZoneErrorBoundary zone="Stage" fallbackLabelAr="حصل عطل بسيط في العرض — كل مذاكرتك محفوظة بأمان.">
             {children}
           </ZoneErrorBoundary>
@@ -261,7 +262,7 @@ export const Shell: React.FC<ShellProps> = ({
       </main>
 
       {/* ZONE 3: Sticky Bottom Thumb-Zone Action & Navigation Bar */}
-      <footer className="sticky bottom-0 z-30 flex items-center justify-center px-3 sm:px-5 py-2 border-t border-[var(--border-hairline)] bg-[var(--bg-surface)]/95 backdrop-blur-sm">
+      <footer className="sticky bottom-0 z-30 w-full max-w-full min-w-0 flex items-center justify-center px-3 sm:px-5 py-2 border-t border-[var(--border-hairline)] bg-[var(--bg-surface)]/95 backdrop-blur-sm">
         <div className="w-full max-w-2xl min-w-0">{bottomZone}</div>
       </footer>
 

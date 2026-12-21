@@ -93,8 +93,10 @@ export const PracticeLoopView: React.FC<PracticeLoopViewProps> = ({ lessonFilter
   const [correctCount, setCorrectCount] = useState(0);
   const [cardStartedPerf, setCardStartedPerf] = useState(() => performance.now());
   const getterRef = useRef<(() => WidgetSubmission) | null>(null);
+  const penultimatePrefetchedRef = useRef<string | null>(null);
 
   useEffect(() => {
+    penultimatePrefetchedRef.current = null;
     audioArbitrator.resetSprintCounter();
     void (async () => {
       if (lessonFilter === 'ai-drills' && aiInjectedDrills.length > 0) {
@@ -152,6 +154,16 @@ export const PracticeLoopView: React.FC<PracticeLoopViewProps> = ({ lessonFilter
   }, [aiInjectedDrills, lessonFilter, stage, idx]);
 
   const currentItem = queue[idx];
+
+  // Speculative background AI Coach prefetch on penultimate question (N-1)
+  useEffect(() => {
+    if (queue.length < 2 || stage === 'SPRINT_COMPLETE') return;
+    if (idx !== queue.length - 2) return;
+    const sprintKey = `${lessonFilter ?? 'sprint'}:${queue.length}`;
+    if (penultimatePrefetchedRef.current === sprintKey) return;
+    penultimatePrefetchedRef.current = sprintKey;
+    void triggerAiCoach('practice_penultimate', { silent: true, mode: 'fast_nudge' });
+  }, [idx, queue.length, stage, lessonFilter, triggerAiCoach]);
 
   const handleReadyChange = useCallback(
     (ready: boolean, getSubmission: () => WidgetSubmission) => {
@@ -237,7 +249,7 @@ export const PracticeLoopView: React.FC<PracticeLoopViewProps> = ({ lessonFilter
     setFeedbackAr(sub.grade.feedbackAr);
 
     if (nextMisses === 2) {
-      void triggerAiCoach('two_consecutive_errors', { silent: true });
+      void triggerAiCoach('two_consecutive_errors', { silent: true, mode: 'fast_nudge' });
     }
 
     if (nextMisses >= 3) {

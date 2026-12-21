@@ -17,6 +17,7 @@ import {
   buildLocalExcellencePlan,
   collectCoachTelemetry,
   requestAICoachPlan,
+  type AICoachMode,
   type AICoachPlan,
   type AICoachTriggerReason,
   type RecentMistakeRecord,
@@ -64,7 +65,7 @@ interface EngineState {
   setAiCoachOpen: (open: boolean) => void;
   triggerAiCoach: (
     reason: AICoachTriggerReason,
-    opts?: { silent?: boolean; force?: boolean }
+    opts?: { silent?: boolean; force?: boolean; mode?: AICoachMode }
   ) => Promise<AICoachPlan>;
   consumeInjectedDrill: (itemId: string) => void;
   openTermPopover: (term: { v: string; arGloss: string; termKcId: string }) => void;
@@ -307,7 +308,7 @@ export const useEngineStore = create<EngineState>((set, get) => ({
       aiCoachHasNewInsight: open ? false : get().aiCoachHasNewInsight,
     });
     if (open) {
-      void get().triggerAiCoach('on_demand', { force: false });
+      void get().triggerAiCoach('on_demand', { force: false, mode: 'fast_nudge' });
     }
   },
 
@@ -343,6 +344,7 @@ export const useEngineStore = create<EngineState>((set, get) => ({
         currentRoute: get().route,
         triggerReason: reason,
         recentMistakes: get().recentMistakes,
+        mode: opts?.mode,
       });
 
       set((s) => {
