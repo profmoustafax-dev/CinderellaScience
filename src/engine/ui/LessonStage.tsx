@@ -423,11 +423,9 @@ export const LessonStage: React.FC<LessonStageProps> = ({ unitId, lessonId }) =>
                     {isDeepLoading
                       ? 'بنجهّز صوت نورا بالعامية المصرية...'
                       : isDeepPlaying
-                        ? audioState.playbackMode === 'gemini-tts'
+                        ? audioState.playbackMode === 'live-tts'
                           ? 'شغّال دلوقتي بصوت نورا بالعامية المصرية...'
-                          : audioState.quotaExceeded
-                            ? 'تم الوصول للحد اليومي المجاني للصوت — النص الكامل متاح تحت'
-                            : 'النص الكامل شغّال أوفلاين بدون إنترنت'
+                          : 'النص الكامل شغّال أوفلاين بدون إنترنت'
                         : 'دوسي Play عشان تسمعي الشرح تاني'}
                   </div>
                 </div>
@@ -458,12 +456,6 @@ export const LessonStage: React.FC<LessonStageProps> = ({ unitId, lessonId }) =>
                 </button>
               </div>
             </div>
-
-            {audioState.quotaExceeded && (
-              <div className="rounded-xl bg-[var(--state-retry-soft)] border border-[var(--state-retry)]/30 px-3 py-2 text-xs text-[var(--ink-primary)] leading-relaxed">
-                وصلنا للحد اليومي المجاني لتوليد صوت نورا (10 مقاطع يومياً على الباقة المجانية). تقدري تقرئي الشرح الكامل تحت، أو تزوّدي الحد باختيار مفتاح API مدفوع من <span dir="ltr" className="font-bold">Settings &gt; Secrets</span>.
-              </div>
-            )}
 
             <div className="h-1.5 w-full rounded-full bg-[var(--bg-subtle)] overflow-hidden">
               <div

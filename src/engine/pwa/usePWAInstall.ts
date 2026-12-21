@@ -145,6 +145,8 @@ class OfflineManager {
 
   public async purgeAudioOnly(): Promise<boolean> {
     if ('caches' in window) {
+      await caches.delete('cinderella-tts-v3');
+      await caches.delete('cinderella-tts-v2');
       await caches.delete('cinderella-tts-v1');
       await caches.delete('cinderella-audio-v3');
       await caches.delete('cinderella-audio-v2');

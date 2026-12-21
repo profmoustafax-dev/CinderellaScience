@@ -1,7 +1,7 @@
-/* Project Cinderella — Audited Relative-Scoped Offline-First Service Worker (v6.0 — Live TTS Cache) */
+/* Project Cinderella — Audited Relative-Scoped Offline-First Service Worker (v6.2 — Native Egyptian Live TTS Cache) */
 const SHELL_CACHE = 'cinderella-shell-v6';
 const PACK_CACHE = 'cinderella-packs-v4';
-const TTS_CACHE = 'cinderella-tts-v1';
+const TTS_CACHE = 'cinderella-tts-v3';
 const IS_DEV_HOST =
   self.location.hostname.startsWith('ais-dev-') ||
   self.location.hostname === 'localhost' ||

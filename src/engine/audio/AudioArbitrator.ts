@@ -3,17 +3,18 @@ import { sfxEngine } from './sfx';
 import { safeCommitGate } from '../adaptive/SafeCommitGate';
 
 /**
- * Live On-Demand Egyptian Arabic Neural TTS AudioArbitrator
+ * Unlimited Live Egyptian Arabic Neural TTS AudioArbitrator
  * Priority: Deep Explanation Audio > UI Guide > Proactive Egyptian Arabic Voice Coach
- * - Synthesizes natural Cairo Egyptian female speech on demand via /api/tts (@google/genai)
- * - Caches every generated audio/wav Blob in browser Cache Storage (`cinderella-tts-v1`)
- *   so replaying any card, guide, or term is instant (0ms) without hitting the API twice
- * - Exposes `isLoading` for a clean spinner on `Listen` buttons while generating (~1-2s)
+ * - Synthesizes natural Cairo Egyptian female speech (ar-EG-SalmaNeural) and English terms
+ *   (en-US-JennyNeural) on demand via /api/tts (msedge-tts, audio/mpeg)
+ * - Accepts & caches audio/mpeg and audio/wav Blobs in browser Cache Storage (`cinderella-tts-v2`)
+ *   so any replayed card, guide, coach line, or term plays instantly (0ms) and works offline
+ * - Exposes `isLoading` for a clean spinner on `Listen` buttons while fetching
  * - Falls back cleanly to Synchronized Egyptian Arabic Rich Transcript Card if offline
  */
 
 export type AudioChannel = 'deep' | 'guide' | 'coach';
-export type AudioPlaybackMode = 'gemini-tts' | 'transcript' | null;
+export type AudioPlaybackMode = 'live-tts' | 'transcript' | null;
 
 export interface ActiveAudioState {
   channel: AudioChannel | null;
@@ -22,17 +23,15 @@ export interface ActiveAudioState {
   isLoading: boolean;
   isPlaying: boolean;
   isTranscriptFallback: boolean;
-  quotaExceeded?: boolean;
   playbackMode: AudioPlaybackMode;
   progress: number; // 0..1
 }
 
 type AudioListener = (state: ActiveAudioState) => void;
 
-const TTS_CACHE_NAME = 'cinderella-tts-v1';
+const TTS_CACHE_NAME = 'cinderella-tts-v3';
 
 function hashTextKey(input: string): string {
-  // Fast deterministic FNV-1a 64-bit-like hex hash (works synchronously everywhere)
   let h1 = 0x811c9dc5;
   let h2 = 0x9e3779b9;
   for (let i = 0; i < input.length; i++) {
@@ -46,9 +45,9 @@ function hashTextKey(input: string): string {
 function getCacheUrl(text: string, mode: 'ar-EG' | 'en-US'): string {
   const key = hashTextKey(`${mode}:${text.trim()}`);
   try {
-    return new URL(`./__tts_cache__/${key}.wav`, window.location.href).href;
+    return new URL(`./__tts_cache_v3__/${key}.audio`, window.location.href).href;
   } catch {
-    return `/__tts_cache__/${key}.wav`;
+    return `/__tts_cache_v3__/${key}.audio`;
   }
 }
 
@@ -79,10 +78,9 @@ class AudioArbitrator {
   private currentBlobUrl: string | null = null;
   private activeFetchAbort: AbortController | null = null;
   private playToken = 0;
-  private quotaBlockedUntil = 0;
 
   public setPackBasePath(_basePath: string): void {
-    // Live on-demand TTS uses /api/tts + browser Cache Storage
+    // Live on-demand TTS uses /api/tts + browser Cache Storage (cinderella-tts-v2)
   }
 
   public unlock(): void {
@@ -180,7 +178,6 @@ class AudioArbitrator {
       isLoading: false,
       isPlaying: false,
       isTranscriptFallback: false,
-      quotaExceeded: false,
       playbackMode: null,
       progress: 0,
     };
@@ -196,49 +193,45 @@ class AudioArbitrator {
   }
 
   /**
-   * 2-step Live TTS Resolver with instant 0ms Cache Storage replay + 429 quota protection:
-   * 1) Browser Cache Storage (`cinderella-tts-v1`) -> instant 0ms Blob URL
-   * 2) Online `POST /api/tts` (@google/genai) -> caches audio/wav Blob in Cache Storage & returns Blob URL
+   * 2-step Live TTS Resolver with instant 0ms Cache Storage replay (`cinderella-tts-v2`):
+   * 1) Browser Cache Storage (`cinderella-tts-v2`) -> instant 0ms Blob URL (works offline!)
+   * 2) Online `POST /api/tts` (msedge-tts) -> accepts audio/mpeg or audio/wav, caches Blob & returns Blob URL
    */
   private async resolveLiveTtsUrl(
     text: string,
     mode: 'ar-EG' | 'en-US',
     token: number,
     opts?: { cacheOnly?: boolean }
-  ): Promise<{ url: string | null; quotaExceeded: boolean }> {
+  ): Promise<string | null> {
     const clean = text.trim();
-    if (!clean) return { url: null, quotaExceeded: false };
+    if (!clean) return null;
 
     const cacheUrl = getCacheUrl(clean, mode);
 
-    // Step 1: Instant 0ms replay from browser Cache Storage (always works even offline or on 429)
+    // Step 1: Instant 0ms replay from browser Cache Storage (works offline)
     if ('caches' in window) {
       try {
         const cache = await caches.open(TTS_CACHE_NAME);
         const hit = await cache.match(cacheUrl);
         if (hit && hit.ok) {
           const blob = await hit.blob();
-          if (blob.size > 512) {
-            if (this.playToken !== token) return { url: null, quotaExceeded: false };
+          if (blob.size > 256) {
+            if (this.playToken !== token) return null;
             this.currentBlobUrl = URL.createObjectURL(blob);
-            return { url: this.currentBlobUrl, quotaExceeded: false };
+            return this.currentBlobUrl;
           }
         }
       } catch {}
     }
 
     if (opts?.cacheOnly || !navigator.onLine) {
-      return { url: null, quotaExceeded: false };
+      return null;
     }
 
-    if (Date.now() < this.quotaBlockedUntil) {
-      return { url: null, quotaExceeded: true };
-    }
-
-    // Step 2: Live Gemini TTS via server endpoint (/api/tts)
+    // Step 2: Live Neural TTS via server endpoint (/api/tts -> gemini-4-live ar-eg-training-5 / msedge-tts)
     const controller = new AbortController();
     this.activeFetchAbort = controller;
-    const timer = window.setTimeout(() => controller.abort(), 16000);
+    const timer = window.setTimeout(() => controller.abort(), 35000);
 
     try {
       const res = await fetch('/api/tts', {
@@ -249,42 +242,41 @@ class AudioArbitrator {
       });
       window.clearTimeout(timer);
       if (this.activeFetchAbort === controller) this.activeFetchAbort = null;
-      if (this.playToken !== token) return { url: null, quotaExceeded: false };
+      if (this.playToken !== token) return null;
 
-      if (res.status === 429) {
-        const retryHdr = Number(res.headers.get('retry-after') || '120');
-        const cooldownMs = Math.min(180, Math.max(30, Number.isFinite(retryHdr) ? retryHdr : 120)) * 1000;
-        this.quotaBlockedUntil = Date.now() + cooldownMs;
-        return { url: null, quotaExceeded: true };
-      }
+      if (!res.ok) return null;
+      const rawCt = (res.headers.get('content-type') || '').toLowerCase();
+      const isSupportedAudio =
+        rawCt.includes('audio/mpeg') ||
+        rawCt.includes('audio/wav') ||
+        rawCt.includes('audio/') ||
+        rawCt.includes('octet-stream');
+      if (!isSupportedAudio) return null;
 
-      if (!res.ok) return { url: null, quotaExceeded: false };
-      const ct = res.headers.get('content-type') || '';
-      if (!ct.includes('audio') && !ct.includes('octet-stream')) {
-        return { url: null, quotaExceeded: false };
-      }
+      const mimeType = rawCt.includes('audio/wav') ? 'audio/wav' : 'audio/mpeg';
+      const rawBlob = await res.blob();
+      if (rawBlob.size <= 256) return null;
 
-      const blob = await res.blob();
-      if (blob.size <= 512) return { url: null, quotaExceeded: false };
+      const typedBlob = rawBlob.type ? rawBlob : new Blob([rawBlob], { type: mimeType });
 
-      // Save to browser Cache Storage so replaying is instant (0ms) & works offline
+      // Persist in browser Cache Storage (`cinderella-tts-v2`) for instant 0ms & offline replay
       if ('caches' in window) {
         try {
           const cache = await caches.open(TTS_CACHE_NAME);
-          const cacheResp = new Response(blob, {
-            headers: { 'Content-Type': blob.type || 'audio/wav' },
+          const cacheResp = new Response(typedBlob, {
+            headers: { 'Content-Type': typedBlob.type || mimeType },
           });
           await cache.put(cacheUrl, cacheResp);
         } catch {}
       }
 
-      if (this.playToken !== token) return { url: null, quotaExceeded: false };
-      this.currentBlobUrl = URL.createObjectURL(blob);
-      return { url: this.currentBlobUrl, quotaExceeded: false };
+      if (this.playToken !== token) return null;
+      this.currentBlobUrl = URL.createObjectURL(typedBlob);
+      return this.currentBlobUrl;
     } catch {
       window.clearTimeout(timer);
       if (this.activeFetchAbort === controller) this.activeFetchAbort = null;
-      return { url: null, quotaExceeded: false };
+      return null;
     }
   }
 
@@ -315,7 +307,7 @@ class AudioArbitrator {
     };
     this.emit();
 
-    const { url, quotaExceeded } = await this.resolveLiveTtsUrl(speechText, 'ar-EG', token);
+    const url = await this.resolveLiveTtsUrl(speechText, 'ar-EG', token);
     if (this.playToken !== token) return;
 
     if (url) {
@@ -328,8 +320,7 @@ class AudioArbitrator {
         isLoading: false,
         isPlaying: true,
         isTranscriptFallback: false,
-        quotaExceeded: false,
-        playbackMode: 'gemini-tts',
+        playbackMode: 'live-tts',
         progress: 0,
       };
       this.emit();
@@ -345,7 +336,7 @@ class AudioArbitrator {
         if (this.playToken === token) this.stopAll();
       };
       el.onerror = () => {
-        this.activateTranscriptFallback(token, 'deep', params.captionAr, params.transcript, params.durationSec, false);
+        this.activateTranscriptFallback(token, 'deep', params.captionAr, params.transcript, params.durationSec);
       };
 
       try {
@@ -356,14 +347,7 @@ class AudioArbitrator {
       }
     }
 
-    this.activateTranscriptFallback(
-      token,
-      'deep',
-      params.captionAr,
-      params.transcript,
-      params.durationSec,
-      quotaExceeded
-    );
+    this.activateTranscriptFallback(token, 'deep', params.captionAr, params.transcript, params.durationSec);
   }
 
   private activateTranscriptFallback(
@@ -371,8 +355,7 @@ class AudioArbitrator {
     channel: AudioChannel,
     captionAr: string,
     transcript: RichSpan[] | undefined,
-    durationSec: number,
-    quotaExceeded = false
+    durationSec: number
   ): void {
     if (this.playToken !== token) return;
     this.state = {
@@ -382,7 +365,6 @@ class AudioArbitrator {
       isLoading: false,
       isPlaying: true,
       isTranscriptFallback: true,
-      quotaExceeded,
       playbackMode: 'transcript',
       progress: 0,
     };
@@ -422,7 +404,7 @@ class AudioArbitrator {
     };
     this.emit();
 
-    const { url, quotaExceeded } = await this.resolveLiveTtsUrl(textAr, 'ar-EG', token);
+    const url = await this.resolveLiveTtsUrl(textAr, 'ar-EG', token);
     if (this.playToken !== token) return;
 
     if (url) {
@@ -432,8 +414,7 @@ class AudioArbitrator {
         isLoading: false,
         isPlaying: true,
         isTranscriptFallback: false,
-        quotaExceeded: false,
-        playbackMode: 'gemini-tts',
+        playbackMode: 'live-tts',
         progress: 0,
       };
       this.emit();
@@ -455,7 +436,6 @@ class AudioArbitrator {
       isLoading: false,
       isPlaying: true,
       isTranscriptFallback: true,
-      quotaExceeded,
       playbackMode: 'transcript',
       progress: 0,
     };
@@ -506,9 +486,7 @@ class AudioArbitrator {
     const token = this.playToken;
     sfxEngine.setVoiceDucking(true);
 
-    // Reserve live Gemini TTS quota strictly for explicit Listen taps;
-    // automatic background coachSay uses cached audio if present or instant Cairo Arabic captions.
-    const { url } = await this.resolveLiveTtsUrl(chosen.textAr, 'ar-EG', token, { cacheOnly: true });
+    const url = await this.resolveLiveTtsUrl(chosen.textAr, 'ar-EG', token, { cacheOnly: true });
     if (this.playToken !== token) return false;
 
     if (url) {
@@ -518,8 +496,7 @@ class AudioArbitrator {
         isLoading: false,
         isPlaying: true,
         isTranscriptFallback: false,
-        quotaExceeded: false,
-        playbackMode: 'gemini-tts',
+        playbackMode: 'live-tts',
         progress: 0,
       };
       this.emit();
@@ -541,7 +518,6 @@ class AudioArbitrator {
       isLoading: false,
       isPlaying: true,
       isTranscriptFallback: true,
-      quotaExceeded: false,
       playbackMode: 'transcript',
       progress: 0,
     };
@@ -562,13 +538,12 @@ class AudioArbitrator {
       isLoading: true,
       isPlaying: false,
       isTranscriptFallback: false,
-      quotaExceeded: false,
       playbackMode: null,
       progress: 0,
     };
     this.emit();
 
-    const { url, quotaExceeded } = await this.resolveLiveTtsUrl(termEn, 'en-US', token);
+    const url = await this.resolveLiveTtsUrl(termEn, 'en-US', token);
     if (this.playToken !== token) return;
 
     if (url) {
@@ -580,8 +555,7 @@ class AudioArbitrator {
         isLoading: false,
         isPlaying: true,
         isTranscriptFallback: false,
-        quotaExceeded: false,
-        playbackMode: 'gemini-tts',
+        playbackMode: 'live-tts',
         progress: 0,
       };
       this.emit();
@@ -597,17 +571,14 @@ class AudioArbitrator {
     this.state = {
       ...this.state,
       channel: 'guide',
-      captionAr: quotaExceeded
-        ? `تم الوصول للحد اليومي المجاني للصوت — المصطلح: ${termEn}`
-        : `نطق المصطلح: ${termEn}`,
+      captionAr: `نطق المصطلح: ${termEn}`,
       isLoading: false,
       isPlaying: false,
       isTranscriptFallback: true,
-      quotaExceeded,
       playbackMode: 'transcript',
     };
     this.emit();
-    this.scheduleCaptionClear(2600);
+    this.scheduleCaptionClear(2200);
   }
 
   private scheduleCaptionClear(ms: number): void {
