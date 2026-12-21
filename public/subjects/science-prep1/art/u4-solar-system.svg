@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 250" width="560" height="250" role="img" aria-label="Solar System Inner Rocky Planets and Outer Gas Giants">
+  <style>
+    .lbl { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 700; fill: #0F172A; }
+    .sub { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 600; fill: #334155; }
+    .tiny { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 600; fill: #475569; }
+    .wlbl { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 700; fill: #FFFFFF; }
+  </style>
+  <rect x="0" y="0" width="560" height="250" rx="18" fill="#F8FAFC"/>
+  
+    <rect x="10" y="10" width="540" height="230" rx="14" fill="#0F172A"/>
+    <text x="280" y="34" text-anchor="middle" font-size="14.5" class="wlbl">The Solar System: 4 Inner Rocky vs. 4 Outer Gaseous Planets</text>
+
+    <!-- Sun -->
+    <circle cx="38" cy="130" r="36" fill="#FACC15" stroke="#F97316" stroke-width="4"/>
+    <text x="38" y="135" text-anchor="middle" font-size="12" font-weight="800" fill="#7C2D12">Sun</text>
+
+    <!-- Inner Rocky Planets -->
+    <rect x="84" y="54" width="176" height="148" rx="12" fill="#1E293B" stroke="#F59E0B" stroke-width="1.5"/>
+    <text x="172" y="74" text-anchor="middle" font-size="11.5" font-weight="800" fill="#FCD34D">Inner Rocky Planets</text>
+    <circle cx="106" cy="130" r="7" fill="#94A3B8"/><text x="106" y="156" text-anchor="middle" font-size="9.5" class="wlbl">Mercury</text>
+    <circle cx="146" cy="130" r="11" fill="#F59E0B"/><text x="146" y="156" text-anchor="middle" font-size="9.5" class="wlbl">Venus</text>
+    <circle cx="190" cy="130" r="12" fill="#3B82F6"/><circle cx="193" cy="127" r="4" fill="#22C55E"/><text x="190" y="156" text-anchor="middle" font-size="9.5" class="wlbl">Earth</text>
+    <circle cx="234" cy="130" r="9.5" fill="#EF4444"/><text x="234" y="156" text-anchor="middle" font-size="9.5" class="wlbl">Mars</text>
+    <text x="172" y="186" text-anchor="middle" font-size="10" fill="#CBD5E1">Solid Crust · High Density</text>
+
+    <!-- Asteroid Belt -->
+    <line x1="274" y1="64" x2="274" y2="196" stroke="#94A3B8" stroke-width="3" stroke-dasharray="3 6"/>
+    <text x="274" y="218" text-anchor="middle" font-size="9.5" fill="#94A3B8" font-weight="700">Asteroid Belt</text>
+
+    <!-- Outer Gaseous Planets -->
+    <rect x="288" y="54" width="248" height="148" rx="12" fill="#1E293B" stroke="#38BDF8" stroke-width="1.5"/>
+    <text x="412" y="74" text-anchor="middle" font-size="11.5" font-weight="800" fill="#7DD3FC">Outer Gaseous Planets</text>
+    <circle cx="326" cy="130" r="24" fill="#D97706"/><line x1="303" y1="126" x2="349" y2="126" stroke="#FEF3C7" stroke-width="3"/>
+    <text x="326" y="168" text-anchor="middle" font-size="9.5" class="wlbl">Jupiter</text>
+    <!-- Saturn + Ring -->
+    <ellipse cx="394" cy="130" rx="28" ry="8" fill="none" stroke="#FDE68A" stroke-width="3" transform="rotate(-18 394 130)"/>
+    <circle cx="394" cy="130" r="17" fill="#EAB308"/>
+    <text x="394" y="168" text-anchor="middle" font-size="9.5" class="wlbl">Saturn</text>
+    <circle cx="456" cy="130" r="14" fill="#38BDF8"/><text x="456" y="168" text-anchor="middle" font-size="9.5" class="wlbl">Uranus</text>
+    <circle cx="506" cy="130" r="13.5" fill="#2563EB"/><text x="506" y="168" text-anchor="middle" font-size="9.5" class="wlbl">Neptune</text>
+    <text x="412" y="190" text-anchor="middle" font-size="10" fill="#CBD5E1">No Solid Crust · H₂ &amp; He Gases</text>
+  
+</svg>

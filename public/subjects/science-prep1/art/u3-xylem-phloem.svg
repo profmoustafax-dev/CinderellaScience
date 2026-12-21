@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 250" width="560" height="250" role="img" aria-label="Plant Transport System Xylem and Phloem">
+  <style>
+    .lbl { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 700; fill: #0F172A; }
+    .sub { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 600; fill: #334155; }
+    .tiny { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 600; fill: #475569; }
+    .wlbl { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 700; fill: #FFFFFF; }
+  </style>
+  <rect x="0" y="0" width="560" height="250" rx="18" fill="#F8FAFC"/>
+  
+    <text x="280" y="24" text-anchor="middle" font-size="15" class="lbl">Transport System in Plants: Xylem vs. Phloem</text>
+
+    <!-- Xylem Tube (Left) -->
+    <rect x="44" y="46" width="220" height="186" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <rect x="84" y="64" width="44" height="148" rx="10" fill="#BFDBFE" stroke="#1D4ED8" stroke-width="3"/>
+    <!-- Upward Arrows -->
+    <path d="M106 196 L106 84" stroke="#1D4ED8" stroke-width="4"/>
+    <polygon points="98,92 106,76 114,92" fill="#1D4ED8"/>
+    <polygon points="98,144 106,128 114,144" fill="#1D4ED8"/>
+    <text x="196" y="88" text-anchor="middle" font-size="15" font-weight="800" fill="#1D4ED8">Xylem</text>
+    <text x="196" y="112" text-anchor="middle" font-size="12" class="lbl">ONE Way ↑</text>
+    <text x="196" y="136" text-anchor="middle" font-size="11.5" class="sub">Water &amp; Salts</text>
+    <text x="196" y="158" text-anchor="middle" font-size="11" class="tiny">Roots → Stem</text>
+    <text x="196" y="176" text-anchor="middle" font-size="11" class="tiny">→ Leaves</text>
+
+    <!-- Phloem Tube (Right) -->
+    <rect x="296" y="46" width="220" height="186" rx="14" fill="#ECFDF5" stroke="#10B981" stroke-width="2"/>
+    <rect x="336" y="64" width="44" height="148" rx="10" fill="#BBF7D0" stroke="#059669" stroke-width="3"/>
+    <!-- Sieve plates + Two-way Arrows -->
+    <line x1="336" y1="112" x2="380" y2="112" stroke="#059669" stroke-width="2.5" stroke-dasharray="4 3"/>
+    <line x1="336" y1="162" x2="380" y2="162" stroke="#059669" stroke-width="2.5" stroke-dasharray="4 3"/>
+    <path d="M350 192 L350 84" stroke="#047857" stroke-width="3"/><polygon points="344,90 350,78 356,90" fill="#047857"/>
+    <path d="M366 84 L366 192" stroke="#D97706" stroke-width="3"/><polygon points="360,186 366,198 372,186" fill="#D97706"/>
+    <text x="448" y="88" text-anchor="middle" font-size="15" font-weight="800" fill="#047857">Phloem</text>
+    <text x="448" y="112" text-anchor="middle" font-size="12" class="lbl">TWO Ways ↕</text>
+    <text x="448" y="136" text-anchor="middle" font-size="11.5" class="sub">Manufactured Food</text>
+    <text x="448" y="158" text-anchor="middle" font-size="11" class="tiny">Leaves → All</text>
+    <text x="448" y="176" text-anchor="middle" font-size="11" class="tiny">Plant Parts</text>
+  
+</svg>

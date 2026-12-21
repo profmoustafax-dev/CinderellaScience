@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 265" width="560" height="265" role="img" aria-label="Bohr Atom Model Energy Levels K L M N">
+  <style>
+    .lbl { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 700; fill: #0F172A; }
+    .sub { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 600; fill: #334155; }
+    .tiny { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 600; fill: #475569; }
+    .wlbl { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 700; fill: #FFFFFF; }
+  </style>
+  <rect x="0" y="0" width="560" height="265" rx="18" fill="#F8FAFC"/>
+  
+    <!-- Concentric Shells centered at (160, 136) -->
+    <circle cx="160" cy="136" r="110" fill="none" stroke="#A855F7" stroke-width="2" stroke-dasharray="5 3"/>
+    <circle cx="160" cy="136" r="84" fill="none" stroke="#3B82F6" stroke-width="2.2"/>
+    <circle cx="160" cy="136" r="58" fill="none" stroke="#10B981" stroke-width="2.2"/>
+    <circle cx="160" cy="136" r="34" fill="none" stroke="#F59E0B" stroke-width="2.5"/>
+    <!-- Nucleus K(19) -->
+    <circle cx="160" cy="136" r="20" fill="#EF4444"/>
+    <text x="160" y="133" text-anchor="middle" font-size="10.5" class="wlbl">+19</text>
+    <text x="160" y="145" text-anchor="middle" font-size="9.5" class="wlbl">±20</text>
+    <!-- Shell Labels -->
+    <rect x="151" y="95" width="18" height="15" rx="4" fill="#F59E0B"/><text x="160" y="106" text-anchor="middle" font-size="10" class="wlbl">K</text>
+    <rect x="151" y="70" width="18" height="15" rx="4" fill="#10B981"/><text x="160" y="81" text-anchor="middle" font-size="10" class="wlbl">L</text>
+    <rect x="151" y="44" width="18" height="15" rx="4" fill="#3B82F6"/><text x="160" y="55" text-anchor="middle" font-size="10" class="wlbl">M</text>
+    <rect x="151" y="18" width="18" height="15" rx="4" fill="#A855F7"/><text x="160" y="29" text-anchor="middle" font-size="10" class="wlbl">N</text>
+    <!-- Electron dots for K(19): 2, 8, 8, 1 -->
+    <circle cx="126" cy="136" r="5" fill="#1D4ED8"/><circle cx="194" cy="136" r="5" fill="#1D4ED8"/>
+    <circle cx="102" cy="136" r="4.5" fill="#059669"/><circle cx="218" cy="136" r="4.5" fill="#059669"/>
+    <circle cx="160" cy="194" r="4.5" fill="#059669"/><circle cx="119" cy="95" r="4.5" fill="#059669"/>
+    <circle cx="201" cy="95" r="4.5" fill="#059669"/><circle cx="119" cy="177" r="4.5" fill="#059669"/>
+    <circle cx="201" cy="177" r="4.5" fill="#059669"/><circle cx="136" cy="83" r="4.5" fill="#059669"/>
+    <circle cx="76" cy="136" r="4.5" fill="#2563EB"/><circle cx="244" cy="136" r="4.5" fill="#2563EB"/>
+    <circle cx="160" cy="220" r="4.5" fill="#2563EB"/><circle cx="100" cy="77" r="4.5" fill="#2563EB"/>
+    <circle cx="220" cy="77" r="4.5" fill="#2563EB"/><circle cx="100" cy="195" r="4.5" fill="#2563EB"/>
+    <circle cx="220" cy="195" r="4.5" fill="#2563EB"/><circle cx="195" cy="212" r="4.5" fill="#2563EB"/>
+    <circle cx="270" cy="136" r="6" fill="#9333EA"/>
+
+    <!-- Info Box Right -->
+    <rect x="296" y="24" width="244" height="218" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+    <text x="418" y="50" text-anchor="middle" font-size="14" class="lbl">Bohr Energy Levels (2n²)</text>
+    <line x1="312" y1="60" x2="524" y2="60" stroke="#E2E8F0" stroke-width="1.5"/>
+    <text x="314" y="84" font-size="12.5" class="lbl" fill="#D97706">K (n=1):  2(1)² = 2 e⁻</text>
+    <text x="314" y="108" font-size="12.5" class="lbl" fill="#059669">L (n=2):  2(2)² = 8 e⁻</text>
+    <text x="314" y="132" font-size="12.5" class="lbl" fill="#2563EB">M (n=3): 2(3)² = 18 e⁻</text>
+    <text x="314" y="156" font-size="12.5" class="lbl" fill="#9333EA">N (n=4): 2(4)² = 32 e⁻</text>
+    <rect x="310" y="172" width="216" height="56" rx="10" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.5"/>
+    <text x="418" y="193" text-anchor="middle" font-size="12" class="lbl">Outermost Shell Rule ≤ 8 e⁻</text>
+    <text x="418" y="214" text-anchor="middle" font-size="12.5" font-weight="800" fill="#B45309">Potassium ₁₉K:  2, 8, 8, 1</text>
+  
+</svg>

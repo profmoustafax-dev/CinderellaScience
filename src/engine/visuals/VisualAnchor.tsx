@@ -1,16 +1,22 @@
 import React, { useState } from 'react';
+import { X, ZoomIn } from 'lucide-react';
 import type { VisualPrimitiveKind } from '../types';
 import { playTapSfx } from '../audio/sfx';
 
 /**
- * LAW 05 — Parameterized Core Visual Primitives & Sanitized Inline SVG Renderer (<= 8 KB)
- * 100% subject-agnostic: renders conceptual structures driven purely by JSON params.
+ * LAW 05 (v1.2) — Scientific Illustration Renderer + Parameterized Core Visual Primitives
+ * - Supports compressed WebP / SVG `imageAsset` (<= 45 KB) and sanitized inline `svgAsset` (<= 16 KB)
+ * - 1-tap full-viewport zoom lightbox (`zoomable: true`) for crisp mobile inspection
+ * - Subject-agnostic parameterized fallbacks for comparison tables, pipelines, hubs, and labeled diagrams
  */
 
 interface VisualAnchorProps {
   primitive?: VisualPrimitiveKind;
   params?: Record<string, unknown>;
   svgAsset?: string;
+  imageAsset?: string;
+  packBasePath?: string;
+  zoomable?: boolean;
   altAr: string;
   onHotspotSelect?: (id: string) => void;
   selectedHotspotId?: string | null;
@@ -18,10 +24,19 @@ interface VisualAnchorProps {
 }
 
 function sanitizeSvg(raw: string): string | null {
-  if (!raw || raw.length > 8192) return null;
+  if (!raw || raw.length > 16384) return null;
   if (/<script|on\w+\s*=|javascript:/i.test(raw)) return null;
   if (!raw.trim().startsWith('<svg')) return null;
   return raw;
+}
+
+function resolveAssetUrl(asset: string, packBasePath?: string): string {
+  if (!asset) return '';
+  if (asset.startsWith('http') || asset.startsWith('./') || asset.startsWith('/') || asset.startsWith('data:')) {
+    return asset;
+  }
+  const base = (packBasePath || './subjects/science-prep1').replace(/\/+$/, '');
+  return `${base}/${asset.replace(/^\/+/, '')}`;
 }
 
 const HubMapVisual: React.FC<{ params: Record<string, unknown> }> = ({ params }) => {
@@ -30,9 +45,9 @@ const HubMapVisual: React.FC<{ params: Record<string, unknown> }> = ({ params })
   const activeIdx = typeof params.activeIndex === 'number' ? params.activeIndex : -1;
 
   return (
-    <svg viewBox="0 0 360 156" className="w-full h-full max-h-[156px]" role="img" aria-label={center}>
+    <svg viewBox="0 0 360 156" className="w-full h-auto max-h-[var(--visual-max-h,165px)]" role="img" aria-label={center}>
       {nodes.map((node, i) => {
-        const angle = ((i / Math.max(1, nodes.length)) * Math.PI * 2) - Math.PI / 2;
+        const angle = (i / Math.max(1, nodes.length)) * Math.PI * 2 - Math.PI / 2;
         const rx = 122;
         const ry = 54;
         const nx = 180 + Math.cos(angle) * rx;
@@ -73,14 +88,7 @@ const HubMapVisual: React.FC<{ params: Record<string, unknown> }> = ({ params })
           </g>
         );
       })}
-      <rect
-        x="126"
-        y="56"
-        width="108"
-        height="44"
-        rx="14"
-        fill="var(--brand-primary)"
-      />
+      <rect x="126" y="56" width="108" height="44" rx="14" fill="var(--brand-primary)" />
       <text x="180" y="82" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#FFFFFF">
         {center.slice(0, 18)}
       </text>
@@ -158,10 +166,10 @@ const ComparisonMiniVisual: React.FC<{ params: Record<string, unknown> }> = ({ p
   const rows = (params.rows as Array<{ label: string; values: string[] }>) ?? [];
 
   return (
-    <div className="w-full overflow-hidden rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-xs">
+    <div className="w-full overflow-x-auto rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-xs">
       <div
-        className="grid bg-[var(--bg-subtle)] font-bold text-[var(--ink-primary)] border-b border-[var(--border-hairline)]"
-        style={{ gridTemplateColumns: `1.1fr repeat(${headers.length}, 1fr)` }}
+        className="grid bg-[var(--bg-subtle)] font-bold text-[var(--ink-primary)] border-b border-[var(--border-hairline)] min-w-0"
+        style={{ gridTemplateColumns: `1.1fr repeat(${headers.length}, minmax(0, 1fr))` }}
       >
         <div className="px-2 py-1.5 text-[11px]">المقارنة</div>
         {headers.map((h, i) => (
@@ -173,12 +181,14 @@ const ComparisonMiniVisual: React.FC<{ params: Record<string, unknown> }> = ({ p
       {rows.slice(0, 4).map((r, rIdx) => (
         <div
           key={rIdx}
-          className="grid border-b last:border-b-0 border-[var(--border-hairline)]"
-          style={{ gridTemplateColumns: `1.1fr repeat(${headers.length}, 1fr)` }}
+          className="grid border-b last:border-b-0 border-[var(--border-hairline)] min-w-0"
+          style={{ gridTemplateColumns: `1.1fr repeat(${headers.length}, minmax(0, 1fr))` }}
         >
-          <div className="px-2 py-1.5 font-semibold text-[11px] text-[var(--ink-secondary)]">{r.label}</div>
+          <div className="px-2 py-1.5 font-semibold text-[11px] text-[var(--ink-secondary)] break-words">
+            {r.label}
+          </div>
           {r.values.map((v, cIdx) => (
-            <div key={cIdx} dir="ltr" className="px-2 py-1.5 text-center text-[11px] font-semibold tabular-nums">
+            <div key={cIdx} dir="ltr" className="px-2 py-1.5 text-center text-[11px] font-semibold tabular-nums break-words">
               {v}
             </div>
           ))}
@@ -203,7 +213,7 @@ const LabeledDiagramVisual: React.FC<{
     <div className="relative w-full flex flex-col items-center">
       <svg
         viewBox={zoomed ? '30 15 300 135' : '0 0 360 165'}
-        className="w-full h-full max-h-[165px] transition-all duration-200"
+        className="w-full h-auto max-h-[var(--visual-max-h,165px)] transition-all duration-200"
       >
         {shapes.map((sh, i) => {
           const kind = String(sh.kind ?? 'circle');
@@ -282,7 +292,6 @@ const LabeledDiagramVisual: React.FC<{
               role="button"
               tabIndex={0}
             >
-              {/* >= 44px equivalent invisible hit area */}
               <circle cx={hs.x} cy={hs.y} r="22" fill="transparent" />
               <circle
                 cx={hs.x}
@@ -313,7 +322,7 @@ const LabeledDiagramVisual: React.FC<{
             playTapSfx();
             setZoomed((z) => !z);
           }}
-          data-guide="زر تكبير وتصغير الرسم العلمي لتوضيح التفاصيل"
+          data-guide="زرار تكبير وتصغير الرسم العلمي عشان تشوفي التفاصيل بوضوح"
           className="absolute top-1 inset-inline-end-1 min-h-[34px] px-2.5 rounded-lg bg-[var(--bg-surface)]/90 border border-[var(--border-hairline)] text-[11px] font-semibold text-[var(--ink-secondary)]"
         >
           {zoomed ? 'تصغير' : 'تكبير'}
@@ -327,28 +336,184 @@ export const VisualAnchor: React.FC<VisualAnchorProps> = ({
   primitive,
   params = {},
   svgAsset,
+  imageAsset,
+  packBasePath,
+  zoomable,
   altAr,
   onHotspotSelect,
   selectedHotspotId,
   labeledMap,
 }) => {
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+
+  const canZoom = zoomable ?? Boolean(imageAsset || svgAsset);
+
+  if (imageAsset) {
+    const src = resolveAssetUrl(imageAsset, packBasePath);
+    return (
+      <>
+        <div className="relative w-full flex items-center justify-center rounded-2xl bg-white dark:bg-[#1C1830] p-1.5 border border-[var(--border-hairline)] overflow-hidden">
+          <button
+            type="button"
+            disabled={!canZoom}
+            onClick={() => {
+              if (!canZoom) return;
+              playTapSfx();
+              setLightboxOpen(true);
+            }}
+            aria-label={canZoom ? `كبّري الرسم العلمي: ${altAr}` : altAr}
+            className={`w-full flex items-center justify-center ${canZoom ? 'cursor-zoom-in' : 'cursor-default'}`}
+          >
+            <img
+              src={src}
+              alt={altAr}
+              loading="eager"
+              decoding="async"
+              className="w-full h-auto max-h-[var(--visual-max-h,175px)] object-contain select-none rounded-xl"
+            />
+          </button>
+
+          {canZoom && (
+            <button
+              type="button"
+              onClick={() => {
+                playTapSfx();
+                setLightboxOpen(true);
+              }}
+              aria-label="كبّري الرسم العلمي"
+              data-guide="دوسي هنا عشان تكبّري الرسم العلمي وتملي بيه الشاشة"
+              className="absolute bottom-1.5 inset-inline-end-1.5 min-h-[30px] px-2 rounded-lg bg-[var(--ink-primary)]/80 text-[var(--bg-canvas)] text-[10px] font-bold flex items-center gap-1 shadow-sm tap-tactile"
+            >
+              <ZoomIn className="w-3.5 h-3.5" />
+              كبّري
+            </button>
+          )}
+        </div>
+
+        {lightboxOpen && (
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={altAr}
+            onClick={() => {
+              playTapSfx();
+              setLightboxOpen(false);
+            }}
+            className="fixed inset-0 z-[70] bg-black/82 backdrop-blur-xs flex flex-col items-center justify-center p-3 sm:p-5"
+          >
+            <div
+              className="w-full max-w-3xl max-h-[90dvh] rounded-3xl bg-white dark:bg-[#1C1830] p-3 sm:p-4 shadow-2xl flex flex-col gap-2.5 overflow-hidden"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-center justify-between gap-2">
+                <p className="text-xs sm:text-sm font-bold text-[var(--ink-primary)] leading-snug">
+                  {altAr}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    playTapSfx();
+                    setLightboxOpen(false);
+                  }}
+                  aria-label="اقفلي التكبير"
+                  className="min-w-[44px] min-h-[44px] rounded-xl bg-[var(--bg-subtle)] text-[var(--ink-primary)] flex items-center justify-center shrink-0 tap-tactile"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+              <div className="flex-1 min-h-0 overflow-auto flex items-center justify-center rounded-2xl bg-[#FAF9FC] dark:bg-[#151226] p-2">
+                <img
+                  src={src}
+                  alt={altAr}
+                  className="w-full h-auto max-h-[72dvh] object-contain select-none"
+                />
+              </div>
+            </div>
+          </div>
+        )}
+      </>
+    );
+  }
+
   if (svgAsset) {
     const clean = sanitizeSvg(svgAsset);
     if (clean) {
       return (
-        <div
-          className="w-full flex items-center justify-center rounded-2xl bg-[var(--bg-subtle)]/55 p-2 border border-[var(--border-hairline)]"
-          role="img"
-          aria-label={altAr}
-          dangerouslySetInnerHTML={{ __html: clean }}
-        />
+        <>
+          <div className="relative w-full flex items-center justify-center rounded-2xl bg-white dark:bg-[#1C1830] p-1.5 border border-[var(--border-hairline)] overflow-hidden">
+            <div
+              role="img"
+              aria-label={altAr}
+              onClick={() => {
+                if (!canZoom) return;
+                playTapSfx();
+                setLightboxOpen(true);
+              }}
+              className={`w-full flex items-center justify-center [&>svg]:w-full [&>svg]:h-auto [&>svg]:max-h-[var(--visual-max-h,175px)] ${canZoom ? 'cursor-zoom-in' : ''}`}
+              dangerouslySetInnerHTML={{ __html: clean }}
+            />
+            {canZoom && (
+              <button
+                type="button"
+                onClick={() => {
+                  playTapSfx();
+                  setLightboxOpen(true);
+                }}
+                aria-label="كبّري الرسم العلمي"
+                className="absolute bottom-1.5 inset-inline-end-1.5 min-h-[30px] px-2 rounded-lg bg-[var(--ink-primary)]/80 text-[var(--bg-canvas)] text-[10px] font-bold flex items-center gap-1 shadow-sm tap-tactile"
+              >
+                <ZoomIn className="w-3.5 h-3.5" />
+                كبّري
+              </button>
+            )}
+          </div>
+
+          {lightboxOpen && (
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-label={altAr}
+              onClick={() => {
+                playTapSfx();
+                setLightboxOpen(false);
+              }}
+              className="fixed inset-0 z-[70] bg-black/82 backdrop-blur-xs flex flex-col items-center justify-center p-3 sm:p-5"
+            >
+              <div
+                className="w-full max-w-3xl max-h-[90dvh] rounded-3xl bg-white dark:bg-[#1C1830] p-3 sm:p-4 shadow-2xl flex flex-col gap-2.5 overflow-hidden"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-xs sm:text-sm font-bold text-[var(--ink-primary)] leading-snug">
+                    {altAr}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      playTapSfx();
+                      setLightboxOpen(false);
+                    }}
+                    aria-label="اقفلي التكبير"
+                    className="min-w-[44px] min-h-[44px] rounded-xl bg-[var(--bg-subtle)] text-[var(--ink-primary)] flex items-center justify-center shrink-0 tap-tactile"
+                  >
+                    <X className="w-5 h-5" />
+                  </button>
+                </div>
+                <div
+                  className="flex-1 min-h-0 overflow-auto flex items-center justify-center rounded-2xl bg-[#FAF9FC] dark:bg-[#151226] p-2 [&>svg]:w-full [&>svg]:h-auto [&>svg]:max-h-[72dvh]"
+                  dangerouslySetInnerHTML={{ __html: clean }}
+                />
+              </div>
+            </div>
+          )}
+        </>
       );
     }
   }
 
   return (
     <div
-      className="w-full flex items-center justify-center rounded-2xl bg-[var(--bg-subtle)]/55 p-2 border border-[var(--border-hairline)] min-h-[96px]"
+      className="w-full flex items-center justify-center rounded-2xl bg-[var(--bg-subtle)]/55 p-1.5 sm:p-2 border border-[var(--border-hairline)] min-h-[72px]"
       aria-label={altAr}
     >
       {primitive === 'HubMap' && <HubMapVisual params={params} />}

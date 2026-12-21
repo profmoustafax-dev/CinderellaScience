@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 250" width="560" height="250" role="img" aria-label="Atomic Models Dalton Thomson Rutherford">
+  <style>
+    .lbl { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 700; fill: #0F172A; }
+    .sub { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 600; fill: #334155; }
+    .tiny { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 600; fill: #475569; }
+    .wlbl { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 700; fill: #FFFFFF; }
+  </style>
+  <rect x="0" y="0" width="560" height="250" rx="18" fill="#F8FAFC"/>
+  
+    <defs>
+      <radialGradient id="dalton" cx="35%" cy="30%" r="70%">
+        <stop offset="0%" stop-color="#93C5FD"/><stop offset="100%" stop-color="#1D4ED8"/>
+      </radialGradient>
+      <radialGradient id="thomson" cx="35%" cy="30%" r="70%">
+        <stop offset="0%" stop-color="#FDE68A"/><stop offset="100%" stop-color="#D97706"/>
+      </radialGradient>
+    </defs>
+    <text x="280" y="28" text-anchor="middle" font-size="15" class="lbl">Evolution of Atomic Models</text>
+
+    <!-- Dalton -->
+    <rect x="20" y="44" width="156" height="188" rx="14" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.8"/>
+    <circle cx="98" cy="116" r="44" fill="url(#dalton)"/>
+    <text x="98" y="184" text-anchor="middle" font-size="13.5" class="lbl">1. Dalton</text>
+    <text x="98" y="203" text-anchor="middle" font-size="11" class="tiny">Solid indivisible</text>
+    <text x="98" y="217" text-anchor="middle" font-size="11" class="tiny">sphere</text>
+
+    <!-- Arrow -->
+    <path d="M180 120 L198 120" stroke="#64748B" stroke-width="2.5"/><polygon points="195,115 203,120 195,125" fill="#64748B"/>
+
+    <!-- Thomson -->
+    <rect x="202" y="44" width="156" height="188" rx="14" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.8"/>
+    <circle cx="280" cy="116" r="44" fill="url(#thomson)" stroke="#B45309" stroke-width="1.5"/>
+    <text x="280" y="96" text-anchor="middle" font-size="14" fill="#92400E" font-weight="800">+</text>
+    <text x="260" y="132" text-anchor="middle" font-size="14" fill="#92400E" font-weight="800">+</text>
+    <text x="302" y="128" text-anchor="middle" font-size="14" fill="#92400E" font-weight="800">+</text>
+    <circle cx="258" cy="100" r="7" fill="#2563EB"/><text x="258" y="104" text-anchor="middle" font-size="11" class="wlbl">-</text>
+    <circle cx="300" cy="96" r="7" fill="#2563EB"/><text x="300" y="100" text-anchor="middle" font-size="11" class="wlbl">-</text>
+    <circle cx="280" cy="122" r="7" fill="#2563EB"/><text x="280" y="126" text-anchor="middle" font-size="11" class="wlbl">-</text>
+    <circle cx="294" cy="144" r="7" fill="#2563EB"/><text x="294" y="148" text-anchor="middle" font-size="11" class="wlbl">-</text>
+    <circle cx="262" cy="142" r="7" fill="#2563EB"/><text x="262" y="146" text-anchor="middle" font-size="11" class="wlbl">-</text>
+    <text x="280" y="184" text-anchor="middle" font-size="13.5" class="lbl">2. Thomson</text>
+    <text x="280" y="203" text-anchor="middle" font-size="11" class="tiny">Positive sphere +</text>
+    <text x="280" y="217" text-anchor="middle" font-size="11" class="tiny">embedded electrons</text>
+
+    <!-- Arrow -->
+    <path d="M362 120 L380 120" stroke="#64748B" stroke-width="2.5"/><polygon points="377,115 385,120 377,125" fill="#64748B"/>
+
+    <!-- Rutherford -->
+    <rect x="384" y="44" width="156" height="188" rx="14" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.8"/>
+    <ellipse cx="462" cy="116" rx="46" ry="18" fill="none" stroke="#6366F1" stroke-width="1.8" transform="rotate(30 462 116)"/>
+    <ellipse cx="462" cy="116" rx="46" ry="18" fill="none" stroke="#6366F1" stroke-width="1.8" transform="rotate(-30 462 116)"/>
+    <ellipse cx="462" cy="116" rx="46" ry="18" fill="none" stroke="#8B5CF6" stroke-width="1.8" transform="rotate(90 462 116)"/>
+    <circle cx="462" cy="116" r="12" fill="#EF4444"/>
+    <text x="462" y="120" text-anchor="middle" font-size="12" class="wlbl">+</text>
+    <circle cx="424" cy="95" r="6" fill="#2563EB"/><circle cx="500" cy="138" r="6" fill="#2563EB"/><circle cx="462" cy="70" r="6" fill="#2563EB"/>
+    <text x="462" y="184" text-anchor="middle" font-size="13.5" class="lbl">3. Rutherford</text>
+    <text x="462" y="203" text-anchor="middle" font-size="11" class="tiny">Central Nucleus +</text>
+    <text x="462" y="217" text-anchor="middle" font-size="11" class="tiny">orbiting electrons</text>
+  
+</svg>

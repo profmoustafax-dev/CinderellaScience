@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 260" width="560" height="260" role="img" aria-label="Stem Cells Differentiation into Specialized Cells">
+  <style>
+    .lbl { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 700; fill: #0F172A; }
+    .sub { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 600; fill: #334155; }
+    .tiny { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 600; fill: #475569; }
+    .wlbl { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 700; fill: #FFFFFF; }
+  </style>
+  <rect x="0" y="0" width="560" height="260" rx="18" fill="#F8FAFC"/>
+  
+    <text x="280" y="24" text-anchor="middle" font-size="15" class="lbl">Stem Cells Differentiate into Specialized Human Cells</text>
+
+    <!-- Central Stem Cell -->
+    <circle cx="106" cy="138" r="54" fill="#DCFCE7" stroke="#16A34A" stroke-width="3.5"/>
+    <circle cx="106" cy="138" r="24" fill="#4ADE80" stroke="#15803D" stroke-width="2"/>
+    <text x="106" y="212" text-anchor="middle" font-size="13.5" font-weight="800" fill="#15803D">Stem Cells</text>
+    <text x="106" y="230" text-anchor="middle" font-size="11" class="sub">Undifferentiated</text>
+    <text x="106" y="244" text-anchor="middle" font-size="10.5" class="tiny">Self-renew &amp; transform</text>
+
+    <!-- Branching Arrows -->
+    <g fill="none" stroke="#0EA5E9" stroke-width="2.5">
+      <path d="M164 114 Q216 64 268 64"/>
+      <path d="M166 128 Q216 112 268 112"/>
+      <path d="M166 148 Q216 164 268 164"/>
+      <path d="M164 162 Q216 212 268 212"/>
+    </g>
+
+    <!-- 1. Nerve Cell -->
+    <rect x="274" y="42" width="266" height="42" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.8"/>
+    <circle cx="302" cy="63" r="10" fill="#3B82F6"/><line x1="312" y1="63" x2="352" y2="63" stroke="#F59E0B" stroke-width="3"/>
+    <text x="366" y="61" font-size="12.5" class="lbl">Nerve Cell (Neuron)</text>
+    <text x="366" y="76" font-size="10.5" class="tiny">Forms Brain &amp; Nervous System</text>
+
+    <!-- 2. Intestinal Cells -->
+    <rect x="274" y="92" width="266" height="42" rx="10" fill="#FCE7F3" stroke="#EC4899" stroke-width="1.8"/>
+    <rect x="290" y="102" width="14" height="22" rx="3" fill="#F472B6"/><rect x="308" y="102" width="14" height="22" rx="3" fill="#F472B6"/><rect x="326" y="102" width="14" height="22" rx="3" fill="#F472B6"/>
+    <text x="366" y="111" font-size="12.5" class="lbl">Intestinal Cells</text>
+    <text x="366" y="126" font-size="10.5" class="tiny">Absorb digested food in Intestine</text>
+
+    <!-- 3. Liver Cells -->
+    <rect x="274" y="142" width="266" height="42" rx="10" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.8"/>
+    <circle cx="300" cy="158" r="7" fill="#8B5CF6"/><circle cx="316" cy="158" r="7" fill="#8B5CF6"/><circle cx="332" cy="158" r="7" fill="#8B5CF6"/>
+    <circle cx="308" cy="171" r="7" fill="#7C3AED"/><circle cx="324" cy="171" r="7" fill="#7C3AED"/>
+    <text x="366" y="161" font-size="12.5" class="lbl">Liver Cells</text>
+    <text x="366" y="176" font-size="10.5" class="tiny">Form Liver tissue</text>
+
+    <!-- 4. Muscle Cells -->
+    <rect x="274" y="192" width="266" height="42" rx="10" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.8"/>
+    <rect x="290" y="203" width="56" height="9" rx="4" fill="#EF4444"/><rect x="290" y="215" width="56" height="9" rx="4" fill="#DC2626"/>
+    <text x="366" y="211" font-size="12.5" class="lbl">Muscle Cells (Fibers)</text>
+    <text x="366" y="226" font-size="10.5" class="tiny">Contraction &amp; movement</text>
+  
+</svg>

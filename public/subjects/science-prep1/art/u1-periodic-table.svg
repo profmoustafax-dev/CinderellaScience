@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 260" width="560" height="260" role="img" aria-label="Modern Periodic Table Blocks s p d f">
+  <style>
+    .lbl { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 700; fill: #0F172A; }
+    .sub { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 600; fill: #334155; }
+    .tiny { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 600; fill: #475569; }
+    .wlbl { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 700; fill: #FFFFFF; }
+  </style>
+  <rect x="0" y="0" width="560" height="260" rx="18" fill="#F8FAFC"/>
+  
+    <text x="280" y="24" text-anchor="middle" font-size="15" class="lbl">Modern Periodic Table (7 Periods · 18 Groups · 4 Blocks)</text>
+    <!-- s-block (Groups 1A, 2A) -->
+    <rect x="26" y="46" width="60" height="136" rx="8" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+    <text x="56" y="108" text-anchor="middle" font-size="15" font-weight="800" fill="#1D4ED8">s-block</text>
+    <text x="56" y="128" text-anchor="middle" font-size="11" class="sub">1A, 2A</text>
+    <text x="56" y="144" text-anchor="middle" font-size="10" class="tiny">Left</text>
+    <!-- d-block (Transition) -->
+    <rect x="94" y="92" width="246" height="90" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+    <text x="217" y="132" text-anchor="middle" font-size="15" font-weight="800" fill="#B45309">d-block (Transition Metals)</text>
+    <text x="217" y="152" text-anchor="middle" font-size="11" class="sub">Middle · 10 Groups (Starts Period 4)</text>
+    <!-- p-block (Right) -->
+    <rect x="348" y="46" width="186" height="136" rx="8" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
+    <rect x="502" y="46" width="32" height="136" rx="6" fill="#E9D5FF" stroke="#9333EA" stroke-width="1.8"/>
+    <text x="424" y="108" text-anchor="middle" font-size="15" font-weight="800" fill="#15803D">p-block</text>
+    <text x="424" y="128" text-anchor="middle" font-size="11" class="sub">3A → 7A + 0</text>
+    <text x="424" y="144" text-anchor="middle" font-size="10" class="tiny">Metalloids + Nonmetals</text>
+    <text x="518" y="114" text-anchor="middle" font-size="10" font-weight="800" fill="#6B21A8" transform="rotate(-90 518 114)">Noble (0)</text>
+    <!-- f-block (Bottom) -->
+    <rect x="94" y="196" width="380" height="44" rx="8" fill="#FCE7F3" stroke="#DB2777" stroke-width="2"/>
+    <text x="284" y="223" text-anchor="middle" font-size="13.5" font-weight="800" fill="#BE185D">f-block  (Lanthanides &amp; Actinides — Below Table)</text>
+
+    <!-- Period & Group Arrows -->
+    <text x="195" y="64" font-size="11.5" font-weight="700" fill="#0F172A">Periods (7 Horizontal Rows) →</text>
+    <path d="M120 74 L320 74" stroke="#0F172A" stroke-width="2"/><polygon points="316,69 326,74 316,79" fill="#0F172A"/>
+  
+</svg>

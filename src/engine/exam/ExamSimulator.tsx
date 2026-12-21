@@ -98,6 +98,7 @@ export const ExamSimulator: React.FC<ExamSimulatorProps> = ({ examId }) => {
         title="الامتحان الرسمي"
         showBack
         isExamMode
+        centerContent
         stageKey="exam-missing"
         bottomZone={
           <button
@@ -105,11 +106,11 @@ export const ExamSimulator: React.FC<ExamSimulatorProps> = ({ examId }) => {
             onClick={() => navigate('#/')}
             className="w-full min-h-[52px] rounded-2xl bg-[var(--brand-primary)] text-white font-bold text-sm"
           >
-            الرجوع للرئيسية
+            ارجعي للرئيسية
           </button>
         }
       >
-        <p className="text-center text-sm text-[var(--ink-secondary)]">ورقة الامتحان غير متاحة حالياً.</p>
+        <p className="text-center text-sm text-[var(--ink-secondary)]">ورقة الامتحان مش متاحة دلوقتي.</p>
       </Shell>
     );
   }
@@ -170,13 +171,14 @@ export const ExamSimulator: React.FC<ExamSimulatorProps> = ({ examId }) => {
         subtitle={blueprint.titleEn}
         showBack
         isExamMode
+        centerContent
         stageKey={`exam-intro-${examId}`}
         bottomZone={
           <button
             type="button"
             onPointerDown={() => playTapSfx()}
             onClick={() => setPhase('active')}
-            data-guide="ابدئي ورقة الامتحان الرسمية الآن بدون مقاطعة"
+            data-guide="دوسي هنا عشان تبدئي ورقة الامتحان الرسمية دلوقتي من غير مقاطعة"
             className="w-full min-h-[54px] rounded-2xl bg-[var(--brand-primary)] text-white font-bold text-base tap-tactile"
           >
             ابدئي الامتحان بثقة
@@ -239,6 +241,7 @@ export const ExamSimulator: React.FC<ExamSimulatorProps> = ({ examId }) => {
         title="نتيجة الامتحان الرسمي"
         subtitle={blueprint.titleAr}
         showBack
+        centerContent
         stageKey={`exam-debrief-${examId}`}
         bottomZone={
           <div className="flex items-center gap-2">
@@ -250,11 +253,11 @@ export const ExamSimulator: React.FC<ExamSimulatorProps> = ({ examId }) => {
                   queueExamRemediation(missedIds);
                   navigate('#/practice/exam-remediation');
                 }}
-                data-guide="ينقل الأسئلة التي تحتاج مراجعة فوراً إلى حلقة التدريب الذكية"
+                data-guide="هياخد الأسئلة اللي محتاجة مراجعة على طول لحلقة التدريب الذكية"
                 className="flex-1 min-h-[54px] rounded-2xl bg-[var(--brand-primary)] text-white font-bold text-sm flex items-center justify-center gap-2 tap-tactile"
               >
                 <Wrench className="w-4 h-4" />
-                عالج أخطاء الامتحان ({missedIds.length})
+                صلّحي أخطاء الامتحان ({missedIds.length})
               </button>
             )}
             <button
@@ -337,14 +340,14 @@ export const ExamSimulator: React.FC<ExamSimulatorProps> = ({ examId }) => {
             type="button"
             onPointerDown={() => playTapSfx()}
             onClick={lockAndNext}
-            data-guide="ثبّتي إجابتك وانتقلي للسؤال التالي في الورقة"
+            data-guide="ثبّتي إجابتك وروحي للسؤال اللي بعده في الورقة"
             className={`flex-1 min-h-[52px] rounded-2xl font-bold text-sm tap-tactile ${
               currentReady
                 ? 'bg-[var(--brand-primary)] text-white'
                 : 'bg-[var(--bg-subtle)] text-[var(--ink-secondary)]'
             }`}
           >
-            {currentIdx + 1 === flatEntries.length ? 'تسليم ورقة الامتحان' : 'تأكيد والانتقال للتالي'}
+            {currentIdx + 1 === flatEntries.length ? 'تسليم ورقة الامتحان' : 'ثبّتي وروحي للي بعده'}
           </button>
         </div>
       }

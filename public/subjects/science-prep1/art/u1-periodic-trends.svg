@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 250" width="560" height="250" role="img" aria-label="Atomic Radius Periodic Trends">
+  <style>
+    .lbl { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 700; fill: #0F172A; }
+    .sub { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 600; fill: #334155; }
+    .tiny { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 600; fill: #475569; }
+    .wlbl { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 700; fill: #FFFFFF; }
+  </style>
+  <rect x="0" y="0" width="560" height="250" rx="18" fill="#F8FAFC"/>
+  
+    <text x="280" y="26" text-anchor="middle" font-size="15" class="lbl">Atomic Radius Trends in the Periodic Table</text>
+
+    <!-- Period Arrow Across -->
+    <path d="M100 54 L468 54" stroke="#DC2626" stroke-width="3"/><polygon points="464,48 476,54 464,60" fill="#DC2626"/>
+    <text x="284" y="46" text-anchor="middle" font-size="12" font-weight="800" fill="#DC2626">Across a Period → Atomic Radius DECREASES</text>
+
+    <!-- Row of shrinking atoms -->
+    <circle cx="116" cy="96" r="24" fill="#3B82F6"/><text x="116" y="100" text-anchor="middle" font-size="12" class="wlbl">Li</text>
+    <circle cx="194" cy="96" r="20" fill="#6366F1"/><text x="194" y="100" text-anchor="middle" font-size="11" class="wlbl">Be</text>
+    <circle cx="268" cy="96" r="17" fill="#8B5CF6"/><text x="268" y="100" text-anchor="middle" font-size="11" class="wlbl">B</text>
+    <circle cx="338" cy="96" r="14.5" fill="#EC4899"/><text x="338" y="100" text-anchor="middle" font-size="10.5" class="wlbl">C</text>
+    <circle cx="404" cy="96" r="12.5" fill="#F97316"/><text x="404" y="100" text-anchor="middle" font-size="10" class="wlbl">O</text>
+    <circle cx="464" cy="96" r="10.5" fill="#EF4444"/><text x="464" y="100" text-anchor="middle" font-size="10" class="wlbl">F</text>
+
+    <!-- Group Arrow Down -->
+    <path d="M54 92 L54 216" stroke="#059669" stroke-width="3"/><polygon points="48,212 54,224 60,212" fill="#059669"/>
+    <text x="40" y="156" text-anchor="middle" font-size="11.5" font-weight="800" fill="#059669" transform="rotate(-90 40 156)">Down Group ↑ Size</text>
+
+    <!-- Column of growing atoms (1A Alkali Metals) -->
+    <circle cx="116" cy="148" r="28" fill="#2563EB"/><text x="116" y="153" text-anchor="middle" font-size="12.5" class="wlbl">Na</text>
+    <circle cx="116" cy="208" r="33" fill="#1D4ED8"/><text x="116" y="213" text-anchor="middle" font-size="13.5" class="wlbl">K</text>
+
+    <!-- Summary Badges -->
+    <rect x="196" y="140" width="336" height="92" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+    <text x="214" y="166" font-size="12.5" font-weight="800" fill="#1D4ED8">• Group 1A (Alkali Metals): Largest atoms</text>
+    <text x="214" y="190" font-size="12.5" font-weight="800" fill="#DC2626">• Group 7A (Halogens): Smallest active atoms</text>
+    <text x="214" y="214" font-size="12" class="sub">• More energy levels down a group = larger radius</text>
+  
+</svg>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 260" width="560" height="260" role="img" aria-label="Classification of Matter Pure Substances and Mixtures">
+  <style>
+    .lbl { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 700; fill: #0F172A; }
+    .sub { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 600; fill: #334155; }
+    .tiny { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 600; fill: #475569; }
+    .wlbl { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 700; fill: #FFFFFF; }
+  </style>
+  <rect x="0" y="0" width="560" height="260" rx="18" fill="#F8FAFC"/>
+  
+    <text x="280" y="24" text-anchor="middle" font-size="15" class="lbl">Classification of Matter</text>
+
+    <!-- Pure Substances Group -->
+    <rect x="18" y="40" width="256" height="202" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <text x="146" y="64" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1D4ED8">Pure Substances</text>
+    <!-- Element Beaker -->
+    <rect x="32" y="76" width="106" height="106" rx="10" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.8"/>
+    <circle cx="66" cy="108" r="10" fill="#2563EB"/><circle cx="102" cy="108" r="10" fill="#2563EB"/>
+    <circle cx="84" cy="134" r="10" fill="#2563EB"/><circle cx="62" cy="158" r="10" fill="#2563EB"/>
+    <circle cx="106" cy="158" r="10" fill="#2563EB"/>
+    <text x="85" y="202" text-anchor="middle" font-size="12.5" class="lbl">Element</text>
+    <text x="85" y="218" text-anchor="middle" font-size="10.5" class="tiny">1 type of atom (O₂, Fe)</text>
+    <!-- Compound Beaker -->
+    <rect x="154" y="76" width="106" height="106" rx="10" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.8"/>
+    <circle cx="186" cy="108" r="10" fill="#EF4444"/><circle cx="174" cy="116" r="6" fill="#3B82F6"/><circle cx="198" cy="116" r="6" fill="#3B82F6"/>
+    <circle cx="228" cy="116" r="10" fill="#EF4444"/><circle cx="216" cy="124" r="6" fill="#3B82F6"/><circle cx="240" cy="124" r="6" fill="#3B82F6"/>
+    <circle cx="204" cy="154" r="10" fill="#EF4444"/><circle cx="192" cy="162" r="6" fill="#3B82F6"/><circle cx="216" cy="162" r="6" fill="#3B82F6"/>
+    <text x="207" y="202" text-anchor="middle" font-size="12.5" class="lbl">Compound</text>
+    <text x="207" y="218" text-anchor="middle" font-size="10.5" class="tiny">Bonded atoms (H₂O)</text>
+
+    <!-- Mixtures Group -->
+    <rect x="286" y="40" width="256" height="202" rx="14" fill="#ECFDF5" stroke="#10B981" stroke-width="2"/>
+    <text x="414" y="64" text-anchor="middle" font-size="13.5" font-weight="800" fill="#047857">Mixtures (Physical)</text>
+    <!-- Homogeneous -->
+    <rect x="300" y="76" width="106" height="106" rx="10" fill="#E0F2FE" stroke="#34D399" stroke-width="1.8"/>
+    <circle cx="324" cy="102" r="6" fill="#0EA5E9"/><circle cx="354" cy="100" r="6" fill="#F59E0B"/>
+    <circle cx="384" cy="108" r="6" fill="#0EA5E9"/><circle cx="336" cy="134" r="6" fill="#F59E0B"/>
+    <circle cx="368" cy="134" r="6" fill="#0EA5E9"/><circle cx="324" cy="160" r="6" fill="#0EA5E9"/>
+    <circle cx="354" cy="162" r="6" fill="#F59E0B"/><circle cx="384" cy="158" r="6" fill="#F59E0B"/>
+    <text x="353" y="202" text-anchor="middle" font-size="12" class="lbl">Homogeneous</text>
+    <text x="353" y="218" text-anchor="middle" font-size="10.5" class="tiny">Salt + Water (Uniform)</text>
+    <!-- Heterogeneous -->
+    <rect x="422" y="76" width="106" height="106" rx="10" fill="#FFFFFF" stroke="#34D399" stroke-width="1.8"/>
+    <rect x="424" y="138" width="102" height="42" rx="6" fill="#FDE68A"/>
+    <circle cx="448" cy="160" r="8" fill="#B45309"/><circle cx="476" cy="164" r="8" fill="#B45309"/><circle cx="504" cy="158" r="8" fill="#B45309"/>
+    <rect x="424" y="78" width="102" height="58" rx="6" fill="#BAE6FD" opacity="0.6"/>
+    <text x="475" y="202" text-anchor="middle" font-size="12" class="lbl">Heterogeneous</text>
+    <text x="475" y="218" text-anchor="middle" font-size="10.5" class="tiny">Sand + Water (Layers)</text>
+  
+</svg>

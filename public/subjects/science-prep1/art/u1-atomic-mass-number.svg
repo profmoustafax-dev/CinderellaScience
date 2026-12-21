@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 250" width="560" height="250" role="img" aria-label="Atomic Number and Mass Number Notation 23 11 Na">
+  <style>
+    .lbl { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 700; fill: #0F172A; }
+    .sub { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 600; fill: #334155; }
+    .tiny { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 600; fill: #475569; }
+    .wlbl { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 700; fill: #FFFFFF; }
+  </style>
+  <rect x="0" y="0" width="560" height="250" rx="18" fill="#F8FAFC"/>
+  
+    <!-- Element Card -->
+    <rect x="200" y="42" width="160" height="166" rx="18" fill="#EFF6FF" stroke="#2563EB" stroke-width="3"/>
+    <text x="292" y="148" text-anchor="middle" font-size="68" font-weight="800" fill="#0F172A">Na</text>
+    <text x="292" y="190" text-anchor="middle" font-size="13" class="sub">Sodium Atom</text>
+    <!-- Mass Number Badge -->
+    <rect x="212" y="54" width="46" height="36" rx="8" fill="#EF4444"/>
+    <text x="235" y="79" text-anchor="middle" font-size="22" class="wlbl">23</text>
+    <!-- Atomic Number Badge -->
+    <rect x="212" y="154" width="46" height="36" rx="8" fill="#0EA5E9"/>
+    <text x="235" y="179" text-anchor="middle" font-size="22" class="wlbl">11</text>
+
+    <!-- Left Callouts -->
+    <line x1="212" y1="72" x2="178" y2="72" stroke="#EF4444" stroke-width="2.5"/>
+    <rect x="16" y="42" width="162" height="64" rx="12" fill="#FEF2F2" stroke="#EF4444" stroke-width="2"/>
+    <text x="97" y="65" text-anchor="middle" font-size="13" font-weight="800" fill="#B91C1C">Mass Number (A)</text>
+    <text x="97" y="86" text-anchor="middle" font-size="12" class="sub">Protons + Neutrons</text>
+
+    <line x1="212" y1="172" x2="178" y2="172" stroke="#0EA5E9" stroke-width="2.5"/>
+    <rect x="16" y="140" width="162" height="64" rx="12" fill="#F0F9FF" stroke="#0EA5E9" stroke-width="2"/>
+    <text x="97" y="163" text-anchor="middle" font-size="13" font-weight="800" fill="#0369A1">Atomic Number (Z)</text>
+    <text x="97" y="184" text-anchor="middle" font-size="12" class="sub">Protons = Electrons</text>
+
+    <!-- Right Formula Box -->
+    <rect x="382" y="50" width="162" height="148" rx="14" fill="#ECFDF5" stroke="#10B981" stroke-width="2"/>
+    <text x="463" y="78" text-anchor="middle" font-size="13.5" font-weight="800" fill="#047857">Neutrons (N)</text>
+    <text x="463" y="106" text-anchor="middle" font-size="14" class="lbl">N = A − Z</text>
+    <text x="463" y="132" text-anchor="middle" font-size="15" font-weight="800" fill="#059669">23 − 11 = 12</text>
+    <line x1="398" y1="146" x2="528" y2="146" stroke="#A7F3D0" stroke-width="1.5"/>
+    <text x="463" y="168" text-anchor="middle" font-size="11.5" class="sub">p⁺ = 11  |  e⁻ = 11</text>
+    <text x="463" y="186" text-anchor="middle" font-size="11.5" class="sub">n⁰ = 12</text>
+  
+</svg>

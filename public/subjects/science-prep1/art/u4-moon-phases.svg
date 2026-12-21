@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 250" width="560" height="250" role="img" aria-label="Moon Phases Cycle 29.5 Days">
+  <style>
+    .lbl { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 700; fill: #0F172A; }
+    .sub { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 600; fill: #334155; }
+    .tiny { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 600; fill: #475569; }
+    .wlbl { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 700; fill: #FFFFFF; }
+  </style>
+  <rect x="0" y="0" width="560" height="250" rx="18" fill="#F8FAFC"/>
+  
+    <rect x="10" y="10" width="540" height="230" rx="14" fill="#0F172A"/>
+    <text x="280" y="34" text-anchor="middle" font-size="14.5" class="wlbl">Phases of the Moon (Lunar Month = 29.5 Days)</text>
+
+    <!-- 5 Major Phases in Row -->
+    <!-- New Moon -->
+    <circle cx="72" cy="116" r="28" fill="#1E293B" stroke="#64748B" stroke-width="2"/>
+    <text x="72" y="168" text-anchor="middle" font-size="12" class="wlbl">New Moon</text>
+    <text x="72" y="185" text-anchor="middle" font-size="10.5" fill="#94A3B8">Day 1</text>
+
+    <!-- Waxing Crescent -->
+    <circle cx="176" cy="116" r="28" fill="#1E293B" stroke="#64748B" stroke-width="2"/>
+    <path d="M176 88 A28 28 0 0 1 176 144 A16 28 0 0 0 176 88 Z" fill="#FDE68A"/>
+    <text x="176" y="168" text-anchor="middle" font-size="12" class="wlbl">Waxing Crescent</text>
+    <text x="176" y="185" text-anchor="middle" font-size="10.5" fill="#94A3B8">Day 3–4</text>
+
+    <!-- First Quarter -->
+    <circle cx="280" cy="116" r="28" fill="#1E293B" stroke="#64748B" stroke-width="2"/>
+    <path d="M280 88 A28 28 0 0 1 280 144 Z" fill="#FDE68A"/>
+    <text x="280" y="168" text-anchor="middle" font-size="12" class="wlbl">First Quarter</text>
+    <text x="280" y="185" text-anchor="middle" font-size="10.5" fill="#94A3B8">Day 7</text>
+
+    <!-- Full Moon -->
+    <circle cx="384" cy="116" r="28" fill="#FEF08A" stroke="#FACC15" stroke-width="2.5"/>
+    <circle cx="375" cy="108" r="5" fill="#EAB308" opacity="0.45"/><circle cx="395" cy="124" r="6" fill="#EAB308" opacity="0.45"/>
+    <text x="384" y="168" text-anchor="middle" font-size="12" font-weight="800" fill="#FDE047">Full Moon</text>
+    <text x="384" y="185" text-anchor="middle" font-size="10.5" fill="#FDE047">Day 14</text>
+
+    <!-- Last Quarter -->
+    <circle cx="488" cy="116" r="28" fill="#1E293B" stroke="#64748B" stroke-width="2"/>
+    <path d="M488 88 A28 28 0 0 0 488 144 Z" fill="#FDE68A"/>
+    <text x="488" y="168" text-anchor="middle" font-size="12" class="wlbl">Last Quarter</text>
+    <text x="488" y="185" text-anchor="middle" font-size="10.5" fill="#94A3B8">Day 21</text>
+
+    <text x="280" y="220" text-anchor="middle" font-size="11.5" fill="#7DD3FC" font-weight="600">Moon reflects sunlight · Same rotation &amp; revolution period → We see one face</text>
+  
+</svg>

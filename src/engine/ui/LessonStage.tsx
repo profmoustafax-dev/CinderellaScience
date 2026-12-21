@@ -78,8 +78,9 @@ export const LessonStage: React.FC<LessonStageProps> = ({ unitId, lessonId }) =>
   if (!lesson || !activeCard) {
     return (
       <Shell
-        title="الدرس غير متاح"
+        title="الدرس مش موجود دلوقتي"
         showBack
+        centerContent
         stageKey="lesson-missing"
         bottomZone={
           <button
@@ -87,11 +88,11 @@ export const LessonStage: React.FC<LessonStageProps> = ({ unitId, lessonId }) =>
             onClick={() => navigate('#/')}
             className="w-full min-h-[52px] rounded-2xl bg-[var(--brand-primary)] text-white font-bold"
           >
-            الرجوع للرئيسية
+            ارجعي للرئيسية
           </button>
         }
       >
-        <p className="text-center text-sm text-[var(--ink-secondary)]">لم يتم العثور على هذا الدرس.</p>
+        <p className="text-center text-sm text-[var(--ink-secondary)]">مش لاقيين الدرس ده دلوقتي يا سندريلا.</p>
       </Shell>
     );
   }
@@ -188,8 +189,8 @@ export const LessonStage: React.FC<LessonStageProps> = ({ unitId, lessonId }) =>
             type="button"
             onPointerDown={() => playTapSfx()}
             onClick={handleCycleAlt}
-            data-guide="يعرض شرحاً بديلاً بنفس المعنى وبمثال مختلف 100% أوفلاين"
-            className="min-h-[52px] px-3.5 rounded-2xl bg-[var(--bg-subtle)] text-[var(--ink-primary)] font-bold text-xs flex items-center gap-1.5 tap-tactile shrink-0"
+            data-guide="يعرضلك شرح تاني بنفس الفكرة ومثال مختلف 100% أوفلاين"
+            className="min-h-[50px] px-3.5 rounded-2xl bg-[var(--bg-subtle)] text-[var(--ink-primary)] font-bold text-xs flex items-center gap-1.5 tap-tactile shrink-0"
           >
             <RefreshCw className="w-4 h-4 text-[var(--brand-primary)]" />
             طريقة تانية
@@ -200,19 +201,19 @@ export const LessonStage: React.FC<LessonStageProps> = ({ unitId, lessonId }) =>
             disabled={!checkPassed}
             onPointerDown={() => playTapSfx()}
             onClick={handleNext}
-            data-guide="حلي التأكيد السريع بالأعلى ثم اضغطي هنا للانتقال للكارت التالي"
-            className={`flex-1 min-h-[52px] rounded-2xl font-bold text-sm flex items-center justify-center gap-2 tap-tactile ${
+            data-guide="حلّي التأكيد السريع فوق وبعدين دوسي هنا عشان تروحي للكارت اللي بعده"
+            className={`flex-1 min-h-[50px] rounded-2xl font-bold text-sm flex items-center justify-center gap-2 tap-tactile ${
               checkPassed
                 ? 'bg-[var(--brand-primary)] text-white'
                 : 'bg-[var(--bg-subtle)] text-[var(--ink-secondary)] opacity-60'
             }`}
           >
-            {cardIdx + 1 === lesson.cards.length ? 'ابدئي تدريب الدرس' : 'الكارت التالي'}
+            {cardIdx + 1 === lesson.cards.length ? 'ابدئي تدريب الدرس' : 'الكارت اللي بعده'}
           </button>
         </div>
       }
     >
-      <div className="w-full space-y-2.5">
+      <div className="w-full space-y-2">
         {/* Progress bar */}
         <div className="h-1.5 w-full rounded-full bg-[var(--bg-subtle)] overflow-hidden">
           <div
@@ -222,9 +223,9 @@ export const LessonStage: React.FC<LessonStageProps> = ({ unitId, lessonId }) =>
         </div>
 
         {/* Atomic Card Main Surface */}
-        <div className="surface-card p-3.5 space-y-2.5">
+        <div className="surface-card p-[var(--card-pad,0.875rem)] space-y-2">
           <div className="flex items-start justify-between gap-2">
-            <h2 className="text-base sm:text-lg font-extrabold text-[var(--ink-primary)] text-balance leading-snug">
+            <h2 className="text-[15px] sm:text-lg font-extrabold text-[var(--ink-primary)] text-balance leading-snug min-w-0">
               <RichText spans={activeCard.title} onTermTap={openTermPopover} />
             </h2>
             <button
@@ -232,29 +233,32 @@ export const LessonStage: React.FC<LessonStageProps> = ({ unitId, lessonId }) =>
               onPointerDown={() => playTapSfx()}
               onClick={handlePlayDeepAudio}
               data-guide="اسمعي شرح نورا العميق بالعامية المصرية مع مثال وتنبيه امتحان"
-              className="shrink-0 min-h-[40px] px-3 rounded-xl bg-[var(--brand-primary)] text-white text-xs font-bold flex items-center gap-1.5 tap-tactile"
+              className="shrink-0 min-h-[38px] px-2.5 sm:px-3 rounded-xl bg-[var(--brand-primary)] text-white text-xs font-bold flex items-center gap-1.5 tap-tactile"
             >
               <Headphones className="w-4 h-4" />
               {isDeepPlaying ? 'إيقاف الشرح' : 'اسمعي الشرح'}
             </button>
           </div>
 
-          <ZoneErrorBoundary zone="Visual" fallbackLabelAr="الرسم التوضيحي غير متاح مؤقتاً.">
+          <ZoneErrorBoundary zone="Visual" fallbackLabelAr="الرسم التوضيحي مش متاح مؤقتاً.">
             <VisualAnchor
               primitive={activeCard.visual.primitive}
               params={activeCard.visual.params}
               svgAsset={activeCard.visual.svgAsset}
+              imageAsset={activeCard.visual.imageAsset}
+              packBasePath={packBasePath}
+              zoomable={activeCard.visual.zoomable}
               altAr={activeCard.visual.altAr}
             />
           </ZoneErrorBoundary>
 
-          <p className="text-sm sm:text-[15px] text-[var(--ink-primary)] leading-relaxed">
+          <p className="text-[13.5px] sm:text-[15px] text-[var(--ink-primary)] leading-relaxed">
             <RichText spans={activeCard.body} onTermTap={openTermPopover} />
           </p>
         </div>
 
         {/* Mandatory Retrieval Micro-Check (Zero Passive Slides — LAW 05) */}
-        <div className="surface-card p-3 space-y-2">
+        <div className="surface-card p-[var(--card-pad,0.75rem)] space-y-1.5">
           <div className="flex items-center gap-1.5 text-xs font-bold text-[var(--brand-rose)]">
             <BookOpen className="w-3.5 h-3.5" />
             <span>تأكيد سريع قبل ما نكمل:</span>
@@ -340,7 +344,7 @@ export const LessonStage: React.FC<LessonStageProps> = ({ unitId, lessonId }) =>
           }}
         >
           <div
-            className="surface-card w-full max-w-lg p-4 space-y-3"
+            className="surface-card w-full max-w-lg max-h-[82dvh] overflow-y-auto p-4 space-y-3"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between">

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 250" width="560" height="250" role="img" aria-label="Static Electricity Charges Attraction and Repulsion">
+  <style>
+    .lbl { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 700; fill: #0F172A; }
+    .sub { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 600; fill: #334155; }
+    .tiny { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 600; fill: #475569; }
+    .wlbl { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 700; fill: #FFFFFF; }
+  </style>
+  <rect x="0" y="0" width="560" height="250" rx="18" fill="#F8FAFC"/>
+  
+    <text x="280" y="25" text-anchor="middle" font-size="15" class="lbl">Static Electricity: Charging by Friction &amp; Force Law</text>
+
+    <!-- Top-Left: Rubbing Glass + Silk -->
+    <rect x="18" y="40" width="252" height="192" rx="14" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2"/>
+    <text x="144" y="64" text-anchor="middle" font-size="13" font-weight="800" fill="#1D4ED8">Charging by Friction</text>
+    <rect x="44" y="84" width="144" height="22" rx="11" fill="#BAE6FD" stroke="#0284C7" stroke-width="2"/>
+    <text x="116" y="99" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0369A1">Glass Rod  +  +  +</text>
+    <!-- Silk cloth -->
+    <path d="M168 78 Q206 72 222 104 Q202 126 168 112 Z" fill="#FDE68A" stroke="#D97706" stroke-width="2"/>
+    <text x="195" y="102" text-anchor="middle" font-size="10.5" font-weight="800" fill="#92400E">Silk (-)</text>
+    <!-- Paper scraps attracted -->
+    <path d="M90 156 L90 116" stroke="#2563EB" stroke-width="2" stroke-dasharray="4 3"/>
+    <path d="M126 156 L126 116" stroke="#2563EB" stroke-width="2" stroke-dasharray="4 3"/>
+    <rect x="76" y="160" width="18" height="10" rx="2" fill="#F43F5E" transform="rotate(-15 85 165)"/>
+    <rect x="106" y="166" width="18" height="10" rx="2" fill="#A855F7" transform="rotate(12 115 171)"/>
+    <rect x="134" y="158" width="18" height="10" rx="2" fill="#10B981" transform="rotate(-8 143 163)"/>
+    <text x="144" y="200" text-anchor="middle" font-size="11.5" class="sub">Electrons move: Glass → Silk</text>
+    <text x="144" y="218" text-anchor="middle" font-size="11" class="tiny">Attracts tiny paper scraps!</text>
+
+    <!-- Right: Attract vs Repel -->
+    <rect x="288" y="40" width="254" height="90" rx="14" fill="#ECFDF5" stroke="#10B981" stroke-width="2"/>
+    <circle cx="354" cy="82" r="22" fill="#EF4444"/><text x="354" y="89" text-anchor="middle" font-size="22" class="wlbl">+</text>
+    <path d="M384 82 L446 82" stroke="#059669" stroke-width="3.5"/>
+    <polygon points="390,76 378,82 390,88" fill="#059669"/><polygon points="440,76 452,82 440,88" fill="#059669"/>
+    <circle cx="476" cy="82" r="22" fill="#2563EB"/><text x="476" y="89" text-anchor="middle" font-size="22" class="wlbl">-</text>
+    <text x="415" y="120" text-anchor="middle" font-size="12" font-weight="800" fill="#047857">Opposite Charges ATTRACT</text>
+
+    <rect x="288" y="142" width="254" height="90" rx="14" fill="#FEF2F2" stroke="#EF4444" stroke-width="2"/>
+    <circle cx="366" cy="184" r="22" fill="#EF4444"/><text x="366" y="191" text-anchor="middle" font-size="22" class="wlbl">+</text>
+    <path d="M336 184 L306 184" stroke="#DC2626" stroke-width="3.5"/><polygon points="310,178 298,184 310,190" fill="#DC2626"/>
+    <circle cx="464" cy="184" r="22" fill="#EF4444"/><text x="464" y="191" text-anchor="middle" font-size="22" class="wlbl">+</text>
+    <path d="M494 184 L524 184" stroke="#DC2626" stroke-width="3.5"/><polygon points="520,178 532,184 520,190" fill="#DC2626"/>
+    <text x="415" y="222" text-anchor="middle" font-size="12" font-weight="800" fill="#B91C1C">Similar Charges REPEL</text>
+  
+</svg>

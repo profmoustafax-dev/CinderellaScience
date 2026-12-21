@@ -160,6 +160,8 @@ export interface AtomicCard {
     primitive?: VisualPrimitiveKind;
     params?: Record<string, unknown>;
     svgAsset?: string;
+    imageAsset?: string;
+    zoomable?: boolean;
     altAr: string;
   };
   microCheck: {

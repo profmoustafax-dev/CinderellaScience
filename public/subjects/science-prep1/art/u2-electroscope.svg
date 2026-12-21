@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 260" width="560" height="260" role="img" aria-label="Gold-Leaf Electroscope Labeled Structure">
+  <style>
+    .lbl { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 700; fill: #0F172A; }
+    .sub { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 600; fill: #334155; }
+    .tiny { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 600; fill: #475569; }
+    .wlbl { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 700; fill: #FFFFFF; }
+  </style>
+  <rect x="0" y="0" width="560" height="260" rx="18" fill="#F8FAFC"/>
+  
+    <text x="280" y="24" text-anchor="middle" font-size="15" class="lbl">Gold-Leaf Electroscope (Detects Electric Charge)</text>
+
+    <!-- Glass Jar -->
+    <rect x="130" y="92" width="136" height="142" rx="20" fill="#E0F2FE" fill-opacity="0.45" stroke="#0284C7" stroke-width="3"/>
+    <!-- Insulating Rubber Stopper -->
+    <rect x="166" y="80" width="64" height="22" rx="6" fill="#475569"/>
+    <!-- Copper Rod -->
+    <rect x="194" y="54" width="8" height="114" fill="#D97706"/>
+    <!-- Metal Disc -->
+    <ellipse cx="198" cy="52" rx="34" ry="11" fill="#F59E0B" stroke="#B45309" stroke-width="2"/>
+    <text x="198" y="56" text-anchor="middle" font-size="10" font-weight="800" fill="#78350F">+  +  +</text>
+    <!-- Diverging Gold Leaves -->
+    <line x1="198" y1="168" x2="172" y2="210" stroke="#EAB308" stroke-width="5" stroke-linecap="round"/>
+    <line x1="198" y1="168" x2="224" y2="210" stroke="#EAB308" stroke-width="5" stroke-linecap="round"/>
+    <text x="164" y="218" font-size="12" font-weight="800" fill="#DC2626">+</text>
+    <text x="226" y="218" font-size="12" font-weight="800" fill="#DC2626">+</text>
+
+    <!-- Callouts Right -->
+    <line x1="232" y1="52" x2="310" y2="52" stroke="#B45309" stroke-width="2"/>
+    <text x="318" y="56" font-size="13" class="lbl">Metal Disc</text>
+    <text x="318" y="72" font-size="11" class="tiny">Receives charge by touch/induction</text>
+
+    <line x1="230" y1="91" x2="310" y2="96" stroke="#475569" stroke-width="2"/>
+    <text x="318" y="100" font-size="13" class="lbl">Insulating Stopper</text>
+    <text x="318" y="116" font-size="11" class="tiny">Prevents charge leakage</text>
+
+    <line x1="202" y1="132" x2="310" y2="140" stroke="#D97706" stroke-width="2"/>
+    <text x="318" y="144" font-size="13" class="lbl">Copper Rod</text>
+    <text x="318" y="160" font-size="11" class="tiny">Conducts charge to leaves</text>
+
+    <line x1="266" y1="176" x2="310" y2="180" stroke="#0284C7" stroke-width="2"/>
+    <text x="318" y="184" font-size="13" class="lbl">Glass Container</text>
+
+    <line x1="224" y1="210" x2="310" y2="218" stroke="#CA8A04" stroke-width="2"/>
+    <text x="318" y="222" font-size="13" font-weight="800" fill="#B45309">Gold Leaves (Diverge!)</text>
+    <text x="318" y="238" font-size="11" class="tiny">Same charge → repel &amp; open apart</text>
+  
+</svg>

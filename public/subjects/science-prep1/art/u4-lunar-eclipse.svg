@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 260" width="560" height="260" role="img" aria-label="Lunar Eclipse Geometry Umbra and Penumbra">
+  <style>
+    .lbl { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 700; fill: #0F172A; }
+    .sub { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 600; fill: #334155; }
+    .tiny { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 600; fill: #475569; }
+    .wlbl { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 700; fill: #FFFFFF; }
+  </style>
+  <rect x="0" y="0" width="560" height="260" rx="18" fill="#F8FAFC"/>
+  
+    <rect x="10" y="10" width="540" height="240" rx="14" fill="#0F172A"/>
+    <text x="280" y="34" text-anchor="middle" font-size="14.5" class="wlbl">Lunar Eclipse: Earth Between Sun &amp; Full Moon (S – E – M)</text>
+
+    <!-- Penumbra Cone (Outer Lighter Shadow) -->
+    <polygon points="248,104 516,46 516,222 248,164" fill="#64748B" opacity="0.35"/>
+    <!-- Umbra Cone (Dark Inner Shadow) -->
+    <polygon points="248,104 516,120 516,148 248,164" fill="#020617" opacity="0.92"/>
+    <!-- Light Rays from Sun -->
+    <line x1="72" y1="88" x2="248" y2="104" stroke="#FDE047" stroke-width="1.8" stroke-dasharray="4 3"/>
+    <line x1="72" y1="180" x2="248" y2="164" stroke="#FDE047" stroke-width="1.8" stroke-dasharray="4 3"/>
+
+    <!-- Sun -->
+    <circle cx="72" cy="134" r="44" fill="#FACC15" stroke="#F97316" stroke-width="3"/>
+    <text x="72" y="139" text-anchor="middle" font-size="13" font-weight="800" fill="#7C2D12">Sun</text>
+
+    <!-- Earth -->
+    <circle cx="248" cy="134" r="30" fill="#2563EB"/>
+    <path d="M236 116 Q252 120 260 112 Q266 134 252 146 Q238 142 236 116 Z" fill="#22C55E"/>
+    <text x="248" y="182" text-anchor="middle" font-size="12.5" class="wlbl">Earth</text>
+
+    <!-- Moon in Umbra (Total Lunar Eclipse - Blood Red) -->
+    <circle cx="436" cy="134" r="14" fill="#DC2626" stroke="#FCA5A5" stroke-width="2"/>
+    <text x="436" y="165" text-anchor="middle" font-size="11" font-weight="800" fill="#FCA5A5">Total Eclipse</text>
+    <text x="436" y="179" text-anchor="middle" font-size="10" fill="#E2E8F0">(Inside Umbra)</text>
+
+    <!-- Moon in Penumbra -->
+    <circle cx="468" cy="84" r="12" fill="#94A3B8" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="404" y="72" text-anchor="middle" font-size="10.5" font-weight="700" fill="#CBD5E1">Penumbra (Dim/No Eclipse)</text>
+
+    <!-- Labels -->
+    <text x="348" y="138" text-anchor="middle" font-size="11.5" font-weight="800" fill="#F8FAFC">UMBRA</text>
+    <text x="280" y="232" text-anchor="middle" font-size="11.5" fill="#7DD3FC" font-weight="600">Full Umbra = Total (Red) · Part Umbra = Partial · Penumbra Only = Dim Moon</text>
+  
+</svg>

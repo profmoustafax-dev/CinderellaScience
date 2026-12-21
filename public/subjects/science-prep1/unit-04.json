@@ -7,7 +7,10 @@
       "lessonId": "u4-l1",
       "officialOrder": 1,
       "officialTitleVerbatim": "The Earth and the Solar System",
-      "textbookPages": [80, 87],
+      "textbookPages": [
+        80,
+        87
+      ],
       "summaryAr": "مكونات المجموعة الشمسية والكواكب الداخلية والخارجية، دوران الأرض حول محورها وظل الأجسام والمزولة الشمسية، ودورانها حول الشمس وتعاقب الفصول الأربعة والمحاصيل الزراعية في مصر.",
       "cards": [
         {
@@ -25,49 +28,134 @@
             "total": 3
           },
           "title": [
-            { "t": "ar", "v": "عائلة الشمس: الـ " },
-            { "t": "en", "v": "Solar system", "arGloss": "المجموعة الشمسية", "termKcId": "term.solar_system" }
+            {
+              "t": "ar",
+              "v": "عائلة الشمس: الـ "
+            },
+            {
+              "t": "en",
+              "v": "Solar system",
+              "arGloss": "المجموعة الشمسية",
+              "termKcId": "term.solar_system"
+            }
           ],
           "body": [
-            { "t": "ar", "v": "تتكون الـ " },
-            { "t": "en", "v": "Solar system", "arGloss": "المجموعة الشمسية", "termKcId": "term.solar_system" },
-            { "t": "ar", "v": " من الشمس و" },
-            { "t": "num", "v": "8" },
-            { "t": "ar", "v": " كواكب تدور في مدارات إهليلجية بمسافات مختلفة فلا تتصادم: " },
-            { "t": "num", "v": "4" },
-            { "t": "ar", "v": " داخلية صخرية و" },
-            { "t": "num", "v": "4" },
-            { "t": "ar", "v": " خارجية غازية بلا قشرة أو براكين." }
+            {
+              "t": "ar",
+              "v": "تتكون الـ "
+            },
+            {
+              "t": "en",
+              "v": "Solar system",
+              "arGloss": "المجموعة الشمسية",
+              "termKcId": "term.solar_system"
+            },
+            {
+              "t": "ar",
+              "v": " من الشمس و"
+            },
+            {
+              "t": "num",
+              "v": "8"
+            },
+            {
+              "t": "ar",
+              "v": " كواكب تدور في مدارات إهليلجية بمسافات مختلفة فلا تتصادم: "
+            },
+            {
+              "t": "num",
+              "v": "4"
+            },
+            {
+              "t": "ar",
+              "v": " داخلية صخرية و"
+            },
+            {
+              "t": "num",
+              "v": "4"
+            },
+            {
+              "t": "ar",
+              "v": " خارجية غازية بلا قشرة أو براكين."
+            }
           ],
           "visual": {
             "primitive": "ComparisonMini",
             "params": {
-              "headers": ["Inner (Rocky)", "Outer (Gaseous)"],
+              "headers": [
+                "Inner (Rocky)",
+                "Outer (Gaseous)"
+              ],
               "rows": [
-                { "label": "الكواكب", "values": ["Mercury, Venus, Earth, Mars", "Jupiter, Saturn, Uranus, Neptune"] },
-                { "label": "القشرة والبراكين", "values": ["Have crust; Venus & Earth active", "No crust, NO volcanoes"] },
-                { "label": "أشهر لقب", "values": ["Mars = Red Planet", "Neptune = Blue Planet"] }
+                {
+                  "label": "الكواكب",
+                  "values": [
+                    "Mercury, Venus, Earth, Mars",
+                    "Jupiter, Saturn, Uranus, Neptune"
+                  ]
+                },
+                {
+                  "label": "القشرة والبراكين",
+                  "values": [
+                    "Have crust; Venus & Earth active",
+                    "No crust, NO volcanoes"
+                  ]
+                },
+                {
+                  "label": "أشهر لقب",
+                  "values": [
+                    "Mars = Red Planet",
+                    "Neptune = Blue Planet"
+                  ]
+                }
               ]
             },
-            "altAr": "مقارنة الكواكب الداخلية الصخرية والكواكب الخارجية الغازية"
+            "altAr": "مقارنة الكواكب الداخلية الصخرية والكواكب الخارجية الغازية",
+            "imageAsset": "art/u4-solar-system.svg",
+            "zoomable": true
           },
           "microCheck": {
             "kind": "pick_one",
             "prompt": [
-              { "t": "ar", "v": "لماذا يظهر الغلاف الجوي لكوكب " },
-              { "t": "en", "v": "Uranus", "arGloss": "أورانوس", "termKcId": "term.solar_system" },
-              { "t": "ar", "v": " بلون أزرق مخضر؟" }
+              {
+                "t": "ar",
+                "v": "لماذا يظهر الغلاف الجوي لكوكب "
+              },
+              {
+                "t": "en",
+                "v": "Uranus",
+                "arGloss": "أورانوس",
+                "termKcId": "term.solar_system"
+              },
+              {
+                "t": "ar",
+                "v": " بلون أزرق مخضر؟"
+              }
             ],
             "choices": [
               {
                 "id": "a",
-                "label": [{ "t": "en", "v": "Due to methane gas in its atmosphere", "arGloss": "بسبب وجود غاز الميثان في غلافه الجوي", "termKcId": "term.solar_system" }],
+                "label": [
+                  {
+                    "t": "en",
+                    "v": "Due to methane gas in its atmosphere",
+                    "arGloss": "بسبب وجود غاز الميثان في غلافه الجوي",
+                    "termKcId": "term.solar_system"
+                  }
+                ],
                 "isCorrect": true,
                 "feedbackAr": "برافو عليكِ! غاز الميثان (Methane) مع الهيدروجين والهيليوم هو اللي بيدي أورانوس لونه الأزرق المخضر."
               },
               {
                 "id": "b",
-                "label": [{ "t": "en", "v": "Because of active volcanoes", "arGloss": "بسبب البراكين النشطة", "termKcId": "term.solar_system" }],
+                "label": [
+                  {
+                    "t": "en",
+                    "v": "Because of active volcanoes",
+                    "arGloss": "بسبب البراكين النشطة",
+                    "termKcId": "term.solar_system"
+                  }
+                ],
                 "isCorrect": false,
                 "errorTag": "CONCEPT",
                 "feedbackAr": "كل الكواكب الخارجية الغازية ما فيهاش أي براكين! اللون الأزرق المخضر سببه غاز الميثان."
@@ -79,10 +167,16 @@
             "durationSec": 40,
             "speechAr": "أهلاً يا سندريلا في الوحدة الرابعة والرحلة الفضائية الممتعة! مجموعتنا الشمسية <lang xml:lang=\"en-US\">Solar system</lang> فيها نجم واحد وهو الشمس و8 كواكب بيلفوا حولها في مدارات بيضاوية <lang xml:lang=\"en-US\">Elliptical orbits</lang> على مسافات مختلفة، وعشان كده عمرهم ما بيتصادموا! الكواكب مقسومة مجموعتين: الأربعة الداخلية الصخرية، أولهم عطارد <lang xml:lang=\"en-US\">Mercury</lang> قشرته رقيقة مليانة فوهات نيازك وغلافه هيدروجين وهيليوم بلا براكين نشطة. الزهرة <lang xml:lang=\"en-US\">Venus</lang> قشرته سميكة وغلافه ثاني أكسيد كربون كثيف وفيه براكين نشطة كتير. الأرض <lang xml:lang=\"en-US\">Earth</lang> قشرتها أسمك من الزهرة وغلافها نيتروجين وأكسجين وفيها براكين نشطة. والمريخ <lang xml:lang=\"en-US\">Mars</lang> الكوكب الأحمر وغلافه ثاني أكسيد كربون بلا نشاط بركاني حالي. أما الأربعة الخارجية الغازية: المشتري وزحل وأورانوس ونبتون، فملهمش قشرة ولا براكين! وأورانوس لونه أزرق مخضر بسبب غاز الميثان، ونبتون هو الكوكب الأزرق <lang xml:lang=\"en-US\">Blue planet</lang>!",
             "transcript": [
-              { "t": "ar", "v": "الكواكب الداخلية الصخرية: عطارد، الزهرة، الأرض، المريخ (الكوكب الأحمر). والخارجية الغازية بلا قشرة ولا براكين: المشتري، زحل، أورانوس (غاز الميثان الأزرق المخضر)، نبتون (الكوكب الأزرق)." }
+              {
+                "t": "ar",
+                "v": "الكواكب الداخلية الصخرية: عطارد، الزهرة، الأرض، المريخ (الكوكب الأحمر). والخارجية الغازية بلا قشرة ولا براكين: المشتري، زحل، أورانوس (غاز الميثان الأزرق المخضر)، نبتون (الكوكب الأزرق)."
+              }
             ]
           },
-          "altCardIds": ["u4-l1-c1-alt1", "u4-l1-c1-alt2"]
+          "altCardIds": [
+            "u4-l1-c1-alt1",
+            "u4-l1-c1-alt2"
+          ]
         },
         {
           "cardId": "u4-l1-c2",
@@ -100,25 +194,66 @@
             "total": 3
           },
           "title": [
-            { "t": "ar", "v": "دوران الأرض، الـ " },
-            { "t": "en", "v": "Apparent motion", "arGloss": "الحركة الظاهرية للشمس", "termKcId": "term.apparent_motion" },
-            { "t": "ar", "v": "، والـ " },
-            { "t": "en", "v": "Sundial", "arGloss": "المزولة الشمسية", "termKcId": "term.sundial" }
+            {
+              "t": "ar",
+              "v": "دوران الأرض، الـ "
+            },
+            {
+              "t": "en",
+              "v": "Apparent motion",
+              "arGloss": "الحركة الظاهرية للشمس",
+              "termKcId": "term.apparent_motion"
+            },
+            {
+              "t": "ar",
+              "v": "، والـ "
+            },
+            {
+              "t": "en",
+              "v": "Sundial",
+              "arGloss": "المزولة الشمسية",
+              "termKcId": "term.sundial"
+            }
           ],
           "body": [
-            { "t": "ar", "v": "تدور الأرض حول محورها المائل " },
-            { "t": "num", "v": "23.5°" },
-            { "t": "ar", "v": " كل " },
-            { "t": "num", "v": "24", "unit": "h" },
-            { "t": "ar", "v": " من الغرب للشرق، فينتج الليل والنهار والحركة الظاهرية للشمس من الشرق للغرب. ويكون الظل أقصر ما يمكن عند الظهر." }
+            {
+              "t": "ar",
+              "v": "تدور الأرض حول محورها المائل "
+            },
+            {
+              "t": "num",
+              "v": "23.5°"
+            },
+            {
+              "t": "ar",
+              "v": " كل "
+            },
+            {
+              "t": "num",
+              "v": "24",
+              "unit": "h"
+            },
+            {
+              "t": "ar",
+              "v": " من الغرب للشرق، فينتج الليل والنهار والحركة الظاهرية للشمس من الشرق للغرب. ويكون الظل أقصر ما يمكن عند الظهر."
+            }
           ],
           "visual": {
             "primitive": "StepPipeline",
             "params": {
               "steps": [
-                { "label": "Sunrise (8 AM)", "sub": "Longest shadow" },
-                { "label": "Noon (12 PM)", "sub": "Shortest shadow" },
-                { "label": "Sunset (5 PM)", "sub": "Longest shadow" }
+                {
+                  "label": "Sunrise (8 AM)",
+                  "sub": "Longest shadow"
+                },
+                {
+                  "label": "Noon (12 PM)",
+                  "sub": "Shortest shadow"
+                },
+                {
+                  "label": "Sunset (5 PM)",
+                  "sub": "Longest shadow"
+                }
               ],
               "activeIndex": 1
             },
@@ -127,18 +262,35 @@
           "microCheck": {
             "kind": "pick_one",
             "prompt": [
-              { "t": "ar", "v": "لماذا يكون طول ظل الجسم أقصر ما يمكن وقت الظهر؟" }
+              {
+                "t": "ar",
+                "v": "لماذا يكون طول ظل الجسم أقصر ما يمكن وقت الظهر؟"
+              }
             ],
             "choices": [
               {
                 "id": "a",
-                "label": [{ "t": "en", "v": "Sun's apparent height is highest at noon", "arGloss": "لأن الارتفاع الظاهري للشمس أعلى ما يمكن عند الظهر", "termKcId": "term.apparent_motion" }],
+                "label": [
+                  {
+                    "t": "en",
+                    "v": "Sun's apparent height is highest at noon",
+                    "arGloss": "لأن الارتفاع الظاهري للشمس أعلى ما يمكن عند الظهر",
+                    "termKcId": "term.apparent_motion"
+                  }
+                ],
                 "isCorrect": true,
                 "feedbackAr": "أحسنتِ! كل ما زاد الارتفاع الظاهري للشمس قل طول الظل (علاقة عكسية)."
               },
               {
                 "id": "b",
-                "label": [{ "t": "en", "v": "Earth stops rotating at noon", "arGloss": "لأن الأرض تتوقف عن الدوران عند الظهر", "termKcId": "term.apparent_motion" }],
+                "label": [
+                  {
+                    "t": "en",
+                    "v": "Earth stops rotating at noon",
+                    "arGloss": "لأن الأرض تتوقف عن الدوران عند الظهر",
+                    "termKcId": "term.apparent_motion"
+                  }
+                ],
                 "isCorrect": false,
                 "errorTag": "CONCEPT",
                 "feedbackAr": "الأرض بتدور باستمرار! السبب إن الشمس بتكون في أعلى ارتفاع ظاهري ليها وقت الظهر."
@@ -150,16 +302,45 @@
             "durationSec": 36,
             "speechAr": "الأرض بتعمل دورتين مهمين قوي يا سندريلا، ما تتلخبطيش بينهم أبداً! أول دورة: بتدور حول محورها <lang xml:lang=\"en-US\">Earth's axis</lang> (اللي مايل بزاوية 23 ونص درجة) مرة كل 24 ساعة من الغرب للشرق <lang xml:lang=\"en-US\">West to east</lang>. ده بينتج عنه حاجتين: تعاقب الليل والنهار، والحركة الظاهرية للشمس <lang xml:lang=\"en-US\">Apparent motion of the sun</lang> اللي بنشوفها بتتحرك من الشرق للغرب! وكمان طول الظل بيتغير طول اليوم: وقت الظهر بتكون الشمس في أعلى ارتفاع ظاهري فطول الظل بيكون أقصر ما يمكن، وعند الشروق والغروب بيكون أطول ما يمكن. والمصريون القدماء استغلوا الفكرة دي واخترعوا الساعة الشمسية أو المزولة <lang xml:lang=\"en-US\">Sundial</lang> لمعرفة الوقت من طول واتجاه الظل!",
             "transcript": [
-              { "t": "ar", "v": "دوران الأرض حول محورها كل " },
-              { "t": "num", "v": "24", "unit": "h" },
-              { "t": "ar", "v": " يسبب الليل والنهار والـ " },
-              { "t": "en", "v": "Apparent motion", "arGloss": "الحركة الظاهرية للشمس", "termKcId": "term.apparent_motion" },
-              { "t": "ar", "v": ". ويكون الظل أقصر عند الظهر. واستخدم القدماء الـ " },
-              { "t": "en", "v": "Sundial", "arGloss": "المزولة الشمسية", "termKcId": "term.sundial" },
-              { "t": "ar", "v": " لتحديد الوقت." }
+              {
+                "t": "ar",
+                "v": "دوران الأرض حول محورها كل "
+              },
+              {
+                "t": "num",
+                "v": "24",
+                "unit": "h"
+              },
+              {
+                "t": "ar",
+                "v": " يسبب الليل والنهار والـ "
+              },
+              {
+                "t": "en",
+                "v": "Apparent motion",
+                "arGloss": "الحركة الظاهرية للشمس",
+                "termKcId": "term.apparent_motion"
+              },
+              {
+                "t": "ar",
+                "v": ". ويكون الظل أقصر عند الظهر. واستخدم القدماء الـ "
+              },
+              {
+                "t": "en",
+                "v": "Sundial",
+                "arGloss": "المزولة الشمسية",
+                "termKcId": "term.sundial"
+              },
+              {
+                "t": "ar",
+                "v": " لتحديد الوقت."
+              }
             ]
           },
-          "altCardIds": ["u4-l1-c2-alt1", "u4-l1-c2-alt2"]
+          "altCardIds": [
+            "u4-l1-c2-alt1",
+            "u4-l1-c2-alt2"
+          ]
         },
         {
           "cardId": "u4-l1-c3",
@@ -177,42 +358,107 @@
             "total": 3
           },
           "title": [
-            { "t": "ar", "v": "تعاقب الفصول الأربعة والمحاصيل في مصر" }
+            {
+              "t": "ar",
+              "v": "تعاقب الفصول الأربعة والمحاصيل في مصر"
+            }
           ],
           "body": [
-            { "t": "ar", "v": "ميل محور الأرض ودورانها حول الشمس كل " },
-            { "t": "num", "v": "365¼", "unit": "days" },
-            { "t": "ar", "v": " يسببان تعاقب الفصول الأربعة: الصيف (النهار أطول)، الشتاء (الليل أطول)، والربيع والخريف (النهار يساوي الليل)." }
+            {
+              "t": "ar",
+              "v": "ميل محور الأرض ودورانها حول الشمس كل "
+            },
+            {
+              "t": "num",
+              "v": "365¼",
+              "unit": "days"
+            },
+            {
+              "t": "ar",
+              "v": " يسببان تعاقب الفصول الأربعة: الصيف (النهار أطول)، الشتاء (الليل أطول)، والربيع والخريف (النهار يساوي الليل)."
+            }
           ],
           "visual": {
             "primitive": "ComparisonMini",
             "params": {
-              "headers": ["Summer (Jun 21)", "Winter (Dec 22)", "Spring & Autumn"],
+              "headers": [
+                "Summer (Jun 21)",
+                "Winter (Dec 22)",
+                "Spring & Autumn"
+              ],
               "rows": [
-                { "label": "ميل القطب الشمالي", "values": ["Toward Sun", "Away from Sun", "Neither"] },
-                { "label": "النهار والليل", "values": ["Day > Night", "Day < Night", "Day = Night"] },
-                { "label": "محاصيل مصر", "values": ["Watermelon, Cucumber, Zucchini", "Orange, Wheat, Lettuce", "Mar 21 / Sep 23"] }
+                {
+                  "label": "ميل القطب الشمالي",
+                  "values": [
+                    "Toward Sun",
+                    "Away from Sun",
+                    "Neither"
+                  ]
+                },
+                {
+                  "label": "النهار والليل",
+                  "values": [
+                    "Day > Night",
+                    "Day < Night",
+                    "Day = Night"
+                  ]
+                },
+                {
+                  "label": "محاصيل مصر",
+                  "values": [
+                    "Watermelon, Cucumber, Zucchini",
+                    "Orange, Wheat, Lettuce",
+                    "Mar 21 / Sep 23"
+                  ]
+                }
               ]
             },
-            "altAr": "مقارنة الفصول الأربعة وطول النهار والمحاصيل الصيفية والشتوية في مصر"
+            "altAr": "مقارنة الفصول الأربعة وطول النهار والمحاصيل الصيفية والشتوية في مصر",
+            "imageAsset": "art/u4-earth-seasons.svg",
+            "zoomable": true
           },
           "microCheck": {
             "kind": "pick_one",
             "prompt": [
-              { "t": "ar", "v": "أي مجموعة تمثل محاصيل شتوية ( " },
-              { "t": "en", "v": "Winter crops", "arGloss": "محاصيل شتوية", "termKcId": "term.seasons" },
-              { "t": "ar", "v": " ) في مصر؟" }
+              {
+                "t": "ar",
+                "v": "أي مجموعة تمثل محاصيل شتوية ( "
+              },
+              {
+                "t": "en",
+                "v": "Winter crops",
+                "arGloss": "محاصيل شتوية",
+                "termKcId": "term.seasons"
+              },
+              {
+                "t": "ar",
+                "v": " ) في مصر؟"
+              }
             ],
             "choices": [
               {
                 "id": "a",
-                "label": [{ "t": "en", "v": "Orange, wheat, and lettuce", "arGloss": "البرتقال والقمح والخس", "termKcId": "term.seasons" }],
+                "label": [
+                  {
+                    "t": "en",
+                    "v": "Orange, wheat, and lettuce",
+                    "arGloss": "البرتقال والقمح والخس",
+                    "termKcId": "term.seasons"
+                  }
+                ],
                 "isCorrect": true,
                 "feedbackAr": "صح جداً! البرتقال والقمح والخس شتوية، أما البطيخ والخيار والكوسة فمحاصيل صيفية."
               },
               {
                 "id": "b",
-                "label": [{ "t": "en", "v": "Watermelon, cucumber, and zucchini", "arGloss": "البطيخ والخيار والكوسة", "termKcId": "term.seasons" }],
+                "label": [
+                  {
+                    "t": "en",
+                    "v": "Watermelon, cucumber, and zucchini",
+                    "arGloss": "البطيخ والخيار والكوسة",
+                    "termKcId": "term.seasons"
+                  }
+                ],
                 "isCorrect": false,
                 "errorTag": "CONCEPT",
                 "feedbackAr": "البطيخ والخيار والكوسة دي محاصيل الصيف! الشتا فيه البرتقال والقمح والخس."
@@ -224,12 +470,25 @@
             "durationSec": 38,
             "speechAr": "أما الدورة التانية للأرض فهي دورانها حول الشمس كل 365 يوم وربع، ومع ميل محورها 23 ونص درجة ده بيسبب تعاقب الفصول الأربعة <lang xml:lang=\"en-US\">Four seasons</lang>! احفظي التواريخ الأربعة المهمة: الاعتدال الربيعي 21 مارس <lang xml:lang=\"en-US\">Vernal Equinox</lang>، والانقلاب الصيفي 21 يونيو <lang xml:lang=\"en-US\">Summer Solstice</lang> وفيه القطب الشمالي يميل ناحية الشمس فالنهار بيكون أطول من الليل! بعدين الاعتدال الخريفي 23 سبتمبر <lang xml:lang=\"en-US\">Autumnal Equinox</lang>، والانقلاب الشتوي 22 ديسمبر <lang xml:lang=\"en-US\">Winter Solstice</lang> وفيه القطب الشمالي يميل بعيد عن الشمس فالليل أطول من النهار، وفي الربيع والخريف النهار والليل تقريباً متساويين. وده بيخلّي في مصر محاصيل صيفية زي البطيخ والخيار والكوسة، ومحاصيل شتوية زي البرتقال والقمح والخس!",
             "transcript": [
-              { "t": "ar", "v": "دوران الأرض حول الشمس كل " },
-              { "t": "num", "v": "365¼", "unit": "days" },
-              { "t": "ar", "v": " مع ميل محورها يسبب الفصول الأربعة: الصيف (21 يونيو، نهار أطول)، الشتاء (22 ديسمبر، ليل أطول)، والربيع والخريف (21 مارس و23 سبتمبر، نهار يساوي ليل)." }
+              {
+                "t": "ar",
+                "v": "دوران الأرض حول الشمس كل "
+              },
+              {
+                "t": "num",
+                "v": "365¼",
+                "unit": "days"
+              },
+              {
+                "t": "ar",
+                "v": " مع ميل محورها يسبب الفصول الأربعة: الصيف (21 يونيو، نهار أطول)، الشتاء (22 ديسمبر، ليل أطول)، والربيع والخريف (21 مارس و23 سبتمبر، نهار يساوي ليل)."
+              }
             ]
           },
-          "altCardIds": ["u4-l1-c3-alt1", "u4-l1-c3-alt2"]
+          "altCardIds": [
+            "u4-l1-c3-alt1",
+            "u4-l1-c3-alt2"
+          ]
         }
       ],
       "altCards": {
@@ -241,12 +500,74 @@
           "kind": "alt",
           "sourcePage": 81,
           "estLines": 3,
-          "title": [{ "t": "ar", "v": "ترتيب الكواكب الثمانية من الشمس" }],
-          "body": [{ "t": "ar", "v": "من الأقرب للأبعد: عطارد، الزهرة، الأرض، المريخ، ثم المشتري (الأكبر)، زحل، أورانوس، نبتون." }],
-          "visual": { "primitive": "StepPipeline", "params": { "steps": [{ "label": "Mercury, Venus" }, { "label": "Earth, Mars" }, { "label": "Jupiter, Saturn" }, { "label": "Uranus, Neptune" }] }, "altAr": "ترتيب الكواكب الثمانية" },
-          "microCheck": { "kind": "confidence_wrap", "prompt": [{ "t": "ar", "v": "حفظتِ الترتيب؟" }], "choices": [{ "id": "ok", "label": [{ "t": "ar", "v": "حفظته!" }], "isCorrect": true }] },
-          "deepAudio": { "src": "audio/u4-l1-c1.m4a", "durationSec": 40, "speechAr": "أكبر كوكب هو المشتري، وأصغر كوكب هو عطارد، والأرض هي الخامسة من حيث الحجم.", "transcript": [{ "t": "ar", "v": "المشتري الأكبر، عطارد الأصغر، والأرض الكوكب الخامس في الحجم." }] },
-          "altCardIds": ["u4-l1-c1-alt1", "u4-l1-c1-alt2"]
+          "title": [
+            {
+              "t": "ar",
+              "v": "ترتيب الكواكب الثمانية من الشمس"
+            }
+          ],
+          "body": [
+            {
+              "t": "ar",
+              "v": "من الأقرب للأبعد: عطارد، الزهرة، الأرض، المريخ، ثم المشتري (الأكبر)، زحل، أورانوس، نبتون."
+            }
+          ],
+          "visual": {
+            "primitive": "StepPipeline",
+            "params": {
+              "steps": [
+                {
+                  "label": "Mercury, Venus"
+                },
+                {
+                  "label": "Earth, Mars"
+                },
+                {
+                  "label": "Jupiter, Saturn"
+                },
+                {
+                  "label": "Uranus, Neptune"
+                }
+              ]
+            },
+            "altAr": "ترتيب الكواكب الثمانية"
+          },
+          "microCheck": {
+            "kind": "confidence_wrap",
+            "prompt": [
+              {
+                "t": "ar",
+                "v": "حفظتِ الترتيب؟"
+              }
+            ],
+            "choices": [
+              {
+                "id": "ok",
+                "label": [
+                  {
+                    "t": "ar",
+                    "v": "حفظته!"
+                  }
+                ],
+                "isCorrect": true
+              }
+            ]
+          },
+          "deepAudio": {
+            "src": "audio/u4-l1-c1.m4a",
+            "durationSec": 40,
+            "speechAr": "أكبر كوكب هو المشتري، وأصغر كوكب هو عطارد، والأرض هي الخامسة من حيث الحجم.",
+            "transcript": [
+              {
+                "t": "ar",
+                "v": "المشتري الأكبر، عطارد الأصغر، والأرض الكوكب الخامس في الحجم."
+              }
+            ]
+          },
+          "altCardIds": [
+            "u4-l1-c1-alt1",
+            "u4-l1-c1-alt2"
+          ]
         },
         "u4-l1-c1-alt2": {
           "cardId": "u4-l1-c1-alt2",
@@ -256,12 +577,102 @@
           "kind": "alt",
           "sourcePage": 81,
           "estLines": 3,
-          "title": [{ "t": "ar", "v": "تشابه الأغلفة الجوية في جدول الكتاب" }],
-          "body": [{ "t": "ar", "v": "عطارد والمشتري وزحل غلافهم هيدروجين وهيليوم؛ الزهرة والمريخ ثاني أكسيد كربون؛ الأرض نيتروجين وأكسجين." }],
-          "visual": { "primitive": "ComparisonMini", "params": { "headers": ["H₂ + He", "CO₂", "N₂ + O₂"], "rows": [{ "label": "الكواكب", "values": ["Mercury, Jupiter, Saturn", "Venus, Mars", "Earth"] }] }, "altAr": "مقارنة الأغلفة الجوية للكواكب" },
-          "microCheck": { "kind": "confidence_wrap", "prompt": [{ "t": "ar", "v": "الملخص ده مفيد؟" }], "choices": [{ "id": "ok", "label": [{ "t": "ar", "v": "مفيد جداً!" }], "isCorrect": true }] },
-          "deepAudio": { "src": "audio/u4-l1-c1.m4a", "durationSec": 40, "speechAr": "سؤال مهم: عطارد يشبه المشتري وزحل في وجود الهيدروجين والهيليوم، والزهرة تشبه المريخ في ثاني أكسيد الكربون.", "transcript": [{ "t": "ar", "v": "الزهرة والمريخ " }, { "t": "chem", "formula": "CO₂", "spokenAr": "ثاني أكسيد الكربون" }, { "t": "ar", "v": "، الأرض " }, { "t": "chem", "formula": "N₂", "spokenAr": "النيتروجين" }, { "t": "ar", "v": " و" }, { "t": "chem", "formula": "O₂", "spokenAr": "الأكسجين" }, { "t": "ar", "v": "، وأورانوس ونبتون بهما ميثان." }] },
-          "altCardIds": ["u4-l1-c1-alt1", "u4-l1-c1-alt2"]
+          "title": [
+            {
+              "t": "ar",
+              "v": "تشابه الأغلفة الجوية في جدول الكتاب"
+            }
+          ],
+          "body": [
+            {
+              "t": "ar",
+              "v": "عطارد والمشتري وزحل غلافهم هيدروجين وهيليوم؛ الزهرة والمريخ ثاني أكسيد كربون؛ الأرض نيتروجين وأكسجين."
+            }
+          ],
+          "visual": {
+            "primitive": "ComparisonMini",
+            "params": {
+              "headers": [
+                "H₂ + He",
+                "CO₂",
+                "N₂ + O₂"
+              ],
+              "rows": [
+                {
+                  "label": "الكواكب",
+                  "values": [
+                    "Mercury, Jupiter, Saturn",
+                    "Venus, Mars",
+                    "Earth"
+                  ]
+                }
+              ]
+            },
+            "altAr": "مقارنة الأغلفة الجوية للكواكب"
+          },
+          "microCheck": {
+            "kind": "confidence_wrap",
+            "prompt": [
+              {
+                "t": "ar",
+                "v": "الملخص ده مفيد؟"
+              }
+            ],
+            "choices": [
+              {
+                "id": "ok",
+                "label": [
+                  {
+                    "t": "ar",
+                    "v": "مفيد جداً!"
+                  }
+                ],
+                "isCorrect": true
+              }
+            ]
+          },
+          "deepAudio": {
+            "src": "audio/u4-l1-c1.m4a",
+            "durationSec": 40,
+            "speechAr": "سؤال مهم: عطارد يشبه المشتري وزحل في وجود الهيدروجين والهيليوم، والزهرة تشبه المريخ في ثاني أكسيد الكربون.",
+            "transcript": [
+              {
+                "t": "ar",
+                "v": "الزهرة والمريخ "
+              },
+              {
+                "t": "chem",
+                "formula": "CO₂",
+                "spokenAr": "ثاني أكسيد الكربون"
+              },
+              {
+                "t": "ar",
+                "v": "، الأرض "
+              },
+              {
+                "t": "chem",
+                "formula": "N₂",
+                "spokenAr": "النيتروجين"
+              },
+              {
+                "t": "ar",
+                "v": " و"
+              },
+              {
+                "t": "chem",
+                "formula": "O₂",
+                "spokenAr": "الأكسجين"
+              },
+              {
+                "t": "ar",
+                "v": "، وأورانوس ونبتون بهما ميثان."
+              }
+            ]
+          },
+          "altCardIds": [
+            "u4-l1-c1-alt1",
+            "u4-l1-c1-alt2"
+          ]
         },
         "u4-l1-c2-alt1": {
           "cardId": "u4-l1-c2-alt1",
@@ -271,12 +682,80 @@
           "kind": "alt",
           "sourcePage": 83,
           "estLines": 3,
-          "title": [{ "t": "ar", "v": "الارتفاع الظاهري في الصيف والشتاء" }],
-          "body": [{ "t": "ar", "v": "يكون الارتفاع الظاهري للشمس أعلى ما يمكن في الصيف (أقصر ظل) وأقل ما يمكن في الشتاء (أطول ظل)." }],
-          "visual": { "primitive": "ComparisonMini", "params": { "headers": ["Summer", "Winter"], "rows": [{ "label": "ارتفاع الشمس", "values": ["Highest", "Lowest"] }, { "label": "طول الظل", "values": ["Shortest", "Longest"] }] }, "altAr": "ارتفاع الشمس والظل في الصيف والشتاء" },
-          "microCheck": { "kind": "confidence_wrap", "prompt": [{ "t": "ar", "v": "سهلة كده؟" }], "choices": [{ "id": "ok", "label": [{ "t": "ar", "v": "سهلة جداً" }], "isCorrect": true }] },
-          "deepAudio": { "src": "audio/u4-l1-c2.m4a", "durationSec": 36, "speechAr": "في الصيف الشمس عالية والظل قصير، وفي الشتا الشمس منخفضة والظل طويل.", "transcript": [{ "t": "ar", "v": "علاقة عكسية بين ارتفاع الشمس وطول الظل." }] },
-          "altCardIds": ["u4-l1-c2-alt1", "u4-l1-c2-alt2"]
+          "title": [
+            {
+              "t": "ar",
+              "v": "الارتفاع الظاهري في الصيف والشتاء"
+            }
+          ],
+          "body": [
+            {
+              "t": "ar",
+              "v": "يكون الارتفاع الظاهري للشمس أعلى ما يمكن في الصيف (أقصر ظل) وأقل ما يمكن في الشتاء (أطول ظل)."
+            }
+          ],
+          "visual": {
+            "primitive": "ComparisonMini",
+            "params": {
+              "headers": [
+                "Summer",
+                "Winter"
+              ],
+              "rows": [
+                {
+                  "label": "ارتفاع الشمس",
+                  "values": [
+                    "Highest",
+                    "Lowest"
+                  ]
+                },
+                {
+                  "label": "طول الظل",
+                  "values": [
+                    "Shortest",
+                    "Longest"
+                  ]
+                }
+              ]
+            },
+            "altAr": "ارتفاع الشمس والظل في الصيف والشتاء"
+          },
+          "microCheck": {
+            "kind": "confidence_wrap",
+            "prompt": [
+              {
+                "t": "ar",
+                "v": "سهلة كده؟"
+              }
+            ],
+            "choices": [
+              {
+                "id": "ok",
+                "label": [
+                  {
+                    "t": "ar",
+                    "v": "سهلة جداً"
+                  }
+                ],
+                "isCorrect": true
+              }
+            ]
+          },
+          "deepAudio": {
+            "src": "audio/u4-l1-c2.m4a",
+            "durationSec": 36,
+            "speechAr": "في الصيف الشمس عالية والظل قصير، وفي الشتا الشمس منخفضة والظل طويل.",
+            "transcript": [
+              {
+                "t": "ar",
+                "v": "علاقة عكسية بين ارتفاع الشمس وطول الظل."
+              }
+            ]
+          },
+          "altCardIds": [
+            "u4-l1-c2-alt1",
+            "u4-l1-c2-alt2"
+          ]
         },
         "u4-l1-c2-alt2": {
           "cardId": "u4-l1-c2-alt2",
@@ -286,12 +765,80 @@
           "kind": "alt",
           "sourcePage": 82,
           "estLines": 3,
-          "title": [{ "t": "ar", "v": "فرّقي بين دورتي الأرض" }],
-          "body": [{ "t": "ar", "v": "حول محورها (24 ساعة) ← الليل والنهار. حول الشمس (365¼ يوم) ← الفصول الأربعة." }],
-          "visual": { "primitive": "ComparisonMini", "params": { "headers": ["Around Axis", "Around Sun"], "rows": [{ "label": "المدة", "values": ["24 hours", "365¼ days"] }, { "label": "النتيجة", "values": ["Day & Night", "Four Seasons"] }] }, "altAr": "مقارنة دورتي الأرض" },
-          "microCheck": { "kind": "confidence_wrap", "prompt": [{ "t": "ar", "v": "ثابتة؟" }], "choices": [{ "id": "ok", "label": [{ "t": "ar", "v": "ثابتة!" }], "isCorrect": true }] },
-          "deepAudio": { "src": "audio/u4-l1-c2.m4a", "durationSec": 36, "speechAr": "محورها كل 24 ساعة لليل والنهار، وحول الشمس كل 365 يوم وربع للفصول الأربعة.", "transcript": [{ "t": "ar", "v": "24 ساعة: ليل ونهار. 365¼ يوم: فصول أربعة." }] },
-          "altCardIds": ["u4-l1-c2-alt1", "u4-l1-c2-alt2"]
+          "title": [
+            {
+              "t": "ar",
+              "v": "فرّقي بين دورتي الأرض"
+            }
+          ],
+          "body": [
+            {
+              "t": "ar",
+              "v": "حول محورها (24 ساعة) ← الليل والنهار. حول الشمس (365¼ يوم) ← الفصول الأربعة."
+            }
+          ],
+          "visual": {
+            "primitive": "ComparisonMini",
+            "params": {
+              "headers": [
+                "Around Axis",
+                "Around Sun"
+              ],
+              "rows": [
+                {
+                  "label": "المدة",
+                  "values": [
+                    "24 hours",
+                    "365¼ days"
+                  ]
+                },
+                {
+                  "label": "النتيجة",
+                  "values": [
+                    "Day & Night",
+                    "Four Seasons"
+                  ]
+                }
+              ]
+            },
+            "altAr": "مقارنة دورتي الأرض"
+          },
+          "microCheck": {
+            "kind": "confidence_wrap",
+            "prompt": [
+              {
+                "t": "ar",
+                "v": "ثابتة؟"
+              }
+            ],
+            "choices": [
+              {
+                "id": "ok",
+                "label": [
+                  {
+                    "t": "ar",
+                    "v": "ثابتة!"
+                  }
+                ],
+                "isCorrect": true
+              }
+            ]
+          },
+          "deepAudio": {
+            "src": "audio/u4-l1-c2.m4a",
+            "durationSec": 36,
+            "speechAr": "محورها كل 24 ساعة لليل والنهار، وحول الشمس كل 365 يوم وربع للفصول الأربعة.",
+            "transcript": [
+              {
+                "t": "ar",
+                "v": "24 ساعة: ليل ونهار. 365¼ يوم: فصول أربعة."
+              }
+            ]
+          },
+          "altCardIds": [
+            "u4-l1-c2-alt1",
+            "u4-l1-c2-alt2"
+          ]
         },
         "u4-l1-c3-alt1": {
           "cardId": "u4-l1-c3-alt1",
@@ -301,12 +848,78 @@
           "kind": "alt",
           "sourcePage": 85,
           "estLines": 3,
-          "title": [{ "t": "ar", "v": "تواريخ بداية الفصول الأربعة" }],
-          "body": [{ "t": "ar", "v": "الربيع 21 مارس، الصيف 21 يونيو، الخريف 23 سبتمبر، الشتاء 22 ديسمبر." }],
-          "visual": { "primitive": "StepPipeline", "params": { "steps": [{ "label": "Mar 21", "sub": "Spring" }, { "label": "Jun 21", "sub": "Summer" }, { "label": "Sep 23", "sub": "Autumn" }, { "label": "Dec 22", "sub": "Winter" }] }, "altAr": "تواريخ الفصول الأربعة" },
-          "microCheck": { "kind": "confidence_wrap", "prompt": [{ "t": "ar", "v": "حفظتي التواريخ؟" }], "choices": [{ "id": "ok", "label": [{ "t": "ar", "v": "حفظتها!" }], "isCorrect": true }] },
-          "deepAudio": { "src": "audio/u4-l1-c3.m4a", "durationSec": 38, "speechAr": "21 مارس ربيع، 21 يونيو صيف، 23 سبتمبر خريف، 22 ديسمبر شتا.", "transcript": [{ "t": "ar", "v": "مارس 21، يونيو 21، سبتمبر 23، ديسمبر 22." }] },
-          "altCardIds": ["u4-l1-c3-alt1", "u4-l1-c3-alt2"]
+          "title": [
+            {
+              "t": "ar",
+              "v": "تواريخ بداية الفصول الأربعة"
+            }
+          ],
+          "body": [
+            {
+              "t": "ar",
+              "v": "الربيع 21 مارس، الصيف 21 يونيو، الخريف 23 سبتمبر، الشتاء 22 ديسمبر."
+            }
+          ],
+          "visual": {
+            "primitive": "StepPipeline",
+            "params": {
+              "steps": [
+                {
+                  "label": "Mar 21",
+                  "sub": "Spring"
+                },
+                {
+                  "label": "Jun 21",
+                  "sub": "Summer"
+                },
+                {
+                  "label": "Sep 23",
+                  "sub": "Autumn"
+                },
+                {
+                  "label": "Dec 22",
+                  "sub": "Winter"
+                }
+              ]
+            },
+            "altAr": "تواريخ الفصول الأربعة"
+          },
+          "microCheck": {
+            "kind": "confidence_wrap",
+            "prompt": [
+              {
+                "t": "ar",
+                "v": "حفظتي التواريخ؟"
+              }
+            ],
+            "choices": [
+              {
+                "id": "ok",
+                "label": [
+                  {
+                    "t": "ar",
+                    "v": "حفظتها!"
+                  }
+                ],
+                "isCorrect": true
+              }
+            ]
+          },
+          "deepAudio": {
+            "src": "audio/u4-l1-c3.m4a",
+            "durationSec": 38,
+            "speechAr": "21 مارس ربيع، 21 يونيو صيف، 23 سبتمبر خريف، 22 ديسمبر شتا.",
+            "transcript": [
+              {
+                "t": "ar",
+                "v": "مارس 21، يونيو 21، سبتمبر 23، ديسمبر 22."
+              }
+            ]
+          },
+          "altCardIds": [
+            "u4-l1-c3-alt1",
+            "u4-l1-c3-alt2"
+          ]
         },
         "u4-l1-c3-alt2": {
           "cardId": "u4-l1-c3-alt2",
@@ -316,12 +929,73 @@
           "kind": "alt",
           "sourcePage": 86,
           "estLines": 3,
-          "title": [{ "t": "ar", "v": "سؤال طول النهار في يوليو" }],
-          "body": [{ "t": "ar", "v": "يصل طول النهار إلى أكثر من 13 ساعة في شهور الصيف مثل يوليو، بينما يكون أقل من 12 ساعة في ديسمبر." }],
-          "visual": { "primitive": "ComparisonMini", "params": { "headers": ["July (Summer)", "December (Winter)"], "rows": [{ "label": "طول النهار", "values": ["~13 h 55 min", "~10 h 13 min"] }] }, "altAr": "مقارنة طول النهار في يوليو وديسمبر" },
-          "microCheck": { "kind": "confidence_wrap", "prompt": [{ "t": "ar", "v": "واضح؟" }], "choices": [{ "id": "ok", "label": [{ "t": "ar", "v": "واضح جداً" }], "isCorrect": true }] },
-          "deepAudio": { "src": "audio/u4-l1-c3.m4a", "durationSec": 38, "speechAr": "لو سألك النهار بيوصل 13 ساعة و40 دقيقة في شهر إيه؟ اختاري فوراً شهر صيفي زي يوليو!", "transcript": [{ "t": "ar", "v": "يصل النهار لأكثر من 13 ساعة في الصيف (يوليو)." }] },
-          "altCardIds": ["u4-l1-c3-alt1", "u4-l1-c3-alt2"]
+          "title": [
+            {
+              "t": "ar",
+              "v": "سؤال طول النهار في يوليو"
+            }
+          ],
+          "body": [
+            {
+              "t": "ar",
+              "v": "يصل طول النهار إلى أكثر من 13 ساعة في شهور الصيف مثل يوليو، بينما يكون أقل من 12 ساعة في ديسمبر."
+            }
+          ],
+          "visual": {
+            "primitive": "ComparisonMini",
+            "params": {
+              "headers": [
+                "July (Summer)",
+                "December (Winter)"
+              ],
+              "rows": [
+                {
+                  "label": "طول النهار",
+                  "values": [
+                    "~13 h 55 min",
+                    "~10 h 13 min"
+                  ]
+                }
+              ]
+            },
+            "altAr": "مقارنة طول النهار في يوليو وديسمبر"
+          },
+          "microCheck": {
+            "kind": "confidence_wrap",
+            "prompt": [
+              {
+                "t": "ar",
+                "v": "واضح؟"
+              }
+            ],
+            "choices": [
+              {
+                "id": "ok",
+                "label": [
+                  {
+                    "t": "ar",
+                    "v": "واضح جداً"
+                  }
+                ],
+                "isCorrect": true
+              }
+            ]
+          },
+          "deepAudio": {
+            "src": "audio/u4-l1-c3.m4a",
+            "durationSec": 38,
+            "speechAr": "لو سألك النهار بيوصل 13 ساعة و40 دقيقة في شهر إيه؟ اختاري فوراً شهر صيفي زي يوليو!",
+            "transcript": [
+              {
+                "t": "ar",
+                "v": "يصل النهار لأكثر من 13 ساعة في الصيف (يوليو)."
+              }
+            ]
+          },
+          "altCardIds": [
+            "u4-l1-c3-alt1",
+            "u4-l1-c3-alt2"
+          ]
         }
       },
       "practiceItems": [
@@ -333,17 +1007,76 @@
           "difficulty": 0.2,
           "sourcePage": 87,
           "prompt": [
-            { "t": "ar", "v": "كل العبارات التالية صحيحة ما عدا ..." }
+            {
+              "t": "ar",
+              "v": "كل العبارات التالية صحيحة ما عدا ..."
+            }
           ],
           "choices": [
-            { "id": "a", "label": [{ "t": "en", "v": "Venus is rocky while Neptune is gaseous", "arGloss": "الزهرة صخري ونبتون غازي", "termKcId": "term.solar_system" }], "isCorrect": false, "errorCode": "CONCEPT" },
-            { "id": "b", "label": [{ "t": "en", "v": "Atmospheres of Venus and Mars are similar", "arGloss": "غلاف الزهرة والمريخ متشابهان", "termKcId": "term.solar_system" }], "isCorrect": false, "errorCode": "CONCEPT" },
-            { "id": "c", "label": [{ "t": "en", "v": "There are volcanoes on both Earth and Uranus", "arGloss": "توجد براكين على الأرض وأورانوس", "termKcId": "term.solar_system" }], "isCorrect": true },
-            { "id": "d", "label": [{ "t": "en", "v": "Saturn's diameter is larger than Uranus", "arGloss": "قطر زحل أكبر من أورانوس", "termKcId": "term.solar_system" }], "isCorrect": false, "errorCode": "CONCEPT" }
+            {
+              "id": "a",
+              "label": [
+                {
+                  "t": "en",
+                  "v": "Venus is rocky while Neptune is gaseous",
+                  "arGloss": "الزهرة صخري ونبتون غازي",
+                  "termKcId": "term.solar_system"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            },
+            {
+              "id": "b",
+              "label": [
+                {
+                  "t": "en",
+                  "v": "Atmospheres of Venus and Mars are similar",
+                  "arGloss": "غلاف الزهرة والمريخ متشابهان",
+                  "termKcId": "term.solar_system"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            },
+            {
+              "id": "c",
+              "label": [
+                {
+                  "t": "en",
+                  "v": "There are volcanoes on both Earth and Uranus",
+                  "arGloss": "توجد براكين على الأرض وأورانوس",
+                  "termKcId": "term.solar_system"
+                }
+              ],
+              "isCorrect": true
+            },
+            {
+              "id": "d",
+              "label": [
+                {
+                  "t": "en",
+                  "v": "Saturn's diameter is larger than Uranus",
+                  "arGloss": "قطر زحل أكبر من أورانوس",
+                  "termKcId": "term.solar_system"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            }
           ],
-          "interventionCardIds": ["u4-l1-c1"],
+          "interventionCardIds": [
+            "u4-l1-c1"
+          ],
           "spotlightHintAr": "أورانوس كوكب غازي خارجي — هل يوجد على الكواكب الغازية براكين؟",
-          "workedSolutionAr": [{ "t": "en", "v": "Uranus is a gaseous planet with NO volcanoes.", "arGloss": "أورانوس كوكب غازي لا يحتوي على براكين", "termKcId": "term.solar_system" }],
+          "workedSolutionAr": [
+            {
+              "t": "en",
+              "v": "Uranus is a gaseous planet with NO volcanoes.",
+              "arGloss": "أورانوس كوكب غازي لا يحتوي على براكين",
+              "termKcId": "term.solar_system"
+            }
+          ],
           "explanationAr": "أورانوس كوكب غازي خارجي ليس له قشرة ولا براكين، لذا العبارة (c) خاطئة."
         },
         {
@@ -354,21 +1087,95 @@
           "difficulty": 0.15,
           "sourcePage": 87,
           "prompt": [
-            { "t": "ar", "v": "يمكن أن يصل طول النهار إلى " },
-            { "t": "num", "v": "13", "unit": "h" },
-            { "t": "ar", "v": " و" },
-            { "t": "num", "v": "40", "unit": "min" },
-            { "t": "ar", "v": " في شهر ..." }
+            {
+              "t": "ar",
+              "v": "يمكن أن يصل طول النهار إلى "
+            },
+            {
+              "t": "num",
+              "v": "13",
+              "unit": "h"
+            },
+            {
+              "t": "ar",
+              "v": " و"
+            },
+            {
+              "t": "num",
+              "v": "40",
+              "unit": "min"
+            },
+            {
+              "t": "ar",
+              "v": " في شهر ..."
+            }
           ],
           "choices": [
-            { "id": "a", "label": [{ "t": "en", "v": "March", "arGloss": "مارس", "termKcId": "term.seasons" }], "isCorrect": false, "errorCode": "CONCEPT" },
-            { "id": "b", "label": [{ "t": "en", "v": "July", "arGloss": "يوليو", "termKcId": "term.seasons" }], "isCorrect": true },
-            { "id": "c", "label": [{ "t": "en", "v": "September", "arGloss": "سبتمبر", "termKcId": "term.seasons" }], "isCorrect": false, "errorCode": "CONCEPT" },
-            { "id": "d", "label": [{ "t": "en", "v": "December", "arGloss": "ديسمبر", "termKcId": "term.seasons" }], "isCorrect": false, "errorCode": "CONCEPT" }
+            {
+              "id": "a",
+              "label": [
+                {
+                  "t": "en",
+                  "v": "March",
+                  "arGloss": "مارس",
+                  "termKcId": "term.seasons"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            },
+            {
+              "id": "b",
+              "label": [
+                {
+                  "t": "en",
+                  "v": "July",
+                  "arGloss": "يوليو",
+                  "termKcId": "term.seasons"
+                }
+              ],
+              "isCorrect": true
+            },
+            {
+              "id": "c",
+              "label": [
+                {
+                  "t": "en",
+                  "v": "September",
+                  "arGloss": "سبتمبر",
+                  "termKcId": "term.seasons"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            },
+            {
+              "id": "d",
+              "label": [
+                {
+                  "t": "en",
+                  "v": "December",
+                  "arGloss": "ديسمبر",
+                  "termKcId": "term.seasons"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            }
           ],
-          "interventionCardIds": ["u4-l1-c3", "u4-l1-c3-alt2"],
+          "interventionCardIds": [
+            "u4-l1-c3",
+            "u4-l1-c3-alt2"
+          ],
           "spotlightHintAr": "النهار أطول من 12 ساعة في فصل الصيف (يوليو).",
-          "workedSolutionAr": [{ "t": "en", "v": "July (summer season where daylight > 12 hours).", "arGloss": "شهر يوليو (الصيف)", "termKcId": "term.seasons" }],
+          "workedSolutionAr": [
+            {
+              "t": "en",
+              "v": "July (summer season where daylight > 12 hours).",
+              "arGloss": "شهر يوليو (الصيف)",
+              "termKcId": "term.seasons"
+            }
+          ],
           "explanationAr": "في فصل الصيف (مثل شهر يوليو) يزيد عدد ساعات النهار عن الليل."
         },
         {
@@ -380,13 +1187,29 @@
           "difficulty": 0.2,
           "sourcePage": 84,
           "prompt": [
-            { "t": "ar", "v": "ساعة شمسية قديمة استخدمها القدماء لتحديد الوقت اعتماداً على طول واتجاه الظل تسمى ..." }
+            {
+              "t": "ar",
+              "v": "ساعة شمسية قديمة استخدمها القدماء لتحديد الوقت اعتماداً على طول واتجاه الظل تسمى ..."
+            }
           ],
-          "acceptedAnswers": ["sundial", "a sundial", "sun dial"],
+          "acceptedAnswers": [
+            "sundial",
+            "a sundial",
+            "sun dial"
+          ],
           "keypadMode": "term",
-          "interventionCardIds": ["u4-l1-c2"],
+          "interventionCardIds": [
+            "u4-l1-c2"
+          ],
           "spotlightHintAr": "المزولة الشمسية بالإنجليزي: Sun...",
-          "workedSolutionAr": [{ "t": "en", "v": "Sundial", "arGloss": "المزولة الشمسية", "termKcId": "term.sundial" }],
+          "workedSolutionAr": [
+            {
+              "t": "en",
+              "v": "Sundial",
+              "arGloss": "المزولة الشمسية",
+              "termKcId": "term.sundial"
+            }
+          ],
           "explanationAr": "المزولة الشمسية (Sundial) ساعة شمسية قديمة تعتمد على طول واتجاه الظل."
         }
       ]
@@ -395,7 +1218,10 @@
       "lessonId": "u4-l2",
       "officialOrder": 2,
       "officialTitleVerbatim": "Lunar Eclipse",
-      "textbookPages": [88, 95],
+      "textbookPages": [
+        88,
+        95
+      ],
       "summaryAr": "القمر وأطواره الثمانية خلال الشهر العربي، الظل وشبه الظل للأجسام المعتمة والشفافة، وخسوف القمر الكلي والجزئي وسبب عدم حدوثه كل شهر.",
       "cards": [
         {
@@ -413,44 +1239,99 @@
             "total": 2
           },
           "title": [
-            { "t": "ar", "v": "الوجه الواحد و" },
-            { "t": "en", "v": "Moon phases", "arGloss": "أطوار القمر", "termKcId": "term.moon_phases" }
+            {
+              "t": "ar",
+              "v": "الوجه الواحد و"
+            },
+            {
+              "t": "en",
+              "v": "Moon phases",
+              "arGloss": "أطوار القمر",
+              "termKcId": "term.moon_phases"
+            }
           ],
           "body": [
-            { "t": "ar", "v": "القمر جسم معتم يعكس ضوء الشمس، ويدور حول الأرض وحول محوره في " },
-            { "t": "num", "v": "29.5", "unit": "days" },
-            { "t": "ar", "v": " فنرى وجهاً واحداً فقط، ويمر بـ " },
-            { "t": "num", "v": "8" },
-            { "t": "ar", "v": " أطوار خلال الشهر العربي." }
+            {
+              "t": "ar",
+              "v": "القمر جسم معتم يعكس ضوء الشمس، ويدور حول الأرض وحول محوره في "
+            },
+            {
+              "t": "num",
+              "v": "29.5",
+              "unit": "days"
+            },
+            {
+              "t": "ar",
+              "v": " فنرى وجهاً واحداً فقط، ويمر بـ "
+            },
+            {
+              "t": "num",
+              "v": "8"
+            },
+            {
+              "t": "ar",
+              "v": " أطوار خلال الشهر العربي."
+            }
           ],
           "visual": {
             "primitive": "StepPipeline",
             "params": {
               "steps": [
-                { "label": "Waxing Cres.", "sub": "Start" },
-                { "label": "1st Quarter", "sub": "Day 7 (¼)" },
-                { "label": "Full Moon", "sub": "Day 14 (½)" },
-                { "label": "3rd Quarter", "sub": "Day 21 (¾)" }
+                {
+                  "label": "Waxing Cres.",
+                  "sub": "Start"
+                },
+                {
+                  "label": "1st Quarter",
+                  "sub": "Day 7 (¼)"
+                },
+                {
+                  "label": "Full Moon",
+                  "sub": "Day 14 (½)"
+                },
+                {
+                  "label": "3rd Quarter",
+                  "sub": "Day 21 (¾)"
+                }
               ],
               "activeIndex": 2
             },
-            "altAr": "مراحل أطوار القمر الرئيسية خلال الشهر العربي"
+            "altAr": "مراحل أطوار القمر الرئيسية خلال الشهر العربي",
+            "imageAsset": "art/u4-moon-phases.svg",
+            "zoomable": true
           },
           "microCheck": {
             "kind": "pick_one",
             "prompt": [
-              { "t": "ar", "v": "لماذا يرى الراصد على سطح الأرض وجهاً واحداً فقط للقمر؟" }
+              {
+                "t": "ar",
+                "v": "لماذا يرى الراصد على سطح الأرض وجهاً واحداً فقط للقمر؟"
+              }
             ],
             "choices": [
               {
                 "id": "a",
-                "label": [{ "t": "en", "v": "Rotation time equals revolution time (29.5 days)", "arGloss": "تساوي زمن دورانه حول محوره وزمن دورانه حول الأرض", "termKcId": "term.moon_phases" }],
+                "label": [
+                  {
+                    "t": "en",
+                    "v": "Rotation time equals revolution time (29.5 days)",
+                    "arGloss": "تساوي زمن دورانه حول محوره وزمن دورانه حول الأرض",
+                    "termKcId": "term.moon_phases"
+                  }
+                ],
                 "isCorrect": true,
                 "feedbackAr": "رائعة! زمن دورانه حول محوره يساوي زمن دورانه حول الأرض (حوالي 29.5 يوم)."
               },
               {
                 "id": "b",
-                "label": [{ "t": "en", "v": "Because the Moon does not rotate at all", "arGloss": "لأن القمر لا يدور حول نفسه", "termKcId": "term.moon_phases" }],
+                "label": [
+                  {
+                    "t": "en",
+                    "v": "Because the Moon does not rotate at all",
+                    "arGloss": "لأن القمر لا يدور حول نفسه",
+                    "termKcId": "term.moon_phases"
+                  }
+                ],
                 "isCorrect": false,
                 "errorTag": "CONCEPT",
                 "feedbackAr": "القمر بيدور حول محوره فعلاً، لكن زمن دورانه حول محوره بيساوي زمن دورانه حول الأرض!"
@@ -462,12 +1343,25 @@
             "durationSec": 39,
             "speechAr": "آخر درس في المنهج يا سندريلا وهو <lang xml:lang=\"en-US\">Lunar Eclipse</lang> خسوف القمر! القمر هو أقرب جرم سماوي للأرض، وهو جسم معتم لكنه بيظهر مضيء لأنه بيعكس ضوء الشمس الساقط عليه! وسؤال علّل مهم: ليه بنشوف وش واحد بس للقمر؟ لأن زمن دورانه حول محوره بيساوي زمن دورانه حول الأرض (حوالي 29 يوم ونص). وطوال الشهر العربي القمر بيمر بـ 8 أطوار <lang xml:lang=\"en-US\">Moon phases</lang>: أول الشهر هلال أول <lang xml:lang=\"en-US\">Waxing Crescent</lang>، وبعد 7 أيام تربيع أول <lang xml:lang=\"en-US\">First Quarter</lang> (ربع الدورة)، وفي اليوم 11 أحدب أول <lang xml:lang=\"en-US\">Waxing Gibbous</lang>، وفي اليوم 14 (منتصف الشهر) بدر كامل <lang xml:lang=\"en-US\">Full Moon</lang> (نص الدورة). وبعدين يوم 17 أحدب تاني <lang xml:lang=\"en-US\">Waning Gibbous</lang>، ويوم 21 تربيع تاني <lang xml:lang=\"en-US\">Last Quarter</lang> (تلات أرباع الدورة)، ويوم 26 هلال أخير، وفي آخر الشهر محاق <lang xml:lang=\"en-US\">New Moon</lang> معتم تماماً!",
             "transcript": [
-              { "t": "ar", "v": "يدور القمر حول محوره وحول الأرض في " },
-              { "t": "num", "v": "29.5", "unit": "days" },
-              { "t": "ar", "v": " فنرى وجهاً واحداً. أهم الأطوار: التربيع الأول (يوم 7، ربع)، البدر (يوم 14، نصف)، التربيع الأخير (يوم 21، ثلاثة أرباع)، المحاق (نهاية الشهر)." }
+              {
+                "t": "ar",
+                "v": "يدور القمر حول محوره وحول الأرض في "
+              },
+              {
+                "t": "num",
+                "v": "29.5",
+                "unit": "days"
+              },
+              {
+                "t": "ar",
+                "v": " فنرى وجهاً واحداً. أهم الأطوار: التربيع الأول (يوم 7، ربع)، البدر (يوم 14، نصف)، التربيع الأخير (يوم 21، ثلاثة أرباع)، المحاق (نهاية الشهر)."
+              }
             ]
           },
-          "altCardIds": ["u4-l2-c1-alt1", "u4-l2-c1-alt2"]
+          "altCardIds": [
+            "u4-l2-c1-alt1",
+            "u4-l2-c1-alt2"
+          ]
         },
         {
           "cardId": "u4-l2-c2",
@@ -485,44 +1379,116 @@
             "total": 2
           },
           "title": [
-            { "t": "ar", "v": "الظل وشبه الظل وظاهرة " },
-            { "t": "en", "v": "Lunar eclipse", "arGloss": "خسوف القمر", "termKcId": "term.lunar_eclipse" }
+            {
+              "t": "ar",
+              "v": "الظل وشبه الظل وظاهرة "
+            },
+            {
+              "t": "en",
+              "v": "Lunar eclipse",
+              "arGloss": "خسوف القمر",
+              "termKcId": "term.lunar_eclipse"
+            }
           ],
           "body": [
-            { "t": "ar", "v": "يحدث الـ " },
-            { "t": "en", "v": "Lunar eclipse", "arGloss": "خسوف القمر", "termKcId": "term.lunar_eclipse" },
-            { "t": "ar", "v": " بمنتصف الشهر العربي عندما تقع الأرض بين الشمس والقمر. في الظل يحدث خسوف كلي، وفي الظل وشبه الظل جزئي، وفي الـ " },
-            { "t": "en", "v": "Penumbra", "arGloss": "شبه الظل", "termKcId": "term.penumbra" },
-            { "t": "ar", "v": " فقط لا يُعد خسوفاً." }
+            {
+              "t": "ar",
+              "v": "يحدث الـ "
+            },
+            {
+              "t": "en",
+              "v": "Lunar eclipse",
+              "arGloss": "خسوف القمر",
+              "termKcId": "term.lunar_eclipse"
+            },
+            {
+              "t": "ar",
+              "v": " بمنتصف الشهر العربي عندما تقع الأرض بين الشمس والقمر. في الظل يحدث خسوف كلي، وفي الظل وشبه الظل جزئي، وفي الـ "
+            },
+            {
+              "t": "en",
+              "v": "Penumbra",
+              "arGloss": "شبه الظل",
+              "termKcId": "term.penumbra"
+            },
+            {
+              "t": "ar",
+              "v": " فقط لا يُعد خسوفاً."
+            }
           ],
           "visual": {
             "primitive": "ComparisonMini",
             "params": {
-              "headers": ["Total Eclipse", "Partial Eclipse", "In Penumbra Only"],
+              "headers": [
+                "Total Eclipse",
+                "Partial Eclipse",
+                "In Penumbra Only"
+              ],
               "rows": [
-                { "label": "موقع القمر", "values": ["Inside Earth's shadow", "Shadow + Penumbra", "Earth's penumbra only"] },
-                { "label": "المظهر", "values": ["Dark disc", "Partially dark", "Dim red (NOT eclipse)"] }
+                {
+                  "label": "موقع القمر",
+                  "values": [
+                    "Inside Earth's shadow",
+                    "Shadow + Penumbra",
+                    "Earth's penumbra only"
+                  ]
+                },
+                {
+                  "label": "المظهر",
+                  "values": [
+                    "Dark disc",
+                    "Partially dark",
+                    "Dim red (NOT eclipse)"
+                  ]
+                }
               ]
             },
-            "altAr": "مقارنة الخسوف الكلي والجزئي ووقوع القمر في شبه ظل الأرض"
+            "altAr": "مقارنة الخسوف الكلي والجزئي ووقوع القمر في شبه ظل الأرض",
+            "imageAsset": "art/u4-lunar-eclipse.svg",
+            "zoomable": true
           },
           "microCheck": {
             "kind": "pick_one",
             "prompt": [
-              { "t": "ar", "v": "لماذا لا يحدث " },
-              { "t": "en", "v": "Lunar eclipse", "arGloss": "خسوف القمر", "termKcId": "term.lunar_eclipse" },
-              { "t": "ar", "v": " في كل شهر عندما يكون القمر بدراً؟" }
+              {
+                "t": "ar",
+                "v": "لماذا لا يحدث "
+              },
+              {
+                "t": "en",
+                "v": "Lunar eclipse",
+                "arGloss": "خسوف القمر",
+                "termKcId": "term.lunar_eclipse"
+              },
+              {
+                "t": "ar",
+                "v": " في كل شهر عندما يكون القمر بدراً؟"
+              }
             ],
             "choices": [
               {
                 "id": "a",
-                "label": [{ "t": "en", "v": "Due to the 5-degree tilt of Moon's orbit", "arGloss": "بسبب ميل مدار القمر بزاوية 5 درجات", "termKcId": "term.lunar_eclipse" }],
+                "label": [
+                  {
+                    "t": "en",
+                    "v": "Due to the 5-degree tilt of Moon's orbit",
+                    "arGloss": "بسبب ميل مدار القمر بزاوية 5 درجات",
+                    "termKcId": "term.lunar_eclipse"
+                  }
+                ],
                 "isCorrect": true,
                 "feedbackAr": "ألف مبروك يا سندريلا! ميل مدار القمر 5 درجات يمنع اصطفافه على خط واحد مع الأرض والشمس كل شهر."
               },
               {
                 "id": "b",
-                "label": [{ "t": "en", "v": "Because Earth is transparent", "arGloss": "لأن الأرض جسم شفاف", "termKcId": "term.lunar_eclipse" }],
+                "label": [
+                  {
+                    "t": "en",
+                    "v": "Because Earth is transparent",
+                    "arGloss": "لأن الأرض جسم شفاف",
+                    "termKcId": "term.lunar_eclipse"
+                  }
+                ],
                 "isCorrect": false,
                 "errorTag": "CONCEPT",
                 "feedbackAr": "الأرض جسم معتم بيكوّن ظل! السبب الحقيقي هو ميل مدار القمر بزاوية 5 درجات."
@@ -534,16 +1500,44 @@
             "durationSec": 40,
             "speechAr": "الأجسام الشفافة <lang xml:lang=\"en-US\">Transparent</lang> زي الزجاج بتعدّي الضوء فمش بتعمل ظل، أما الأجسام المعتمة <lang xml:lang=\"en-US\">Opaque</lang> بتحجب الضوء فتكوّن منطقة مظلمة اسمها الظل <lang xml:lang=\"en-US\">Shadow</lang> وحواليها منطقة نص مضاءة اسمها شبه الظل <lang xml:lang=\"en-US\">Penumbra</lang>. وفي منتصف الشهر العربي لما القمر يكون بدر والأرض تقف بين الشمس والقمر على استقامة واحدة، بيحصل خسوف القمر <lang xml:lang=\"en-US\">Lunar eclipse</lang>! ركزي في التلات حالات: لو القمر دخل بالكامل في ظل الأرض يبقى خسوف كلي <lang xml:lang=\"en-US\">Total eclipse</lang> ويظهر قرص معتم. لو نصه في الظل ونصه في شبه الظل يبقى خسوف جزئي <lang xml:lang=\"en-US\">Partial eclipse</lang>. والفخ المشهور: لو القمر كله جوه شبه ظل الأرض <lang xml:lang=\"en-US\">Penumbra</lang> بس، بيظهر قرص أحمر باهت ولا يُعتبر خسوفاً! وما بيحصلش كل شهر بسبب ميل مدار القمر 5 درجات حول الأرض. برافو يا سندريلا، كده خلصنا منهج الترم الأول كله بنجاح!",
             "transcript": [
-              { "t": "ar", "v": "الأرض بين الشمس والقمر في منتصف الشهر العربي ← " },
-              { "t": "en", "v": "Lunar eclipse", "arGloss": "خسوف القمر", "termKcId": "term.lunar_eclipse" },
-              { "t": "ar", "v": ". في الـ " },
-              { "t": "en", "v": "Penumbra", "arGloss": "شبه الظل", "termKcId": "term.penumbra" },
-              { "t": "ar", "v": " فقط يظهر أحمر باهتاً ولا يُعد خسوفاً، ولا يحدث كل شهر لميل مدار القمر " },
-              { "t": "num", "v": "5°" },
-              { "t": "ar", "v": "." }
+              {
+                "t": "ar",
+                "v": "الأرض بين الشمس والقمر في منتصف الشهر العربي ← "
+              },
+              {
+                "t": "en",
+                "v": "Lunar eclipse",
+                "arGloss": "خسوف القمر",
+                "termKcId": "term.lunar_eclipse"
+              },
+              {
+                "t": "ar",
+                "v": ". في الـ "
+              },
+              {
+                "t": "en",
+                "v": "Penumbra",
+                "arGloss": "شبه الظل",
+                "termKcId": "term.penumbra"
+              },
+              {
+                "t": "ar",
+                "v": " فقط يظهر أحمر باهتاً ولا يُعد خسوفاً، ولا يحدث كل شهر لميل مدار القمر "
+              },
+              {
+                "t": "num",
+                "v": "5°"
+              },
+              {
+                "t": "ar",
+                "v": "."
+              }
             ]
           },
-          "altCardIds": ["u4-l2-c2-alt1", "u4-l2-c2-alt2"]
+          "altCardIds": [
+            "u4-l2-c2-alt1",
+            "u4-l2-c2-alt2"
+          ]
         }
       ],
       "altCards": {
@@ -555,12 +1549,86 @@
           "kind": "alt",
           "sourcePage": 89,
           "estLines": 3,
-          "title": [{ "t": "ar", "v": "جدول أيام وأرباع الشهر العربي" }],
-          "body": [{ "t": "ar", "v": "اليوم 7 = تربيع أول (¼)، اليوم 14 = بدر (½)، اليوم 21 = تربيع أخير (¾)، نهاية الشهر = محاق (مظلم)." }],
-          "visual": { "primitive": "ComparisonMini", "params": { "headers": ["Day 7", "Day 14", "Day 21", "End"], "rows": [{ "label": "الطور", "values": ["1st Quarter", "Full Moon", "3rd Quarter", "New Moon"] }, { "label": "الدورة", "values": ["¼", "½", "¾", "1 (Full)"] }] }, "altAr": "جدول أيام وأطوار القمر" },
-          "microCheck": { "kind": "confidence_wrap", "prompt": [{ "t": "ar", "v": "الجدول ده سهّل الأيام؟" }], "choices": [{ "id": "ok", "label": [{ "t": "ar", "v": "سهّلها جداً" }], "isCorrect": true }] },
-          "deepAudio": { "src": "audio/u4-l2-c1.m4a", "durationSec": 39, "speechAr": "اضربي في 7: يوم 7 ربع، يوم 14 نص (بدر)، يوم 21 تلات أرباع، آخر الشهر محاق!", "transcript": [{ "t": "ar", "v": "7 = ربع، 14 = نصف (بدر)، 21 = ثلاثة أرباع، نهاية الشهر = محاق." }] },
-          "altCardIds": ["u4-l2-c1-alt1", "u4-l2-c1-alt2"]
+          "title": [
+            {
+              "t": "ar",
+              "v": "جدول أيام وأرباع الشهر العربي"
+            }
+          ],
+          "body": [
+            {
+              "t": "ar",
+              "v": "اليوم 7 = تربيع أول (¼)، اليوم 14 = بدر (½)، اليوم 21 = تربيع أخير (¾)، نهاية الشهر = محاق (مظلم)."
+            }
+          ],
+          "visual": {
+            "primitive": "ComparisonMini",
+            "params": {
+              "headers": [
+                "Day 7",
+                "Day 14",
+                "Day 21",
+                "End"
+              ],
+              "rows": [
+                {
+                  "label": "الطور",
+                  "values": [
+                    "1st Quarter",
+                    "Full Moon",
+                    "3rd Quarter",
+                    "New Moon"
+                  ]
+                },
+                {
+                  "label": "الدورة",
+                  "values": [
+                    "¼",
+                    "½",
+                    "¾",
+                    "1 (Full)"
+                  ]
+                }
+              ]
+            },
+            "altAr": "جدول أيام وأطوار القمر"
+          },
+          "microCheck": {
+            "kind": "confidence_wrap",
+            "prompt": [
+              {
+                "t": "ar",
+                "v": "الجدول ده سهّل الأيام؟"
+              }
+            ],
+            "choices": [
+              {
+                "id": "ok",
+                "label": [
+                  {
+                    "t": "ar",
+                    "v": "سهّلها جداً"
+                  }
+                ],
+                "isCorrect": true
+              }
+            ]
+          },
+          "deepAudio": {
+            "src": "audio/u4-l2-c1.m4a",
+            "durationSec": 39,
+            "speechAr": "اضربي في 7: يوم 7 ربع، يوم 14 نص (بدر)، يوم 21 تلات أرباع، آخر الشهر محاق!",
+            "transcript": [
+              {
+                "t": "ar",
+                "v": "7 = ربع، 14 = نصف (بدر)، 21 = ثلاثة أرباع، نهاية الشهر = محاق."
+              }
+            ]
+          },
+          "altCardIds": [
+            "u4-l2-c1-alt1",
+            "u4-l2-c1-alt2"
+          ]
         },
         "u4-l2-c1-alt2": {
           "cardId": "u4-l2-c1-alt2",
@@ -570,12 +1638,80 @@
           "kind": "alt",
           "sourcePage": 93,
           "estLines": 3,
-          "title": [{ "t": "ar", "v": "الفرق بين البدر والمحاق" }],
-          "body": [{ "t": "ar", "v": "البدر منتصف الشهر (الأرض بين الشمس والقمر، مضيء بالكامل)؛ المحاق نهاية الشهر (القمر بين الشمس والأرض، معتم)." }],
-          "visual": { "primitive": "ComparisonMini", "params": { "headers": ["Full Moon", "New Moon"], "rows": [{ "label": "الموعد", "values": ["Day 14 (Middle)", "End of month"] }, { "label": "الترتيب", "values": ["Sun — Earth — Moon", "Sun — Moon — Earth"] }] }, "altAr": "مقارنة البدر والمحاق" },
-          "microCheck": { "kind": "confidence_wrap", "prompt": [{ "t": "ar", "v": "واضح الفرق؟" }], "choices": [{ "id": "ok", "label": [{ "t": "ar", "v": "واضح!" }], "isCorrect": true }] },
-          "deepAudio": { "src": "audio/u4-l2-c1.m4a", "durationSec": 39, "speechAr": "الفرق الزمني بين المحاق والبدر حوالي 15 يوم (نص الشهر العربي).", "transcript": [{ "t": "ar", "v": "البدر منتصف الشهر والمحاق نهايته وبينهما نحو 15 يوماً." }] },
-          "altCardIds": ["u4-l2-c1-alt1", "u4-l2-c1-alt2"]
+          "title": [
+            {
+              "t": "ar",
+              "v": "الفرق بين البدر والمحاق"
+            }
+          ],
+          "body": [
+            {
+              "t": "ar",
+              "v": "البدر منتصف الشهر (الأرض بين الشمس والقمر، مضيء بالكامل)؛ المحاق نهاية الشهر (القمر بين الشمس والأرض، معتم)."
+            }
+          ],
+          "visual": {
+            "primitive": "ComparisonMini",
+            "params": {
+              "headers": [
+                "Full Moon",
+                "New Moon"
+              ],
+              "rows": [
+                {
+                  "label": "الموعد",
+                  "values": [
+                    "Day 14 (Middle)",
+                    "End of month"
+                  ]
+                },
+                {
+                  "label": "الترتيب",
+                  "values": [
+                    "Sun — Earth — Moon",
+                    "Sun — Moon — Earth"
+                  ]
+                }
+              ]
+            },
+            "altAr": "مقارنة البدر والمحاق"
+          },
+          "microCheck": {
+            "kind": "confidence_wrap",
+            "prompt": [
+              {
+                "t": "ar",
+                "v": "واضح الفرق؟"
+              }
+            ],
+            "choices": [
+              {
+                "id": "ok",
+                "label": [
+                  {
+                    "t": "ar",
+                    "v": "واضح!"
+                  }
+                ],
+                "isCorrect": true
+              }
+            ]
+          },
+          "deepAudio": {
+            "src": "audio/u4-l2-c1.m4a",
+            "durationSec": 39,
+            "speechAr": "الفرق الزمني بين المحاق والبدر حوالي 15 يوم (نص الشهر العربي).",
+            "transcript": [
+              {
+                "t": "ar",
+                "v": "البدر منتصف الشهر والمحاق نهايته وبينهما نحو 15 يوماً."
+              }
+            ]
+          },
+          "altCardIds": [
+            "u4-l2-c1-alt1",
+            "u4-l2-c1-alt2"
+          ]
         },
         "u4-l2-c2-alt1": {
           "cardId": "u4-l2-c2-alt1",
@@ -585,12 +1721,71 @@
           "kind": "alt",
           "sourcePage": 90,
           "estLines": 3,
-          "title": [{ "t": "ar", "v": "كيف نُكبّر مساحة الظل بطريقتين؟" }],
-          "body": [{ "t": "ar", "v": "يزداد حجم الظل إما بتقريب الجسم المعتم من مصدر الضوء، أو بإبعاد الشاشة عن الجسم المعتم." }],
-          "visual": { "primitive": "HubMap", "params": { "center": "Bigger Shadow", "nodes": [{ "id": "s1", "label": "Object closer to lamp" }, { "id": "s2", "label": "Screen farther away" }] }, "altAr": "طريقتان لتكبير مساحة الظل" },
-          "microCheck": { "kind": "confidence_wrap", "prompt": [{ "t": "ar", "v": "مفهومة الطريقتين؟" }], "choices": [{ "id": "ok", "label": [{ "t": "ar", "v": "مفهومة!" }], "isCorrect": true }] },
-          "deepAudio": { "src": "audio/u4-l2-c2.m4a", "durationSec": 40, "speechAr": "سؤال ص 93: كيف نزيد مساحة الظل بطريقتين؟ نقرب الكرة من المصباح، أو نبعد الشاشة عن الكرة.", "transcript": [{ "t": "ar", "v": "تقريب الجسم للمصباح أو إبعاد الشاشة عنه." }] },
-          "altCardIds": ["u4-l2-c2-alt1", "u4-l2-c2-alt2"]
+          "title": [
+            {
+              "t": "ar",
+              "v": "كيف نُكبّر مساحة الظل بطريقتين؟"
+            }
+          ],
+          "body": [
+            {
+              "t": "ar",
+              "v": "يزداد حجم الظل إما بتقريب الجسم المعتم من مصدر الضوء، أو بإبعاد الشاشة عن الجسم المعتم."
+            }
+          ],
+          "visual": {
+            "primitive": "HubMap",
+            "params": {
+              "center": "Bigger Shadow",
+              "nodes": [
+                {
+                  "id": "s1",
+                  "label": "Object closer to lamp"
+                },
+                {
+                  "id": "s2",
+                  "label": "Screen farther away"
+                }
+              ]
+            },
+            "altAr": "طريقتان لتكبير مساحة الظل"
+          },
+          "microCheck": {
+            "kind": "confidence_wrap",
+            "prompt": [
+              {
+                "t": "ar",
+                "v": "مفهومة الطريقتين؟"
+              }
+            ],
+            "choices": [
+              {
+                "id": "ok",
+                "label": [
+                  {
+                    "t": "ar",
+                    "v": "مفهومة!"
+                  }
+                ],
+                "isCorrect": true
+              }
+            ]
+          },
+          "deepAudio": {
+            "src": "audio/u4-l2-c2.m4a",
+            "durationSec": 40,
+            "speechAr": "سؤال ص 93: كيف نزيد مساحة الظل بطريقتين؟ نقرب الكرة من المصباح، أو نبعد الشاشة عن الكرة.",
+            "transcript": [
+              {
+                "t": "ar",
+                "v": "تقريب الجسم للمصباح أو إبعاد الشاشة عنه."
+              }
+            ]
+          },
+          "altCardIds": [
+            "u4-l2-c2-alt1",
+            "u4-l2-c2-alt2"
+          ]
         },
         "u4-l2-c2-alt2": {
           "cardId": "u4-l2-c2-alt2",
@@ -600,12 +1795,71 @@
           "kind": "alt",
           "sourcePage": 91,
           "estLines": 3,
-          "title": [{ "t": "ar", "v": "احذري فخ شبه الظل!" }],
-          "body": [{ "t": "ar", "v": "عندما يقع القمر كله في شبه ظل الأرض يظهر بلون أحمر باهت ولا يُعتبر خسوفاً." }],
-          "visual": { "primitive": "CausalChain", "params": { "links": [{ "label": "Earth's Penumbra" }, { "label": "Dim Red Disc" }, { "label": "NOT an Eclipse" }] }, "altAr": "حكم وقوع القمر في شبه ظل الأرض" },
-          "microCheck": { "kind": "confidence_wrap", "prompt": [{ "t": "ar", "v": "مش هتقعي في الفخ ده؟" }], "choices": [{ "id": "ok", "label": [{ "t": "ar", "v": "مستحيل أقع فيه!" }], "isCorrect": true }] },
-          "deepAudio": { "src": "audio/u4-l2-c2.m4a", "durationSec": 40, "speechAr": "ده سؤال مكرر في النماذج العامة: لو القمر في شبه ظل الأرض بيظهر أحمر باهت ومش بيُعتبر خسوف.", "transcript": [{ "t": "ar", "v": "شبه الظل = قرص أحمر باهت ولا يُعتبر خسوفاً." }] },
-          "altCardIds": ["u4-l2-c2-alt1", "u4-l2-c2-alt2"]
+          "title": [
+            {
+              "t": "ar",
+              "v": "احذري فخ شبه الظل!"
+            }
+          ],
+          "body": [
+            {
+              "t": "ar",
+              "v": "عندما يقع القمر كله في شبه ظل الأرض يظهر بلون أحمر باهت ولا يُعتبر خسوفاً."
+            }
+          ],
+          "visual": {
+            "primitive": "CausalChain",
+            "params": {
+              "links": [
+                {
+                  "label": "Earth's Penumbra"
+                },
+                {
+                  "label": "Dim Red Disc"
+                },
+                {
+                  "label": "NOT an Eclipse"
+                }
+              ]
+            },
+            "altAr": "حكم وقوع القمر في شبه ظل الأرض"
+          },
+          "microCheck": {
+            "kind": "confidence_wrap",
+            "prompt": [
+              {
+                "t": "ar",
+                "v": "مش هتقعي في الفخ ده؟"
+              }
+            ],
+            "choices": [
+              {
+                "id": "ok",
+                "label": [
+                  {
+                    "t": "ar",
+                    "v": "مستحيل أقع فيه!"
+                  }
+                ],
+                "isCorrect": true
+              }
+            ]
+          },
+          "deepAudio": {
+            "src": "audio/u4-l2-c2.m4a",
+            "durationSec": 40,
+            "speechAr": "ده سؤال مكرر في النماذج العامة: لو القمر في شبه ظل الأرض بيظهر أحمر باهت ومش بيُعتبر خسوف.",
+            "transcript": [
+              {
+                "t": "ar",
+                "v": "شبه الظل = قرص أحمر باهت ولا يُعتبر خسوفاً."
+              }
+            ]
+          },
+          "altCardIds": [
+            "u4-l2-c2-alt1",
+            "u4-l2-c2-alt2"
+          ]
         }
       },
       "practiceItems": [
@@ -617,19 +1871,86 @@
           "difficulty": 0.15,
           "sourcePage": 93,
           "prompt": [
-            { "t": "ar", "v": "السبب الرئيسي لحدوث الـ " },
-            { "t": "en", "v": "Lunar eclipse", "arGloss": "خسوف القمر", "termKcId": "term.lunar_eclipse" },
-            { "t": "ar", "v": " هو ..." }
+            {
+              "t": "ar",
+              "v": "السبب الرئيسي لحدوث الـ "
+            },
+            {
+              "t": "en",
+              "v": "Lunar eclipse",
+              "arGloss": "خسوف القمر",
+              "termKcId": "term.lunar_eclipse"
+            },
+            {
+              "t": "ar",
+              "v": " هو ..."
+            }
           ],
           "choices": [
-            { "id": "a", "label": [{ "t": "en", "v": "Moon's orbit around Earth", "arGloss": "دوران القمر حول الأرض", "termKcId": "term.lunar_eclipse" }], "isCorrect": false, "errorCode": "CONCEPT" },
-            { "id": "b", "label": [{ "t": "en", "v": "Earth's orbit around Sun", "arGloss": "دوران الأرض حول الشمس", "termKcId": "term.lunar_eclipse" }], "isCorrect": false, "errorCode": "CONCEPT" },
-            { "id": "c", "label": [{ "t": "en", "v": "Moon being between Sun and Earth", "arGloss": "وقوع القمر بين الشمس والأرض", "termKcId": "term.lunar_eclipse" }], "isCorrect": false, "errorCode": "CONCEPT" },
-            { "id": "d", "label": [{ "t": "en", "v": "Earth being between Sun and Moon", "arGloss": "وقوع الأرض بين الشمس والقمر", "termKcId": "term.lunar_eclipse" }], "isCorrect": true }
+            {
+              "id": "a",
+              "label": [
+                {
+                  "t": "en",
+                  "v": "Moon's orbit around Earth",
+                  "arGloss": "دوران القمر حول الأرض",
+                  "termKcId": "term.lunar_eclipse"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            },
+            {
+              "id": "b",
+              "label": [
+                {
+                  "t": "en",
+                  "v": "Earth's orbit around Sun",
+                  "arGloss": "دوران الأرض حول الشمس",
+                  "termKcId": "term.lunar_eclipse"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            },
+            {
+              "id": "c",
+              "label": [
+                {
+                  "t": "en",
+                  "v": "Moon being between Sun and Earth",
+                  "arGloss": "وقوع القمر بين الشمس والأرض",
+                  "termKcId": "term.lunar_eclipse"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            },
+            {
+              "id": "d",
+              "label": [
+                {
+                  "t": "en",
+                  "v": "Earth being between Sun and Moon",
+                  "arGloss": "وقوع الأرض بين الشمس والقمر",
+                  "termKcId": "term.lunar_eclipse"
+                }
+              ],
+              "isCorrect": true
+            }
           ],
-          "interventionCardIds": ["u4-l2-c2"],
+          "interventionCardIds": [
+            "u4-l2-c2"
+          ],
           "spotlightHintAr": "مين الجسم اللي بيحجب ضوء الشمس عن القمر في الخسوف؟ الأرض في المنتصف!",
-          "workedSolutionAr": [{ "t": "en", "v": "Earth being between the Sun and the Moon.", "arGloss": "وقوع الأرض بين الشمس والقمر", "termKcId": "term.lunar_eclipse" }],
+          "workedSolutionAr": [
+            {
+              "t": "en",
+              "v": "Earth being between the Sun and the Moon.",
+              "arGloss": "وقوع الأرض بين الشمس والقمر",
+              "termKcId": "term.lunar_eclipse"
+            }
+          ],
           "explanationAr": "يحدث خسوف القمر عندما تقع الأرض بين الشمس والقمر فتحجب ضوء الشمس عنه."
         },
         {
@@ -640,10 +1961,26 @@
           "difficulty": 0.25,
           "sourcePage": 91,
           "prompt": [
-            { "t": "en", "v": "What happens if", "arGloss": "ماذا يحدث عند", "termKcId": "term.cmd_what_happens" },
-            { "t": "ar", "v": ": وقوع القمر بالكامل داخل منطقة شبه ظل الأرض ( " },
-            { "t": "en", "v": "Penumbra", "arGloss": "شبه الظل", "termKcId": "term.penumbra" },
-            { "t": "ar", "v": " )؟" }
+            {
+              "t": "en",
+              "v": "What happens if",
+              "arGloss": "ماذا يحدث عند",
+              "termKcId": "term.cmd_what_happens"
+            },
+            {
+              "t": "ar",
+              "v": ": وقوع القمر بالكامل داخل منطقة شبه ظل الأرض ( "
+            },
+            {
+              "t": "en",
+              "v": "Penumbra",
+              "arGloss": "شبه الظل",
+              "termKcId": "term.penumbra"
+            },
+            {
+              "t": "ar",
+              "v": " )؟"
+            }
           ],
           "directionOptions": [
             "Appears as a dimly lit red disc and is NOT considered an eclipse",
@@ -652,9 +1989,19 @@
             "Solar eclipse occurs"
           ],
           "correctDirection": "Appears as a dimly lit red disc and is NOT considered an eclipse",
-          "interventionCardIds": ["u4-l2-c2", "u4-l2-c2-alt2"],
+          "interventionCardIds": [
+            "u4-l2-c2",
+            "u4-l2-c2-alt2"
+          ],
           "spotlightHintAr": "تذكري فخ شبه الظل: قرص أحمر باهت ولا يُعتبر خسوفاً!",
-          "workedSolutionAr": [{ "t": "en", "v": "The Moon appears as a dimly lit red disc and it is NOT considered an eclipse.", "arGloss": "يظهر كقرص أحمر باهت ولا يُعتبر خسوفاً", "termKcId": "term.penumbra" }],
+          "workedSolutionAr": [
+            {
+              "t": "en",
+              "v": "The Moon appears as a dimly lit red disc and it is NOT considered an eclipse.",
+              "arGloss": "يظهر كقرص أحمر باهت ولا يُعتبر خسوفاً",
+              "termKcId": "term.penumbra"
+            }
+          ],
           "explanationAr": "يظهر القمر كقرص أحمر باهت الإضاءة ولا يُعتبر خسوفاً."
         },
         {
@@ -665,17 +2012,77 @@
           "difficulty": 0.2,
           "sourcePage": 93,
           "prompt": [
-            { "t": "ar", "v": "عندما يكمل القمر الربع الثاني (نصف) مداره حول الأرض، يكون في طور ..." }
+            {
+              "t": "ar",
+              "v": "عندما يكمل القمر الربع الثاني (نصف) مداره حول الأرض، يكون في طور ..."
+            }
           ],
           "choices": [
-            { "id": "a", "label": [{ "t": "en", "v": "Waxing Gibbous", "arGloss": "أحدب أول", "termKcId": "term.moon_phases" }], "isCorrect": false, "errorCode": "CONCEPT" },
-            { "id": "b", "label": [{ "t": "en", "v": "New Moon", "arGloss": "محاق", "termKcId": "term.moon_phases" }], "isCorrect": false, "errorCode": "CONCEPT" },
-            { "id": "c", "label": [{ "t": "en", "v": "Full Moon", "arGloss": "بدر كامل", "termKcId": "term.moon_phases" }], "isCorrect": true },
-            { "id": "d", "label": [{ "t": "en", "v": "First Quarter", "arGloss": "تربيع أول", "termKcId": "term.moon_phases" }], "isCorrect": false, "errorCode": "CONCEPT" }
+            {
+              "id": "a",
+              "label": [
+                {
+                  "t": "en",
+                  "v": "Waxing Gibbous",
+                  "arGloss": "أحدب أول",
+                  "termKcId": "term.moon_phases"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            },
+            {
+              "id": "b",
+              "label": [
+                {
+                  "t": "en",
+                  "v": "New Moon",
+                  "arGloss": "محاق",
+                  "termKcId": "term.moon_phases"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            },
+            {
+              "id": "c",
+              "label": [
+                {
+                  "t": "en",
+                  "v": "Full Moon",
+                  "arGloss": "بدر كامل",
+                  "termKcId": "term.moon_phases"
+                }
+              ],
+              "isCorrect": true
+            },
+            {
+              "id": "d",
+              "label": [
+                {
+                  "t": "en",
+                  "v": "First Quarter",
+                  "arGloss": "تربيع أول",
+                  "termKcId": "term.moon_phases"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            }
           ],
-          "interventionCardIds": ["u4-l2-c1", "u4-l2-c1-alt1"],
+          "interventionCardIds": [
+            "u4-l2-c1",
+            "u4-l2-c1-alt1"
+          ],
           "spotlightHintAr": "الربع الثاني = نصف الشهر العربي (اليوم 14) = بدر كامل (Full Moon).",
-          "workedSolutionAr": [{ "t": "en", "v": "Full Moon (after 14 days, half of its orbit).", "arGloss": "البدر الكامل", "termKcId": "term.moon_phases" }],
+          "workedSolutionAr": [
+            {
+              "t": "en",
+              "v": "Full Moon (after 14 days, half of its orbit).",
+              "arGloss": "البدر الكامل",
+              "termKcId": "term.moon_phases"
+            }
+          ],
           "explanationAr": "عند إتمام الربع الثاني (نصف المدار) في اليوم 14 يكون القمر بدراً (Full Moon)."
         }
       ]

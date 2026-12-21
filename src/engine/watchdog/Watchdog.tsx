@@ -60,15 +60,16 @@ export function useFitGuard(ref: React.RefObject<HTMLElement | null>, keyId: str
   useEffect(() => {
     setTier('normal');
     const el = ref.current;
-    if (!el || typeof ResizeObserver === 'undefined') return;
+    if (!el) return;
+    el.scrollTop = 0;
+    if (typeof ResizeObserver === 'undefined') return;
 
     const check = () => {
       if (!el) return;
       const overflow = el.scrollHeight - el.clientHeight;
-      if (overflow > 36) {
+      if (overflow > 48) {
         setTier('tight');
-        void workerClient.logBreadcrumb('FIT_FAIL', keyId, `overflow=${overflow}px`);
-      } else if (overflow > 8) {
+      } else if (overflow > 12) {
         setTier('compact');
       } else {
         setTier('normal');

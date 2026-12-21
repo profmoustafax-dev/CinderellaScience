@@ -184,10 +184,11 @@ class AudioArbitrator {
     const src = this.resolveSrc(rawSrc);
     if (!src) return null;
 
-    // Step 1: Check Cache Storage first (100% offline)
+    // Step 1: Check versioned Audio Cache first (100% offline, ignores stale v1 audio)
     if ('caches' in window) {
       try {
-        const hit = await caches.match(src);
+        const audioCache = await caches.open('cinderella-audio-v2');
+        const hit = await audioCache.match(src);
         if (hit && hit.ok) {
           const ct = hit.headers.get('content-type') || '';
           if (!ct.includes('text/html')) {
@@ -209,14 +210,14 @@ class AudioArbitrator {
     const controller = new AbortController();
     const timer = window.setTimeout(() => controller.abort(), 4000);
     try {
-      const res = await fetch(src, { signal: controller.signal });
+      const res = await fetch(src, { signal: controller.signal, cache: 'no-cache' });
       window.clearTimeout(timer);
       if (res.ok) {
         const ct = res.headers.get('content-type') || '';
         if (!ct.includes('text/html')) {
           if ('caches' in window) {
             try {
-              const cache = await caches.open('cinderella-audio-v1');
+              const cache = await caches.open('cinderella-audio-v2');
               void cache.put(src, res.clone());
             } catch {}
           }

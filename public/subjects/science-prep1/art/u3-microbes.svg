@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 255" width="560" height="255" role="img" aria-label="Beneficial and Harmful Microbes Bacteria Fungi Protozoa">
+  <style>
+    .lbl { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 700; fill: #0F172A; }
+    .sub { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 600; fill: #334155; }
+    .tiny { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 600; fill: #475569; }
+    .wlbl { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 700; fill: #FFFFFF; }
+  </style>
+  <rect x="0" y="0" width="560" height="255" rx="18" fill="#F8FAFC"/>
+  
+    <text x="280" y="24" text-anchor="middle" font-size="15" class="lbl">Microbes: Beneficial Helpers vs. Harmful Pathogens</text>
+
+    <!-- Beneficial Microbes -->
+    <rect x="18" y="40" width="256" height="200" rx="14" fill="#ECFDF5" stroke="#10B981" stroke-width="2"/>
+    <text x="146" y="64" text-anchor="middle" font-size="13.5" font-weight="800" fill="#047857">Beneficial Microbes ✓</text>
+    <!-- Lactic Acid Bacteria (Yogurt) -->
+    <rect x="34" y="78" width="106" height="70" rx="10" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.5"/>
+    <rect x="52" y="96" width="26" height="10" rx="5" fill="#10B981"/><rect x="84" y="106" width="26" height="10" rx="5" fill="#059669" transform="rotate(20 97 111)"/>
+    <rect x="58" y="122" width="26" height="10" rx="5" fill="#34D399" transform="rotate(-15 71 127)"/>
+    <text x="87" y="168" text-anchor="middle" font-size="11.5" class="lbl">Lactic Bacteria</text>
+    <text x="87" y="184" text-anchor="middle" font-size="10.5" class="tiny">Makes Yogurt</text>
+    <text x="87" y="202" text-anchor="middle" font-size="10.5" class="tiny">&amp; Root Nodules</text>
+    <!-- Yeast & Penicillium -->
+    <rect x="152" y="78" width="106" height="70" rx="10" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.5"/>
+    <ellipse cx="192" cy="114" rx="16" ry="12" fill="#F59E0B"/><circle cx="212" cy="104" r="8" fill="#FBBF24"/>
+    <circle cx="228" cy="126" r="10" fill="#0EA5E9"/>
+    <text x="205" y="168" text-anchor="middle" font-size="11.5" class="lbl">Yeast &amp; Penicillium</text>
+    <text x="205" y="184" text-anchor="middle" font-size="10.5" class="tiny">Bread (CO₂) &amp;</text>
+    <text x="205" y="202" text-anchor="middle" font-size="10.5" class="tiny">Penicillin Antibiotic</text>
+
+    <!-- Harmful Microbes -->
+    <rect x="286" y="40" width="256" height="200" rx="14" fill="#FEF2F2" stroke="#EF4444" stroke-width="2"/>
+    <text x="414" y="64" text-anchor="middle" font-size="13.5" font-weight="800" fill="#B91C1C">Harmful Microbes ✗</text>
+    <!-- Entamoeba Histolytica -->
+    <rect x="302" y="78" width="106" height="70" rx="10" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.5"/>
+    <path d="M336 104 C346 88, 376 92, 374 114 C372 134, 336 134, 332 118 Z" fill="#F43F5E" opacity="0.8"/>
+    <circle cx="354" cy="112" r="7" fill="#881337"/>
+    <text x="355" y="168" text-anchor="middle" font-size="11.5" class="lbl">Entamoeba</text>
+    <text x="355" y="184" text-anchor="middle" font-size="10.5" class="tiny">Protozoa → Dysentery</text>
+    <text x="355" y="202" text-anchor="middle" font-size="10.5" class="tiny">(Large Intestine)</text>
+    <!-- Salmonella Typhi -->
+    <rect x="420" y="78" width="106" height="70" rx="10" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.5"/>
+    <rect x="448" y="102" width="38" height="16" rx="8" fill="#DC2626"/>
+    <path d="M486 110 Q498 102 508 112 M486 114 Q498 122 510 116" fill="none" stroke="#991B1B" stroke-width="2"/>
+    <text x="473" y="168" text-anchor="middle" font-size="11.5" class="lbl">Salmonella Typhi</text>
+    <text x="473" y="184" text-anchor="middle" font-size="10.5" class="tiny">Bacteria → Typhoid</text>
+    <text x="473" y="202" text-anchor="middle" font-size="10.5" class="tiny">(Digestive Canal)</text>
+  
+</svg>

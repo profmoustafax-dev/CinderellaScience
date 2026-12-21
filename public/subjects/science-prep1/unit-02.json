@@ -7,7 +7,10 @@
       "lessonId": "u2-l1",
       "officialOrder": 1,
       "officialTitleVerbatim": "Electric Forces",
-      "textbookPages": [33, 40],
+      "textbookPages": [
+        33,
+        40
+      ],
       "summaryAr": "الكهرباء الساكنة، السلسلة الكهروستاتيكية، خطوط المجال الكهربي، الطلاء الكهروستاتيكي ومانعة الصواعق، والكشاف الكهربي.",
       "cards": [
         {
@@ -25,35 +28,73 @@
             "total": 4
           },
           "title": [
-            { "t": "ar", "v": "سر لسعة الباب: الـ " },
-            { "t": "en", "v": "Static electricity", "arGloss": "الكهرباء الساكنة", "termKcId": "term.static_electricity" }
+            {
+              "t": "ar",
+              "v": "سر لسعة الباب: الـ "
+            },
+            {
+              "t": "en",
+              "v": "Static electricity",
+              "arGloss": "الكهرباء الساكنة",
+              "termKcId": "term.static_electricity"
+            }
           ],
           "body": [
-            { "t": "ar", "v": "عند دلك جسمين معاً تتراكم شحنات على السطح المدلوك تسمى " },
-            { "t": "en", "v": "Static electricity", "arGloss": "كهرباء ساكنة", "termKcId": "term.static_electricity" },
-            { "t": "ar", "v": " ولا تنتقل لباقي الجسم، فتجذب قصاصات الورق الخفيفة." }
+            {
+              "t": "ar",
+              "v": "عند دلك جسمين معاً تتراكم شحنات على السطح المدلوك تسمى "
+            },
+            {
+              "t": "en",
+              "v": "Static electricity",
+              "arGloss": "كهرباء ساكنة",
+              "termKcId": "term.static_electricity"
+            },
+            {
+              "t": "ar",
+              "v": " ولا تنتقل لباقي الجسم، فتجذب قصاصات الورق الخفيفة."
+            }
           ],
           "visual": {
             "primitive": "CausalChain",
             "params": {
               "links": [
-                { "label": "Rub Ebonite + Wool", "detail": "Friction" },
-                { "label": "Static Charges", "detail": "Stay on surface" },
-                { "label": "Attract Paper", "detail": "Without contact" }
+                {
+                  "label": "Rub Ebonite + Wool",
+                  "detail": "Friction"
+                },
+                {
+                  "label": "Static Charges",
+                  "detail": "Stay on surface"
+                },
+                {
+                  "label": "Attract Paper",
+                  "detail": "Without contact"
+                }
               ]
             },
-            "altAr": "تسلسل تولد الكهرباء الساكنة بالدلك وجذب قصاصات الورق"
+            "altAr": "تسلسل تولد الكهرباء الساكنة بالدلك وجذب قصاصات الورق",
+            "imageAsset": "art/u2-electric-charges.svg",
+            "zoomable": true
           },
           "microCheck": {
             "kind": "pick_one",
             "prompt": [
-              { "t": "ar", "v": "لماذا تتدلى سلاسل معدنية تلامس الأرض من عربيات نقل الوقود؟" }
+              {
+                "t": "ar",
+                "v": "لماذا تتدلى سلاسل معدنية تلامس الأرض من عربيات نقل الوقود؟"
+              }
             ],
             "choices": [
               {
                 "id": "a",
                 "label": [
-                  { "t": "en", "v": "Discharge static charges to ground", "arGloss": "تفريغ الشحنات للأرض", "termKcId": "term.static_electricity" }
+                  {
+                    "t": "en",
+                    "v": "Discharge static charges to ground",
+                    "arGloss": "تفريغ الشحنات للأرض",
+                    "termKcId": "term.static_electricity"
+                  }
                 ],
                 "isCorrect": true,
                 "feedbackAr": "ممتازة! السلاسل بتفرّغ الشحنات المتراكمة للأرض عشان ما يحصلش شرارة أو اشتعال."
@@ -61,7 +102,12 @@
               {
                 "id": "b",
                 "label": [
-                  { "t": "en", "v": "Store more electric charges", "arGloss": "تخزين شحنات أكبر", "termKcId": "term.static_electricity" }
+                  {
+                    "t": "en",
+                    "v": "Store more electric charges",
+                    "arGloss": "تخزين شحنات أكبر",
+                    "termKcId": "term.static_electricity"
+                  }
                 ],
                 "isCorrect": false,
                 "errorTag": "CONCEPT",
@@ -74,14 +120,36 @@
             "durationSec": 34,
             "speechAr": "أهلاً يا سندريلا في الوحدة التانية <lang xml:lang=\"en-US\">Force Fields</lang>! فاكرة لما بتقلعي بلوفر صوف في الشتا وتسمعي صوت طقطقة خفيف، أو تمشي حافية على السجادة وتلمسي أوكرة الباب فتتلسعي لسعة بسيطة؟ دي اسمها <lang xml:lang=\"en-US\">Static electricity</lang> يعني كهرباء ساكنة. لما بتدلكي ساق <lang xml:lang=\"en-US\">Ebonite</lang> بقطعة صوف <lang xml:lang=\"en-US\">Wool</lang>، الشحنات بتتجمع على الحتة المدلوكة بس ومش بتتحرك، عشان كده بتجذب قصاصات الورق. خلي بالك من سؤال امتحان شهير: لو دلكتي ساق نحاس <lang xml:lang=\"en-US\">Copper rod</lang> بإيدك مباشرة مش هيجذب الورق عشان النحاس موصل فالشحنات بتتسرب لإيدك إلا لو عزلتي الجزء المشحون! وكمان عربيات البنزين بيعلقوا فيها سلاسل معدنية تلمس الأرض عشان تفرّغ الشحنات الساكنة وما تحصلش شرارة.",
             "transcript": [
-              { "t": "ar", "v": "تنشأ الـ " },
-              { "t": "en", "v": "Static electricity", "arGloss": "الكهرباء الساكنة", "termKcId": "term.static_electricity" },
-              { "t": "ar", "v": " عند دلك مواد غير موصلة مثل الـ " },
-              { "t": "en", "v": "Ebonite", "arGloss": "الإيبونيت", "termKcId": "term.static_electricity" },
-              { "t": "ar", "v": " أو مواد موصلة معزولة عن اليد. وتتدلى سلاسل معدنية من شاحنات الوقود لتفريغ الشحنات للأرض بأمان." }
+              {
+                "t": "ar",
+                "v": "تنشأ الـ "
+              },
+              {
+                "t": "en",
+                "v": "Static electricity",
+                "arGloss": "الكهرباء الساكنة",
+                "termKcId": "term.static_electricity"
+              },
+              {
+                "t": "ar",
+                "v": " عند دلك مواد غير موصلة مثل الـ "
+              },
+              {
+                "t": "en",
+                "v": "Ebonite",
+                "arGloss": "الإيبونيت",
+                "termKcId": "term.static_electricity"
+              },
+              {
+                "t": "ar",
+                "v": " أو مواد موصلة معزولة عن اليد. وتتدلى سلاسل معدنية من شاحنات الوقود لتفريغ الشحنات للأرض بأمان."
+              }
             ]
           },
-          "altCardIds": ["u2-l1-c1-alt1", "u2-l1-c1-alt2"]
+          "altCardIds": [
+            "u2-l1-c1-alt1",
+            "u2-l1-c1-alt2"
+          ]
         },
         {
           "cardId": "u2-l1-c2",
@@ -99,24 +167,63 @@
             "total": 4
           },
           "title": [
-            { "t": "ar", "v": "ترتيب المواد: الـ " },
-            { "t": "en", "v": "Electrostatic series", "arGloss": "السلسلة الكهروستاتيكية", "termKcId": "term.electrostatic_series" }
+            {
+              "t": "ar",
+              "v": "ترتيب المواد: الـ "
+            },
+            {
+              "t": "en",
+              "v": "Electrostatic series",
+              "arGloss": "السلسلة الكهروستاتيكية",
+              "termKcId": "term.electrostatic_series"
+            }
           ],
           "body": [
-            { "t": "ar", "v": "في الـ " },
-            { "t": "en", "v": "Electrostatic series", "arGloss": "السلسلة الكهروستاتيكية", "termKcId": "term.electrostatic_series" },
-            { "t": "ar", "v": " المادة السابقة تفقد إلكترونات فتصبح موجبة، والمادة التالية تكتسبها فتصبح سالبة. وتُقاس الشحنات الضعيفة بجهاز " },
-            { "t": "en", "v": "Coulometer", "arGloss": "الكولوميتر", "termKcId": "term.coulometer" },
-            { "t": "ar", "v": "." }
+            {
+              "t": "ar",
+              "v": "في الـ "
+            },
+            {
+              "t": "en",
+              "v": "Electrostatic series",
+              "arGloss": "السلسلة الكهروستاتيكية",
+              "termKcId": "term.electrostatic_series"
+            },
+            {
+              "t": "ar",
+              "v": " المادة السابقة تفقد إلكترونات فتصبح موجبة، والمادة التالية تكتسبها فتصبح سالبة. وتُقاس الشحنات الضعيفة بجهاز "
+            },
+            {
+              "t": "en",
+              "v": "Coulometer",
+              "arGloss": "الكولوميتر",
+              "termKcId": "term.coulometer"
+            },
+            {
+              "t": "ar",
+              "v": "."
+            }
           ],
           "visual": {
             "primitive": "StepPipeline",
             "params": {
               "steps": [
-                { "label": "Glass / Wood", "sub": "Loses e⁻ (+)" },
-                { "label": "Silk / Wool", "sub": "Middle" },
-                { "label": "Cotton / Paper", "sub": "Lower" },
-                { "label": "Ebonite", "sub": "Gains e⁻ (-)" }
+                {
+                  "label": "Glass / Wood",
+                  "sub": "Loses e⁻ (+)"
+                },
+                {
+                  "label": "Silk / Wool",
+                  "sub": "Middle"
+                },
+                {
+                  "label": "Cotton / Paper",
+                  "sub": "Lower"
+                },
+                {
+                  "label": "Ebonite",
+                  "sub": "Gains e⁻ (-)"
+                }
               ],
               "activeIndex": -1
             },
@@ -125,17 +232,41 @@
           "microCheck": {
             "kind": "pick_one",
             "prompt": [
-              { "t": "ar", "v": "عند دلك ساق زجاج " },
-              { "t": "en", "v": "Glass", "arGloss": "زجاج", "termKcId": "term.electrostatic_series" },
-              { "t": "ar", "v": " بقطعة حرير " },
-              { "t": "en", "v": "Silk", "arGloss": "حرير", "termKcId": "term.electrostatic_series" },
-              { "t": "ar", "v": "، ما نوع شحنة الزجاج؟" }
+              {
+                "t": "ar",
+                "v": "عند دلك ساق زجاج "
+              },
+              {
+                "t": "en",
+                "v": "Glass",
+                "arGloss": "زجاج",
+                "termKcId": "term.electrostatic_series"
+              },
+              {
+                "t": "ar",
+                "v": " بقطعة حرير "
+              },
+              {
+                "t": "en",
+                "v": "Silk",
+                "arGloss": "حرير",
+                "termKcId": "term.electrostatic_series"
+              },
+              {
+                "t": "ar",
+                "v": "، ما نوع شحنة الزجاج؟"
+              }
             ],
             "choices": [
               {
                 "id": "a",
                 "label": [
-                  { "t": "en", "v": "Positive electric charge", "arGloss": "شحنة كهربية موجبة", "termKcId": "term.electrostatic_series" }
+                  {
+                    "t": "en",
+                    "v": "Positive electric charge",
+                    "arGloss": "شحنة كهربية موجبة",
+                    "termKcId": "term.electrostatic_series"
+                  }
                 ],
                 "isCorrect": true,
                 "feedbackAr": "صح جداً! الزجاج يسبق الحرير في السلسلة فيفقد إلكترونات ويصبح موجب الشحنة."
@@ -143,7 +274,12 @@
               {
                 "id": "b",
                 "label": [
-                  { "t": "en", "v": "Negative electric charge", "arGloss": "شحنة كهربية سالبة", "termKcId": "term.electrostatic_series" }
+                  {
+                    "t": "en",
+                    "v": "Negative electric charge",
+                    "arGloss": "شحنة كهربية سالبة",
+                    "termKcId": "term.electrostatic_series"
+                  }
                 ],
                 "isCorrect": false,
                 "errorTag": "CONCEPT",
@@ -156,14 +292,36 @@
             "durationSec": 36,
             "speechAr": "دلوقتي تعالي نعرف مين بياخد شحنة موجبة ومين سالبة يا سندريلا! لما تدلكي جسمين متعادلين، الإلكترونات بتتنقل من سطح جسم لسطح التاني. اللي بيفقد إلكترونات يبقى شحنته موجبة <lang xml:lang=\"en-US\">Positive</lang>، واللي بيكتسب إلكترونات يبقى سالب <lang xml:lang=\"en-US\">Negative</lang>. العلماء رتبوا المواد حسب سهولة فقد الإلكترونات في جدول اسمه <lang xml:lang=\"en-US\">Electrostatic series</lang>، أوله فوق الزجاج <lang xml:lang=\"en-US\">Glass</lang> والشعر والخشب <lang xml:lang=\"en-US\">Wood</lang> والجلد الصناعي، بعدين الحرير <lang xml:lang=\"en-US\">Silk</lang> والصوف <lang xml:lang=\"en-US\">Wool</lang> والقطن والورق وآخرهم الإيبونيت <lang xml:lang=\"en-US\">Ebonite</lang>. أي مادة فوق تبقى موجبة وأي مادة تحتها تبقى سالبة! وطبعاً الشحنات المتشابهة تتنافر <lang xml:lang=\"en-US\">Repel</lang> والمختلفة تتجاذب <lang xml:lang=\"en-US\">Attract</lang>. وافتكري إن الجهاز اللي بيقيس الشحنات الكهربية الضعيفة اسمه <lang xml:lang=\"en-US\">Coulometer</lang>.",
             "transcript": [
-              { "t": "ar", "v": "في الـ " },
-              { "t": "en", "v": "Electrostatic series", "arGloss": "السلسلة الكهروستاتيكية", "termKcId": "term.electrostatic_series" },
-              { "t": "ar", "v": " المادة السابقة تفقد إلكترونات وتُشحن بموجب، والتالية تكتسب وتُشحن بسالب. وتقاس الشحنة الضعيفة بالـ " },
-              { "t": "en", "v": "Coulometer", "arGloss": "الكولوميتر", "termKcId": "term.coulometer" },
-              { "t": "ar", "v": "." }
+              {
+                "t": "ar",
+                "v": "في الـ "
+              },
+              {
+                "t": "en",
+                "v": "Electrostatic series",
+                "arGloss": "السلسلة الكهروستاتيكية",
+                "termKcId": "term.electrostatic_series"
+              },
+              {
+                "t": "ar",
+                "v": " المادة السابقة تفقد إلكترونات وتُشحن بموجب، والتالية تكتسب وتُشحن بسالب. وتقاس الشحنة الضعيفة بالـ "
+              },
+              {
+                "t": "en",
+                "v": "Coulometer",
+                "arGloss": "الكولوميتر",
+                "termKcId": "term.coulometer"
+              },
+              {
+                "t": "ar",
+                "v": "."
+              }
             ]
           },
-          "altCardIds": ["u2-l1-c2-alt1", "u2-l1-c2-alt2"]
+          "altCardIds": [
+            "u2-l1-c2-alt1",
+            "u2-l1-c2-alt2"
+          ]
         },
         {
           "cardId": "u2-l1-c3",
@@ -181,39 +339,92 @@
             "total": 4
           },
           "title": [
-            { "t": "ar", "v": "خريطة القوة: الـ " },
-            { "t": "en", "v": "Electric field lines", "arGloss": "خطوط المجال الكهربي", "termKcId": "term.electric_field" }
+            {
+              "t": "ar",
+              "v": "خريطة القوة: الـ "
+            },
+            {
+              "t": "en",
+              "v": "Electric field lines",
+              "arGloss": "خطوط المجال الكهربي",
+              "termKcId": "term.electric_field"
+            }
           ],
           "body": [
-            { "t": "ar", "v": "الـ " },
-            { "t": "en", "v": "Electric field", "arGloss": "المجال الكهربي", "termKcId": "term.electric_field" },
-            { "t": "ar", "v": " هو المنطقة حول الشحنة ويظهر تأثيرها دون تلامس. وخطوطه وهمية لا تتقاطع، تبدأ من الموجب وتنتهي عند السالب ولا تخترق المعادن." }
+            {
+              "t": "ar",
+              "v": "الـ "
+            },
+            {
+              "t": "en",
+              "v": "Electric field",
+              "arGloss": "المجال الكهربي",
+              "termKcId": "term.electric_field"
+            },
+            {
+              "t": "ar",
+              "v": " هو المنطقة حول الشحنة ويظهر تأثيرها دون تلامس. وخطوطه وهمية لا تتقاطع، تبدأ من الموجب وتنتهي عند السالب ولا تخترق المعادن."
+            }
           ],
           "visual": {
             "primitive": "HubMap",
             "params": {
               "center": "Electric Field",
               "nodes": [
-                { "id": "n1", "label": "Imaginary lines", "active": true },
-                { "id": "n2", "label": "Never intersect", "active": true },
-                { "id": "n3", "label": "Start (+) to (-)", "active": true },
-                { "id": "n4", "label": "End on metal", "active": true }
+                {
+                  "id": "n1",
+                  "label": "Imaginary lines",
+                  "active": true
+                },
+                {
+                  "id": "n2",
+                  "label": "Never intersect",
+                  "active": true
+                },
+                {
+                  "id": "n3",
+                  "label": "Start (+) to (-)",
+                  "active": true
+                },
+                {
+                  "id": "n4",
+                  "label": "End on metal",
+                  "active": true
+                }
               ]
             },
-            "altAr": "خصائص خطوط المجال الكهربي الأربع"
+            "altAr": "خصائص خطوط المجال الكهربي الأربع",
+            "imageAsset": "art/u2-electric-field.svg",
+            "zoomable": true
           },
           "microCheck": {
             "kind": "pick_one",
             "prompt": [
-              { "t": "ar", "v": "من أين تبدأ الـ " },
-              { "t": "en", "v": "Electric force lines", "arGloss": "خطوط القوة الكهربية", "termKcId": "term.electric_field" },
-              { "t": "ar", "v": " وأين تنتهي؟" }
+              {
+                "t": "ar",
+                "v": "من أين تبدأ الـ "
+              },
+              {
+                "t": "en",
+                "v": "Electric force lines",
+                "arGloss": "خطوط القوة الكهربية",
+                "termKcId": "term.electric_field"
+              },
+              {
+                "t": "ar",
+                "v": " وأين تنتهي؟"
+              }
             ],
             "choices": [
               {
                 "id": "a",
                 "label": [
-                  { "t": "en", "v": "From positive (+) to negative (-)", "arGloss": "من الموجب إلى السالب", "termKcId": "term.electric_field" }
+                  {
+                    "t": "en",
+                    "v": "From positive (+) to negative (-)",
+                    "arGloss": "من الموجب إلى السالب",
+                    "termKcId": "term.electric_field"
+                  }
                 ],
                 "isCorrect": true,
                 "feedbackAr": "برافو! تبدأ دايماً من الشحنة الموجبة (+) وتنتهي عند الشحنة السالبة (-)."
@@ -221,7 +432,12 @@
               {
                 "id": "b",
                 "label": [
-                  { "t": "en", "v": "From negative (-) to positive (+)", "arGloss": "من السالب إلى الموجب", "termKcId": "term.electric_field" }
+                  {
+                    "t": "en",
+                    "v": "From negative (-) to positive (+)",
+                    "arGloss": "من السالب إلى الموجب",
+                    "termKcId": "term.electric_field"
+                  }
                 ],
                 "isCorrect": false,
                 "errorTag": "CONCEPT",
@@ -234,16 +450,46 @@
             "durationSec": 36,
             "speechAr": "تخيلي يا سندريلا إن حول كل شحنة كهربية في هالة غير مرئية بيظهر فيها تأثيرها من غير لمس، المنطقة دي اسمها <lang xml:lang=\"en-US\">Electric field</lang>. وبنرسمها بخطوط وهمية اسمها <lang xml:lang=\"en-US\">Electric field lines</lang> بتمثل مسار شحنة موجبة صغيرة حرة الحركة. احفظي خصائصها التلاتة زي اسمك لأنها بتيجي في الامتحان كل سنة: أولاً هي خطوط وهمية <lang xml:lang=\"en-US\">Imaginary</lang> ولا تتقاطع أبداً. ثانياً تبدأ من الشحنة الموجبة وتنتهي عند السالبة. ثالثاً تنتهي على أسطح الأجسام المعدنية المشحونة ولا تخترقها! ومن تطبيقات الكهرباء الساكنة في حياتنا: الطلاء الكهروستاتيكي <lang xml:lang=\"en-US\">Electrostatic coating</lang> اللي بنشحن فيه الجسم بسالب والدهان بموجب فيتجاذبوا بانتظام ومن غير هدر، ومانعة الصواعق <lang xml:lang=\"en-US\">Lightning rod</lang> اللي بتحمي المباني بتصريف شحنات السحب للأرض.",
             "transcript": [
-              { "t": "ar", "v": "الـ " },
-              { "t": "en", "v": "Electric field lines", "arGloss": "خطوط المجال الكهربي", "termKcId": "term.electric_field" },
-              { "t": "ar", "v": " خطوط وهمية لا تتقاطع، تبدأ من الموجب وتنتهي عند السالب ولا تخترق الأسطح المعدنية. ومن تطبيقاتها الـ " },
-              { "t": "en", "v": "Electrostatic coating", "arGloss": "الطلاء الكهروستاتيكي", "termKcId": "term.electrostatic_plating" },
-              { "t": "ar", "v": " والـ " },
-              { "t": "en", "v": "Lightning rod", "arGloss": "مانعة الصواعق", "termKcId": "term.lightning_rod" },
-              { "t": "ar", "v": "." }
+              {
+                "t": "ar",
+                "v": "الـ "
+              },
+              {
+                "t": "en",
+                "v": "Electric field lines",
+                "arGloss": "خطوط المجال الكهربي",
+                "termKcId": "term.electric_field"
+              },
+              {
+                "t": "ar",
+                "v": " خطوط وهمية لا تتقاطع، تبدأ من الموجب وتنتهي عند السالب ولا تخترق الأسطح المعدنية. ومن تطبيقاتها الـ "
+              },
+              {
+                "t": "en",
+                "v": "Electrostatic coating",
+                "arGloss": "الطلاء الكهروستاتيكي",
+                "termKcId": "term.electrostatic_plating"
+              },
+              {
+                "t": "ar",
+                "v": " والـ "
+              },
+              {
+                "t": "en",
+                "v": "Lightning rod",
+                "arGloss": "مانعة الصواعق",
+                "termKcId": "term.lightning_rod"
+              },
+              {
+                "t": "ar",
+                "v": "."
+              }
             ]
           },
-          "altCardIds": ["u2-l1-c3-alt1", "u2-l1-c3-alt2"]
+          "altCardIds": [
+            "u2-l1-c3-alt1",
+            "u2-l1-c3-alt2"
+          ]
         },
         {
           "cardId": "u2-l1-c4",
@@ -261,42 +507,145 @@
             "total": 4
           },
           "title": [
-            { "t": "ar", "v": "جهاز كشف الشحنات: الـ " },
-            { "t": "en", "v": "Electroscope", "arGloss": "الكشاف الكهربي", "termKcId": "term.electroscope" }
+            {
+              "t": "ar",
+              "v": "جهاز كشف الشحنات: الـ "
+            },
+            {
+              "t": "en",
+              "v": "Electroscope",
+              "arGloss": "الكشاف الكهربي",
+              "termKcId": "term.electroscope"
+            }
           ],
           "body": [
-            { "t": "ar", "v": "يُعرف الـ " },
-            { "t": "en", "v": "Electroscope", "arGloss": "الكشاف الكهربي", "termKcId": "term.electroscope" },
-            { "t": "ar", "v": " بكاشف الكهرباء، ويُستخدم لمعرفة هل الجسم مشحون، وتحديد نوع الشحنة، ومقارنة مقدارها عبر انفراج ورقتي الذهب." }
+            {
+              "t": "ar",
+              "v": "يُعرف الـ "
+            },
+            {
+              "t": "en",
+              "v": "Electroscope",
+              "arGloss": "الكشاف الكهربي",
+              "termKcId": "term.electroscope"
+            },
+            {
+              "t": "ar",
+              "v": " بكاشف الكهرباء، ويُستخدم لمعرفة هل الجسم مشحون، وتحديد نوع الشحنة، ومقارنة مقدارها عبر انفراج ورقتي الذهب."
+            }
           ],
           "visual": {
             "primitive": "LabeledDiagram",
             "params": {
               "shapes": [
-                { "kind": "rect", "x": 140, "y": 55, "w": 80, "h": 92, "rx": 12, "fill": "var(--bg-subtle)", "stroke": "var(--brand-primary)", "sw": 2 },
-                { "kind": "rect", "x": 162, "y": 40, "w": 36, "h": 18, "rx": 4, "fill": "var(--ink-secondary)", "stroke": "var(--ink-primary)", "sw": 1.5 },
-                { "kind": "rect", "x": 152, "y": 22, "w": 56, "h": 10, "rx": 5, "fill": "var(--brand-rose)", "stroke": "var(--brand-rose)", "sw": 1.5 },
-                { "kind": "line", "x1": 180, "y1": 32, "x2": 180, "y2": 108, "stroke": "var(--brand-amber)", "sw": 3 },
-                { "kind": "line", "x1": 180, "y1": 108, "x2": 162, "y2": 134, "stroke": "var(--brand-amber)", "sw": 2.5 },
-                { "kind": "line", "x1": 180, "y1": 108, "x2": 198, "y2": 134, "stroke": "var(--brand-amber)", "sw": 2.5 },
-                { "kind": "text", "x": 248, "y": 30, "text": "Metal disc", "size": 10 },
-                { "kind": "text", "x": 262, "y": 124, "text": "Two gold leaves", "size": 10 }
+                {
+                  "kind": "rect",
+                  "x": 140,
+                  "y": 55,
+                  "w": 80,
+                  "h": 92,
+                  "rx": 12,
+                  "fill": "var(--bg-subtle)",
+                  "stroke": "var(--brand-primary)",
+                  "sw": 2
+                },
+                {
+                  "kind": "rect",
+                  "x": 162,
+                  "y": 40,
+                  "w": 36,
+                  "h": 18,
+                  "rx": 4,
+                  "fill": "var(--ink-secondary)",
+                  "stroke": "var(--ink-primary)",
+                  "sw": 1.5
+                },
+                {
+                  "kind": "rect",
+                  "x": 152,
+                  "y": 22,
+                  "w": 56,
+                  "h": 10,
+                  "rx": 5,
+                  "fill": "var(--brand-rose)",
+                  "stroke": "var(--brand-rose)",
+                  "sw": 1.5
+                },
+                {
+                  "kind": "line",
+                  "x1": 180,
+                  "y1": 32,
+                  "x2": 180,
+                  "y2": 108,
+                  "stroke": "var(--brand-amber)",
+                  "sw": 3
+                },
+                {
+                  "kind": "line",
+                  "x1": 180,
+                  "y1": 108,
+                  "x2": 162,
+                  "y2": 134,
+                  "stroke": "var(--brand-amber)",
+                  "sw": 2.5
+                },
+                {
+                  "kind": "line",
+                  "x1": 180,
+                  "y1": 108,
+                  "x2": 198,
+                  "y2": 134,
+                  "stroke": "var(--brand-amber)",
+                  "sw": 2.5
+                },
+                {
+                  "kind": "text",
+                  "x": 248,
+                  "y": 30,
+                  "text": "Metal disc",
+                  "size": 10
+                },
+                {
+                  "kind": "text",
+                  "x": 262,
+                  "y": 124,
+                  "text": "Two gold leaves",
+                  "size": 10
+                }
               ]
             },
-            "altAr": "رسم توضيحي لتركيب الكشاف الكهربي: قرص معدني، سدادة عازلة، ساق نحاسية، ورقتا ذهب داخل وعاء زجاجي"
+            "altAr": "رسم توضيحي لتركيب الكشاف الكهربي: قرص معدني، سدادة عازلة، ساق نحاسية، ورقتا ذهب داخل وعاء زجاجي",
+            "imageAsset": "art/u2-electroscope.svg",
+            "zoomable": true
           },
           "microCheck": {
             "kind": "predict",
             "prompt": [
-              { "t": "ar", "v": "عند تقريب جسم مشحون بشحنة مشابهة لشحنة قرص الـ " },
-              { "t": "en", "v": "Electroscope", "arGloss": "الكشاف الكهربي", "termKcId": "term.electroscope" },
-              { "t": "ar", "v": "، ماذا يحدث لانفراج الورقتين؟" }
+              {
+                "t": "ar",
+                "v": "عند تقريب جسم مشحون بشحنة مشابهة لشحنة قرص الـ "
+              },
+              {
+                "t": "en",
+                "v": "Electroscope",
+                "arGloss": "الكشاف الكهربي",
+                "termKcId": "term.electroscope"
+              },
+              {
+                "t": "ar",
+                "v": "، ماذا يحدث لانفراج الورقتين؟"
+              }
             ],
             "choices": [
               {
                 "id": "a",
                 "label": [
-                  { "t": "en", "v": "Diverge further (increases)", "arGloss": "يزداد الانفراج", "termKcId": "term.electroscope" }
+                  {
+                    "t": "en",
+                    "v": "Diverge further (increases)",
+                    "arGloss": "يزداد الانفراج",
+                    "termKcId": "term.electroscope"
+                  }
                 ],
                 "isCorrect": true,
                 "feedbackAr": "أحسنتِ! نفس الشحنة تزوّد التنافر بين ورقتي الذهب فيزداد الانفراج، أما الشحنة المخالفة فتقلل الانفراج."
@@ -304,7 +653,12 @@
               {
                 "id": "b",
                 "label": [
-                  { "t": "en", "v": "Diverge less (decreases)", "arGloss": "يقل الانفراج", "termKcId": "term.electroscope" }
+                  {
+                    "t": "en",
+                    "v": "Diverge less (decreases)",
+                    "arGloss": "يقل الانفراج",
+                    "termKcId": "term.electroscope"
+                  }
                 ],
                 "isCorrect": false,
                 "errorTag": "CONCEPT",
@@ -317,12 +671,26 @@
             "durationSec": 38,
             "speechAr": "آخر محطة في الدرس الأول هي جهاز جميل اسمه <lang xml:lang=\"en-US\">Electroscope</lang> أو الكشاف الكهربي، وكمان بيتسمى <lang xml:lang=\"en-US\">The electric detector</lang>. بيتكون من قرص معدني فوق، سدادة عازلة، ساق نحاسية <lang xml:lang=\"en-US\">Copper rod</lang>، وفي آخرها ورقتين رفيعين من الذهب <lang xml:lang=\"en-US\">Two gold leaves</lang> جوه برطمان زجاج. بنستخدمه في تلات حاجات: نعرف الجسم مشحون ولا لأ، نعرف نوع الشحنة، ونقارن مقدار الشحنات. ركزي في فخ الامتحان الذهبي ده: قبل التجربة بنلمس القرص بإيدنا عشان نفرّغ أي شحنة. ولو الكشاف مشحون بموجب وقربنا منه جسم موجب زيه، الانفراج بيزيد <lang xml:lang=\"en-US\">Diverge further</lang>. ولو قربنا جسم سالب مخالف، الانفراج بيقل <lang xml:lang=\"en-US\">Diverge less</lang>. وما تنسيش العالم الفرنسي <lang xml:lang=\"en-US\">Charles-Augustin de Coulomb</lang> اللي سُميت وحدة الشحنة الكهربية <lang xml:lang=\"en-US\">Coulomb</lang> على اسمه!",
             "transcript": [
-              { "t": "ar", "v": "يُستخدم الـ " },
-              { "t": "en", "v": "Electroscope", "arGloss": "الكشاف الكهربي", "termKcId": "term.electroscope" },
-              { "t": "ar", "v": " في الكشف عن حالة الجسم الكهربية وتحديد نوع الشحنة ومقارنة مقدارها. نفس الشحنة تزيد الانفراج، والمخالفة تقلله." }
+              {
+                "t": "ar",
+                "v": "يُستخدم الـ "
+              },
+              {
+                "t": "en",
+                "v": "Electroscope",
+                "arGloss": "الكشاف الكهربي",
+                "termKcId": "term.electroscope"
+              },
+              {
+                "t": "ar",
+                "v": " في الكشف عن حالة الجسم الكهربية وتحديد نوع الشحنة ومقارنة مقدارها. نفس الشحنة تزيد الانفراج، والمخالفة تقلله."
+              }
             ]
           },
-          "altCardIds": ["u2-l1-c4-alt1", "u2-l1-c4-alt2"]
+          "altCardIds": [
+            "u2-l1-c4-alt1",
+            "u2-l1-c4-alt2"
+          ]
         }
       ],
       "altCards": {
@@ -334,16 +702,80 @@
           "kind": "alt",
           "sourcePage": 34,
           "estLines": 3,
-          "title": [{ "t": "ar", "v": "تشبيه البالون على الشعر" }],
-          "body": [
-            { "t": "ar", "v": "عندما تفركين بالونة في شعرك وتلصقينها بالحائط، هذه هي الـ " },
-            { "t": "en", "v": "Static electricity", "arGloss": "الكهرباء الساكنة", "termKcId": "term.static_electricity" },
-            { "t": "ar", "v": " المستقرة في مكان الدلك فقط." }
+          "title": [
+            {
+              "t": "ar",
+              "v": "تشبيه البالون على الشعر"
+            }
           ],
-          "visual": { "primitive": "CausalChain", "params": { "links": [{ "label": "Nonconductors", "detail": "Wood, glass, wool" }, { "label": "Insulated Conductors", "detail": "Metals if insulated" }] }, "altAr": "المواد القابلة للشحن الكهروستاتيكي" },
-          "microCheck": { "kind": "confidence_wrap", "prompt": [{ "t": "ar", "v": "فهمتِ ليه النحاس لازم يتعزل عشان يحتفظ بالشحنة؟" }], "choices": [{ "id": "ok", "label": [{ "t": "ar", "v": "أيوه واضح جداً" }], "isCorrect": true }] },
-          "deepAudio": { "src": "audio/u2-l1-c1.m4a", "durationSec": 34, "speechAr": "البالون المدلوك بالشعر مثال واضح للكهرباء الساكنة المستقرة على السطح المدلوك فقط دون انتقال.", "transcript": [{ "t": "ar", "v": "المواد العازلة تحتفظ بالشحنة، بينما الموصلة تحتاج عزلها عن اليد." }] },
-          "altCardIds": ["u2-l1-c1-alt1", "u2-l1-c1-alt2"]
+          "body": [
+            {
+              "t": "ar",
+              "v": "عندما تفركين بالونة في شعرك وتلصقينها بالحائط، هذه هي الـ "
+            },
+            {
+              "t": "en",
+              "v": "Static electricity",
+              "arGloss": "الكهرباء الساكنة",
+              "termKcId": "term.static_electricity"
+            },
+            {
+              "t": "ar",
+              "v": " المستقرة في مكان الدلك فقط."
+            }
+          ],
+          "visual": {
+            "primitive": "CausalChain",
+            "params": {
+              "links": [
+                {
+                  "label": "Nonconductors",
+                  "detail": "Wood, glass, wool"
+                },
+                {
+                  "label": "Insulated Conductors",
+                  "detail": "Metals if insulated"
+                }
+              ]
+            },
+            "altAr": "المواد القابلة للشحن الكهروستاتيكي"
+          },
+          "microCheck": {
+            "kind": "confidence_wrap",
+            "prompt": [
+              {
+                "t": "ar",
+                "v": "فهمتِ ليه النحاس لازم يتعزل عشان يحتفظ بالشحنة؟"
+              }
+            ],
+            "choices": [
+              {
+                "id": "ok",
+                "label": [
+                  {
+                    "t": "ar",
+                    "v": "أيوه واضح جداً"
+                  }
+                ],
+                "isCorrect": true
+              }
+            ]
+          },
+          "deepAudio": {
+            "src": "audio/u2-l1-c1.m4a",
+            "durationSec": 34,
+            "speechAr": "البالون المدلوك بالشعر مثال واضح للكهرباء الساكنة المستقرة على السطح المدلوك فقط دون انتقال.",
+            "transcript": [
+              {
+                "t": "ar",
+                "v": "المواد العازلة تحتفظ بالشحنة، بينما الموصلة تحتاج عزلها عن اليد."
+              }
+            ]
+          },
+          "altCardIds": [
+            "u2-l1-c1-alt1",
+            "u2-l1-c1-alt2"
+          ]
         },
         "u2-l1-c1-alt2": {
           "cardId": "u2-l1-c1-alt2",
@@ -353,16 +785,90 @@
           "kind": "alt",
           "sourcePage": 34,
           "estLines": 3,
-          "title": [{ "t": "ar", "v": "خلاصة امتحان الكهرباء الساكنة" }],
-          "body": [
-            { "t": "ar", "v": "تتولد الشحنة على الـ " },
-            { "t": "en", "v": "Nonconducting materials", "arGloss": "المواد غير الموصلة", "termKcId": "term.static_electricity" },
-            { "t": "ar", "v": " كالزجاج والخشب والصوف، أما المعادن فتحتاج لعزلها عن اليد لمنع تسرب الشحنات." }
+          "title": [
+            {
+              "t": "ar",
+              "v": "خلاصة امتحان الكهرباء الساكنة"
+            }
           ],
-          "visual": { "primitive": "ComparisonMini", "params": { "headers": ["Nonconductors", "Metals"], "rows": [{ "label": "مثال", "values": ["Glass, Ebonite", "Copper, Iron"] }, { "label": "شرط الشحن", "values": ["Rubbing", "Insulated first"] }] }, "altAr": "مقارنة الشحن بين المواد العازلة والموصلة" },
-          "microCheck": { "kind": "confidence_wrap", "prompt": [{ "t": "ar", "v": "جاهزة نكمل؟" }], "choices": [{ "id": "ok", "label": [{ "t": "ar", "v": "جاهزة!" }], "isCorrect": true }] },
-          "deepAudio": { "src": "audio/u2-l1-c1.m4a", "durationSec": 34, "speechAr": "افتكري دايماً إن المعادن لازم تتعزل عن اليد عشان ما تتسربش الشحنات الساكنة للأرض.", "transcript": [{ "t": "ar", "v": "المعادن تحتاج لعزلها لمنع تسرب الشحنة الساكنة." }] },
-          "altCardIds": ["u2-l1-c1-alt1", "u2-l1-c1-alt2"]
+          "body": [
+            {
+              "t": "ar",
+              "v": "تتولد الشحنة على الـ "
+            },
+            {
+              "t": "en",
+              "v": "Nonconducting materials",
+              "arGloss": "المواد غير الموصلة",
+              "termKcId": "term.static_electricity"
+            },
+            {
+              "t": "ar",
+              "v": " كالزجاج والخشب والصوف، أما المعادن فتحتاج لعزلها عن اليد لمنع تسرب الشحنات."
+            }
+          ],
+          "visual": {
+            "primitive": "ComparisonMini",
+            "params": {
+              "headers": [
+                "Nonconductors",
+                "Metals"
+              ],
+              "rows": [
+                {
+                  "label": "مثال",
+                  "values": [
+                    "Glass, Ebonite",
+                    "Copper, Iron"
+                  ]
+                },
+                {
+                  "label": "شرط الشحن",
+                  "values": [
+                    "Rubbing",
+                    "Insulated first"
+                  ]
+                }
+              ]
+            },
+            "altAr": "مقارنة الشحن بين المواد العازلة والموصلة"
+          },
+          "microCheck": {
+            "kind": "confidence_wrap",
+            "prompt": [
+              {
+                "t": "ar",
+                "v": "جاهزة نكمل؟"
+              }
+            ],
+            "choices": [
+              {
+                "id": "ok",
+                "label": [
+                  {
+                    "t": "ar",
+                    "v": "جاهزة!"
+                  }
+                ],
+                "isCorrect": true
+              }
+            ]
+          },
+          "deepAudio": {
+            "src": "audio/u2-l1-c1.m4a",
+            "durationSec": 34,
+            "speechAr": "افتكري دايماً إن المعادن لازم تتعزل عن اليد عشان ما تتسربش الشحنات الساكنة للأرض.",
+            "transcript": [
+              {
+                "t": "ar",
+                "v": "المعادن تحتاج لعزلها لمنع تسرب الشحنة الساكنة."
+              }
+            ]
+          },
+          "altCardIds": [
+            "u2-l1-c1-alt1",
+            "u2-l1-c1-alt2"
+          ]
         },
         "u2-l1-c2-alt1": {
           "cardId": "u2-l1-c2-alt1",
@@ -372,16 +878,90 @@
           "kind": "alt",
           "sourcePage": 36,
           "estLines": 3,
-          "title": [{ "t": "ar", "v": "قاعدة السلم السريعة (+ فوق، - تحت)" }],
-          "body": [
-            { "t": "ar", "v": "تخيلي الـ " },
-            { "t": "en", "v": "Electrostatic series", "arGloss": "السلسلة الكهروستاتيكية", "termKcId": "term.electrostatic_series" },
-            { "t": "ar", "v": " كسلم: الأعلى يتبرع بإلكترونات فيأخذ (+) والأسفل يستقبلها فيأخذ (-)." }
+          "title": [
+            {
+              "t": "ar",
+              "v": "قاعدة السلم السريعة (+ فوق، - تحت)"
+            }
           ],
-          "visual": { "primitive": "ComparisonMini", "params": { "headers": ["Preceding (Top)", "Following (Bottom)"], "rows": [{ "label": "الإلكترونات", "values": ["Loses e⁻", "Gains e⁻"] }, { "label": "الشحنة", "values": ["Positive (+)", "Negative (-)"] }] }, "altAr": "قاعدة السلم للشحنة الموجبة والسالبة" },
-          "microCheck": { "kind": "confidence_wrap", "prompt": [{ "t": "ar", "v": "سهلة كده؟" }], "choices": [{ "id": "ok", "label": [{ "t": "ar", "v": "سهلة جداً" }], "isCorrect": true }] },
-          "deepAudio": { "src": "audio/u2-l1-c2.m4a", "durationSec": 36, "speechAr": "افتكري قاعدة السلم: اللي فوق في السلسلة كريم بيدي إلكترونات فيبقى موجب، واللي تحت بياخدها فيبقى سالب.", "transcript": [{ "t": "ar", "v": "المادة السابقة موجبة والتالية سالبة." }] },
-          "altCardIds": ["u2-l1-c2-alt1", "u2-l1-c2-alt2"]
+          "body": [
+            {
+              "t": "ar",
+              "v": "تخيلي الـ "
+            },
+            {
+              "t": "en",
+              "v": "Electrostatic series",
+              "arGloss": "السلسلة الكهروستاتيكية",
+              "termKcId": "term.electrostatic_series"
+            },
+            {
+              "t": "ar",
+              "v": " كسلم: الأعلى يتبرع بإلكترونات فيأخذ (+) والأسفل يستقبلها فيأخذ (-)."
+            }
+          ],
+          "visual": {
+            "primitive": "ComparisonMini",
+            "params": {
+              "headers": [
+                "Preceding (Top)",
+                "Following (Bottom)"
+              ],
+              "rows": [
+                {
+                  "label": "الإلكترونات",
+                  "values": [
+                    "Loses e⁻",
+                    "Gains e⁻"
+                  ]
+                },
+                {
+                  "label": "الشحنة",
+                  "values": [
+                    "Positive (+)",
+                    "Negative (-)"
+                  ]
+                }
+              ]
+            },
+            "altAr": "قاعدة السلم للشحنة الموجبة والسالبة"
+          },
+          "microCheck": {
+            "kind": "confidence_wrap",
+            "prompt": [
+              {
+                "t": "ar",
+                "v": "سهلة كده؟"
+              }
+            ],
+            "choices": [
+              {
+                "id": "ok",
+                "label": [
+                  {
+                    "t": "ar",
+                    "v": "سهلة جداً"
+                  }
+                ],
+                "isCorrect": true
+              }
+            ]
+          },
+          "deepAudio": {
+            "src": "audio/u2-l1-c2.m4a",
+            "durationSec": 36,
+            "speechAr": "افتكري قاعدة السلم: اللي فوق في السلسلة كريم بيدي إلكترونات فيبقى موجب، واللي تحت بياخدها فيبقى سالب.",
+            "transcript": [
+              {
+                "t": "ar",
+                "v": "المادة السابقة موجبة والتالية سالبة."
+              }
+            ]
+          },
+          "altCardIds": [
+            "u2-l1-c2-alt1",
+            "u2-l1-c2-alt2"
+          ]
         },
         "u2-l1-c2-alt2": {
           "cardId": "u2-l1-c2-alt2",
@@ -391,14 +971,74 @@
           "kind": "alt",
           "sourcePage": 36,
           "estLines": 3,
-          "title": [{ "t": "ar", "v": "مسطرة الخشب والقطن (سؤال كتاب)" }],
-          "body": [
-            { "t": "ar", "v": "الخشب يسبق القطن في السلسلة، فعند دلكهما تصبح المسطرة الخشبية موجبة والقطن سالباً فيتجاذبان." }
+          "title": [
+            {
+              "t": "ar",
+              "v": "مسطرة الخشب والقطن (سؤال كتاب)"
+            }
           ],
-          "visual": { "primitive": "CausalChain", "params": { "links": [{ "label": "Wood (+)", "detail": "Above Cotton" }, { "label": "Cotton (-)", "detail": "Below Wood" }, { "label": "Attraction", "detail": "Opposite charges" }] }, "altAr": "مثال الخشب والقطن" },
-          "microCheck": { "kind": "confidence_wrap", "prompt": [{ "t": "ar", "v": "اتثبتت القاعدة؟" }], "choices": [{ "id": "ok", "label": [{ "t": "ar", "v": "أيوه اتثبتت" }], "isCorrect": true }] },
-          "deepAudio": { "src": "audio/u2-l1-c2.m4a", "durationSec": 36, "speechAr": "مثال الخشب والقطن جاي بالنص في تقييمات الدرس الأول: الخشب فوق القطن في السلسلة فيبقى موجب والقطن سالب.", "transcript": [{ "t": "ar", "v": "الخشب موجب والقطن سالب وبينهما قوة تجاذب." }] },
-          "altCardIds": ["u2-l1-c2-alt1", "u2-l1-c2-alt2"]
+          "body": [
+            {
+              "t": "ar",
+              "v": "الخشب يسبق القطن في السلسلة، فعند دلكهما تصبح المسطرة الخشبية موجبة والقطن سالباً فيتجاذبان."
+            }
+          ],
+          "visual": {
+            "primitive": "CausalChain",
+            "params": {
+              "links": [
+                {
+                  "label": "Wood (+)",
+                  "detail": "Above Cotton"
+                },
+                {
+                  "label": "Cotton (-)",
+                  "detail": "Below Wood"
+                },
+                {
+                  "label": "Attraction",
+                  "detail": "Opposite charges"
+                }
+              ]
+            },
+            "altAr": "مثال الخشب والقطن"
+          },
+          "microCheck": {
+            "kind": "confidence_wrap",
+            "prompt": [
+              {
+                "t": "ar",
+                "v": "اتثبتت القاعدة؟"
+              }
+            ],
+            "choices": [
+              {
+                "id": "ok",
+                "label": [
+                  {
+                    "t": "ar",
+                    "v": "أيوه اتثبتت"
+                  }
+                ],
+                "isCorrect": true
+              }
+            ]
+          },
+          "deepAudio": {
+            "src": "audio/u2-l1-c2.m4a",
+            "durationSec": 36,
+            "speechAr": "مثال الخشب والقطن جاي بالنص في تقييمات الدرس الأول: الخشب فوق القطن في السلسلة فيبقى موجب والقطن سالب.",
+            "transcript": [
+              {
+                "t": "ar",
+                "v": "الخشب موجب والقطن سالب وبينهما قوة تجاذب."
+              }
+            ]
+          },
+          "altCardIds": [
+            "u2-l1-c2-alt1",
+            "u2-l1-c2-alt2"
+          ]
         },
         "u2-l1-c3-alt1": {
           "cardId": "u2-l1-c3-alt1",
@@ -408,18 +1048,100 @@
           "kind": "alt",
           "sourcePage": 37,
           "estLines": 3,
-          "title": [{ "t": "ar", "v": "تطبيقان حياتيان في الامتحان" }],
-          "body": [
-            { "t": "ar", "v": "في الـ " },
-            { "t": "en", "v": "Electrostatic coating", "arGloss": "الطلاء الكهروستاتيكي", "termKcId": "term.electrostatic_plating" },
-            { "t": "ar", "v": " يُشحن الجسم بسالب والدهان بموجب لتقليل الهدر، أما الـ " },
-            { "t": "en", "v": "Lightning rod", "arGloss": "مانعة الصواعق", "termKcId": "term.lightning_rod" },
-            { "t": "ar", "v": " فتحمي المباني بتسريب شحنات السحب للأرض." }
+          "title": [
+            {
+              "t": "ar",
+              "v": "تطبيقان حياتيان في الامتحان"
+            }
           ],
-          "visual": { "primitive": "ComparisonMini", "params": { "headers": ["Electrostatic Coating", "Lightning Rod"], "rows": [{ "label": "الفكرة", "values": ["(-) object + (+) paint", "Pointed rod to ground"] }, { "label": "الفائدة", "values": ["Uniform layer, less waste", "Protects buildings"] }] }, "altAr": "مقارنة بين الطلاء الكهروستاتيكي ومانعة الصواعق" },
-          "microCheck": { "kind": "confidence_wrap", "prompt": [{ "t": "ar", "v": "حفظتِ التطبيقين؟" }], "choices": [{ "id": "ok", "label": [{ "t": "ar", "v": "حفظتهم" }], "isCorrect": true }] },
-          "deepAudio": { "src": "audio/u2-l1-c3.m4a", "durationSec": 36, "speechAr": "الطلاء الكهروستاتيكي ومانعة الصواعق من أهم تطبيقات الكهرباء الساكنة في كتاب الوزارة.", "transcript": [{ "t": "ar", "v": "الطلاء يعطي طبقة منتظمة، ومانعة الصواعق تحمي المباني." }] },
-          "altCardIds": ["u2-l1-c3-alt1", "u2-l1-c3-alt2"]
+          "body": [
+            {
+              "t": "ar",
+              "v": "في الـ "
+            },
+            {
+              "t": "en",
+              "v": "Electrostatic coating",
+              "arGloss": "الطلاء الكهروستاتيكي",
+              "termKcId": "term.electrostatic_plating"
+            },
+            {
+              "t": "ar",
+              "v": " يُشحن الجسم بسالب والدهان بموجب لتقليل الهدر، أما الـ "
+            },
+            {
+              "t": "en",
+              "v": "Lightning rod",
+              "arGloss": "مانعة الصواعق",
+              "termKcId": "term.lightning_rod"
+            },
+            {
+              "t": "ar",
+              "v": " فتحمي المباني بتسريب شحنات السحب للأرض."
+            }
+          ],
+          "visual": {
+            "primitive": "ComparisonMini",
+            "params": {
+              "headers": [
+                "Electrostatic Coating",
+                "Lightning Rod"
+              ],
+              "rows": [
+                {
+                  "label": "الفكرة",
+                  "values": [
+                    "(-) object + (+) paint",
+                    "Pointed rod to ground"
+                  ]
+                },
+                {
+                  "label": "الفائدة",
+                  "values": [
+                    "Uniform layer, less waste",
+                    "Protects buildings"
+                  ]
+                }
+              ]
+            },
+            "altAr": "مقارنة بين الطلاء الكهروستاتيكي ومانعة الصواعق"
+          },
+          "microCheck": {
+            "kind": "confidence_wrap",
+            "prompt": [
+              {
+                "t": "ar",
+                "v": "حفظتِ التطبيقين؟"
+              }
+            ],
+            "choices": [
+              {
+                "id": "ok",
+                "label": [
+                  {
+                    "t": "ar",
+                    "v": "حفظتهم"
+                  }
+                ],
+                "isCorrect": true
+              }
+            ]
+          },
+          "deepAudio": {
+            "src": "audio/u2-l1-c3.m4a",
+            "durationSec": 36,
+            "speechAr": "الطلاء الكهروستاتيكي ومانعة الصواعق من أهم تطبيقات الكهرباء الساكنة في كتاب الوزارة.",
+            "transcript": [
+              {
+                "t": "ar",
+                "v": "الطلاء يعطي طبقة منتظمة، ومانعة الصواعق تحمي المباني."
+              }
+            ]
+          },
+          "altCardIds": [
+            "u2-l1-c3-alt1",
+            "u2-l1-c3-alt2"
+          ]
         },
         "u2-l1-c3-alt2": {
           "cardId": "u2-l1-c3-alt2",
@@ -429,14 +1151,75 @@
           "kind": "alt",
           "sourcePage": 37,
           "estLines": 3,
-          "title": [{ "t": "ar", "v": "انتبهي لفخ خطوط القوة!" }],
-          "body": [
-            { "t": "ar", "v": "خطوط المجال ليست حقيقية بل وهمية، ولا تتقاطع أبداً، وتنتهي على سطح المعدن المشحون دون أن تخترقه." }
+          "title": [
+            {
+              "t": "ar",
+              "v": "انتبهي لفخ خطوط القوة!"
+            }
           ],
-          "visual": { "primitive": "HubMap", "params": { "center": "3 Exam Traps", "nodes": [{ "id": "t1", "label": "Not real (Imaginary)" }, { "id": "t2", "label": "Do NOT intersect" }, { "id": "t3", "label": "Do NOT penetrate" }] }, "altAr": "ثلاثة فخاخ امتحان في خطوط المجال الكهربي" },
-          "microCheck": { "kind": "confidence_wrap", "prompt": [{ "t": "ar", "v": "الفخاخ واضحة؟" }], "choices": [{ "id": "ok", "label": [{ "t": "ar", "v": "واضحة جداً" }], "isCorrect": true }] },
-          "deepAudio": { "src": "audio/u2-l1-c3.m4a", "durationSec": 36, "speechAr": "في أسئلة صح وغلط بيحاول يوقعك ويقولك خطوط حقيقية أو تخترق المعادن، ردي فوراً إنها وهمية ولا تخترق.", "transcript": [{ "t": "ar", "v": "وهمية، لا تتقاطع، ولا تخترق الأسطح المعدنية." }] },
-          "altCardIds": ["u2-l1-c3-alt1", "u2-l1-c3-alt2"]
+          "body": [
+            {
+              "t": "ar",
+              "v": "خطوط المجال ليست حقيقية بل وهمية، ولا تتقاطع أبداً، وتنتهي على سطح المعدن المشحون دون أن تخترقه."
+            }
+          ],
+          "visual": {
+            "primitive": "HubMap",
+            "params": {
+              "center": "3 Exam Traps",
+              "nodes": [
+                {
+                  "id": "t1",
+                  "label": "Not real (Imaginary)"
+                },
+                {
+                  "id": "t2",
+                  "label": "Do NOT intersect"
+                },
+                {
+                  "id": "t3",
+                  "label": "Do NOT penetrate"
+                }
+              ]
+            },
+            "altAr": "ثلاثة فخاخ امتحان في خطوط المجال الكهربي"
+          },
+          "microCheck": {
+            "kind": "confidence_wrap",
+            "prompt": [
+              {
+                "t": "ar",
+                "v": "الفخاخ واضحة؟"
+              }
+            ],
+            "choices": [
+              {
+                "id": "ok",
+                "label": [
+                  {
+                    "t": "ar",
+                    "v": "واضحة جداً"
+                  }
+                ],
+                "isCorrect": true
+              }
+            ]
+          },
+          "deepAudio": {
+            "src": "audio/u2-l1-c3.m4a",
+            "durationSec": 36,
+            "speechAr": "في أسئلة صح وغلط بيحاول يوقعك ويقولك خطوط حقيقية أو تخترق المعادن، ردي فوراً إنها وهمية ولا تخترق.",
+            "transcript": [
+              {
+                "t": "ar",
+                "v": "وهمية، لا تتقاطع، ولا تخترق الأسطح المعدنية."
+              }
+            ]
+          },
+          "altCardIds": [
+            "u2-l1-c3-alt1",
+            "u2-l1-c3-alt2"
+          ]
         },
         "u2-l1-c4-alt1": {
           "cardId": "u2-l1-c4-alt1",
@@ -446,14 +1229,75 @@
           "kind": "alt",
           "sourcePage": 39,
           "estLines": 3,
-          "title": [{ "t": "ar", "v": "ملخص حركة ورقتي الذهب" }],
-          "body": [
-            { "t": "ar", "v": "شحنة مشابهة تزيد الانفراج، شحنة مخالفة تقلل الانفراج، ولمس القرص باليد يفرّغ الشحنة فتعود الورقتان للانطباق." }
+          "title": [
+            {
+              "t": "ar",
+              "v": "ملخص حركة ورقتي الذهب"
+            }
           ],
-          "visual": { "primitive": "ComparisonMini", "params": { "headers": ["Same Charge", "Opposite Charge", "Touch by Hand"], "rows": [{ "label": "الورقتان", "values": ["Diverge further", "Diverge less", "Collapse (0)"] }] }, "altAr": "تأثير الشحنات واليد على ورقتي الكشاف" },
-          "microCheck": { "kind": "confidence_wrap", "prompt": [{ "t": "ar", "v": "الجدول ده ساعدك؟" }], "choices": [{ "id": "ok", "label": [{ "t": "ar", "v": "جداً!" }], "isCorrect": true }] },
-          "deepAudio": { "src": "audio/u2-l1-c4.m4a", "durationSec": 38, "speechAr": "ثلاث حالات للكشاف الكهربي: شحنة زيها تزود الانفراج، شحنة عكسها تقلل الانفراج، وإيدك تفرغ الشحنة خالص.", "transcript": [{ "t": "ar", "v": "نفس الشحنة: يزيد الانفراج. مخالفة: يقل الانفراج. لمس باليد: تتفرغ الشحنة." }] },
-          "altCardIds": ["u2-l1-c4-alt1", "u2-l1-c4-alt2"]
+          "body": [
+            {
+              "t": "ar",
+              "v": "شحنة مشابهة تزيد الانفراج، شحنة مخالفة تقلل الانفراج، ولمس القرص باليد يفرّغ الشحنة فتعود الورقتان للانطباق."
+            }
+          ],
+          "visual": {
+            "primitive": "ComparisonMini",
+            "params": {
+              "headers": [
+                "Same Charge",
+                "Opposite Charge",
+                "Touch by Hand"
+              ],
+              "rows": [
+                {
+                  "label": "الورقتان",
+                  "values": [
+                    "Diverge further",
+                    "Diverge less",
+                    "Collapse (0)"
+                  ]
+                }
+              ]
+            },
+            "altAr": "تأثير الشحنات واليد على ورقتي الكشاف"
+          },
+          "microCheck": {
+            "kind": "confidence_wrap",
+            "prompt": [
+              {
+                "t": "ar",
+                "v": "الجدول ده ساعدك؟"
+              }
+            ],
+            "choices": [
+              {
+                "id": "ok",
+                "label": [
+                  {
+                    "t": "ar",
+                    "v": "جداً!"
+                  }
+                ],
+                "isCorrect": true
+              }
+            ]
+          },
+          "deepAudio": {
+            "src": "audio/u2-l1-c4.m4a",
+            "durationSec": 38,
+            "speechAr": "ثلاث حالات للكشاف الكهربي: شحنة زيها تزود الانفراج، شحنة عكسها تقلل الانفراج، وإيدك تفرغ الشحنة خالص.",
+            "transcript": [
+              {
+                "t": "ar",
+                "v": "نفس الشحنة: يزيد الانفراج. مخالفة: يقل الانفراج. لمس باليد: تتفرغ الشحنة."
+              }
+            ]
+          },
+          "altCardIds": [
+            "u2-l1-c4-alt1",
+            "u2-l1-c4-alt2"
+          ]
         },
         "u2-l1-c4-alt2": {
           "cardId": "u2-l1-c4-alt2",
@@ -463,18 +1307,93 @@
           "kind": "alt",
           "sourcePage": 39,
           "estLines": 3,
-          "title": [{ "t": "ar", "v": "فرّقي بين الجهازين في الامتحان" }],
-          "body": [
-            { "t": "ar", "v": "الـ " },
-            { "t": "en", "v": "Coulometer", "arGloss": "الكولوميتر", "termKcId": "term.coulometer" },
-            { "t": "ar", "v": " يقيس الشحنة الضعيفة، أما الـ " },
-            { "t": "en", "v": "Electroscope", "arGloss": "الكشاف الكهربي", "termKcId": "term.electroscope" },
-            { "t": "ar", "v": " فيكشف الحالة الكهربية ونوع الشحنة." }
+          "title": [
+            {
+              "t": "ar",
+              "v": "فرّقي بين الجهازين في الامتحان"
+            }
           ],
-          "visual": { "primitive": "ComparisonMini", "params": { "headers": ["Coulometer", "Electroscope"], "rows": [{ "label": "الوظيفة", "values": ["Measures weak charge", "Detects state & type"] }] }, "altAr": "مقارنة الكولوميتر والكشاف الكهربي" },
-          "microCheck": { "kind": "confidence_wrap", "prompt": [{ "t": "ar", "v": "الفرق بين الجهازين واضح؟" }], "choices": [{ "id": "ok", "label": [{ "t": "ar", "v": "واضح تماماً" }], "isCorrect": true }] },
-          "deepAudio": { "src": "audio/u2-l1-c4.m4a", "durationSec": 38, "speechAr": "ما تتلخبطيش بين الكولوميتر والكشاف الكهربي: الكولوميتر للقياس بالأرقام، والكشاف الكهربي للكشف ومعرفة نوع الشحنة.", "transcript": [{ "t": "ar", "v": "الكولوميتر يقيس الشحنة الضعيفة والكشاف الكهربي يحدد وجودها ونوعها." }] },
-          "altCardIds": ["u2-l1-c4-alt1", "u2-l1-c4-alt2"]
+          "body": [
+            {
+              "t": "ar",
+              "v": "الـ "
+            },
+            {
+              "t": "en",
+              "v": "Coulometer",
+              "arGloss": "الكولوميتر",
+              "termKcId": "term.coulometer"
+            },
+            {
+              "t": "ar",
+              "v": " يقيس الشحنة الضعيفة، أما الـ "
+            },
+            {
+              "t": "en",
+              "v": "Electroscope",
+              "arGloss": "الكشاف الكهربي",
+              "termKcId": "term.electroscope"
+            },
+            {
+              "t": "ar",
+              "v": " فيكشف الحالة الكهربية ونوع الشحنة."
+            }
+          ],
+          "visual": {
+            "primitive": "ComparisonMini",
+            "params": {
+              "headers": [
+                "Coulometer",
+                "Electroscope"
+              ],
+              "rows": [
+                {
+                  "label": "الوظيفة",
+                  "values": [
+                    "Measures weak charge",
+                    "Detects state & type"
+                  ]
+                }
+              ]
+            },
+            "altAr": "مقارنة الكولوميتر والكشاف الكهربي"
+          },
+          "microCheck": {
+            "kind": "confidence_wrap",
+            "prompt": [
+              {
+                "t": "ar",
+                "v": "الفرق بين الجهازين واضح؟"
+              }
+            ],
+            "choices": [
+              {
+                "id": "ok",
+                "label": [
+                  {
+                    "t": "ar",
+                    "v": "واضح تماماً"
+                  }
+                ],
+                "isCorrect": true
+              }
+            ]
+          },
+          "deepAudio": {
+            "src": "audio/u2-l1-c4.m4a",
+            "durationSec": 38,
+            "speechAr": "ما تتلخبطيش بين الكولوميتر والكشاف الكهربي: الكولوميتر للقياس بالأرقام، والكشاف الكهربي للكشف ومعرفة نوع الشحنة.",
+            "transcript": [
+              {
+                "t": "ar",
+                "v": "الكولوميتر يقيس الشحنة الضعيفة والكشاف الكهربي يحدد وجودها ونوعها."
+              }
+            ]
+          },
+          "altCardIds": [
+            "u2-l1-c4-alt1",
+            "u2-l1-c4-alt2"
+          ]
         }
       },
       "practiceItems": [
@@ -486,17 +1405,77 @@
           "difficulty": 0.1,
           "sourcePage": 40,
           "prompt": [
-            { "t": "ar", "v": "عند دلك مسطرة خشبية بقطعة قطن تتولد قوة كهربية بينهما. ما نوع الشحنة على المسطرة ونوع القوة؟" }
+            {
+              "t": "ar",
+              "v": "عند دلك مسطرة خشبية بقطعة قطن تتولد قوة كهربية بينهما. ما نوع الشحنة على المسطرة ونوع القوة؟"
+            }
           ],
           "choices": [
-            { "id": "a", "label": [{ "t": "en", "v": "Positive / Repulsion", "arGloss": "موجبة / تنافر", "termKcId": "term.electrostatic_series" }], "isCorrect": false, "errorCode": "CONCEPT" },
-            { "id": "b", "label": [{ "t": "en", "v": "Negative / Repulsion", "arGloss": "سالبة / تنافر", "termKcId": "term.electrostatic_series" }], "isCorrect": false, "errorCode": "CONCEPT" },
-            { "id": "c", "label": [{ "t": "en", "v": "Positive / Attraction", "arGloss": "موجبة / تجاذب", "termKcId": "term.electrostatic_series" }], "isCorrect": true },
-            { "id": "d", "label": [{ "t": "en", "v": "Negative / Attraction", "arGloss": "سالبة / تجاذب", "termKcId": "term.electrostatic_series" }], "isCorrect": false, "errorCode": "CONCEPT" }
+            {
+              "id": "a",
+              "label": [
+                {
+                  "t": "en",
+                  "v": "Positive / Repulsion",
+                  "arGloss": "موجبة / تنافر",
+                  "termKcId": "term.electrostatic_series"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            },
+            {
+              "id": "b",
+              "label": [
+                {
+                  "t": "en",
+                  "v": "Negative / Repulsion",
+                  "arGloss": "سالبة / تنافر",
+                  "termKcId": "term.electrostatic_series"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            },
+            {
+              "id": "c",
+              "label": [
+                {
+                  "t": "en",
+                  "v": "Positive / Attraction",
+                  "arGloss": "موجبة / تجاذب",
+                  "termKcId": "term.electrostatic_series"
+                }
+              ],
+              "isCorrect": true
+            },
+            {
+              "id": "d",
+              "label": [
+                {
+                  "t": "en",
+                  "v": "Negative / Attraction",
+                  "arGloss": "سالبة / تجاذب",
+                  "termKcId": "term.electrostatic_series"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            }
           ],
-          "interventionCardIds": ["u2-l1-c2", "u2-l1-c2-alt2"],
+          "interventionCardIds": [
+            "u2-l1-c2",
+            "u2-l1-c2-alt2"
+          ],
           "spotlightHintAr": "الخشب يسبق القطن في السلسلة الكهروستاتيكية، والشحنات المختلفة تتجاذب.",
-          "workedSolutionAr": [{ "t": "en", "v": "Wood precedes cotton -> Wood (+), Cotton (-) -> Attraction.", "arGloss": "الخشب موجب والقطن سالب فيتجاذبان", "termKcId": "term.electrostatic_series" }],
+          "workedSolutionAr": [
+            {
+              "t": "en",
+              "v": "Wood precedes cotton -> Wood (+), Cotton (-) -> Attraction.",
+              "arGloss": "الخشب موجب والقطن سالب فيتجاذبان",
+              "termKcId": "term.electrostatic_series"
+            }
+          ],
           "explanationAr": "الخشب أعلى من القطن في السلسلة فيأخذ شحنة موجبة والقطن سالبة، والشحنتان المختلفتان تتجاذبان."
         },
         {
@@ -508,14 +1487,35 @@
           "difficulty": 0.15,
           "sourcePage": 39,
           "prompt": [
-            { "t": "en", "v": "Write the scientific term", "arGloss": "اكتب المصطلح العلمي", "termKcId": "term.cmd_scientific_term" },
-            { "t": "ar", "v": ": جهاز يُعرف بكاشف الكهرباء ويُستخدم لتحديد حالة الجسم الكهربية ونوع الشحنة." }
+            {
+              "t": "en",
+              "v": "Write the scientific term",
+              "arGloss": "اكتب المصطلح العلمي",
+              "termKcId": "term.cmd_scientific_term"
+            },
+            {
+              "t": "ar",
+              "v": ": جهاز يُعرف بكاشف الكهرباء ويُستخدم لتحديد حالة الجسم الكهربية ونوع الشحنة."
+            }
           ],
-          "acceptedAnswers": ["electroscope", "the electroscope", "electric detector"],
+          "acceptedAnswers": [
+            "electroscope",
+            "the electroscope",
+            "electric detector"
+          ],
           "keypadMode": "term",
-          "interventionCardIds": ["u2-l1-c4"],
+          "interventionCardIds": [
+            "u2-l1-c4"
+          ],
           "spotlightHintAr": "اسمه بالإنجليزي يبدأ بـ Electro وينتهي بـ scope.",
-          "workedSolutionAr": [{ "t": "en", "v": "Electroscope", "arGloss": "الكشاف الكهربي", "termKcId": "term.electroscope" }],
+          "workedSolutionAr": [
+            {
+              "t": "en",
+              "v": "Electroscope",
+              "arGloss": "الكشاف الكهربي",
+              "termKcId": "term.electroscope"
+            }
+          ],
           "explanationAr": "الكشاف الكهربي (Electroscope) يُستخدم للكشف عن الشحنة الكهربية وتحديد نوعها."
         },
         {
@@ -526,23 +1526,67 @@
           "difficulty": 0.3,
           "sourcePage": 36,
           "prompt": [
-            { "t": "en", "v": "Give Reason", "arGloss": "علّل", "termKcId": "term.cmd_give_reason" },
-            { "t": "ar", "v": ": يُفضّل استخدام الطلاء الكهروستاتيكي ( " },
-            { "t": "en", "v": "Electrostatic coating", "arGloss": "الطلاء الكهروستاتيكي", "termKcId": "term.electrostatic_plating" },
-            { "t": "ar", "v": " ) في طلاء المعادن." }
+            {
+              "t": "en",
+              "v": "Give Reason",
+              "arGloss": "علّل",
+              "termKcId": "term.cmd_give_reason"
+            },
+            {
+              "t": "ar",
+              "v": ": يُفضّل استخدام الطلاء الكهروستاتيكي ( "
+            },
+            {
+              "t": "en",
+              "v": "Electrostatic coating",
+              "arGloss": "الطلاء الكهروستاتيكي",
+              "termKcId": "term.electrostatic_plating"
+            },
+            {
+              "t": "ar",
+              "v": " ) في طلاء المعادن."
+            }
           ],
           "reasonFramePrefix": "Because ...",
           "rubric": {
             "requiredGroups": [
-              { "labelAr": "تجاذب بين الشحنتين المختلفتين", "any": ["attract", "attraction", "opposite", "different", "تجاذب"] },
-              { "labelAr": "طبقة منتظمة وتقليل الهدر", "any": ["uniform", "waste", "reduce", "منتظمة", "هدر"] }
+              {
+                "labelAr": "تجاذب بين الشحنتين المختلفتين",
+                "any": [
+                  "attract",
+                  "attraction",
+                  "opposite",
+                  "different",
+                  "تجاذب"
+                ]
+              },
+              {
+                "labelAr": "طبقة منتظمة وتقليل الهدر",
+                "any": [
+                  "uniform",
+                  "waste",
+                  "reduce",
+                  "منتظمة",
+                  "هدر"
+                ]
+              }
             ],
             "modelAnswerEn": "Because attraction occurs between the negatively charged object and positively charged paint spray, forming a uniform layer and reducing paint waste.",
             "modelAnswerAr": "لحدوث تجاذب بين الجسم المشحون بسالب ورذاذ الطلاء الموجب، مما يعطي طبقة منتظمة ويقلل هدر الطلاء."
           },
-          "interventionCardIds": ["u2-l1-c3", "u2-l1-c3-alt1"],
+          "interventionCardIds": [
+            "u2-l1-c3",
+            "u2-l1-c3-alt1"
+          ],
           "spotlightHintAr": "اذكري التجاذب بين الجسم والدهان، والنتيجة: طبقة منتظمة وتقليل الهدر.",
-          "workedSolutionAr": [{ "t": "en", "v": "Attraction between opposite charges gives a uniform paint layer and reduces waste.", "arGloss": "إجابة نموذجية", "termKcId": "term.electrostatic_plating" }],
+          "workedSolutionAr": [
+            {
+              "t": "en",
+              "v": "Attraction between opposite charges gives a uniform paint layer and reduces waste.",
+              "arGloss": "إجابة نموذجية",
+              "termKcId": "term.electrostatic_plating"
+            }
+          ],
           "explanationAr": "التجاذب بين الشحنة السالبة للجسم والموجبة للدهان ينتج طبقة منتظمة ويقلل الهدر."
         },
         {
@@ -553,10 +1597,26 @@
           "difficulty": 0.25,
           "sourcePage": 39,
           "prompt": [
-            { "t": "en", "v": "What happens if", "arGloss": "ماذا يحدث عند", "termKcId": "term.cmd_what_happens" },
-            { "t": "ar", "v": ": ملامسة ساق إيبونيت مدلوكة بالصوف (سالبة) لقرص " },
-            { "t": "en", "v": "Electroscope", "arGloss": "كشاف كهربي", "termKcId": "term.electroscope" },
-            { "t": "ar", "v": " مشحون بشحنة موجبة؟" }
+            {
+              "t": "en",
+              "v": "What happens if",
+              "arGloss": "ماذا يحدث عند",
+              "termKcId": "term.cmd_what_happens"
+            },
+            {
+              "t": "ar",
+              "v": ": ملامسة ساق إيبونيت مدلوكة بالصوف (سالبة) لقرص "
+            },
+            {
+              "t": "en",
+              "v": "Electroscope",
+              "arGloss": "كشاف كهربي",
+              "termKcId": "term.electroscope"
+            },
+            {
+              "t": "ar",
+              "v": " مشحون بشحنة موجبة؟"
+            }
           ],
           "directionOptions": [
             "Divergence of leaves decreases",
@@ -565,9 +1625,19 @@
             "Copper rod melts"
           ],
           "correctDirection": "Divergence of leaves decreases",
-          "interventionCardIds": ["u2-l1-c4", "u2-l1-c4-alt1"],
+          "interventionCardIds": [
+            "u2-l1-c4",
+            "u2-l1-c4-alt1"
+          ],
           "spotlightHintAr": "الإيبونيت سالب والكشاف موجب — شحنتان مختلفتان إذن الانفراج يقل!",
-          "workedSolutionAr": [{ "t": "en", "v": "The divergence of the electroscope leaves decreases.", "arGloss": "يقل انفراج ورقتي الكشاف", "termKcId": "term.electroscope" }],
+          "workedSolutionAr": [
+            {
+              "t": "en",
+              "v": "The divergence of the electroscope leaves decreases.",
+              "arGloss": "يقل انفراج ورقتي الكشاف",
+              "termKcId": "term.electroscope"
+            }
+          ],
           "explanationAr": "لأن شحنة ساق الإيبونيت السالبة مخالفة لشحنة الكشاف الموجبة، فيقل انفراج الورقتين."
         },
         {
@@ -579,13 +1649,28 @@
           "difficulty": 0.2,
           "sourcePage": 36,
           "prompt": [
-            { "t": "ar", "v": "النظام المستخدم لحماية المباني والمنشآت من الصواعق يسمى ..." }
+            {
+              "t": "ar",
+              "v": "النظام المستخدم لحماية المباني والمنشآت من الصواعق يسمى ..."
+            }
           ],
-          "acceptedAnswers": ["lightning rod", "a lightning rod"],
+          "acceptedAnswers": [
+            "lightning rod",
+            "a lightning rod"
+          ],
           "keypadMode": "term",
-          "interventionCardIds": ["u2-l1-c3-alt1"],
+          "interventionCardIds": [
+            "u2-l1-c3-alt1"
+          ],
           "spotlightHintAr": "مانعة الصواعق بالإنجليزي: Lightning ...",
-          "workedSolutionAr": [{ "t": "en", "v": "Lightning rod", "arGloss": "مانعة الصواعق", "termKcId": "term.lightning_rod" }],
+          "workedSolutionAr": [
+            {
+              "t": "en",
+              "v": "Lightning rod",
+              "arGloss": "مانعة الصواعق",
+              "termKcId": "term.lightning_rod"
+            }
+          ],
           "explanationAr": "مانعة الصواعق (Lightning rod) تصرّف شحنات السحب المتراكمة إلى الأرض بأمان."
         }
       ]
@@ -594,7 +1679,10 @@
       "lessonId": "u2-l2",
       "officialOrder": 2,
       "officialTitleVerbatim": "Magnetic Forces",
-      "textbookPages": [41, 46],
+      "textbookPages": [
+        41,
+        46
+      ],
       "summaryAr": "حجر المغناطيس الطبيعي والمغناطيس الصناعي، المواد المغناطيسية وغير المغناطيسية، أقطاب المغناطيس وقانون التجاذب والتنافر، والمجال المغناطيسي.",
       "cards": [
         {
@@ -612,24 +1700,69 @@
             "total": 3
           },
           "title": [
-            { "t": "ar", "v": "سر حجر " },
-            { "t": "en", "v": "Lodestone", "arGloss": "المغناطيس الطبيعي", "termKcId": "term.lodestone" },
-            { "t": "ar", "v": " والمواد المغناطيسية" }
+            {
+              "t": "ar",
+              "v": "سر حجر "
+            },
+            {
+              "t": "en",
+              "v": "Lodestone",
+              "arGloss": "المغناطيس الطبيعي",
+              "termKcId": "term.lodestone"
+            },
+            {
+              "t": "ar",
+              "v": " والمواد المغناطيسية"
+            }
           ],
           "body": [
-            { "t": "ar", "v": "الـ " },
-            { "t": "en", "v": "Lodestone", "arGloss": "حجر المغناطيس الطبيعي", "termKcId": "term.lodestone" },
-            { "t": "ar", "v": " صخر مغناطيسي طبيعي. تجذب المغناطيسات الـ " },
-            { "t": "en", "v": "Magnetic materials", "arGloss": "المواد المغناطيسية", "termKcId": "term.magnetic_materials" },
-            { "t": "ar", "v": " فقط مثل الحديد والنيكل والكوبالت ولا تجذب النحاس أو الذهب." }
+            {
+              "t": "ar",
+              "v": "الـ "
+            },
+            {
+              "t": "en",
+              "v": "Lodestone",
+              "arGloss": "حجر المغناطيس الطبيعي",
+              "termKcId": "term.lodestone"
+            },
+            {
+              "t": "ar",
+              "v": " صخر مغناطيسي طبيعي. تجذب المغناطيسات الـ "
+            },
+            {
+              "t": "en",
+              "v": "Magnetic materials",
+              "arGloss": "المواد المغناطيسية",
+              "termKcId": "term.magnetic_materials"
+            },
+            {
+              "t": "ar",
+              "v": " فقط مثل الحديد والنيكل والكوبالت ولا تجذب النحاس أو الذهب."
+            }
           ],
           "visual": {
             "primitive": "ComparisonMini",
             "params": {
-              "headers": ["Magnetic Materials", "Non-magnetic Materials"],
+              "headers": [
+                "Magnetic Materials",
+                "Non-magnetic Materials"
+              ],
               "rows": [
-                { "label": "الانجذاب", "values": ["Attracted", "NOT attracted"] },
-                { "label": "أمثلة الكتاب", "values": ["Iron, Soft iron, Nickel, Cobalt", "Gold, Silver, Copper, Aluminum"] }
+                {
+                  "label": "الانجذاب",
+                  "values": [
+                    "Attracted",
+                    "NOT attracted"
+                  ]
+                },
+                {
+                  "label": "أمثلة الكتاب",
+                  "values": [
+                    "Iron, Soft iron, Nickel, Cobalt",
+                    "Gold, Silver, Copper, Aluminum"
+                  ]
+                }
               ]
             },
             "altAr": "مقارنة بين المواد المغناطيسية والمواد غير المغناطيسية"
@@ -637,15 +1770,31 @@
           "microCheck": {
             "kind": "pick_one",
             "prompt": [
-              { "t": "ar", "v": "لماذا تُصنع علبة الـ " },
-              { "t": "en", "v": "Compass", "arGloss": "البوصلة", "termKcId": "term.compass" },
-              { "t": "ar", "v": " من النحاس أو البلاستيك وليس من الحديد؟" }
+              {
+                "t": "ar",
+                "v": "لماذا تُصنع علبة الـ "
+              },
+              {
+                "t": "en",
+                "v": "Compass",
+                "arGloss": "البوصلة",
+                "termKcId": "term.compass"
+              },
+              {
+                "t": "ar",
+                "v": " من النحاس أو البلاستيك وليس من الحديد؟"
+              }
             ],
             "choices": [
               {
                 "id": "a",
                 "label": [
-                  { "t": "en", "v": "Non-magnetic so needle moves freely", "arGloss": "غير مغناطيسية فتتحرك الإبرة بحرية", "termKcId": "term.compass" }
+                  {
+                    "t": "en",
+                    "v": "Non-magnetic so needle moves freely",
+                    "arGloss": "غير مغناطيسية فتتحرك الإبرة بحرية",
+                    "termKcId": "term.compass"
+                  }
                 ],
                 "isCorrect": true,
                 "feedbackAr": "برافو عليكِ! لو العلبة من الحديد هتجذب الإبرة المغناطيسية وتمنعها من الحركة الحرة."
@@ -653,7 +1802,12 @@
               {
                 "id": "b",
                 "label": [
-                  { "t": "en", "v": "Because copper attracts the needle", "arGloss": "لأن النحاس يجذب الإبرة", "termKcId": "term.compass" }
+                  {
+                    "t": "en",
+                    "v": "Because copper attracts the needle",
+                    "arGloss": "لأن النحاس يجذب الإبرة",
+                    "termKcId": "term.compass"
+                  }
                 ],
                 "isCorrect": false,
                 "errorTag": "CONCEPT",
@@ -666,14 +1820,36 @@
             "durationSec": 35,
             "speechAr": "أهلاً يا سندريلا في الدرس التاني <lang xml:lang=\"en-US\">Magnetic Forces</lang>! من زمان قوي في منطقة ماجنيسيا باليونان القديمة، اكتشفوا صخرة طبيعية بتجذب الحديد سموها <lang xml:lang=\"en-US\">Lodestone</lang>. وفي القرن الـ 19 بدأوا يصنعوا المغناطيس الصناعي بأشكال زي القضيب <lang xml:lang=\"en-US\">Bar magnet</lang> وحدوة الحصان <lang xml:lang=\"en-US\">Horse shoe magnet</lang> والإبرة المغناطيسية. خلي بالك من السؤال اللي دايماً بيوقع الطلبة: هل المغناطيس بيجذب كل المعادن؟ لأ طبعاً! المواد المغناطيسية <lang xml:lang=\"en-US\">Magnetic materials</lang> أربعة بس في كتابنا: الحديد والحديد المطاوع والكوبالت والنيكل <lang xml:lang=\"en-US\">Iron, Soft iron, Cobalt, Nickel</lang>. أما الذهب والفضة والنحاس والألومنيوم <lang xml:lang=\"en-US\">Gold, Silver, Copper, Aluminum</lang> فدي مواد غير مغناطيسية! وعشان كده علبة البوصلة <lang xml:lang=\"en-US\">Compass</lang> بتتعمل من النحاس أو البلاستيك عشان ما تجذبش الإبرة وتسيبها تلف بحرية.",
             "transcript": [
-              { "t": "ar", "v": "المواد المغناطيسية: " },
-              { "t": "en", "v": "Iron, Soft iron, Nickel, Cobalt", "arGloss": "حديد، حديد مطاوع، نيكل، كوبالت", "termKcId": "term.magnetic_materials" },
-              { "t": "ar", "v": ". وتُصنع علبة الـ " },
-              { "t": "en", "v": "Compass", "arGloss": "البوصلة", "termKcId": "term.compass" },
-              { "t": "ar", "v": " من النحاس أو البلاستيك لأنهما غير مغناطيسيين." }
+              {
+                "t": "ar",
+                "v": "المواد المغناطيسية: "
+              },
+              {
+                "t": "en",
+                "v": "Iron, Soft iron, Nickel, Cobalt",
+                "arGloss": "حديد، حديد مطاوع، نيكل، كوبالت",
+                "termKcId": "term.magnetic_materials"
+              },
+              {
+                "t": "ar",
+                "v": ". وتُصنع علبة الـ "
+              },
+              {
+                "t": "en",
+                "v": "Compass",
+                "arGloss": "البوصلة",
+                "termKcId": "term.compass"
+              },
+              {
+                "t": "ar",
+                "v": " من النحاس أو البلاستيك لأنهما غير مغناطيسيين."
+              }
             ]
           },
-          "altCardIds": ["u2-l2-c1-alt1", "u2-l2-c1-alt2"]
+          "altCardIds": [
+            "u2-l2-c1-alt1",
+            "u2-l2-c1-alt2"
+          ]
         },
         {
           "cardId": "u2-l2-c2",
@@ -691,38 +1867,86 @@
             "total": 3
           },
           "title": [
-            { "t": "ar", "v": "الأقطاب الـ " },
-            { "t": "en", "v": "Magnetic poles", "arGloss": "المغناطيسية", "termKcId": "term.magnetic_poles" },
-            { "t": "ar", "v": " وقانون التجاذب والتنافر" }
+            {
+              "t": "ar",
+              "v": "الأقطاب الـ "
+            },
+            {
+              "t": "en",
+              "v": "Magnetic poles",
+              "arGloss": "المغناطيسية",
+              "termKcId": "term.magnetic_poles"
+            },
+            {
+              "t": "ar",
+              "v": " وقانون التجاذب والتنافر"
+            }
           ],
           "body": [
-            { "t": "ar", "v": "تتركز قوة المغناطيس عند الطرفين الـ " },
-            { "t": "en", "v": "Magnetic poles", "arGloss": "القطبين", "termKcId": "term.magnetic_poles" },
-            { "t": "ar", "v": " وتقل بالمنتصف. وعند تقسيم المغناطيس يصبح كل جزء مغناطيساً جديداً بقطبين؛ والأقطاب المتشابهة تتنافر والمختلفة تتجاذب." }
+            {
+              "t": "ar",
+              "v": "تتركز قوة المغناطيس عند الطرفين الـ "
+            },
+            {
+              "t": "en",
+              "v": "Magnetic poles",
+              "arGloss": "القطبين",
+              "termKcId": "term.magnetic_poles"
+            },
+            {
+              "t": "ar",
+              "v": " وتقل بالمنتصف. وعند تقسيم المغناطيس يصبح كل جزء مغناطيساً جديداً بقطبين؛ والأقطاب المتشابهة تتنافر والمختلفة تتجاذب."
+            }
           ],
           "visual": {
             "primitive": "HubMap",
             "params": {
               "center": "Magnet Rules",
               "nodes": [
-                { "id": "p1", "label": "Strongest at poles", "active": true },
-                { "id": "p2", "label": "No isolated pole", "active": true },
-                { "id": "p3", "label": "Like poles repel", "active": true },
-                { "id": "p4", "label": "Unlike attract", "active": true }
+                {
+                  "id": "p1",
+                  "label": "Strongest at poles",
+                  "active": true
+                },
+                {
+                  "id": "p2",
+                  "label": "No isolated pole",
+                  "active": true
+                },
+                {
+                  "id": "p3",
+                  "label": "Like poles repel",
+                  "active": true
+                },
+                {
+                  "id": "p4",
+                  "label": "Unlike attract",
+                  "active": true
+                }
               ]
             },
-            "altAr": "قواعد أقطاب المغناطيس الأربع"
+            "altAr": "قواعد أقطاب المغناطيس الأربع",
+            "imageAsset": "art/u2-magnetic-poles.svg",
+            "zoomable": true
           },
           "microCheck": {
             "kind": "predict",
             "prompt": [
-              { "t": "ar", "v": "إذا قسّمنا مغناطيساً إلى أربع قطع، فكم قطباً مغناطيسياً يكون لكل قطعة؟" }
+              {
+                "t": "ar",
+                "v": "إذا قسّمنا مغناطيساً إلى أربع قطع، فكم قطباً مغناطيسياً يكون لكل قطعة؟"
+              }
             ],
             "choices": [
               {
                 "id": "a",
                 "label": [
-                  { "t": "en", "v": "Two poles (North and South)", "arGloss": "قطبان (شمالي وجنوبي)", "termKcId": "term.magnetic_poles" }
+                  {
+                    "t": "en",
+                    "v": "Two poles (North and South)",
+                    "arGloss": "قطبان (شمالي وجنوبي)",
+                    "termKcId": "term.magnetic_poles"
+                  }
                 ],
                 "isCorrect": true,
                 "feedbackAr": "شاطرة! مستحيل نحصل على قطب مغناطيسي مفرد؛ كل قطعة بتكوّن قطب شمالي وجنوبي جديدين."
@@ -730,7 +1954,12 @@
               {
                 "id": "b",
                 "label": [
-                  { "t": "en", "v": "Only one isolated pole", "arGloss": "قطب واحد منفرد", "termKcId": "term.magnetic_poles" }
+                  {
+                    "t": "en",
+                    "v": "Only one isolated pole",
+                    "arGloss": "قطب واحد منفرد",
+                    "termKcId": "term.magnetic_poles"
+                  }
                 ],
                 "isCorrect": false,
                 "errorTag": "CONCEPT",
@@ -743,12 +1972,26 @@
             "durationSec": 36,
             "speechAr": "لو غمستي مغناطيس في برادة حديد يا سندريلا، هتلاقي البرادة متجمعة بغزارة عند الطرفين وبتقل قوي في النص، الطرفين دول اسمهم <lang xml:lang=\"en-US\">Magnetic poles</lang> يعني قطبي المغناطيس: شمالي <lang xml:lang=\"en-US\">North</lang> وجنوبي <lang xml:lang=\"en-US\">South</lang>. ولو علّقتي المغناطيس حر الحركة من نصه، القطب الشمالي بتاعه هيشاور تقريباً للشمال الجغرافي للأرض لأن الأرض نفسها بتتصرف كمغناطيس ضخم! وحطي في بالك قاعدة دهبية: لو كسّرتي المغناطيس عشر حتت، كل حتة هتبقى مغناطيس جديد بقطب شمالي وجنوبي، يعني مستحيل نحصل على قطب مفرد. وقانون التجاذب والتنافر سهل قوي: الأقطاب المتشابهة تتنافر <lang xml:lang=\"en-US\">Like poles repel</lang> والأقطاب المختلفة تتجاذب <lang xml:lang=\"en-US\">Unlike poles attract</lang>. وكمان خبراء الأدلة الجنائية بيستخدموا الفرشاة المغناطيسية وبرادة الحديد لإظهار بصمات الأصابع!",
             "transcript": [
-              { "t": "ar", "v": "القوة أقوى عند الـ " },
-              { "t": "en", "v": "Magnetic poles", "arGloss": "الأقطاب المغناطيسية", "termKcId": "term.magnetic_poles" },
-              { "t": "ar", "v": "، وعند تقسيم المغناطيس يكوّن كل جزء قطبين جديدين. المتشابهة تتنافر والمختلفة تتجاذب." }
+              {
+                "t": "ar",
+                "v": "القوة أقوى عند الـ "
+              },
+              {
+                "t": "en",
+                "v": "Magnetic poles",
+                "arGloss": "الأقطاب المغناطيسية",
+                "termKcId": "term.magnetic_poles"
+              },
+              {
+                "t": "ar",
+                "v": "، وعند تقسيم المغناطيس يكوّن كل جزء قطبين جديدين. المتشابهة تتنافر والمختلفة تتجاذب."
+              }
             ]
           },
-          "altCardIds": ["u2-l2-c2-alt1", "u2-l2-c2-alt2"]
+          "altCardIds": [
+            "u2-l2-c2-alt1",
+            "u2-l2-c2-alt2"
+          ]
         },
         {
           "cardId": "u2-l2-c3",
@@ -766,41 +2009,135 @@
             "total": 3
           },
           "title": [
-            { "t": "ar", "v": "خريطة الـ " },
-            { "t": "en", "v": "Magnetic field lines", "arGloss": "خطوط المجال المغناطيسي", "termKcId": "term.magnetic_field" }
+            {
+              "t": "ar",
+              "v": "خريطة الـ "
+            },
+            {
+              "t": "en",
+              "v": "Magnetic field lines",
+              "arGloss": "خطوط المجال المغناطيسي",
+              "termKcId": "term.magnetic_field"
+            }
           ],
           "body": [
-            { "t": "ar", "v": "الـ " },
-            { "t": "en", "v": "Magnetic field", "arGloss": "المجال المغناطيسي", "termKcId": "term.magnetic_field" },
-            { "t": "ar", "v": " هو الحيز المحيط بالمغناطيس وتظهر فيه قوته. وخطوطه وهمية لا تتقاطع، تبدأ من الشمالي للجنوبي وتتكثف عند القطبين." }
+            {
+              "t": "ar",
+              "v": "الـ "
+            },
+            {
+              "t": "en",
+              "v": "Magnetic field",
+              "arGloss": "المجال المغناطيسي",
+              "termKcId": "term.magnetic_field"
+            },
+            {
+              "t": "ar",
+              "v": " هو الحيز المحيط بالمغناطيس وتظهر فيه قوته. وخطوطه وهمية لا تتقاطع، تبدأ من الشمالي للجنوبي وتتكثف عند القطبين."
+            }
           ],
           "visual": {
             "primitive": "LabeledDiagram",
             "params": {
               "shapes": [
-                { "kind": "rect", "x": 115, "y": 68, "w": 65, "h": 28, "rx": 4, "fill": "var(--brand-rose)", "stroke": "var(--brand-rose)", "sw": 1.5 },
-                { "kind": "rect", "x": 180, "y": 68, "w": 65, "h": 28, "rx": 4, "fill": "var(--brand-primary)", "stroke": "var(--brand-primary)", "sw": 1.5 },
-                { "kind": "text", "x": 147, "y": 87, "text": "N", "size": 14, "fill": "#FFFFFF" },
-                { "kind": "text", "x": 212, "y": 87, "text": "S", "size": 14, "fill": "#FFFFFF" },
-                { "kind": "circle", "cx": 180, "cy": 82, "r": 54, "stroke": "var(--ink-secondary)", "dash": "4 3", "sw": 1.5 },
-                { "kind": "circle", "cx": 180, "cy": 82, "r": 74, "stroke": "var(--ink-secondary)", "dash": "4 3", "sw": 1.2 },
-                { "kind": "text", "x": 180, "y": 22, "text": "N → S (Dense at poles)", "size": 10, "fill": "var(--brand-primary)" }
+                {
+                  "kind": "rect",
+                  "x": 115,
+                  "y": 68,
+                  "w": 65,
+                  "h": 28,
+                  "rx": 4,
+                  "fill": "var(--brand-rose)",
+                  "stroke": "var(--brand-rose)",
+                  "sw": 1.5
+                },
+                {
+                  "kind": "rect",
+                  "x": 180,
+                  "y": 68,
+                  "w": 65,
+                  "h": 28,
+                  "rx": 4,
+                  "fill": "var(--brand-primary)",
+                  "stroke": "var(--brand-primary)",
+                  "sw": 1.5
+                },
+                {
+                  "kind": "text",
+                  "x": 147,
+                  "y": 87,
+                  "text": "N",
+                  "size": 14,
+                  "fill": "#FFFFFF"
+                },
+                {
+                  "kind": "text",
+                  "x": 212,
+                  "y": 87,
+                  "text": "S",
+                  "size": 14,
+                  "fill": "#FFFFFF"
+                },
+                {
+                  "kind": "circle",
+                  "cx": 180,
+                  "cy": 82,
+                  "r": 54,
+                  "stroke": "var(--ink-secondary)",
+                  "dash": "4 3",
+                  "sw": 1.5
+                },
+                {
+                  "kind": "circle",
+                  "cx": 180,
+                  "cy": 82,
+                  "r": 74,
+                  "stroke": "var(--ink-secondary)",
+                  "dash": "4 3",
+                  "sw": 1.2
+                },
+                {
+                  "kind": "text",
+                  "x": 180,
+                  "y": 22,
+                  "text": "N → S (Dense at poles)",
+                  "size": 10,
+                  "fill": "var(--brand-primary)"
+                }
               ]
             },
-            "altAr": "رسم خطوط المجال المغناطيسي تخرج من القطب الشمالي إلى الجنوبي وتتكثف عند القطبين"
+            "altAr": "رسم خطوط المجال المغناطيسي تخرج من القطب الشمالي إلى الجنوبي وتتكثف عند القطبين",
+            "imageAsset": "art/u2-magnetic-field.svg",
+            "zoomable": true
           },
           "microCheck": {
             "kind": "pick_one",
             "prompt": [
-              { "t": "ar", "v": "تبدأ الـ " },
-              { "t": "en", "v": "Magnetic field lines", "arGloss": "خطوط المجال المغناطيسي", "termKcId": "term.magnetic_field" },
-              { "t": "ar", "v": " من القطب ... وتنتهي عند القطب ..." }
+              {
+                "t": "ar",
+                "v": "تبدأ الـ "
+              },
+              {
+                "t": "en",
+                "v": "Magnetic field lines",
+                "arGloss": "خطوط المجال المغناطيسي",
+                "termKcId": "term.magnetic_field"
+              },
+              {
+                "t": "ar",
+                "v": " من القطب ... وتنتهي عند القطب ..."
+              }
             ],
             "choices": [
               {
                 "id": "a",
                 "label": [
-                  { "t": "en", "v": "North (N) to South (S)", "arGloss": "الشمالي إلى الجنوبي", "termKcId": "term.magnetic_field" }
+                  {
+                    "t": "en",
+                    "v": "North (N) to South (S)",
+                    "arGloss": "الشمالي إلى الجنوبي",
+                    "termKcId": "term.magnetic_field"
+                  }
                 ],
                 "isCorrect": true,
                 "feedbackAr": "صح 100%! بتخرج من القطب الشمالي (N) وتدخل على القطب الجنوبي (S)."
@@ -808,7 +2145,12 @@
               {
                 "id": "b",
                 "label": [
-                  { "t": "en", "v": "South (S) to North (N)", "arGloss": "الجنوبي إلى الشمالي", "termKcId": "term.magnetic_field" }
+                  {
+                    "t": "en",
+                    "v": "South (S) to North (N)",
+                    "arGloss": "الجنوبي إلى الشمالي",
+                    "termKcId": "term.magnetic_field"
+                  }
                 ],
                 "isCorrect": false,
                 "errorTag": "CONCEPT",
@@ -821,12 +2163,26 @@
             "durationSec": 33,
             "speechAr": "زي ما الشحنة الكهربية ليها مجال كهربي، المغناطيس كمان ليه مجال مغناطيسي <lang xml:lang=\"en-US\">Magnetic field</lang>، وده الحيز المحيط بالمغناطيس اللي بيظهر فيه أثر قوته المغناطيسية عن بُعد من غير تلامس! وبنمثله بخطوط وهمية اسمها <lang xml:lang=\"en-US\">Magnetic field lines</lang>. خصائصها تلاتة سهلين جداً: أولاً خطوط وهمية لا تتقاطع أبداً. ثانياً بتبدأ من القطب الشمالي <lang xml:lang=\"en-US\">North pole</lang> وتنتهي عند القطب الجنوبي <lang xml:lang=\"en-US\">South pole</lang>. ثالثاً بتكون كثيفة ومزحومة عند القطبين ومتباعدة كل ما نبعد عنهم. وكمان لاحظي إن القوة المتبادلة بين المغناطيس والمادة المغناطيسية زي الحديد بتكون قوة تجاذب <lang xml:lang=\"en-US\">Attraction</lang> فقط، أما بين مغناطيسين فممكن تجاذب أو تنافر!",
             "transcript": [
-              { "t": "ar", "v": "الـ " },
-              { "t": "en", "v": "Magnetic field lines", "arGloss": "خطوط المجال المغناطيسي", "termKcId": "term.magnetic_field" },
-              { "t": "ar", "v": " وهمية، لا تتقاطع، تبدأ من الشمالي للجنوبي، وتتكثف عند القطبين وتتباعد بالبعد عنهما." }
+              {
+                "t": "ar",
+                "v": "الـ "
+              },
+              {
+                "t": "en",
+                "v": "Magnetic field lines",
+                "arGloss": "خطوط المجال المغناطيسي",
+                "termKcId": "term.magnetic_field"
+              },
+              {
+                "t": "ar",
+                "v": " وهمية، لا تتقاطع، تبدأ من الشمالي للجنوبي، وتتكثف عند القطبين وتتباعد بالبعد عنهما."
+              }
             ]
           },
-          "altCardIds": ["u2-l2-c3-alt1", "u2-l2-c3-alt2"]
+          "altCardIds": [
+            "u2-l2-c3-alt1",
+            "u2-l2-c3-alt2"
+          ]
         }
       ],
       "altCards": {
@@ -838,14 +2194,79 @@
           "kind": "alt",
           "sourcePage": 42,
           "estLines": 3,
-          "title": [{ "t": "ar", "v": "احفظي المواد المغناطيسية في كلمة واحدة" }],
-          "body": [
-            { "t": "ar", "v": "الأربعة اللي بينجذبوا للمغناطيس بس: الحديد والحديد المطاوع والنيكل والكوبالت. أي معدن تاني زي النحاس والألومنيوم والذهب والفضة مش بينجذب." }
+          "title": [
+            {
+              "t": "ar",
+              "v": "احفظي المواد المغناطيسية في كلمة واحدة"
+            }
           ],
-          "visual": { "primitive": "HubMap", "params": { "center": "4 Magnetic", "nodes": [{ "id": "m1", "label": "Iron" }, { "id": "m2", "label": "Soft Iron" }, { "id": "m3", "label": "Nickel" }, { "id": "m4", "label": "Cobalt" }] }, "altAr": "المواد المغناطيسية الأربعة" },
-          "microCheck": { "kind": "confidence_wrap", "prompt": [{ "t": "ar", "v": "الأربعة دول ثابتين في دماغك؟" }], "choices": [{ "id": "ok", "label": [{ "t": "ar", "v": "ثابتين جداً" }], "isCorrect": true }] },
-          "deepAudio": { "src": "audio/u2-l2-c1.m4a", "durationSec": 35, "speechAr": "احفظي الأربعة المغناطيسيين: حديد وحديد مطاوع ونيكل وكوبالت، وأي حاجة تانية غير مغناطيسية.", "transcript": [{ "t": "ar", "v": "حديد، حديد مطاوع، نيكل، كوبالت فقط مواد مغناطيسية." }] },
-          "altCardIds": ["u2-l2-c1-alt1", "u2-l2-c1-alt2"]
+          "body": [
+            {
+              "t": "ar",
+              "v": "الأربعة اللي بينجذبوا للمغناطيس بس: الحديد والحديد المطاوع والنيكل والكوبالت. أي معدن تاني زي النحاس والألومنيوم والذهب والفضة مش بينجذب."
+            }
+          ],
+          "visual": {
+            "primitive": "HubMap",
+            "params": {
+              "center": "4 Magnetic",
+              "nodes": [
+                {
+                  "id": "m1",
+                  "label": "Iron"
+                },
+                {
+                  "id": "m2",
+                  "label": "Soft Iron"
+                },
+                {
+                  "id": "m3",
+                  "label": "Nickel"
+                },
+                {
+                  "id": "m4",
+                  "label": "Cobalt"
+                }
+              ]
+            },
+            "altAr": "المواد المغناطيسية الأربعة"
+          },
+          "microCheck": {
+            "kind": "confidence_wrap",
+            "prompt": [
+              {
+                "t": "ar",
+                "v": "الأربعة دول ثابتين في دماغك؟"
+              }
+            ],
+            "choices": [
+              {
+                "id": "ok",
+                "label": [
+                  {
+                    "t": "ar",
+                    "v": "ثابتين جداً"
+                  }
+                ],
+                "isCorrect": true
+              }
+            ]
+          },
+          "deepAudio": {
+            "src": "audio/u2-l2-c1.m4a",
+            "durationSec": 35,
+            "speechAr": "احفظي الأربعة المغناطيسيين: حديد وحديد مطاوع ونيكل وكوبالت، وأي حاجة تانية غير مغناطيسية.",
+            "transcript": [
+              {
+                "t": "ar",
+                "v": "حديد، حديد مطاوع، نيكل، كوبالت فقط مواد مغناطيسية."
+              }
+            ]
+          },
+          "altCardIds": [
+            "u2-l2-c1-alt1",
+            "u2-l2-c1-alt2"
+          ]
         },
         "u2-l2-c1-alt2": {
           "cardId": "u2-l2-c1-alt2",
@@ -855,16 +2276,93 @@
           "kind": "alt",
           "sourcePage": 42,
           "estLines": 3,
-          "title": [{ "t": "ar", "v": "طبيعي مقابل صناعي" }],
-          "body": [
-            { "t": "ar", "v": "الـ " },
-            { "t": "en", "v": "Lodestone", "arGloss": "حجر المغناطيس", "termKcId": "term.lodestone" },
-            { "t": "ar", "v": " هو المغناطيس الطبيعي الوحيد؛ أما القضيب وحدوة الحصان والإبرة المغناطيسية فهي مغناطيسات صناعية." }
+          "title": [
+            {
+              "t": "ar",
+              "v": "طبيعي مقابل صناعي"
+            }
           ],
-          "visual": { "primitive": "ComparisonMini", "params": { "headers": ["Natural Magnet", "Industrial Magnets"], "rows": [{ "label": "مثال", "values": ["Lodestone", "Bar, Horseshoe, Needle"] }] }, "altAr": "مقارنة المغناطيس الطبيعي والصناعي" },
-          "microCheck": { "kind": "confidence_wrap", "prompt": [{ "t": "ar", "v": "واضح الفرق؟" }], "choices": [{ "id": "ok", "label": [{ "t": "ar", "v": "واضح" }], "isCorrect": true }] },
-          "deepAudio": { "src": "audio/u2-l2-c1.m4a", "durationSec": 35, "speechAr": "سؤال اختر الكلمة الشاذة بيحب يجيب حجر المغناطيس الطبيعي وسط أشكال المغناطيس الصناعي!", "transcript": [{ "t": "ar", "v": "الطبيعي هو " }, { "t": "en", "v": "Lodestone", "arGloss": "حجر المغناطيس الطبيعي", "termKcId": "term.lodestone" }, { "t": "ar", "v": " والباقي صناعي." }] },
-          "altCardIds": ["u2-l2-c1-alt1", "u2-l2-c1-alt2"]
+          "body": [
+            {
+              "t": "ar",
+              "v": "الـ "
+            },
+            {
+              "t": "en",
+              "v": "Lodestone",
+              "arGloss": "حجر المغناطيس",
+              "termKcId": "term.lodestone"
+            },
+            {
+              "t": "ar",
+              "v": " هو المغناطيس الطبيعي الوحيد؛ أما القضيب وحدوة الحصان والإبرة المغناطيسية فهي مغناطيسات صناعية."
+            }
+          ],
+          "visual": {
+            "primitive": "ComparisonMini",
+            "params": {
+              "headers": [
+                "Natural Magnet",
+                "Industrial Magnets"
+              ],
+              "rows": [
+                {
+                  "label": "مثال",
+                  "values": [
+                    "Lodestone",
+                    "Bar, Horseshoe, Needle"
+                  ]
+                }
+              ]
+            },
+            "altAr": "مقارنة المغناطيس الطبيعي والصناعي"
+          },
+          "microCheck": {
+            "kind": "confidence_wrap",
+            "prompt": [
+              {
+                "t": "ar",
+                "v": "واضح الفرق؟"
+              }
+            ],
+            "choices": [
+              {
+                "id": "ok",
+                "label": [
+                  {
+                    "t": "ar",
+                    "v": "واضح"
+                  }
+                ],
+                "isCorrect": true
+              }
+            ]
+          },
+          "deepAudio": {
+            "src": "audio/u2-l2-c1.m4a",
+            "durationSec": 35,
+            "speechAr": "سؤال اختر الكلمة الشاذة بيحب يجيب حجر المغناطيس الطبيعي وسط أشكال المغناطيس الصناعي!",
+            "transcript": [
+              {
+                "t": "ar",
+                "v": "الطبيعي هو "
+              },
+              {
+                "t": "en",
+                "v": "Lodestone",
+                "arGloss": "حجر المغناطيس الطبيعي",
+                "termKcId": "term.lodestone"
+              },
+              {
+                "t": "ar",
+                "v": " والباقي صناعي."
+              }
+            ]
+          },
+          "altCardIds": [
+            "u2-l2-c1-alt1",
+            "u2-l2-c1-alt2"
+          ]
         },
         "u2-l2-c2-alt1": {
           "cardId": "u2-l2-c2-alt1",
@@ -874,14 +2372,74 @@
           "kind": "alt",
           "sourcePage": 44,
           "estLines": 3,
-          "title": [{ "t": "ar", "v": "تطبيق الأدلة الجنائية" }],
-          "body": [
-            { "t": "ar", "v": "يستخدم خبراء الأدلة الجنائية فرشاة مغناطيسية وبرادة حديد لإظهار بصمات الأصابع غير الواضحة." }
+          "title": [
+            {
+              "t": "ar",
+              "v": "تطبيق الأدلة الجنائية"
+            }
           ],
-          "visual": { "primitive": "CausalChain", "params": { "links": [{ "label": "Magnetic Brush", "detail": "With iron filings" }, { "label": "Pass over surface", "detail": "Filings stick" }, { "label": "Visible Fingerprint", "detail": "Forensics" }] }, "altAr": "استخدام الفرشاة المغناطيسية في كشف البصمات" },
-          "microCheck": { "kind": "confidence_wrap", "prompt": [{ "t": "ar", "v": "معلومة جميلة وسهلة؟" }], "choices": [{ "id": "ok", "label": [{ "t": "ar", "v": "جميلة فعلاً" }], "isCorrect": true }] },
-          "deepAudio": { "src": "audio/u2-l2-c2.m4a", "durationSec": 36, "speechAr": "الفرشاة المغناطيسية وبرادة الحديد تطبيق حياتي مهم لإظهار البصمات في التحقيقات الجنائية.", "transcript": [{ "t": "ar", "v": "تلتصق برادة الحديد بآثار البصمات فتصبح واضحة." }] },
-          "altCardIds": ["u2-l2-c2-alt1", "u2-l2-c2-alt2"]
+          "body": [
+            {
+              "t": "ar",
+              "v": "يستخدم خبراء الأدلة الجنائية فرشاة مغناطيسية وبرادة حديد لإظهار بصمات الأصابع غير الواضحة."
+            }
+          ],
+          "visual": {
+            "primitive": "CausalChain",
+            "params": {
+              "links": [
+                {
+                  "label": "Magnetic Brush",
+                  "detail": "With iron filings"
+                },
+                {
+                  "label": "Pass over surface",
+                  "detail": "Filings stick"
+                },
+                {
+                  "label": "Visible Fingerprint",
+                  "detail": "Forensics"
+                }
+              ]
+            },
+            "altAr": "استخدام الفرشاة المغناطيسية في كشف البصمات"
+          },
+          "microCheck": {
+            "kind": "confidence_wrap",
+            "prompt": [
+              {
+                "t": "ar",
+                "v": "معلومة جميلة وسهلة؟"
+              }
+            ],
+            "choices": [
+              {
+                "id": "ok",
+                "label": [
+                  {
+                    "t": "ar",
+                    "v": "جميلة فعلاً"
+                  }
+                ],
+                "isCorrect": true
+              }
+            ]
+          },
+          "deepAudio": {
+            "src": "audio/u2-l2-c2.m4a",
+            "durationSec": 36,
+            "speechAr": "الفرشاة المغناطيسية وبرادة الحديد تطبيق حياتي مهم لإظهار البصمات في التحقيقات الجنائية.",
+            "transcript": [
+              {
+                "t": "ar",
+                "v": "تلتصق برادة الحديد بآثار البصمات فتصبح واضحة."
+              }
+            ]
+          },
+          "altCardIds": [
+            "u2-l2-c2-alt1",
+            "u2-l2-c2-alt2"
+          ]
         },
         "u2-l2-c2-alt2": {
           "cardId": "u2-l2-c2-alt2",
@@ -891,14 +2449,73 @@
           "kind": "alt",
           "sourcePage": 43,
           "estLines": 3,
-          "title": [{ "t": "ar", "v": "لغز التنافر في الامتحان" }],
-          "body": [
-            { "t": "ar", "v": "التنافر هو الدليل القاطع على أن الجسم مغناطيس؛ لأن الحديد ينجذب لأي قطب ولا يتنافر أبداً." }
+          "title": [
+            {
+              "t": "ar",
+              "v": "لغز التنافر في الامتحان"
+            }
           ],
-          "visual": { "primitive": "ComparisonMini", "params": { "headers": ["Magnet + Magnet", "Magnet + Iron"], "rows": [{ "label": "القوة", "values": ["Attract OR Repel", "Attract ONLY"] }] }, "altAr": "الفرق بين تفاعل المغناطيس مع مغناطيس ومع الحديد" },
-          "microCheck": { "kind": "confidence_wrap", "prompt": [{ "t": "ar", "v": "فهمتِ ليه التنافر دليل المغناطيس؟" }], "choices": [{ "id": "ok", "label": [{ "t": "ar", "v": "أكيد!" }], "isCorrect": true }] },
-          "deepAudio": { "src": "audio/u2-l2-c2.m4a", "durationSec": 36, "speechAr": "التنافر بيحصل بس بين مغناطيسين، أما الحديد والنيكل فبينجذبوا بس.", "transcript": [{ "t": "ar", "v": "التنافر يثبت أن الجسمين مغناطيسان." }] },
-          "altCardIds": ["u2-l2-c2-alt1", "u2-l2-c2-alt2"]
+          "body": [
+            {
+              "t": "ar",
+              "v": "التنافر هو الدليل القاطع على أن الجسم مغناطيس؛ لأن الحديد ينجذب لأي قطب ولا يتنافر أبداً."
+            }
+          ],
+          "visual": {
+            "primitive": "ComparisonMini",
+            "params": {
+              "headers": [
+                "Magnet + Magnet",
+                "Magnet + Iron"
+              ],
+              "rows": [
+                {
+                  "label": "القوة",
+                  "values": [
+                    "Attract OR Repel",
+                    "Attract ONLY"
+                  ]
+                }
+              ]
+            },
+            "altAr": "الفرق بين تفاعل المغناطيس مع مغناطيس ومع الحديد"
+          },
+          "microCheck": {
+            "kind": "confidence_wrap",
+            "prompt": [
+              {
+                "t": "ar",
+                "v": "فهمتِ ليه التنافر دليل المغناطيس؟"
+              }
+            ],
+            "choices": [
+              {
+                "id": "ok",
+                "label": [
+                  {
+                    "t": "ar",
+                    "v": "أكيد!"
+                  }
+                ],
+                "isCorrect": true
+              }
+            ]
+          },
+          "deepAudio": {
+            "src": "audio/u2-l2-c2.m4a",
+            "durationSec": 36,
+            "speechAr": "التنافر بيحصل بس بين مغناطيسين، أما الحديد والنيكل فبينجذبوا بس.",
+            "transcript": [
+              {
+                "t": "ar",
+                "v": "التنافر يثبت أن الجسمين مغناطيسان."
+              }
+            ]
+          },
+          "altCardIds": [
+            "u2-l2-c2-alt1",
+            "u2-l2-c2-alt2"
+          ]
         },
         "u2-l2-c3-alt1": {
           "cardId": "u2-l2-c3-alt1",
@@ -908,14 +2525,80 @@
           "kind": "alt",
           "sourcePage": 45,
           "estLines": 3,
-          "title": [{ "t": "ar", "v": "الشبه بين المجال الكهربي والمغناطيسي" }],
-          "body": [
-            { "t": "ar", "v": "كلاهما قوى مجال تؤثر عن بُعد دون تلامس، وخطوطهما وهمية لا تتقاطع أبداً." }
+          "title": [
+            {
+              "t": "ar",
+              "v": "الشبه بين المجال الكهربي والمغناطيسي"
+            }
           ],
-          "visual": { "primitive": "ComparisonMini", "params": { "headers": ["Electric Field", "Magnetic Field"], "rows": [{ "label": "اتجاه الخطوط", "values": ["(+) → (-)", "North → South"] }, { "label": "التقاطع", "values": ["Never", "Never"] }] }, "altAr": "مقارنة بين خطوط المجال الكهربي والمغناطيسي" },
-          "microCheck": { "kind": "confidence_wrap", "prompt": [{ "t": "ar", "v": "الربط بين الدرسين واضح؟" }], "choices": [{ "id": "ok", "label": [{ "t": "ar", "v": "واضح جداً" }], "isCorrect": true }] },
-          "deepAudio": { "src": "audio/u2-l2-c3.m4a", "durationSec": 33, "speechAr": "اربطي بينهم دايماً: الكهربي من موجب لسالب، والمغناطيسي من شمالي لجنوبي، والاتنين وهميين ومش بيتقاطعوا.", "transcript": [{ "t": "ar", "v": "كلاهما قوى مجال عن بُعد وخطوطهما وهمية لا تتقاطع." }] },
-          "altCardIds": ["u2-l2-c3-alt1", "u2-l2-c3-alt2"]
+          "body": [
+            {
+              "t": "ar",
+              "v": "كلاهما قوى مجال تؤثر عن بُعد دون تلامس، وخطوطهما وهمية لا تتقاطع أبداً."
+            }
+          ],
+          "visual": {
+            "primitive": "ComparisonMini",
+            "params": {
+              "headers": [
+                "Electric Field",
+                "Magnetic Field"
+              ],
+              "rows": [
+                {
+                  "label": "اتجاه الخطوط",
+                  "values": [
+                    "(+) → (-)",
+                    "North → South"
+                  ]
+                },
+                {
+                  "label": "التقاطع",
+                  "values": [
+                    "Never",
+                    "Never"
+                  ]
+                }
+              ]
+            },
+            "altAr": "مقارنة بين خطوط المجال الكهربي والمغناطيسي"
+          },
+          "microCheck": {
+            "kind": "confidence_wrap",
+            "prompt": [
+              {
+                "t": "ar",
+                "v": "الربط بين الدرسين واضح؟"
+              }
+            ],
+            "choices": [
+              {
+                "id": "ok",
+                "label": [
+                  {
+                    "t": "ar",
+                    "v": "واضح جداً"
+                  }
+                ],
+                "isCorrect": true
+              }
+            ]
+          },
+          "deepAudio": {
+            "src": "audio/u2-l2-c3.m4a",
+            "durationSec": 33,
+            "speechAr": "اربطي بينهم دايماً: الكهربي من موجب لسالب، والمغناطيسي من شمالي لجنوبي، والاتنين وهميين ومش بيتقاطعوا.",
+            "transcript": [
+              {
+                "t": "ar",
+                "v": "كلاهما قوى مجال عن بُعد وخطوطهما وهمية لا تتقاطع."
+              }
+            ]
+          },
+          "altCardIds": [
+            "u2-l2-c3-alt1",
+            "u2-l2-c3-alt2"
+          ]
         },
         "u2-l2-c3-alt2": {
           "cardId": "u2-l2-c3-alt2",
@@ -925,14 +2608,70 @@
           "kind": "alt",
           "sourcePage": 45,
           "estLines": 3,
-          "title": [{ "t": "ar", "v": "أين تزداد كثافة الخطوط؟" }],
-          "body": [
-            { "t": "ar", "v": "تكون خطوط المجال المغناطيسي أكثف ما يمكن عند القطبين وتقل كثافتها كلما ابتعدنا عنهما." }
+          "title": [
+            {
+              "t": "ar",
+              "v": "أين تزداد كثافة الخطوط؟"
+            }
           ],
-          "visual": { "primitive": "StepPipeline", "params": { "steps": [{ "label": "Near Poles", "sub": "Highest density" }, { "label": "Away from Poles", "sub": "Far separated" }] }, "altAr": "تغير كثافة خطوط المجال المغناطيسي" },
-          "microCheck": { "kind": "confidence_wrap", "prompt": [{ "t": "ar", "v": "تمام يا بطلة؟" }], "choices": [{ "id": "ok", "label": [{ "t": "ar", "v": "تمام!" }], "isCorrect": true }] },
-          "deepAudio": { "src": "audio/u2-l2-c3.m4a", "durationSec": 33, "speechAr": "الخطوط بتكون زحمة قوي عند القطبين لأن قوة المغناطيس هناك هي الأقوى.", "transcript": [{ "t": "ar", "v": "تتكثف عند القطبين وتتباعد بالابتعاد عنهما." }] },
-          "altCardIds": ["u2-l2-c3-alt1", "u2-l2-c3-alt2"]
+          "body": [
+            {
+              "t": "ar",
+              "v": "تكون خطوط المجال المغناطيسي أكثف ما يمكن عند القطبين وتقل كثافتها كلما ابتعدنا عنهما."
+            }
+          ],
+          "visual": {
+            "primitive": "StepPipeline",
+            "params": {
+              "steps": [
+                {
+                  "label": "Near Poles",
+                  "sub": "Highest density"
+                },
+                {
+                  "label": "Away from Poles",
+                  "sub": "Far separated"
+                }
+              ]
+            },
+            "altAr": "تغير كثافة خطوط المجال المغناطيسي"
+          },
+          "microCheck": {
+            "kind": "confidence_wrap",
+            "prompt": [
+              {
+                "t": "ar",
+                "v": "تمام يا بطلة؟"
+              }
+            ],
+            "choices": [
+              {
+                "id": "ok",
+                "label": [
+                  {
+                    "t": "ar",
+                    "v": "تمام!"
+                  }
+                ],
+                "isCorrect": true
+              }
+            ]
+          },
+          "deepAudio": {
+            "src": "audio/u2-l2-c3.m4a",
+            "durationSec": 33,
+            "speechAr": "الخطوط بتكون زحمة قوي عند القطبين لأن قوة المغناطيس هناك هي الأقوى.",
+            "transcript": [
+              {
+                "t": "ar",
+                "v": "تتكثف عند القطبين وتتباعد بالابتعاد عنهما."
+              }
+            ]
+          },
+          "altCardIds": [
+            "u2-l2-c3-alt1",
+            "u2-l2-c3-alt2"
+          ]
         }
       },
       "practiceItems": [
@@ -944,17 +2683,77 @@
           "difficulty": 0.1,
           "sourcePage": 46,
           "prompt": [
-            { "t": "ar", "v": "انجذب أحد طرفي ساق إلى قضيب مغناطيسي. أي مما يلي يصف طبيعة الساق؟" }
+            {
+              "t": "ar",
+              "v": "انجذب أحد طرفي ساق إلى قضيب مغناطيسي. أي مما يلي يصف طبيعة الساق؟"
+            }
           ],
           "choices": [
-            { "id": "a", "label": [{ "t": "en", "v": "A rod of nickel only", "arGloss": "ساق نيكل فقط", "termKcId": "term.magnetic_materials" }], "isCorrect": false, "errorCode": "INCOMPLETE" },
-            { "id": "b", "label": [{ "t": "en", "v": "A rod of nickel or a magnet", "arGloss": "ساق نيكل أو مغناطيس", "termKcId": "term.magnetic_materials" }], "isCorrect": true },
-            { "id": "c", "label": [{ "t": "en", "v": "A magnet only", "arGloss": "مغناطيس فقط", "termKcId": "term.magnetic_materials" }], "isCorrect": false, "errorCode": "INCOMPLETE" },
-            { "id": "d", "label": [{ "t": "en", "v": "A rod of nickel or copper", "arGloss": "ساق نيكل أو نحاس", "termKcId": "term.magnetic_materials" }], "isCorrect": false, "errorCode": "CONCEPT" }
+            {
+              "id": "a",
+              "label": [
+                {
+                  "t": "en",
+                  "v": "A rod of nickel only",
+                  "arGloss": "ساق نيكل فقط",
+                  "termKcId": "term.magnetic_materials"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "INCOMPLETE"
+            },
+            {
+              "id": "b",
+              "label": [
+                {
+                  "t": "en",
+                  "v": "A rod of nickel or a magnet",
+                  "arGloss": "ساق نيكل أو مغناطيس",
+                  "termKcId": "term.magnetic_materials"
+                }
+              ],
+              "isCorrect": true
+            },
+            {
+              "id": "c",
+              "label": [
+                {
+                  "t": "en",
+                  "v": "A magnet only",
+                  "arGloss": "مغناطيس فقط",
+                  "termKcId": "term.magnetic_materials"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "INCOMPLETE"
+            },
+            {
+              "id": "d",
+              "label": [
+                {
+                  "t": "en",
+                  "v": "A rod of nickel or copper",
+                  "arGloss": "ساق نيكل أو نحاس",
+                  "termKcId": "term.magnetic_materials"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            }
           ],
-          "interventionCardIds": ["u2-l2-c1", "u2-l2-c2-alt2"],
+          "interventionCardIds": [
+            "u2-l2-c1",
+            "u2-l2-c2-alt2"
+          ],
           "spotlightHintAr": "الانجذاب يحدث مع مادة مغناطيسية (مثل النيكل) أو مع قطب مخالف لمغناطيس آخر.",
-          "workedSolutionAr": [{ "t": "en", "v": "A rod of nickel or a magnet.", "arGloss": "ساق نيكل أو مغناطيس", "termKcId": "term.magnetic_materials" }],
+          "workedSolutionAr": [
+            {
+              "t": "en",
+              "v": "A rod of nickel or a magnet.",
+              "arGloss": "ساق نيكل أو مغناطيس",
+              "termKcId": "term.magnetic_materials"
+            }
+          ],
           "explanationAr": "لأن النيكل مادة مغناطيسية تنجذب للمغناطيس، والمغناطيس أيضاً ينجذب بقطبه المخالف."
         },
         {
@@ -965,16 +2764,43 @@
           "difficulty": 0.25,
           "sourcePage": 45,
           "prompt": [
-            { "t": "ar", "v": "حددي صح أم خطأ مع تصويب الكلمة الغلط: تبدأ خطوط المجال المغناطيسي من القطب الجنوبي." }
+            {
+              "t": "ar",
+              "v": "حددي صح أم خطأ مع تصويب الكلمة الغلط: تبدأ خطوط المجال المغناطيسي من القطب الجنوبي."
+            }
           ],
-          "tfStatementTokens": ["Magnetic", "field", "lines", "start", "from", "South", "pole"],
+          "tfStatementTokens": [
+            "Magnetic",
+            "field",
+            "lines",
+            "start",
+            "from",
+            "South",
+            "pole"
+          ],
           "tfIsTrue": false,
           "tfWrongTokenIndex": 5,
-          "tfAcceptedCorrections": ["north", "north pole"],
-          "tfSupportCorrections": ["North", "Middle", "East"],
-          "interventionCardIds": ["u2-l2-c3"],
+          "tfAcceptedCorrections": [
+            "north",
+            "north pole"
+          ],
+          "tfSupportCorrections": [
+            "North",
+            "Middle",
+            "East"
+          ],
+          "interventionCardIds": [
+            "u2-l2-c3"
+          ],
           "spotlightHintAr": "الخطوط تبدأ من القطب الشمالي (North) وتنتهي عند الجنوبي.",
-          "workedSolutionAr": [{ "t": "en", "v": "False -> South -> North.", "arGloss": "خطأ: تبدأ من القطب الشمالي", "termKcId": "term.magnetic_field" }],
+          "workedSolutionAr": [
+            {
+              "t": "en",
+              "v": "False -> South -> North.",
+              "arGloss": "خطأ: تبدأ من القطب الشمالي",
+              "termKcId": "term.magnetic_field"
+            }
+          ],
           "explanationAr": "خطأ: تبدأ خطوط المجال المغناطيسي من القطب الشمالي (North) وتنتهي عند الجنوبي."
         },
         {
@@ -985,23 +2811,66 @@
           "difficulty": 0.25,
           "sourcePage": 42,
           "prompt": [
-            { "t": "en", "v": "Give Reason", "arGloss": "علّل", "termKcId": "term.cmd_give_reason" },
-            { "t": "ar", "v": ": تُصنع علبة الـ " },
-            { "t": "en", "v": "Compass", "arGloss": "البوصلة", "termKcId": "term.compass" },
-            { "t": "ar", "v": " من النحاس أو البلاستيك وليس من الحديد." }
+            {
+              "t": "en",
+              "v": "Give Reason",
+              "arGloss": "علّل",
+              "termKcId": "term.cmd_give_reason"
+            },
+            {
+              "t": "ar",
+              "v": ": تُصنع علبة الـ "
+            },
+            {
+              "t": "en",
+              "v": "Compass",
+              "arGloss": "البوصلة",
+              "termKcId": "term.compass"
+            },
+            {
+              "t": "ar",
+              "v": " من النحاس أو البلاستيك وليس من الحديد."
+            }
           ],
           "reasonFramePrefix": "Because ...",
           "rubric": {
             "requiredGroups": [
-              { "labelAr": "مواد غير مغناطيسية", "any": ["non-magnetic", "nonmagnetic", "not attract", "غير مغناطيسية"] },
-              { "labelAr": "حرية حركة الإبرة", "any": ["free", "needle", "move", "attract", "إبرة", "حرية"] }
+              {
+                "labelAr": "مواد غير مغناطيسية",
+                "any": [
+                  "non-magnetic",
+                  "nonmagnetic",
+                  "not attract",
+                  "غير مغناطيسية"
+                ]
+              },
+              {
+                "labelAr": "حرية حركة الإبرة",
+                "any": [
+                  "free",
+                  "needle",
+                  "move",
+                  "attract",
+                  "إبرة",
+                  "حرية"
+                ]
+              }
             ],
             "modelAnswerEn": "Because copper and plastic are non-magnetic materials so they do not attract the magnetic needle and allow it to move freely.",
             "modelAnswerAr": "لأن النحاس والبلاستيك مواد غير مغناطيسية فلا تجذب الإبرة المغناطيسية وتسمح لها بالحركة بحرية."
           },
-          "interventionCardIds": ["u2-l2-c1"],
+          "interventionCardIds": [
+            "u2-l2-c1"
+          ],
           "spotlightHintAr": "اذكري إنهم مواد غير مغناطيسية (non-magnetic) حتى لا تجذب الإبرة.",
-          "workedSolutionAr": [{ "t": "en", "v": "Because they are non-magnetic materials and do not attract the magnetic needle.", "arGloss": "إجابة نموذجية", "termKcId": "term.compass" }],
+          "workedSolutionAr": [
+            {
+              "t": "en",
+              "v": "Because they are non-magnetic materials and do not attract the magnetic needle.",
+              "arGloss": "إجابة نموذجية",
+              "termKcId": "term.compass"
+            }
+          ],
           "explanationAr": "النحاس والبلاستيك مواد غير مغناطيسية فلا تعيق حركة الإبرة المغناطيسية."
         },
         {
@@ -1012,8 +2881,16 @@
           "difficulty": 0.2,
           "sourcePage": 43,
           "prompt": [
-            { "t": "en", "v": "What happens if", "arGloss": "ماذا يحدث عند", "termKcId": "term.cmd_what_happens" },
-            { "t": "ar", "v": ": تقسيم قضيب مغناطيسي واحد إلى عدة أجزاء؟" }
+            {
+              "t": "en",
+              "v": "What happens if",
+              "arGloss": "ماذا يحدث عند",
+              "termKcId": "term.cmd_what_happens"
+            },
+            {
+              "t": "ar",
+              "v": ": تقسيم قضيب مغناطيسي واحد إلى عدة أجزاء؟"
+            }
           ],
           "directionOptions": [
             "Each part forms a new magnet with N and S poles",
@@ -1022,9 +2899,18 @@
             "Each part has only one pole"
           ],
           "correctDirection": "Each part forms a new magnet with N and S poles",
-          "interventionCardIds": ["u2-l2-c2"],
+          "interventionCardIds": [
+            "u2-l2-c2"
+          ],
           "spotlightHintAr": "تذكري: مستحيل نحصل على قطب واحد منفرد!",
-          "workedSolutionAr": [{ "t": "en", "v": "Each part forms a new magnet with two poles (North and South).", "arGloss": "كل جزء يصبح مغناطيساً جديداً بقطبين", "termKcId": "term.magnetic_poles" }],
+          "workedSolutionAr": [
+            {
+              "t": "en",
+              "v": "Each part forms a new magnet with two poles (North and South).",
+              "arGloss": "كل جزء يصبح مغناطيساً جديداً بقطبين",
+              "termKcId": "term.magnetic_poles"
+            }
+          ],
           "explanationAr": "كل جزء يتكون له قطبان جديدان: شمالي وجنوبي، ولا يمكن الحصول على قطب منفرد."
         }
       ]
@@ -1033,7 +2919,10 @@
       "lessonId": "u2-l3",
       "officialOrder": 3,
       "officialTitleVerbatim": "Gravitational Forces",
-      "textbookPages": [47, 55],
+      "textbookPages": [
+        47,
+        55
+      ],
       "summaryAr": "قوى التلامس وقوى المجال، المجال الجاذبي للأرض، القوة المتبادلة بين جسمين والمد والجزر والثقوب السوداء، والكتلة والوزن (w = m × g).",
       "cards": [
         {
@@ -1051,23 +2940,65 @@
             "total": 3
           },
           "title": [
-            { "t": "ar", "v": "قوى التلامس مقابل قوى الـ " },
-            { "t": "en", "v": "Field forces", "arGloss": "المجال", "termKcId": "term.field_forces" }
+            {
+              "t": "ar",
+              "v": "قوى التلامس مقابل قوى الـ "
+            },
+            {
+              "t": "en",
+              "v": "Field forces",
+              "arGloss": "المجال",
+              "termKcId": "term.field_forces"
+            }
           ],
           "body": [
-            { "t": "ar", "v": "الـ " },
-            { "t": "en", "v": "Contact forces", "arGloss": "قوى التلامس", "termKcId": "term.contact_forces" },
-            { "t": "ar", "v": " كالتصادم والاحتكاك والمرونة تحتاج تلامساً؛ أما الـ " },
-            { "t": "en", "v": "Field forces", "arGloss": "قوى المجال", "termKcId": "term.field_forces" },
-            { "t": "ar", "v": " كالجاذبية والكهربية والمغناطيسية فتؤثر عن بُعد." }
+            {
+              "t": "ar",
+              "v": "الـ "
+            },
+            {
+              "t": "en",
+              "v": "Contact forces",
+              "arGloss": "قوى التلامس",
+              "termKcId": "term.contact_forces"
+            },
+            {
+              "t": "ar",
+              "v": " كالتصادم والاحتكاك والمرونة تحتاج تلامساً؛ أما الـ "
+            },
+            {
+              "t": "en",
+              "v": "Field forces",
+              "arGloss": "قوى المجال",
+              "termKcId": "term.field_forces"
+            },
+            {
+              "t": "ar",
+              "v": " كالجاذبية والكهربية والمغناطيسية فتؤثر عن بُعد."
+            }
           ],
           "visual": {
             "primitive": "ComparisonMini",
             "params": {
-              "headers": ["Contact Forces", "Field Forces"],
+              "headers": [
+                "Contact Forces",
+                "Field Forces"
+              ],
               "rows": [
-                { "label": "طريقة التأثير", "values": ["Touch each other", "Act at a distance"] },
-                { "label": "أمثلة", "values": ["Collision, Elasticity, Friction", "Gravity, Electric, Magnetic"] }
+                {
+                  "label": "طريقة التأثير",
+                  "values": [
+                    "Touch each other",
+                    "Act at a distance"
+                  ]
+                },
+                {
+                  "label": "أمثلة",
+                  "values": [
+                    "Collision, Elasticity, Friction",
+                    "Gravity, Electric, Magnetic"
+                  ]
+                }
               ]
             },
             "altAr": "مقارنة بين قوى التلامس وقوى المجال"
@@ -1075,20 +3006,45 @@
           "microCheck": {
             "kind": "pick_one",
             "prompt": [
-              { "t": "ar", "v": "أي القوى التالية من الـ " },
-              { "t": "en", "v": "Field forces", "arGloss": "قوى المجال", "termKcId": "term.field_forces" },
-              { "t": "ar", "v": " التي تؤثر عن بُعد؟" }
+              {
+                "t": "ar",
+                "v": "أي القوى التالية من الـ "
+              },
+              {
+                "t": "en",
+                "v": "Field forces",
+                "arGloss": "قوى المجال",
+                "termKcId": "term.field_forces"
+              },
+              {
+                "t": "ar",
+                "v": " التي تؤثر عن بُعد؟"
+              }
             ],
             "choices": [
               {
                 "id": "a",
-                "label": [{ "t": "en", "v": "Gravitational force", "arGloss": "قوة الجاذبية", "termKcId": "term.gravitational_force" }],
+                "label": [
+                  {
+                    "t": "en",
+                    "v": "Gravitational force",
+                    "arGloss": "قوة الجاذبية",
+                    "termKcId": "term.gravitational_force"
+                  }
+                ],
                 "isCorrect": true,
                 "feedbackAr": "صح! الجاذبية والكهربية والمغناطيسية كلها قوى مجال تعمل عن بُعد."
               },
               {
                 "id": "b",
-                "label": [{ "t": "en", "v": "Friction force", "arGloss": "قوة الاحتكاك", "termKcId": "term.contact_forces" }],
+                "label": [
+                  {
+                    "t": "en",
+                    "v": "Friction force",
+                    "arGloss": "قوة الاحتكاك",
+                    "termKcId": "term.contact_forces"
+                  }
+                ],
                 "isCorrect": false,
                 "errorTag": "CONCEPT",
                 "feedbackAr": "الاحتكاك والتصادم والمرونة قوى تلامس لأنها بتحتاج جسمين يلمسوا بعض."
@@ -1100,14 +3056,36 @@
             "durationSec": 34,
             "speechAr": "أهلاً يا سندريلا في آخر درس في الوحدة التانية <lang xml:lang=\"en-US\">Gravitational Forces</lang>! لو رحتي وادي الريان في الفيوم واتزحلقتي على الرمال، إيه اللي بيشدك لتحت؟ قوة جاذبية الأرض <lang xml:lang=\"en-US\">Gravitational force</lang>. القوى في الطبيعة نوعين اتنين بس: قوى تلامس <lang xml:lang=\"en-US\">Contact forces</lang> ودي لازم الجسمين يلمسوا بعض، زي قوى التصادم <lang xml:lang=\"en-US\">Collision</lang> والمرونة <lang xml:lang=\"en-US\">Elasticity</lang> والاحتكاك <lang xml:lang=\"en-US\">Friction</lang>. والنوع التاني قوى مجال <lang xml:lang=\"en-US\">Field forces</lang> ودي بتشتغل عن بُعد من غير لمس وليها مجال حولها، وهم التلاتة بتوع وحدتنا: الكهربية والمغناطيسية والجاذبية! وسؤال علّل مهم: ليه الاحتكاك مالوش مجال؟ لأنه قوة تلامس لا تؤثر إلا عند ملامسة الأجسام.",
             "transcript": [
-              { "t": "ar", "v": "تنقسم القوى إلى " },
-              { "t": "en", "v": "Contact forces", "arGloss": "قوى تلامس", "termKcId": "term.contact_forces" },
-              { "t": "ar", "v": " (التصادم والمرونة والاحتكاك) و" },
-              { "t": "en", "v": "Field forces", "arGloss": "قوى مجال", "termKcId": "term.field_forces" },
-              { "t": "ar", "v": " (الجاذبية والكهربية والمغناطيسية)." }
+              {
+                "t": "ar",
+                "v": "تنقسم القوى إلى "
+              },
+              {
+                "t": "en",
+                "v": "Contact forces",
+                "arGloss": "قوى تلامس",
+                "termKcId": "term.contact_forces"
+              },
+              {
+                "t": "ar",
+                "v": " (التصادم والمرونة والاحتكاك) و"
+              },
+              {
+                "t": "en",
+                "v": "Field forces",
+                "arGloss": "قوى مجال",
+                "termKcId": "term.field_forces"
+              },
+              {
+                "t": "ar",
+                "v": " (الجاذبية والكهربية والمغناطيسية)."
+              }
             ]
           },
-          "altCardIds": ["u2-l3-c1-alt1", "u2-l3-c1-alt2"]
+          "altCardIds": [
+            "u2-l3-c1-alt1",
+            "u2-l3-c1-alt2"
+          ]
         },
         {
           "cardId": "u2-l3-c2",
@@ -1125,48 +3103,124 @@
             "total": 3
           },
           "title": [
-            { "t": "ar", "v": "الجاذبية المتبادلة والمد والجزر والـ " },
-            { "t": "en", "v": "Orbital motion", "arGloss": "الحركة المدارية", "termKcId": "term.orbital_motion" }
+            {
+              "t": "ar",
+              "v": "الجاذبية المتبادلة والمد والجزر والـ "
+            },
+            {
+              "t": "en",
+              "v": "Orbital motion",
+              "arGloss": "الحركة المدارية",
+              "termKcId": "term.orbital_motion"
+            }
           ],
           "body": [
-            { "t": "ar", "v": "الـ " },
-            { "t": "en", "v": "Gravitational force", "arGloss": "الجاذبية", "termKcId": "term.gravitational_force" },
-            { "t": "ar", "v": " قوة تجاذب متبادلة متساوية بالمقدار ومتعاكسة بالاتجاه؛ تزيد بزيادة الكتلتين وتقل بزيادة مربع المسافة، وتسبب المد والجزر والـ " },
-            { "t": "en", "v": "Orbital motion", "arGloss": "الحركة المدارية", "termKcId": "term.orbital_motion" },
-            { "t": "ar", "v": "." }
+            {
+              "t": "ar",
+              "v": "الـ "
+            },
+            {
+              "t": "en",
+              "v": "Gravitational force",
+              "arGloss": "الجاذبية",
+              "termKcId": "term.gravitational_force"
+            },
+            {
+              "t": "ar",
+              "v": " قوة تجاذب متبادلة متساوية بالمقدار ومتعاكسة بالاتجاه؛ تزيد بزيادة الكتلتين وتقل بزيادة مربع المسافة، وتسبب المد والجزر والـ "
+            },
+            {
+              "t": "en",
+              "v": "Orbital motion",
+              "arGloss": "الحركة المدارية",
+              "termKcId": "term.orbital_motion"
+            },
+            {
+              "t": "ar",
+              "v": "."
+            }
           ],
           "visual": {
             "primitive": "HubMap",
             "params": {
               "center": "Gravity Effects",
               "nodes": [
-                { "id": "g1", "label": "Equal & opposite", "active": true },
-                { "id": "g2", "label": "Tides (19m Fundy)", "active": true },
-                { "id": "g3", "label": "Black holes", "active": true },
-                { "id": "g4", "label": "Orbital motion", "active": true }
+                {
+                  "id": "g1",
+                  "label": "Equal & opposite",
+                  "active": true
+                },
+                {
+                  "id": "g2",
+                  "label": "Tides (19m Fundy)",
+                  "active": true
+                },
+                {
+                  "id": "g3",
+                  "label": "Black holes",
+                  "active": true
+                },
+                {
+                  "id": "g4",
+                  "label": "Orbital motion",
+                  "active": true
+                }
               ]
             },
-            "altAr": "خصائص وظواهر الجاذبية: متساوية ومتعاكسة، المد والجزر، الثقوب السوداء، والحركة المدارية"
+            "altAr": "خصائص وظواهر الجاذبية: متساوية ومتعاكسة، المد والجزر، الثقوب السوداء، والحركة المدارية",
+            "imageAsset": "art/u2-earth-moon-gravity.svg",
+            "zoomable": true
           },
           "microCheck": {
             "kind": "pick_one",
             "prompt": [
-              { "t": "ar", "v": "جسمان كتلة الأول " },
-              { "t": "num", "v": "5", "unit": "kg" },
-              { "t": "ar", "v": " والثاني " },
-              { "t": "num", "v": "20", "unit": "kg" },
-              { "t": "ar", "v": ". أي جملة تصف قوة التجاذب بينهما؟" }
+              {
+                "t": "ar",
+                "v": "جسمان كتلة الأول "
+              },
+              {
+                "t": "num",
+                "v": "5",
+                "unit": "kg"
+              },
+              {
+                "t": "ar",
+                "v": " والثاني "
+              },
+              {
+                "t": "num",
+                "v": "20",
+                "unit": "kg"
+              },
+              {
+                "t": "ar",
+                "v": ". أي جملة تصف قوة التجاذب بينهما؟"
+              }
             ],
             "choices": [
               {
                 "id": "a",
-                "label": [{ "t": "en", "v": "Both attract each other with the same force", "arGloss": "كلاهما يجذب الآخر بنفس القوة", "termKcId": "term.gravitational_force" }],
+                "label": [
+                  {
+                    "t": "en",
+                    "v": "Both attract each other with the same force",
+                    "arGloss": "كلاهما يجذب الآخر بنفس القوة",
+                    "termKcId": "term.gravitational_force"
+                  }
+                ],
                 "isCorrect": true,
                 "feedbackAr": "ذكية جداً! رغم اختلاف الكتلتين، قوة الجذب المتبادلة متساوية في المقدار ومتعاكسة في الاتجاه."
               },
               {
                 "id": "b",
-                "label": [{ "t": "en", "v": "The 20 kg object attracts with greater force", "arGloss": "الجسم الأكبر يجذب بقوة أكبر", "termKcId": "term.gravitational_force" }],
+                "label": [
+                  {
+                    "t": "en",
+                    "v": "The 20 kg object attracts with greater force",
+                    "arGloss": "الجسم الأكبر يجذب بقوة أكبر",
+                    "termKcId": "term.gravitational_force"
+                  }
+                ],
                 "isCorrect": false,
                 "errorTag": "CONCEPT",
                 "feedbackAr": "ده أشهر فخ في كتاب الوزارة! القوة المتبادلة دايماً متساوية على الجسمين ومتعاكسة في الاتجاه."
@@ -1178,16 +3232,46 @@
             "durationSec": 40,
             "speechAr": "العالم <lang xml:lang=\"en-US\">Isaac Newton</lang> اكتشف إن كل الأجسام المادية في الكون بتجذب بعض، وعشان كده سمّينا وحدة القوة نيوتن <lang xml:lang=\"en-US\">Newton</lang>. ركزي قوي في الفخ اللي بييجي في كل امتحان: قوة جذب الأرض للقمر بتساوي تماماً قوة جذب القمر للأرض في المقدار، لكن عكسها في الاتجاه! والجاذبية بتزيد كل ما الكتل تزيد، وبتقل كل ما مربع المسافة يزيد. والجاذبية هي سبب ظاهرة المد والجزر <lang xml:lang=\"en-US\">Tides</lang> بين القمر والأرض اللي بتحصل مرتين يومياً كل 12 ساعة، وبتوصل ذروتها في المحاق والبدر، وفي خليج فاندي بكندا الفرق بيوصل 19 متر! وبنستخدمها لتوليد الكهرباء وتنظيف المسطحات المائية. وكمان الثقوب السوداء <lang xml:lang=\"en-US\">Black holes</lang> جاذبيتها هائلة لدرجة إن الضوء نفسه ما يقدرش يهرب منها، والجاذبية هي اللي بتحافظ على الحركة المدارية <lang xml:lang=\"en-US\">Orbital motion</lang> للكواكب والأقمار.",
             "transcript": [
-              { "t": "ar", "v": "الـ " },
-              { "t": "en", "v": "Gravitational force", "arGloss": "قوة الجاذبية", "termKcId": "term.gravitational_force" },
-              { "t": "ar", "v": " متبادلة متساوية بالمقدار ومتعاكسة بالاتجاه، وتسبب الـ " },
-              { "t": "en", "v": "Tides", "arGloss": "المد والجزر", "termKcId": "term.gravitational_force" },
-              { "t": "ar", "v": " والـ " },
-              { "t": "en", "v": "Orbital motion", "arGloss": "الحركة المدارية", "termKcId": "term.orbital_motion" },
-              { "t": "ar", "v": "." }
+              {
+                "t": "ar",
+                "v": "الـ "
+              },
+              {
+                "t": "en",
+                "v": "Gravitational force",
+                "arGloss": "قوة الجاذبية",
+                "termKcId": "term.gravitational_force"
+              },
+              {
+                "t": "ar",
+                "v": " متبادلة متساوية بالمقدار ومتعاكسة بالاتجاه، وتسبب الـ "
+              },
+              {
+                "t": "en",
+                "v": "Tides",
+                "arGloss": "المد والجزر",
+                "termKcId": "term.gravitational_force"
+              },
+              {
+                "t": "ar",
+                "v": " والـ "
+              },
+              {
+                "t": "en",
+                "v": "Orbital motion",
+                "arGloss": "الحركة المدارية",
+                "termKcId": "term.orbital_motion"
+              },
+              {
+                "t": "ar",
+                "v": "."
+              }
             ]
           },
-          "altCardIds": ["u2-l3-c2-alt1", "u2-l3-c2-alt2"]
+          "altCardIds": [
+            "u2-l3-c2-alt1",
+            "u2-l3-c2-alt2"
+          ]
         },
         {
           "cardId": "u2-l3-c3",
@@ -1205,48 +3289,132 @@
             "total": 3
           },
           "title": [
-            { "t": "ar", "v": "الـ " },
-            { "t": "en", "v": "Mass", "arGloss": "الكتلة", "termKcId": "term.mass_weight" },
-            { "t": "ar", "v": " والـ " },
-            { "t": "en", "v": "Weight", "arGloss": "الوزن", "termKcId": "term.mass_weight" },
-            { "t": "ar", "v": " وقانون الحساب" }
+            {
+              "t": "ar",
+              "v": "الـ "
+            },
+            {
+              "t": "en",
+              "v": "Mass",
+              "arGloss": "الكتلة",
+              "termKcId": "term.mass_weight"
+            },
+            {
+              "t": "ar",
+              "v": " والـ "
+            },
+            {
+              "t": "en",
+              "v": "Weight",
+              "arGloss": "الوزن",
+              "termKcId": "term.mass_weight"
+            },
+            {
+              "t": "ar",
+              "v": " وقانون الحساب"
+            }
           ],
           "body": [
-            { "t": "ar", "v": "الكتلة ثابتة بكل مكان وتُقاس بالـ " },
-            { "t": "num", "v": "kg" },
-            { "t": "ar", "v": "، أما الوزن فيتغير بالمكان ويُقاس بالـ " },
-            { "t": "en", "v": "Spring balance", "arGloss": "الميزان الزنبركي", "termKcId": "term.mass_weight" },
-            { "t": "ar", "v": " بوحدة النيوتن: " },
-            { "t": "math", "latex": "w = m \\times g", "spokenAr": "الوزن يساوي الكتلة في شدة مجال الجاذبية" }
+            {
+              "t": "ar",
+              "v": "الكتلة ثابتة بكل مكان وتُقاس بالـ "
+            },
+            {
+              "t": "num",
+              "v": "kg"
+            },
+            {
+              "t": "ar",
+              "v": "، أما الوزن فيتغير بالمكان ويُقاس بالـ "
+            },
+            {
+              "t": "en",
+              "v": "Spring balance",
+              "arGloss": "الميزان الزنبركي",
+              "termKcId": "term.mass_weight"
+            },
+            {
+              "t": "ar",
+              "v": " بوحدة النيوتن: "
+            },
+            {
+              "t": "math",
+              "latex": "w = m \\times g",
+              "spokenAr": "الوزن يساوي الكتلة في شدة مجال الجاذبية"
+            }
           ],
           "visual": {
             "primitive": "ComparisonMini",
             "params": {
-              "headers": ["Earth (g=10)", "Moon (1/6)", "Outer Space"],
+              "headers": [
+                "Earth (g=10)",
+                "Moon (1/6)",
+                "Outer Space"
+              ],
               "rows": [
-                { "label": "Mass (m)", "values": ["6 kg", "6 kg", "6 kg"] },
-                { "label": "Weight (w)", "values": ["60 N", "10 N", "0 N"] }
+                {
+                  "label": "Mass (m)",
+                  "values": [
+                    "6 kg",
+                    "6 kg",
+                    "6 kg"
+                  ]
+                },
+                {
+                  "label": "Weight (w)",
+                  "values": [
+                    "60 N",
+                    "10 N",
+                    "0 N"
+                  ]
+                }
               ]
             },
-            "altAr": "مقارنة كتلة ووزن جسم كتلته 6 كجم على الأرض والقمر وفي الفضاء الخارجي"
+            "altAr": "مقارنة كتلة ووزن جسم كتلته 6 كجم على الأرض والقمر وفي الفضاء الخارجي",
+            "imageAsset": "art/u2-mass-weight.svg",
+            "zoomable": true
           },
           "microCheck": {
             "kind": "pick_one",
             "prompt": [
-              { "t": "ar", "v": "جسم كتلته " },
-              { "t": "num", "v": "6", "unit": "kg" },
-              { "t": "ar", "v": " على الأرض؛ كم تكون كتلته ووزنه في الفضاء الخارجي؟" }
+              {
+                "t": "ar",
+                "v": "جسم كتلته "
+              },
+              {
+                "t": "num",
+                "v": "6",
+                "unit": "kg"
+              },
+              {
+                "t": "ar",
+                "v": " على الأرض؛ كم تكون كتلته ووزنه في الفضاء الخارجي؟"
+              }
             ],
             "choices": [
               {
                 "id": "a",
-                "label": [{ "t": "en", "v": "Mass = 6 kg, Weight = 0 N", "arGloss": "الكتلة 6 كجم والوزن صفر", "termKcId": "term.mass_weight" }],
+                "label": [
+                  {
+                    "t": "en",
+                    "v": "Mass = 6 kg, Weight = 0 N",
+                    "arGloss": "الكتلة 6 كجم والوزن صفر",
+                    "termKcId": "term.mass_weight"
+                  }
+                ],
                 "isCorrect": true,
                 "feedbackAr": "ممتازة! الكتلة ثابتة لا تتغير أبداً، بينما الوزن ينعدم في الفضاء لانعدام الجاذبية."
               },
               {
                 "id": "b",
-                "label": [{ "t": "en", "v": "Mass = 0 kg, Weight = 0 N", "arGloss": "الكتلة صفر والوزن صفر", "termKcId": "term.mass_weight" }],
+                "label": [
+                  {
+                    "t": "en",
+                    "v": "Mass = 0 kg, Weight = 0 N",
+                    "arGloss": "الكتلة صفر والوزن صفر",
+                    "termKcId": "term.mass_weight"
+                  }
+                ],
                 "isCorrect": false,
                 "errorTag": "CONCEPT",
                 "feedbackAr": "الكتلة هي كمية المادة جوه الجسم، فمش بتبقى صفر أبداً! الوزن بس هو اللي بيبقى صفر."
@@ -1258,15 +3426,41 @@
             "durationSec": 39,
             "speechAr": "ودلوقتي أهم مقارنة ومسألة في الوحدة التانية كلها يا سندريلا: الفرق بين <lang xml:lang=\"en-US\">Mass</lang> الكتلة و<lang xml:lang=\"en-US\">Weight</lang> الوزن! الكتلة هي مقدار ما يحتويه الجسم من مادة، وحدتها الكيلوجرام <lang xml:lang=\"en-US\">kg</lang>، وثابتة لا تتغير من مكان لمكان؛ يعني لو كتلة جسم 6 كيلو على الأرض، تفضل 6 كيلو على القمر و6 كيلو في الفضاء! أما الوزن فهو قوة جذب الأرض للجسم، بنقيسه بالميزان الزنبركي <lang xml:lang=\"en-US\">Spring balance</lang> أو <lang xml:lang=\"en-US\">Newton meter</lang>، ووحدته النيوتن <lang xml:lang=\"en-US\">N</lang>، والقانون سهل قوي: <lang xml:lang=\"en-US\">Weight equals Mass times g</lang>. على سطح الأرض <lang xml:lang=\"en-US\">g</lang> تساوي تقريباً 10 نيوتن لكل كيلوجرام، فوزن الـ 6 كيلو على الأرض يساوي 60 نيوتن. وعلى القمر الجاذبية سُدس الأرض فوزنه 10 نيوتن بس! وفي الفضاء الخارجي وزنه صفر، وكل ما نطلع لفوق جبل الوزن بيقل سنة بسيطة عشان بنبعد عن مركز الأرض.",
             "transcript": [
-              { "t": "ar", "v": "الـ " },
-              { "t": "en", "v": "Mass", "arGloss": "الكتلة", "termKcId": "term.mass_weight" },
-              { "t": "ar", "v": " ثابتة بكل مكان، بينما الـ " },
-              { "t": "en", "v": "Weight", "arGloss": "الوزن", "termKcId": "term.mass_weight" },
-              { "t": "ar", "v": " يتغير بتغير شدة مجال الجاذبية ويُحسب من " },
-              { "t": "math", "latex": "w = m \\times g", "spokenAr": "الوزن يساوي الكتلة في شدة الجاذبية" }
+              {
+                "t": "ar",
+                "v": "الـ "
+              },
+              {
+                "t": "en",
+                "v": "Mass",
+                "arGloss": "الكتلة",
+                "termKcId": "term.mass_weight"
+              },
+              {
+                "t": "ar",
+                "v": " ثابتة بكل مكان، بينما الـ "
+              },
+              {
+                "t": "en",
+                "v": "Weight",
+                "arGloss": "الوزن",
+                "termKcId": "term.mass_weight"
+              },
+              {
+                "t": "ar",
+                "v": " يتغير بتغير شدة مجال الجاذبية ويُحسب من "
+              },
+              {
+                "t": "math",
+                "latex": "w = m \\times g",
+                "spokenAr": "الوزن يساوي الكتلة في شدة الجاذبية"
+              }
             ]
           },
-          "altCardIds": ["u2-l3-c3-alt1", "u2-l3-c3-alt2"]
+          "altCardIds": [
+            "u2-l3-c3-alt1",
+            "u2-l3-c3-alt2"
+          ]
         }
       ],
       "altCards": {
@@ -1278,14 +3472,75 @@
           "kind": "alt",
           "sourcePage": 48,
           "estLines": 3,
-          "title": [{ "t": "ar", "v": "قاعدة الـ 3 والـ 3" }],
-          "body": [
-            { "t": "ar", "v": "ثلاث قوى تلامس: تصادم ومرونة واحتكاك. ثلاث قوى مجال عن بُعد: جاذبية وكهربية ومغناطيسية." }
+          "title": [
+            {
+              "t": "ar",
+              "v": "قاعدة الـ 3 والـ 3"
+            }
           ],
-          "visual": { "primitive": "HubMap", "params": { "center": "3 Field Forces", "nodes": [{ "id": "f1", "label": "Gravitational" }, { "id": "f2", "label": "Electrostatic" }, { "id": "f3", "label": "Magnetic" }] }, "altAr": "قوى المجال الثلاث" },
-          "microCheck": { "kind": "confidence_wrap", "prompt": [{ "t": "ar", "v": "سهلة قاعدة التلاتة والتلاتة؟" }], "choices": [{ "id": "ok", "label": [{ "t": "ar", "v": "سهلة جداً" }], "isCorrect": true }] },
-          "deepAudio": { "src": "audio/u2-l3-c1.m4a", "durationSec": 34, "speechAr": "احفظيهم مجموعتين: تلاتة بتوع لمس (تصادم ومرونة واحتكاك)، وتلاتة عن بعد (جاذبية وكهربا ومغناطيس).", "transcript": [{ "t": "ar", "v": "3 قوى تلامس و3 قوى مجال عن بُعد." }] },
-          "altCardIds": ["u2-l3-c1-alt1", "u2-l3-c1-alt2"]
+          "body": [
+            {
+              "t": "ar",
+              "v": "ثلاث قوى تلامس: تصادم ومرونة واحتكاك. ثلاث قوى مجال عن بُعد: جاذبية وكهربية ومغناطيسية."
+            }
+          ],
+          "visual": {
+            "primitive": "HubMap",
+            "params": {
+              "center": "3 Field Forces",
+              "nodes": [
+                {
+                  "id": "f1",
+                  "label": "Gravitational"
+                },
+                {
+                  "id": "f2",
+                  "label": "Electrostatic"
+                },
+                {
+                  "id": "f3",
+                  "label": "Magnetic"
+                }
+              ]
+            },
+            "altAr": "قوى المجال الثلاث"
+          },
+          "microCheck": {
+            "kind": "confidence_wrap",
+            "prompt": [
+              {
+                "t": "ar",
+                "v": "سهلة قاعدة التلاتة والتلاتة؟"
+              }
+            ],
+            "choices": [
+              {
+                "id": "ok",
+                "label": [
+                  {
+                    "t": "ar",
+                    "v": "سهلة جداً"
+                  }
+                ],
+                "isCorrect": true
+              }
+            ]
+          },
+          "deepAudio": {
+            "src": "audio/u2-l3-c1.m4a",
+            "durationSec": 34,
+            "speechAr": "احفظيهم مجموعتين: تلاتة بتوع لمس (تصادم ومرونة واحتكاك)، وتلاتة عن بعد (جاذبية وكهربا ومغناطيس).",
+            "transcript": [
+              {
+                "t": "ar",
+                "v": "3 قوى تلامس و3 قوى مجال عن بُعد."
+              }
+            ]
+          },
+          "altCardIds": [
+            "u2-l3-c1-alt1",
+            "u2-l3-c1-alt2"
+          ]
         },
         "u2-l3-c1-alt2": {
           "cardId": "u2-l3-c1-alt2",
@@ -1295,14 +3550,75 @@
           "kind": "alt",
           "sourcePage": 51,
           "estLines": 3,
-          "title": [{ "t": "ar", "v": "كل قوة مجال تؤثر على ماذا؟" }],
-          "body": [
-            { "t": "ar", "v": "الكهربية تؤثر على الشحنات، والمغناطيسية على الأقطاب، والجاذبية على الكتل." }
+          "title": [
+            {
+              "t": "ar",
+              "v": "كل قوة مجال تؤثر على ماذا؟"
+            }
           ],
-          "visual": { "primitive": "ComparisonMini", "params": { "headers": ["Electric", "Magnetic", "Gravitational"], "rows": [{ "label": "تؤثر على", "values": ["Charges", "Poles", "Masses"] }] }, "altAr": "ما تؤثر عليه كل قوة مجال" },
-          "microCheck": { "kind": "confidence_wrap", "prompt": [{ "t": "ar", "v": "واضح الجدول؟" }], "choices": [{ "id": "ok", "label": [{ "t": "ar", "v": "واضح" }], "isCorrect": true }] },
-          "deepAudio": { "src": "audio/u2-l3-c1.m4a", "durationSec": 34, "speechAr": "كل قوة مجال ليها بطلها: الكهربية للشحنات، المغناطيسية للأقطاب، والجاذبية للكتل.", "transcript": [{ "t": "ar", "v": "شحنات، أقطاب، وكتل." }] },
-          "altCardIds": ["u2-l3-c1-alt1", "u2-l3-c1-alt2"]
+          "body": [
+            {
+              "t": "ar",
+              "v": "الكهربية تؤثر على الشحنات، والمغناطيسية على الأقطاب، والجاذبية على الكتل."
+            }
+          ],
+          "visual": {
+            "primitive": "ComparisonMini",
+            "params": {
+              "headers": [
+                "Electric",
+                "Magnetic",
+                "Gravitational"
+              ],
+              "rows": [
+                {
+                  "label": "تؤثر على",
+                  "values": [
+                    "Charges",
+                    "Poles",
+                    "Masses"
+                  ]
+                }
+              ]
+            },
+            "altAr": "ما تؤثر عليه كل قوة مجال"
+          },
+          "microCheck": {
+            "kind": "confidence_wrap",
+            "prompt": [
+              {
+                "t": "ar",
+                "v": "واضح الجدول؟"
+              }
+            ],
+            "choices": [
+              {
+                "id": "ok",
+                "label": [
+                  {
+                    "t": "ar",
+                    "v": "واضح"
+                  }
+                ],
+                "isCorrect": true
+              }
+            ]
+          },
+          "deepAudio": {
+            "src": "audio/u2-l3-c1.m4a",
+            "durationSec": 34,
+            "speechAr": "كل قوة مجال ليها بطلها: الكهربية للشحنات، المغناطيسية للأقطاب، والجاذبية للكتل.",
+            "transcript": [
+              {
+                "t": "ar",
+                "v": "شحنات، أقطاب، وكتل."
+              }
+            ]
+          },
+          "altCardIds": [
+            "u2-l3-c1-alt1",
+            "u2-l3-c1-alt2"
+          ]
         },
         "u2-l3-c2-alt1": {
           "cardId": "u2-l3-c2-alt1",
@@ -1312,18 +3628,92 @@
           "kind": "alt",
           "sourcePage": 50,
           "estLines": 3,
-          "title": [{ "t": "ar", "v": "المد والجزر بالأرقام" }],
-          "body": [
-            { "t": "ar", "v": "يحدث المد والجزر مرتين يومياً كل " },
-            { "t": "num", "v": "12", "unit": "h" },
-            { "t": "ar", "v": "، ويصل ذروته في المحاق والبدر، ويبلغ " },
-            { "t": "num", "v": "19", "unit": "m" },
-            { "t": "ar", "v": " في خليج فاندي بكندا." }
+          "title": [
+            {
+              "t": "ar",
+              "v": "المد والجزر بالأرقام"
+            }
           ],
-          "visual": { "primitive": "StepPipeline", "params": { "steps": [{ "label": "Moon + Earth", "sub": "Gravity" }, { "label": "Tides (12 h)", "sub": "Peak: New/Full" }, { "label": "Uses", "sub": "Electricity + Clean water" }] }, "altAr": "ظاهرة المد والجزر وفوائدها" },
-          "microCheck": { "kind": "confidence_wrap", "prompt": [{ "t": "ar", "v": "حفظتِ فوائد المد والجزر؟" }], "choices": [{ "id": "ok", "label": [{ "t": "ar", "v": "حفظتها" }], "isCorrect": true }] },
-          "deepAudio": { "src": "audio/u2-l3-c2.m4a", "durationSec": 40, "speechAr": "توليد الكهرباء كطاقة متجددة وتنظيف المسطحات المائية من الشوائب هما فائدتا المد والجزر في الامتحان.", "transcript": [{ "t": "ar", "v": "توليد الكهرباء وتنقية المياه من الشوائب." }] },
-          "altCardIds": ["u2-l3-c2-alt1", "u2-l3-c2-alt2"]
+          "body": [
+            {
+              "t": "ar",
+              "v": "يحدث المد والجزر مرتين يومياً كل "
+            },
+            {
+              "t": "num",
+              "v": "12",
+              "unit": "h"
+            },
+            {
+              "t": "ar",
+              "v": "، ويصل ذروته في المحاق والبدر، ويبلغ "
+            },
+            {
+              "t": "num",
+              "v": "19",
+              "unit": "m"
+            },
+            {
+              "t": "ar",
+              "v": " في خليج فاندي بكندا."
+            }
+          ],
+          "visual": {
+            "primitive": "StepPipeline",
+            "params": {
+              "steps": [
+                {
+                  "label": "Moon + Earth",
+                  "sub": "Gravity"
+                },
+                {
+                  "label": "Tides (12 h)",
+                  "sub": "Peak: New/Full"
+                },
+                {
+                  "label": "Uses",
+                  "sub": "Electricity + Clean water"
+                }
+              ]
+            },
+            "altAr": "ظاهرة المد والجزر وفوائدها"
+          },
+          "microCheck": {
+            "kind": "confidence_wrap",
+            "prompt": [
+              {
+                "t": "ar",
+                "v": "حفظتِ فوائد المد والجزر؟"
+              }
+            ],
+            "choices": [
+              {
+                "id": "ok",
+                "label": [
+                  {
+                    "t": "ar",
+                    "v": "حفظتها"
+                  }
+                ],
+                "isCorrect": true
+              }
+            ]
+          },
+          "deepAudio": {
+            "src": "audio/u2-l3-c2.m4a",
+            "durationSec": 40,
+            "speechAr": "توليد الكهرباء كطاقة متجددة وتنظيف المسطحات المائية من الشوائب هما فائدتا المد والجزر في الامتحان.",
+            "transcript": [
+              {
+                "t": "ar",
+                "v": "توليد الكهرباء وتنقية المياه من الشوائب."
+              }
+            ]
+          },
+          "altCardIds": [
+            "u2-l3-c2-alt1",
+            "u2-l3-c2-alt2"
+          ]
         },
         "u2-l3-c2-alt2": {
           "cardId": "u2-l3-c2-alt2",
@@ -1333,14 +3723,73 @@
           "kind": "alt",
           "sourcePage": 49,
           "estLines": 3,
-          "title": [{ "t": "ar", "v": "العاملان المؤثران في الجاذبية" }],
-          "body": [
-            { "t": "ar", "v": "تزداد قوة الجاذبية بزيادة الكتلة (علاقة طردية)، وتقل بزيادة مربع المسافة بين المركزين (علاقة عكسية)." }
+          "title": [
+            {
+              "t": "ar",
+              "v": "العاملان المؤثران في الجاذبية"
+            }
           ],
-          "visual": { "primitive": "ComparisonMini", "params": { "headers": ["Mass ↑", "Distance ↑"], "rows": [{ "label": "قوة الجاذبية", "values": ["Increases ↑", "Decreases ↓"] }] }, "altAr": "تأثير الكتلة والمسافة على قوة الجاذبية" },
-          "microCheck": { "kind": "confidence_wrap", "prompt": [{ "t": "ar", "v": "تمام؟" }], "choices": [{ "id": "ok", "label": [{ "t": "ar", "v": "تمام!" }], "isCorrect": true }] },
-          "deepAudio": { "src": "audio/u2-l3-c2.m4a", "durationSec": 40, "speechAr": "كتلة أكبر معناها جاذبية أكبر، مسافة أبعد معناها جاذبية أضعف.", "transcript": [{ "t": "ar", "v": "طردياً مع الكتلة وعكسياً مع مربع المسافة." }] },
-          "altCardIds": ["u2-l3-c2-alt1", "u2-l3-c2-alt2"]
+          "body": [
+            {
+              "t": "ar",
+              "v": "تزداد قوة الجاذبية بزيادة الكتلة (علاقة طردية)، وتقل بزيادة مربع المسافة بين المركزين (علاقة عكسية)."
+            }
+          ],
+          "visual": {
+            "primitive": "ComparisonMini",
+            "params": {
+              "headers": [
+                "Mass ↑",
+                "Distance ↑"
+              ],
+              "rows": [
+                {
+                  "label": "قوة الجاذبية",
+                  "values": [
+                    "Increases ↑",
+                    "Decreases ↓"
+                  ]
+                }
+              ]
+            },
+            "altAr": "تأثير الكتلة والمسافة على قوة الجاذبية"
+          },
+          "microCheck": {
+            "kind": "confidence_wrap",
+            "prompt": [
+              {
+                "t": "ar",
+                "v": "تمام؟"
+              }
+            ],
+            "choices": [
+              {
+                "id": "ok",
+                "label": [
+                  {
+                    "t": "ar",
+                    "v": "تمام!"
+                  }
+                ],
+                "isCorrect": true
+              }
+            ]
+          },
+          "deepAudio": {
+            "src": "audio/u2-l3-c2.m4a",
+            "durationSec": 40,
+            "speechAr": "كتلة أكبر معناها جاذبية أكبر، مسافة أبعد معناها جاذبية أضعف.",
+            "transcript": [
+              {
+                "t": "ar",
+                "v": "طردياً مع الكتلة وعكسياً مع مربع المسافة."
+              }
+            ]
+          },
+          "altCardIds": [
+            "u2-l3-c2-alt1",
+            "u2-l3-c2-alt2"
+          ]
         },
         "u2-l3-c3-alt1": {
           "cardId": "u2-l3-c3-alt1",
@@ -1350,20 +3799,125 @@
           "kind": "alt",
           "sourcePage": 54,
           "estLines": 3,
-          "title": [{ "t": "ar", "v": "خدعة قمة الجبل!" }],
-          "body": [
-            { "t": "ar", "v": "لو وزن جسم " },
-            { "t": "num", "v": "600", "unit": "N" },
-            { "t": "ar", "v": " عند سفح جبل، فكتلته " },
-            { "t": "num", "v": "60", "unit": "kg" },
-            { "t": "ar", "v": " ثابتة عند القمة لكن وزنه يقل قليلاً إلى " },
-            { "t": "num", "v": "598", "unit": "N" },
-            { "t": "ar", "v": " لبعده عن مركز الأرض." }
+          "title": [
+            {
+              "t": "ar",
+              "v": "خدعة قمة الجبل!"
+            }
           ],
-          "visual": { "primitive": "ComparisonMini", "params": { "headers": ["Base of Mountain", "Top of Mountain"], "rows": [{ "label": "Mass", "values": ["60 kg", "60 kg (same)"] }, { "label": "Weight", "values": ["600 N", "598 N (less)"] }] }, "altAr": "مقارنة الكتلة والوزن عند سفح وقمة الجبل" },
-          "microCheck": { "kind": "confidence_wrap", "prompt": [{ "t": "ar", "v": "فهمتِ سؤال الجبل؟" }], "choices": [{ "id": "ok", "label": [{ "t": "ar", "v": "فهمته!" }], "isCorrect": true }] },
-          "deepAudio": { "src": "audio/u2-l3-c3.m4a", "durationSec": 39, "speechAr": "سؤال قمة الجبل من كتاب الوزارة ص 54: الكتلة بتفضل 60 كيلو ثابتة والوزن بيقل حاجة بسيطة لـ 598 نيوتن.", "transcript": [{ "t": "ar", "v": "الكتلة ثابتة " }, { "t": "num", "v": "60", "unit": "kg" }, { "t": "ar", "v": " والوزن يقل قليلاً لـ " }, { "t": "num", "v": "598", "unit": "N" }, { "t": "ar", "v": "." }] },
-          "altCardIds": ["u2-l3-c3-alt1", "u2-l3-c3-alt2"]
+          "body": [
+            {
+              "t": "ar",
+              "v": "لو وزن جسم "
+            },
+            {
+              "t": "num",
+              "v": "600",
+              "unit": "N"
+            },
+            {
+              "t": "ar",
+              "v": " عند سفح جبل، فكتلته "
+            },
+            {
+              "t": "num",
+              "v": "60",
+              "unit": "kg"
+            },
+            {
+              "t": "ar",
+              "v": " ثابتة عند القمة لكن وزنه يقل قليلاً إلى "
+            },
+            {
+              "t": "num",
+              "v": "598",
+              "unit": "N"
+            },
+            {
+              "t": "ar",
+              "v": " لبعده عن مركز الأرض."
+            }
+          ],
+          "visual": {
+            "primitive": "ComparisonMini",
+            "params": {
+              "headers": [
+                "Base of Mountain",
+                "Top of Mountain"
+              ],
+              "rows": [
+                {
+                  "label": "Mass",
+                  "values": [
+                    "60 kg",
+                    "60 kg (same)"
+                  ]
+                },
+                {
+                  "label": "Weight",
+                  "values": [
+                    "600 N",
+                    "598 N (less)"
+                  ]
+                }
+              ]
+            },
+            "altAr": "مقارنة الكتلة والوزن عند سفح وقمة الجبل"
+          },
+          "microCheck": {
+            "kind": "confidence_wrap",
+            "prompt": [
+              {
+                "t": "ar",
+                "v": "فهمتِ سؤال الجبل؟"
+              }
+            ],
+            "choices": [
+              {
+                "id": "ok",
+                "label": [
+                  {
+                    "t": "ar",
+                    "v": "فهمته!"
+                  }
+                ],
+                "isCorrect": true
+              }
+            ]
+          },
+          "deepAudio": {
+            "src": "audio/u2-l3-c3.m4a",
+            "durationSec": 39,
+            "speechAr": "سؤال قمة الجبل من كتاب الوزارة ص 54: الكتلة بتفضل 60 كيلو ثابتة والوزن بيقل حاجة بسيطة لـ 598 نيوتن.",
+            "transcript": [
+              {
+                "t": "ar",
+                "v": "الكتلة ثابتة "
+              },
+              {
+                "t": "num",
+                "v": "60",
+                "unit": "kg"
+              },
+              {
+                "t": "ar",
+                "v": " والوزن يقل قليلاً لـ "
+              },
+              {
+                "t": "num",
+                "v": "598",
+                "unit": "N"
+              },
+              {
+                "t": "ar",
+                "v": "."
+              }
+            ]
+          },
+          "altCardIds": [
+            "u2-l3-c3-alt1",
+            "u2-l3-c3-alt2"
+          ]
         },
         "u2-l3-c3-alt2": {
           "cardId": "u2-l3-c3-alt2",
@@ -1373,24 +3927,117 @@
           "kind": "alt",
           "sourcePage": 52,
           "estLines": 3,
-          "title": [{ "t": "ar", "v": "تحويل الجرام لكيلوجرام قبل الحساب!" }],
-          "body": [
-            { "t": "ar", "v": "لو الكتلة بالجرام مثل " },
-            { "t": "num", "v": "500", "unit": "g" },
-            { "t": "ar", "v": " اقسمي على " },
-            { "t": "num", "v": "1000" },
-            { "t": "ar", "v": " لتصبح " },
-            { "t": "num", "v": "0.5", "unit": "kg" },
-            { "t": "ar", "v": " ثم اضربي في " },
-            { "t": "num", "v": "10" },
-            { "t": "ar", "v": " فيكون الوزن " },
-            { "t": "num", "v": "5", "unit": "N" },
-            { "t": "ar", "v": "." }
+          "title": [
+            {
+              "t": "ar",
+              "v": "تحويل الجرام لكيلوجرام قبل الحساب!"
+            }
           ],
-          "visual": { "primitive": "StepPipeline", "params": { "steps": [{ "label": "500 g", "sub": "÷ 1000" }, { "label": "0.5 kg", "sub": "× 10 N/kg" }, { "label": "5 N", "sub": "Weight" }] }, "altAr": "خطوات تحويل الجرام إلى كيلوجرام وحساب الوزن" },
-          "microCheck": { "kind": "confidence_wrap", "prompt": [{ "t": "ar", "v": "جاهزة تحلي مسائل الوزن؟" }], "choices": [{ "id": "ok", "label": [{ "t": "ar", "v": "جاهزة!" }], "isCorrect": true }] },
-          "deepAudio": { "src": "audio/u2-l3-c3.m4a", "durationSec": 39, "speechAr": "خلي بالك من تحويل الجرام للكيلوجرام قبل ما تضربي في 10: الـ 500 جرام تساوي نص كيلو، في 10 تساوي 5 نيوتن.", "transcript": [{ "t": "ar", "v": "حولي من جرام لكيلوجرام بالقسمة على 1000 أولاً." }] },
-          "altCardIds": ["u2-l3-c3-alt1", "u2-l3-c3-alt2"]
+          "body": [
+            {
+              "t": "ar",
+              "v": "لو الكتلة بالجرام مثل "
+            },
+            {
+              "t": "num",
+              "v": "500",
+              "unit": "g"
+            },
+            {
+              "t": "ar",
+              "v": " اقسمي على "
+            },
+            {
+              "t": "num",
+              "v": "1000"
+            },
+            {
+              "t": "ar",
+              "v": " لتصبح "
+            },
+            {
+              "t": "num",
+              "v": "0.5",
+              "unit": "kg"
+            },
+            {
+              "t": "ar",
+              "v": " ثم اضربي في "
+            },
+            {
+              "t": "num",
+              "v": "10"
+            },
+            {
+              "t": "ar",
+              "v": " فيكون الوزن "
+            },
+            {
+              "t": "num",
+              "v": "5",
+              "unit": "N"
+            },
+            {
+              "t": "ar",
+              "v": "."
+            }
+          ],
+          "visual": {
+            "primitive": "StepPipeline",
+            "params": {
+              "steps": [
+                {
+                  "label": "500 g",
+                  "sub": "÷ 1000"
+                },
+                {
+                  "label": "0.5 kg",
+                  "sub": "× 10 N/kg"
+                },
+                {
+                  "label": "5 N",
+                  "sub": "Weight"
+                }
+              ]
+            },
+            "altAr": "خطوات تحويل الجرام إلى كيلوجرام وحساب الوزن"
+          },
+          "microCheck": {
+            "kind": "confidence_wrap",
+            "prompt": [
+              {
+                "t": "ar",
+                "v": "جاهزة تحلي مسائل الوزن؟"
+              }
+            ],
+            "choices": [
+              {
+                "id": "ok",
+                "label": [
+                  {
+                    "t": "ar",
+                    "v": "جاهزة!"
+                  }
+                ],
+                "isCorrect": true
+              }
+            ]
+          },
+          "deepAudio": {
+            "src": "audio/u2-l3-c3.m4a",
+            "durationSec": 39,
+            "speechAr": "خلي بالك من تحويل الجرام للكيلوجرام قبل ما تضربي في 10: الـ 500 جرام تساوي نص كيلو، في 10 تساوي 5 نيوتن.",
+            "transcript": [
+              {
+                "t": "ar",
+                "v": "حولي من جرام لكيلوجرام بالقسمة على 1000 أولاً."
+              }
+            ]
+          },
+          "altCardIds": [
+            "u2-l3-c3-alt1",
+            "u2-l3-c3-alt2"
+          ]
         }
       },
       "practiceItems": [
@@ -1402,21 +4049,94 @@
           "difficulty": 0.25,
           "sourcePage": 54,
           "prompt": [
-            { "t": "ar", "v": "جسم وزنه " },
-            { "t": "num", "v": "600", "unit": "N" },
-            { "t": "ar", "v": " عند سفح جبل مرتفع (" },
-            { "t": "math", "latex": "g = 10\\text{ N/kg}", "spokenAr": "شدة مجال الجاذبية 10" },
-            { "t": "ar", "v": "). ما كتلته ووزنه عند قمة الجبل؟" }
+            {
+              "t": "ar",
+              "v": "جسم وزنه "
+            },
+            {
+              "t": "num",
+              "v": "600",
+              "unit": "N"
+            },
+            {
+              "t": "ar",
+              "v": " عند سفح جبل مرتفع ("
+            },
+            {
+              "t": "math",
+              "latex": "g = 10\\text{ N/kg}",
+              "spokenAr": "شدة مجال الجاذبية 10"
+            },
+            {
+              "t": "ar",
+              "v": "). ما كتلته ووزنه عند قمة الجبل؟"
+            }
           ],
           "choices": [
-            { "id": "a", "label": [{ "t": "en", "v": "60 kg and 600 N", "arGloss": "60 كجم و600 نيوتن", "termKcId": "term.mass_weight" }], "isCorrect": false, "errorCode": "CONCEPT" },
-            { "id": "b", "label": [{ "t": "en", "v": "6 kg and 600 N", "arGloss": "6 كجم و600 نيوتن", "termKcId": "term.mass_weight" }], "isCorrect": false, "errorCode": "CALC" },
-            { "id": "c", "label": [{ "t": "en", "v": "60 kg and 598 N", "arGloss": "60 كجم و598 نيوتن", "termKcId": "term.mass_weight" }], "isCorrect": true },
-            { "id": "d", "label": [{ "t": "en", "v": "6 kg and 598 N", "arGloss": "6 كجم و598 نيوتن", "termKcId": "term.mass_weight" }], "isCorrect": false, "errorCode": "CALC" }
+            {
+              "id": "a",
+              "label": [
+                {
+                  "t": "en",
+                  "v": "60 kg and 600 N",
+                  "arGloss": "60 كجم و600 نيوتن",
+                  "termKcId": "term.mass_weight"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CONCEPT"
+            },
+            {
+              "id": "b",
+              "label": [
+                {
+                  "t": "en",
+                  "v": "6 kg and 600 N",
+                  "arGloss": "6 كجم و600 نيوتن",
+                  "termKcId": "term.mass_weight"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CALC"
+            },
+            {
+              "id": "c",
+              "label": [
+                {
+                  "t": "en",
+                  "v": "60 kg and 598 N",
+                  "arGloss": "60 كجم و598 نيوتن",
+                  "termKcId": "term.mass_weight"
+                }
+              ],
+              "isCorrect": true
+            },
+            {
+              "id": "d",
+              "label": [
+                {
+                  "t": "en",
+                  "v": "6 kg and 598 N",
+                  "arGloss": "6 كجم و598 نيوتن",
+                  "termKcId": "term.mass_weight"
+                }
+              ],
+              "isCorrect": false,
+              "errorCode": "CALC"
+            }
           ],
-          "interventionCardIds": ["u2-l3-c3", "u2-l3-c3-alt1"],
+          "interventionCardIds": [
+            "u2-l3-c3",
+            "u2-l3-c3-alt1"
+          ],
           "spotlightHintAr": "الكتلة = 600 ÷ 10 = 60 kg ثابتة، وعند القمة يقل الوزن قليلاً لبعدنا عن مركز الأرض.",
-          "workedSolutionAr": [{ "t": "math", "latex": "m = \\frac{600}{10} = 60\\text{ kg},\\; w_{\\text{top}} = 598\\text{ N}", "spokenAr": "الكتلة 60 كيلو والوزن يقل إلى 598 نيوتن" }],
+          "workedSolutionAr": [
+            {
+              "t": "math",
+              "latex": "m = \\frac{600}{10} = 60\\text{ kg},\\; w_{\\text{top}} = 598\\text{ N}",
+              "spokenAr": "الكتلة 60 كيلو والوزن يقل إلى 598 نيوتن"
+            }
+          ],
           "explanationAr": "الكتلة ثابتة تساوي 60 كجم، بينما يقل الوزن قليلاً بالارتفاع لأعلى ليصبح 598 نيوتن."
         },
         {
@@ -1427,20 +4147,68 @@
           "difficulty": 0.25,
           "sourcePage": 52,
           "prompt": [
-            { "t": "ar", "v": "احسبي وزن جسم كتلته " },
-            { "t": "num", "v": "6", "unit": "kg" },
-            { "t": "ar", "v": " على سطح الأرض علماً بأن " },
-            { "t": "math", "latex": "g = 10\\text{ N/kg}", "spokenAr": "شدة الجاذبية 10 نيوتن لكل كيلوجرام" },
-            { "t": "ar", "v": "." }
+            {
+              "t": "ar",
+              "v": "احسبي وزن جسم كتلته "
+            },
+            {
+              "t": "num",
+              "v": "6",
+              "unit": "kg"
+            },
+            {
+              "t": "ar",
+              "v": " على سطح الأرض علماً بأن "
+            },
+            {
+              "t": "math",
+              "latex": "g = 10\\text{ N/kg}",
+              "spokenAr": "شدة الجاذبية 10 نيوتن لكل كيلوجرام"
+            },
+            {
+              "t": "ar",
+              "v": "."
+            }
           ],
           "problemSteps": [
-            { "stepId": "rule", "labelAr": "القانون", "labelEn": "Law", "expectedExpr": "m * g", "hintAr": "الوزن = الكتلة × شدة مجال الجاذبية (m * g)" },
-            { "stepId": "sub", "labelAr": "التعويض", "labelEn": "Substitution", "expectedExpr": "6 * 10", "numericAnswer": 60, "tolerance": 0.01, "hintAr": "عوّضي بـ 6 * 10" },
-            { "stepId": "res", "labelAr": "الناتج والوحدة", "labelEn": "Result + Unit", "expectedExpr": "60", "numericAnswer": 60, "tolerance": 0.01, "unit": "N", "hintAr": "اكتبي 60 ووحدة N" }
+            {
+              "stepId": "rule",
+              "labelAr": "القانون",
+              "labelEn": "Law",
+              "expectedExpr": "m * g",
+              "hintAr": "الوزن = الكتلة × شدة مجال الجاذبية (m * g)"
+            },
+            {
+              "stepId": "sub",
+              "labelAr": "التعويض",
+              "labelEn": "Substitution",
+              "expectedExpr": "6 * 10",
+              "numericAnswer": 60,
+              "tolerance": 0.01,
+              "hintAr": "عوّضي بـ 6 * 10"
+            },
+            {
+              "stepId": "res",
+              "labelAr": "الناتج والوحدة",
+              "labelEn": "Result + Unit",
+              "expectedExpr": "60",
+              "numericAnswer": 60,
+              "tolerance": 0.01,
+              "unit": "N",
+              "hintAr": "اكتبي 60 ووحدة N"
+            }
           ],
-          "interventionCardIds": ["u2-l3-c3"],
+          "interventionCardIds": [
+            "u2-l3-c3"
+          ],
           "spotlightHintAr": "الوزن (w) = الكتلة (6) × شدة الجاذبية (10).",
-          "workedSolutionAr": [{ "t": "math", "latex": "w = m \\times g = 6 \\times 10 = 60\\text{ N}", "spokenAr": "ستة في عشرة يساوي ستين نيوتن" }],
+          "workedSolutionAr": [
+            {
+              "t": "math",
+              "latex": "w = m \\times g = 6 \\times 10 = 60\\text{ N}",
+              "spokenAr": "ستة في عشرة يساوي ستين نيوتن"
+            }
+          ],
           "explanationAr": "وزن الجسم على الأرض = 6 × 10 = 60 نيوتن."
         },
         {
@@ -1451,12 +4219,36 @@
           "difficulty": 0.2,
           "sourcePage": 53,
           "prompt": [
-            { "t": "en", "v": "Compare", "arGloss": "قارني بين", "termKcId": "term.cmd_compare" },
-            { "t": "ar", "v": ": الـ " },
-            { "t": "en", "v": "Mass", "arGloss": "الكتلة", "termKcId": "term.mass_weight" },
-            { "t": "ar", "v": " والـ " },
-            { "t": "en", "v": "Weight", "arGloss": "الوزن", "termKcId": "term.mass_weight" },
-            { "t": "ar", "v": " من حيث وحدة القياس والتغير بتغير المكان." }
+            {
+              "t": "en",
+              "v": "Compare",
+              "arGloss": "قارني بين",
+              "termKcId": "term.cmd_compare"
+            },
+            {
+              "t": "ar",
+              "v": ": الـ "
+            },
+            {
+              "t": "en",
+              "v": "Mass",
+              "arGloss": "الكتلة",
+              "termKcId": "term.mass_weight"
+            },
+            {
+              "t": "ar",
+              "v": " والـ "
+            },
+            {
+              "t": "en",
+              "v": "Weight",
+              "arGloss": "الوزن",
+              "termKcId": "term.mass_weight"
+            },
+            {
+              "t": "ar",
+              "v": " من حيث وحدة القياس والتغير بتغير المكان."
+            }
           ],
           "compareLeftTitle": "Mass (m)",
           "compareRightTitle": "Weight (w)",
@@ -1464,21 +4256,53 @@
             {
               "aspectId": "unit",
               "aspectLabel": "Measuring unit",
-              "leftAccepted": ["kg", "kilogram", "kilograms"],
-              "rightAccepted": ["n", "newton", "newtons"],
-              "supportChips": ["Kilogram (kg)", "Newton (N)", "Meter (m)"]
+              "leftAccepted": [
+                "kg",
+                "kilogram",
+                "kilograms"
+              ],
+              "rightAccepted": [
+                "n",
+                "newton",
+                "newtons"
+              ],
+              "supportChips": [
+                "Kilogram (kg)",
+                "Newton (N)",
+                "Meter (m)"
+              ]
             },
             {
               "aspectId": "change",
               "aspectLabel": "Change with position",
-              "leftAccepted": ["constant", "does not change", "unchanged"],
-              "rightAccepted": ["changes", "varies", "not constant"],
-              "supportChips": ["Constant (unchanged)", "Changes with position"]
+              "leftAccepted": [
+                "constant",
+                "does not change",
+                "unchanged"
+              ],
+              "rightAccepted": [
+                "changes",
+                "varies",
+                "not constant"
+              ],
+              "supportChips": [
+                "Constant (unchanged)",
+                "Changes with position"
+              ]
             }
           ],
-          "interventionCardIds": ["u2-l3-c3"],
+          "interventionCardIds": [
+            "u2-l3-c3"
+          ],
           "spotlightHintAr": "الكتلة بالكيلوجرام وثابتة، والوزن بالنيوتن ويتغير بتغير المكان.",
-          "workedSolutionAr": [{ "t": "en", "v": "Mass: kg, constant. Weight: Newton (N), changes with position.", "arGloss": "إجابة نموذجية", "termKcId": "term.mass_weight" }],
+          "workedSolutionAr": [
+            {
+              "t": "en",
+              "v": "Mass: kg, constant. Weight: Newton (N), changes with position.",
+              "arGloss": "إجابة نموذجية",
+              "termKcId": "term.mass_weight"
+            }
+          ],
           "explanationAr": "تُقاس الكتلة بالكيلوجرام وهي ثابتة، بينما يُقاس الوزن بالنيوتن ويتغير من مكان لآخر."
         },
         {
@@ -1489,21 +4313,58 @@
           "difficulty": 0.25,
           "sourcePage": 53,
           "prompt": [
-            { "t": "en", "v": "Give Reason", "arGloss": "علّل", "termKcId": "term.cmd_give_reason" },
-            { "t": "ar", "v": ": يتغير وزن الجسم من كوكب إلى آخر." }
+            {
+              "t": "en",
+              "v": "Give Reason",
+              "arGloss": "علّل",
+              "termKcId": "term.cmd_give_reason"
+            },
+            {
+              "t": "ar",
+              "v": ": يتغير وزن الجسم من كوكب إلى آخر."
+            }
           ],
           "reasonFramePrefix": "Because ...",
           "rubric": {
             "requiredGroups": [
-              { "labelAr": "تغير شدة مجال الجاذبية", "any": ["gravity", "gravitational", "field", "intensity", "جاذبية"] },
-              { "labelAr": "من كوكب لآخر", "any": ["change", "changes", "differs", "different", "planet", "تغير", "اختلاف"] }
+              {
+                "labelAr": "تغير شدة مجال الجاذبية",
+                "any": [
+                  "gravity",
+                  "gravitational",
+                  "field",
+                  "intensity",
+                  "جاذبية"
+                ]
+              },
+              {
+                "labelAr": "من كوكب لآخر",
+                "any": [
+                  "change",
+                  "changes",
+                  "differs",
+                  "different",
+                  "planet",
+                  "تغير",
+                  "اختلاف"
+                ]
+              }
             ],
             "modelAnswerEn": "Due to the change of the gravitational field intensity from one planet to another.",
             "modelAnswerAr": "بسبب تغير شدة مجال الجاذبية من كوكب إلى آخر."
           },
-          "interventionCardIds": ["u2-l3-c3"],
+          "interventionCardIds": [
+            "u2-l3-c3"
+          ],
           "spotlightHintAr": "تذكري القانون w = m × g: الكتلة ثابتة إذن مين اللي بيتغير من كوكب للتاني؟",
-          "workedSolutionAr": [{ "t": "en", "v": "Due to the change of the gravitational field intensity from one planet to another.", "arGloss": "إجابة نموذجية", "termKcId": "term.mass_weight" }],
+          "workedSolutionAr": [
+            {
+              "t": "en",
+              "v": "Due to the change of the gravitational field intensity from one planet to another.",
+              "arGloss": "إجابة نموذجية",
+              "termKcId": "term.mass_weight"
+            }
+          ],
           "explanationAr": "يتغير الوزن من كوكب لآخر لاختلاف شدة مجال الجاذبية بين الكواكب."
         }
       ]

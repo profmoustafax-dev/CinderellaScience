@@ -41,6 +41,7 @@ export const PracticeLoopView: React.FC<PracticeLoopViewProps> = ({ lessonFilter
   const {
     units,
     exams,
+    packBasePath,
     snapshot,
     recordAttempt,
     clearExamRemediationItem,
@@ -228,6 +229,7 @@ export const PracticeLoopView: React.FC<PracticeLoopViewProps> = ({ lessonFilter
       <Shell
         title="استراحة قصيرة"
         showBack
+        centerContent
         stageKey="compassion-break"
         bottomZone={
           <div className="flex items-center gap-2">
@@ -267,8 +269,9 @@ export const PracticeLoopView: React.FC<PracticeLoopViewProps> = ({ lessonFilter
   if (stage === 'SPRINT_COMPLETE') {
     return (
       <Shell
-        title="جلسة مذاكرة مكتملة"
+        title="جولة مذاكرة مكتملة"
         showBack
+        centerContent
         stageKey="sprint-done"
         bottomZone={
           <button
@@ -277,7 +280,7 @@ export const PracticeLoopView: React.FC<PracticeLoopViewProps> = ({ lessonFilter
             onClick={() => navigate('#/')}
             className="w-full min-h-[54px] rounded-2xl bg-[var(--brand-primary)] text-white font-bold text-base tap-tactile"
           >
-            الرجوع للرئيسية
+            ارجعي للرئيسية
           </button>
         }
       >
@@ -287,7 +290,7 @@ export const PracticeLoopView: React.FC<PracticeLoopViewProps> = ({ lessonFilter
             عاش يا سندريلا! خلّصتِ جولتك بنجاح
           </h2>
           <p className="text-sm text-[var(--ink-secondary)]">
-            أجبتِ على {correctCount} من {queue.length} أسئلة بإتقان. كل مرة بتقربي أكتر للامتياز.
+            جاوبتي على {correctCount} من {queue.length} أسئلة بإتقان. كل مرة بتقربي أكتر للامتياز.
           </p>
           <div className="rounded-2xl bg-[var(--bg-subtle)] p-3 text-xs text-[var(--ink-primary)] font-semibold">
             خطة بكرة: مراجعة سريعة لمدة 3 دقايق على المصطلحات الإنجليزية + تكملة الدرس اللي عليه الدور.
@@ -302,6 +305,7 @@ export const PracticeLoopView: React.FC<PracticeLoopViewProps> = ({ lessonFilter
       <Shell
         title="التدريب الذكي"
         showBack
+        centerContent
         stageKey="practice-loading"
         bottomZone={
           <button
@@ -309,11 +313,11 @@ export const PracticeLoopView: React.FC<PracticeLoopViewProps> = ({ lessonFilter
             onClick={() => navigate('#/')}
             className="w-full min-h-[52px] rounded-2xl bg-[var(--bg-subtle)] text-[var(--ink-primary)] font-bold"
           >
-            الرجوع للرئيسية
+            ارجعي للرئيسية
           </button>
         }
       >
-        <p className="text-center text-sm text-[var(--ink-secondary)]">جاري تجهيز جولتك الذكية...</p>
+        <p className="text-center text-sm text-[var(--ink-secondary)]">بنجهّزلك جولتك الذكية دلوقتي...</p>
       </Shell>
     );
   }
@@ -360,6 +364,10 @@ export const PracticeLoopView: React.FC<PracticeLoopViewProps> = ({ lessonFilter
               <VisualAnchor
                 primitive={interventionCard.visual.primitive}
                 params={interventionCard.visual.params}
+                svgAsset={interventionCard.visual.svgAsset}
+                imageAsset={interventionCard.visual.imageAsset}
+                packBasePath={packBasePath}
+                zoomable={interventionCard.visual.zoomable}
                 altAr={interventionCard.visual.altAr}
               />
               <p className="text-sm text-[var(--ink-primary)] leading-relaxed">
@@ -394,7 +402,7 @@ export const PracticeLoopView: React.FC<PracticeLoopViewProps> = ({ lessonFilter
             onClick={advanceToNextItem}
             className="w-full min-h-[54px] rounded-2xl bg-[var(--brand-primary)] text-white font-bold text-sm tap-tactile"
           >
-            {idx + 1 === queue.length ? 'إنهاء الجولة' : 'السؤال التالي'}
+            {idx + 1 === queue.length ? 'خلّصي الجولة' : 'السؤال اللي بعده'}
           </button>
         ) : (
           <div className="flex items-center gap-2">

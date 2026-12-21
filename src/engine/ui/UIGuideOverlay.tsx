@@ -102,7 +102,7 @@ export const UIGuideOverlay: React.FC<UIGuideOverlayProps> = ({ open, onClose, i
       ))}
 
       <div
-        className="surface-card w-full max-w-md mx-auto p-4 space-y-3"
+        className="surface-card w-full max-w-md max-h-[82dvh] overflow-y-auto mx-auto p-4 space-y-3"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between">
@@ -112,8 +112,8 @@ export const UIGuideOverlay: React.FC<UIGuideOverlayProps> = ({ open, onClose, i
             </h2>
             <p className="text-xs text-[var(--ink-secondary)]">
               {isExamMode
-                ? 'شرح أزرار شاشة الامتحان فقط بدون أي تلميحات علمية'
-                : 'نظرة سريعة على الأزرار اللي قدامك دلوقتي'}
+                ? 'شرح أزرار شاشة الامتحان بس من غير أي تلميحات علمية'
+                : 'بصة سريعة على الأزرار اللي قدامك دلوقتي'}
             </p>
           </div>
           <button
@@ -122,7 +122,7 @@ export const UIGuideOverlay: React.FC<UIGuideOverlayProps> = ({ open, onClose, i
               playTapSfx();
               handleClose();
             }}
-            aria-label="إغلاق الدليل"
+            aria-label="اقفلي الدليل"
             className="min-w-[44px] min-h-[44px] rounded-xl flex items-center justify-center bg-[var(--bg-subtle)] text-[var(--ink-primary)]"
           >
             <X className="w-5 h-5" />
@@ -143,7 +143,7 @@ export const UIGuideOverlay: React.FC<UIGuideOverlayProps> = ({ open, onClose, i
           ))}
           {spots.length === 0 && (
             <li className="text-sm text-[var(--ink-secondary)]">
-              استخدمي الأزرار في أسفل الشاشة للتنقل بكل سهولة، أو ارجعي للرئيسية من فوق.
+              استخدمي الأزرار اللي تحت في الشاشة عشان تتنقلي بكل سهولة، أو ارجعي للرئيسية من فوق.
             </li>
           )}
         </ol>

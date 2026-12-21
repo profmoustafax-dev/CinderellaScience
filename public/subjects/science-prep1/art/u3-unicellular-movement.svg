@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 250" width="560" height="250" role="img" aria-label="Movement in Amoeba Euglena and Paramecium">
+  <style>
+    .lbl { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 700; fill: #0F172A; }
+    .sub { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 600; fill: #334155; }
+    .tiny { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 600; fill: #475569; }
+    .wlbl { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 700; fill: #FFFFFF; }
+  </style>
+  <rect x="0" y="0" width="560" height="250" rx="18" fill="#F8FAFC"/>
+  
+    <text x="280" y="25" text-anchor="middle" font-size="15" class="lbl">Means of Movement in Unicellular Eukaryotes</text>
+
+    <!-- Amoeba -->
+    <rect x="18" y="42" width="166" height="190" rx="14" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2"/>
+    <path d="M74 92 C60 80, 96 66, 108 82 C126 70, 146 94, 128 112 C146 126, 130 154, 106 144 C88 158, 56 144, 68 122 C54 114, 62 98, 74 92 Z" fill="#93C5FD" stroke="#1D4ED8" stroke-width="2.5"/>
+    <circle cx="100" cy="112" r="11" fill="#7C3AED"/>
+    <text x="101" y="182" text-anchor="middle" font-size="14" class="lbl">Amoeba</text>
+    <text x="101" y="202" text-anchor="middle" font-size="12" font-weight="800" fill="#1D4ED8">Pseudopodia</text>
+    <text x="101" y="220" text-anchor="middle" font-size="10.5" class="tiny">(False Feet)</text>
+
+    <!-- Euglena -->
+    <rect x="197" y="42" width="166" height="190" rx="14" fill="#ECFDF5" stroke="#10B981" stroke-width="2"/>
+    <ellipse cx="284" cy="116" rx="42" ry="18" fill="#4ADE80" stroke="#15803D" stroke-width="2.5" transform="rotate(-12 284 116)"/>
+    <circle cx="286" cy="116" r="8" fill="#7C3AED"/>
+    <path d="M244 124 Q224 106 212 126 Q204 138 214 148" fill="none" stroke="#15803D" stroke-width="3" stroke-linecap="round"/>
+    <text x="280" y="182" text-anchor="middle" font-size="14" class="lbl">Euglena</text>
+    <text x="280" y="202" text-anchor="middle" font-size="12" font-weight="800" fill="#047857">Flagellum</text>
+    <text x="280" y="220" text-anchor="middle" font-size="10.5" class="tiny">(Whip-like Tail)</text>
+
+    <!-- Paramecium -->
+    <rect x="376" y="42" width="166" height="190" rx="14" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="2"/>
+    <ellipse cx="459" cy="114" rx="44" ry="22" fill="#DDD6FE" stroke="#6D28D9" stroke-width="2.5" transform="rotate(-15 459 114)"/>
+    <!-- Cilia fringe -->
+    <ellipse cx="459" cy="114" rx="50" ry="28" fill="none" stroke="#7C3AED" stroke-width="3" stroke-dasharray="3 4" transform="rotate(-15 459 114)"/>
+    <circle cx="452" cy="114" r="9" fill="#5B21B6"/><circle cx="476" cy="108" r="5" fill="#EC4899"/>
+    <text x="459" y="182" text-anchor="middle" font-size="14" class="lbl">Paramecium</text>
+    <text x="459" y="202" text-anchor="middle" font-size="12" font-weight="800" fill="#6D28D9">Cilia</text>
+    <text x="459" y="220" text-anchor="middle" font-size="10.5" class="tiny">(Tiny Hair-like Oars)</text>
+  
+</svg>

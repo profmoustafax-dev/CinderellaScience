@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 260" width="560" height="260" role="img" aria-label="Ionic Bond Formation Sodium Chloride NaCl">
+  <style>
+    .lbl { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 700; fill: #0F172A; }
+    .sub { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 600; fill: #334155; }
+    .tiny { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 600; fill: #475569; }
+    .wlbl { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 700; fill: #FFFFFF; }
+  </style>
+  <rect x="0" y="0" width="560" height="260" rx="18" fill="#F8FAFC"/>
+  
+    <text x="280" y="25" text-anchor="middle" font-size="15" class="lbl">Ionic Bond Formation (Metal Na + Nonmetal Cl → NaCl)</text>
+
+    <!-- Na Atom -->
+    <circle cx="110" cy="126" r="62" fill="none" stroke="#93C5FD" stroke-width="2" stroke-dasharray="4 3"/>
+    <circle cx="110" cy="126" r="42" fill="none" stroke="#3B82F6" stroke-width="2"/>
+    <circle cx="110" cy="126" r="22" fill="#2563EB"/><text x="110" y="131" text-anchor="middle" font-size="13" class="wlbl">Na</text>
+    <!-- Outer 1 electron -->
+    <circle cx="172" cy="126" r="8" fill="#F59E0B" stroke="#B45309" stroke-width="2"/>
+    <text x="172" y="130" text-anchor="middle" font-size="10" class="wlbl">-</text>
+    <text x="110" y="210" text-anchor="middle" font-size="12.5" class="lbl">Na (2, 8, 1)</text>
+    <text x="110" y="228" text-anchor="middle" font-size="11" font-weight="700" fill="#DC2626">Loses 1 e⁻ → Na⁺</text>
+
+    <!-- Electron transfer arc -->
+    <path d="M180 116 Q226 52 272 114" fill="none" stroke="#F59E0B" stroke-width="3.5" stroke-dasharray="6 3"/>
+    <polygon points="266,116 277,120 274,108" fill="#F59E0B"/>
+    <rect x="190" y="54" width="76" height="24" rx="8" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.5"/>
+    <text x="228" y="70" text-anchor="middle" font-size="11" font-weight="800" fill="#B45309">1 e⁻ transfer</text>
+
+    <!-- Cl Atom -->
+    <circle cx="332" cy="126" r="62" fill="none" stroke="#10B981" stroke-width="2"/>
+    <circle cx="332" cy="126" r="42" fill="none" stroke="#34D399" stroke-width="2"/>
+    <circle cx="332" cy="126" r="22" fill="#059669"/><text x="332" y="131" text-anchor="middle" font-size="13" class="wlbl">Cl</text>
+    <!-- 7 outer electrons + 1 empty slot -->
+    <circle cx="332" cy="64" r="5" fill="#059669"/><circle cx="332" cy="188" r="5" fill="#059669"/>
+    <circle cx="394" cy="126" r="5" fill="#059669"/><circle cx="376" cy="82" r="5" fill="#059669"/>
+    <circle cx="376" cy="170" r="5" fill="#059669"/><circle cx="288" cy="82" r="5" fill="#059669"/>
+    <circle cx="288" cy="170" r="5" fill="#059669"/>
+    <circle cx="270" cy="126" r="7" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2" stroke-dasharray="3 2"/>
+    <text x="332" y="210" text-anchor="middle" font-size="12.5" class="lbl">Cl (2, 8, 7)</text>
+    <text x="332" y="228" text-anchor="middle" font-size="11" font-weight="700" fill="#059669">Gains 1 e⁻ → Cl⁻</text>
+
+    <!-- Result Box -->
+    <path d="M402 126 L426 126" stroke="#475569" stroke-width="3"/><polygon points="424,120 434,126 424,132" fill="#475569"/>
+    <rect x="438" y="64" width="106" height="128" rx="14" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2.2"/>
+    <circle cx="472" cy="112" r="20" fill="#EF4444"/><text x="472" y="117" text-anchor="middle" font-size="12" class="wlbl">Na⁺</text>
+    <circle cx="510" cy="112" r="22" fill="#10B981"/><text x="510" y="117" text-anchor="middle" font-size="12" class="wlbl">Cl⁻</text>
+    <text x="491" y="156" text-anchor="middle" font-size="13" font-weight="800" fill="#6D28D9">NaCl</text>
+    <text x="491" y="174" text-anchor="middle" font-size="10.5" class="sub">Electrostatic</text>
+    <text x="491" y="186" text-anchor="middle" font-size="10.5" class="sub">Attraction</text>
+  
+</svg>

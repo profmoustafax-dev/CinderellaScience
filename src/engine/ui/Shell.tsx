@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowRight, HelpCircle, Moon, Sun, Volume2, VolumeX, X } from 'lucide-react';
+import { ArrowRight, Moon, Sun, Volume2, VolumeX, X } from 'lucide-react';
 import { useEngineStore } from '../store/useEngineStore';
 import { audioArbitrator, type ActiveAudioState } from '../audio/AudioArbitrator';
 import { playTapSfx } from '../audio/sfx';
@@ -8,10 +8,10 @@ import { useDeadEndGuard, useFitGuard, ZoneErrorBoundary } from '../watchdog/Wat
 import { safeCommitGate } from '../adaptive/SafeCommitGate';
 
 /**
- * LAW 15, 16, 18 — Strict 100dvh 3-Zone Zero-Scroll Shell
+ * LAW 15, 16, 18 — Strict 100dvh 3-Zone Responsive Shell
  * Zone 1: Top bar (Back/Title + Theme + Mute + permanent 44px `؟` UI Guide orb)
- * Zone 2: Fit-Guarded Central Stage (minmax(0, 1fr))
- * Zone 3: Thumb-Zone Action & Navigation Bar (bottom 40% reach, >= 48-56px targets)
+ * Zone 2: Adaptive Central Stage (justify-start with zero top/bottom clipping)
+ * Zone 3: Thumb-Zone Action & Navigation Bar (bottom reach, >= 48px targets)
  */
 
 interface ShellProps {
@@ -20,6 +20,7 @@ interface ShellProps {
   showBack?: boolean;
   onBack?: () => void;
   isExamMode?: boolean;
+  centerContent?: boolean;
   stageKey: string;
   bottomZone: React.ReactNode;
   children: React.ReactNode;
@@ -31,6 +32,7 @@ export const Shell: React.FC<ShellProps> = ({
   showBack = false,
   onBack,
   isExamMode = false,
+  centerContent = false,
   stageKey,
   bottomZone,
   children,
@@ -82,39 +84,39 @@ export const Shell: React.FC<ShellProps> = ({
       }}
     >
       {/* ZONE 1: Top Header Bar */}
-      <header className="flex items-center justify-between gap-2 px-3 sm:px-5 border-b border-[var(--border-hairline)] bg-[var(--bg-surface)]/92 backdrop-blur-sm">
-        <div className="flex items-center gap-2 min-w-0">
+      <header className="flex items-center justify-between gap-2 px-3 sm:px-5 py-1.5 min-h-[48px] border-b border-[var(--border-hairline)] bg-[var(--bg-surface)]/95 backdrop-blur-sm">
+        <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
           {showBack && (
             <button
               type="button"
               onPointerDown={() => playTapSfx()}
               onClick={() => (onBack ? onBack() : navigate('#/'))}
               aria-label="رجوع"
-              data-guide="الرجوع للشاشة السابقة"
-              className="min-w-[44px] min-h-[44px] rounded-xl flex items-center justify-center text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)] tap-tactile shrink-0"
+              data-guide="ارجعي للشاشة اللي قبلها"
+              className="min-w-[40px] min-h-[40px] sm:min-w-[44px] sm:min-h-[44px] rounded-xl flex items-center justify-center text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)] tap-tactile shrink-0"
             >
               <ArrowRight className="w-5 h-5" />
             </button>
           )}
           <div className="min-w-0">
-            <h1 className="text-sm sm:text-base font-bold text-[var(--ink-primary)] truncate">
+            <h1 className="text-sm sm:text-base font-bold text-[var(--ink-primary)] truncate leading-tight">
               {title}
             </h1>
             {subtitle && (
-              <p className="text-[11px] text-[var(--ink-secondary)] truncate">{subtitle}</p>
+              <p className="text-[11px] text-[var(--ink-secondary)] truncate leading-tight mt-0.5">{subtitle}</p>
             )}
           </div>
         </div>
 
-        <div className="flex items-center gap-1.5 shrink-0">
+        <div className="flex items-center gap-1 shrink-0">
           {!isExamMode && (
             <button
               type="button"
               onPointerDown={() => playTapSfx()}
               onClick={toggleCoachMute}
-              aria-label={snapshot.preferences.coachMuted ? 'تشغيل صوت نورا' : 'كتم صوت نورا'}
-              data-guide="كتم أو تشغيل صوت المدربة نورا"
-              className="min-w-[44px] min-h-[44px] rounded-xl flex items-center justify-center text-[var(--ink-secondary)] hover:bg-[var(--bg-subtle)] tap-tactile"
+              aria-label={snapshot.preferences.coachMuted ? 'شغّلي صوت نورا' : 'اكتمي صوت نورا'}
+              data-guide="اكتمي أو شغّلي صوت نورا في أي وقت"
+              className="min-w-[40px] min-h-[40px] sm:min-w-[44px] sm:min-h-[44px] rounded-xl flex items-center justify-center text-[var(--ink-secondary)] hover:bg-[var(--bg-subtle)] tap-tactile"
             >
               {snapshot.preferences.coachMuted ? (
                 <VolumeX className="w-5 h-5 text-[var(--state-retry)]" />
@@ -129,8 +131,8 @@ export const Shell: React.FC<ShellProps> = ({
             onPointerDown={() => playTapSfx()}
             onClick={toggleTheme}
             aria-label={snapshot.preferences.theme === 'dark' ? 'الوضع النهاري' : 'الوضع الليلي الهادي'}
-            data-guide="التبديل بين الوضع النهاري والوضع الليلي المريح للعين"
-            className="min-w-[44px] min-h-[44px] rounded-xl flex items-center justify-center text-[var(--ink-secondary)] hover:bg-[var(--bg-subtle)] tap-tactile"
+            data-guide="بدّلي بين الوضع النهاري والوضع الليلي المريح للعين"
+            className="min-w-[40px] min-h-[40px] sm:min-w-[44px] sm:min-h-[44px] rounded-xl flex items-center justify-center text-[var(--ink-secondary)] hover:bg-[var(--bg-subtle)] tap-tactile"
           >
             {snapshot.preferences.theme === 'dark' ? (
               <Sun className="w-5 h-5 text-[#F2A74B]" />
@@ -139,26 +141,26 @@ export const Shell: React.FC<ShellProps> = ({
             )}
           </button>
 
-          {/* Permanent 44px `؟` On-Demand UI Guide Orb (LAW 18) */}
+          {/* Permanent 44px Arabic `؟` On-Demand UI Guide Orb (LAW 18) */}
           <button
             type="button"
             onPointerDown={() => playTapSfx()}
             onClick={() => setUiGuideOpen(true)}
             aria-label="دليل الشاشة"
-            data-guide="اضغطي هنا في أي وقت لشرح أزرار الشاشة الحالية"
-            className="min-w-[44px] min-h-[44px] rounded-full flex items-center justify-center bg-[var(--brand-primary-soft)] text-[var(--brand-primary)] font-extrabold text-base border border-[var(--brand-primary)]/25 tap-tactile"
+            data-guide="دوسي هنا في أي وقت عشان أشرحلك أزرار الشاشة دي"
+            className="min-w-[40px] min-h-[40px] sm:min-w-[44px] sm:min-h-[44px] rounded-full flex items-center justify-center bg-[var(--brand-primary-soft)] text-[var(--brand-primary)] font-extrabold text-lg leading-none border border-[var(--brand-primary)]/25 tap-tactile"
           >
-            <HelpCircle className="w-5 h-5" />
+            <span aria-hidden="true">؟</span>
           </button>
         </div>
       </header>
 
-      {/* ZONE 2: Fit-Guarded Central Stage (Zero Long Scroll) */}
+      {/* ZONE 2: Adaptive Central Stage — justify-start prevents any top clipping on portrait phones */}
       <main
         ref={stageRef}
-        className="relative min-h-0 overflow-hidden px-3 sm:px-5 py-2 flex flex-col items-center justify-center"
+        className="stage-scroll-area relative min-h-0 overflow-y-auto overflow-x-hidden overscroll-contain px-3 sm:px-5 py-1.5 sm:py-2 flex flex-col items-center justify-start"
       >
-        <div className="stage-fit-content w-full max-w-2xl h-full flex flex-col justify-center">
+        <div className={`stage-fit-content w-full max-w-2xl py-0.5 ${centerContent ? 'my-auto' : ''}`}>
           <ZoneErrorBoundary zone="Stage" fallbackLabelAr="حصل عطل بسيط في العرض — كل مذاكرتك محفوظة بأمان.">
             {children}
           </ZoneErrorBoundary>
@@ -222,17 +224,17 @@ export const Shell: React.FC<ShellProps> = ({
 
       {/* ZONE 3: Bottom Thumb-Zone Action & Navigation Bar */}
       <footer className="flex items-center justify-center px-3 sm:px-5 py-2 border-t border-[var(--border-hairline)] bg-[var(--bg-surface)]/95">
-        <div className="w-full max-w-2xl">{bottomZone}</div>
+        <div className="w-full max-w-2xl min-w-0">{bottomZone}</div>
       </footer>
 
       {/* On-Tap Verbatim English Term Arabic Gloss Popover (LAW 04 Visual Anchor Law) */}
       {activeTermPopover && (
         <div
-          className="fixed inset-0 z-40 bg-black/40 flex items-end justify-center p-4"
+          className="fixed inset-0 z-40 bg-black/40 flex items-end justify-center p-3 sm:p-4"
           onClick={closeTermPopover}
         >
           <div
-            className="surface-card w-full max-w-md p-4 space-y-2"
+            className="surface-card w-full max-w-md max-h-[82dvh] overflow-y-auto p-4 space-y-2"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between gap-2">
@@ -263,7 +265,7 @@ export const Shell: React.FC<ShellProps> = ({
               <button
                 type="button"
                 onClick={closeTermPopover}
-                aria-label="إغلاق المعنى"
+                aria-label="اقفلي المعنى"
                 className="min-w-[40px] min-h-[40px] rounded-xl bg-[var(--bg-subtle)] flex items-center justify-center shrink-0"
               >
                 <X className="w-4 h-4" />

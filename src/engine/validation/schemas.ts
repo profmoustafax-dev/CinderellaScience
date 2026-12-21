@@ -95,6 +95,8 @@ export const AtomicCardSchema = z.object({
       .optional(),
     params: z.record(z.string(), z.unknown()).optional(),
     svgAsset: z.string().optional(),
+    imageAsset: z.string().optional(),
+    zoomable: z.boolean().optional(),
     altAr: z.string().min(1),
   }),
   microCheck: z.object({

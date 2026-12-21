@@ -76,6 +76,7 @@ export const DiagnosticView: React.FC = () => {
         title="خريطتك الذكية"
         subtitle="فحص هادي لمدة 6 دقايق"
         showBack
+        centerContent
         stageKey="diag-intro"
         bottomZone={
           <button
@@ -85,7 +86,7 @@ export const DiagnosticView: React.FC = () => {
               playTapSfx();
             }}
             onClick={() => setStep('active')}
-            data-guide="ابدئي رسم خريطتك الذكية لمعرفة النقاط القوية والأساسيات"
+            data-guide="دوسي هنا عشان نرسم خريطتك الذكية ونعرف النقاط القوية والأساسيات"
             className="w-full min-h-[54px] rounded-2xl bg-[var(--brand-primary)] text-white font-bold text-base tap-tactile"
           >
             ابدئي رسم خريطتي
@@ -100,7 +101,7 @@ export const DiagnosticView: React.FC = () => {
             تعالي نرسم خريطتك الذكية
           </h2>
           <p className="text-sm text-[var(--ink-secondary)] leading-relaxed">
-            دي مش امتحان خالص! دي {diagnosticItems.length} أسئلة سريعة بتعرفنا إيه الأساسيات اللي ثابتة عندك من سنة خامسة وسادسة وإيه اللي نبدأ بيه مع بعض بهدوء. لو مش متأكدة اضغطي «مش عارفة» بكل راحة.
+            دي مش امتحان خالص! دي {diagnosticItems.length} أسئلة سريعة بتعرفنا إيه الأساسيات اللي ثابتة عندك من سنة خامسة وسادسة وإيه اللي نبدأ بيه مع بعض بهدوء. لو مش متأكدة دوسي «مش عارفة» بكل راحة.
           </p>
         </div>
       </Shell>
@@ -116,6 +117,7 @@ export const DiagnosticView: React.FC = () => {
       <Shell
         title="خريطتك جاهزة"
         showBack
+        centerContent
         stageKey="diag-summary"
         bottomZone={
           <button
@@ -124,7 +126,7 @@ export const DiagnosticView: React.FC = () => {
             onClick={() => navigate('#/')}
             className="w-full min-h-[54px] rounded-2xl bg-[var(--brand-primary)] text-white font-bold text-base tap-tactile"
           >
-            ابدئي المذاكرة الآن
+            يلا نبدأ المذاكرة دلوقتي
           </button>
         }
       >
@@ -174,7 +176,7 @@ export const DiagnosticView: React.FC = () => {
             type="button"
             onPointerDown={() => playTapSfx()}
             onClick={() => handleAnswer(true)}
-            data-guide="لو السؤال جديد عليكِ اضغطي مش عارفة بكل راحة"
+            data-guide="لو السؤال جديد عليكي دوسي مش عارفة بكل راحة"
             className="min-h-[52px] px-4 rounded-2xl bg-[var(--bg-subtle)] text-[var(--ink-secondary)] font-bold text-xs flex items-center gap-1"
           >
             <HelpCircle className="w-4 h-4" />
@@ -191,7 +193,7 @@ export const DiagnosticView: React.FC = () => {
                 : 'bg-[var(--bg-subtle)] text-[var(--ink-secondary)] opacity-60'
             }`}
           >
-            التالي
+            اللي بعده
           </button>
         </div>
       }

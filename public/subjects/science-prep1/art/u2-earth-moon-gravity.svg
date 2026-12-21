@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 260" width="560" height="260" role="img" aria-label="Earth Gravitational Field Moon Orbit and Tides">
+  <style>
+    .lbl { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 700; fill: #0F172A; }
+    .sub { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 600; fill: #334155; }
+    .tiny { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 600; fill: #475569; }
+    .wlbl { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-weight: 700; fill: #FFFFFF; }
+  </style>
+  <rect x="0" y="0" width="560" height="260" rx="18" fill="#F8FAFC"/>
+  
+    <rect x="10" y="10" width="540" height="240" rx="14" fill="#0F172A"/>
+    <!-- Stars -->
+    <circle cx="48" cy="40" r="1.5" fill="#FFFFFF"/><circle cx="130" cy="30" r="1.5" fill="#FDE68A"/>
+    <circle cx="460" cy="42" r="1.5" fill="#FFFFFF"/><circle cx="515" cy="95" r="1.5" fill="#BAE6FD"/>
+    <circle cx="60" cy="210" r="1.5" fill="#FFFFFF"/><circle cx="490" cy="215" r="1.5" fill="#FDE68A"/>
+
+    <!-- Moon Orbit Ellipse -->
+    <ellipse cx="265" cy="130" rx="185" ry="74" fill="none" stroke="#38BDF8" stroke-width="2" stroke-dasharray="6 5"/>
+    <!-- Tidal Bulge around Earth -->
+    <ellipse cx="245" cy="130" rx="68" ry="52" fill="#38BDF8" opacity="0.28"/>
+
+    <!-- Earth -->
+    <circle cx="245" cy="130" r="44" fill="#2563EB"/>
+    <path d="M225 104 Q245 112 256 96 Q270 116 254 134 Q240 128 228 144 Q212 126 225 104 Z" fill="#22C55E"/>
+    <path d="M258 144 Q274 140 278 156 Q262 166 252 156 Z" fill="#22C55E"/>
+    <text x="245" y="135" text-anchor="middle" font-size="13" class="wlbl">Earth</text>
+
+    <!-- Inward Gravity Field Arrows -->
+    <g stroke="#4ADE80" stroke-width="2.5">
+      <line x1="245" y1="62" x2="245" y2="82"/><line x1="245" y1="198" x2="245" y2="178"/>
+      <line x1="176" y1="130" x2="196" y2="130"/>
+    </g>
+    <polygon points="240,80 245,88 250,80" fill="#4ADE80"/>
+    <polygon points="240,180 245,172 250,180" fill="#4ADE80"/>
+    <polygon points="194,125 202,130 194,135" fill="#4ADE80"/>
+
+    <!-- Mutual Attraction Arrows between Earth & Moon -->
+    <path d="M312 130 L398 130" stroke="#FACC15" stroke-width="3.5"/>
+    <polygon points="318,124 306,130 318,136" fill="#FACC15"/>
+    <polygon points="392,124 404,130 392,136" fill="#FACC15"/>
+    <text x="355" y="120" text-anchor="middle" font-size="11" font-weight="800" fill="#FDE047">Mutual Gravity</text>
+
+    <!-- Moon -->
+    <circle cx="436" cy="130" r="24" fill="#CBD5E1"/>
+    <circle cx="428" cy="122" r="5" fill="#94A3B8"/><circle cx="445" cy="138" r="4" fill="#94A3B8"/>
+    <text x="436" y="172" text-anchor="middle" font-size="12.5" class="wlbl">Moon</text>
+
+    <!-- Labels -->
+    <text x="280" y="34" text-anchor="middle" font-size="14" class="wlbl">Gravitational Field, Orbital Motion &amp; Ocean Tides</text>
+    <text x="112" y="156" text-anchor="middle" font-size="11" fill="#7DD3FC" font-weight="700">Tidal Bulge</text>
+    <text x="280" y="232" text-anchor="middle" font-size="11.5" fill="#E2E8F0" font-weight="600">Gravity always pulls toward center · Causes orbits &amp; tides (every 12 hrs)</text>
+  
+</svg>

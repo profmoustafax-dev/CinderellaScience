@@ -1,7 +1,7 @@
-/* Project Cinderella — Audited Relative-Scoped Offline-First Service Worker (v3.0) */
-const SHELL_CACHE = 'cinderella-shell-v3';
-const PACK_CACHE = 'cinderella-packs-v1';
-const AUDIO_CACHE = 'cinderella-audio-v1';
+/* Project Cinderella — Audited Relative-Scoped Offline-First Service Worker (v4.0) */
+const SHELL_CACHE = 'cinderella-shell-v4';
+const PACK_CACHE = 'cinderella-packs-v2';
+const AUDIO_CACHE = 'cinderella-audio-v2';
 const AUDIO_LIMIT_BYTES = 60 * 1024 * 1024; // 60 MB LRU cap
 const IS_DEV_HOST =
   self.location.hostname.startsWith('ais-dev-') ||
@@ -21,7 +21,44 @@ const CORE_PRECACHE = [
   './subjects/science-prep1/glossary.json',
   './subjects/science-prep1/coach-phrases.json',
   './subjects/science-prep1/unit-01.json',
-  './subjects/science-prep1/exam/science-prep1-exam1.json'
+  './subjects/science-prep1/unit-02.json',
+  './subjects/science-prep1/unit-03.json',
+  './subjects/science-prep1/unit-04.json',
+  './subjects/science-prep1/exam/science-prep1-exam1.json',
+  './subjects/science-prep1/exam/science-prep1-exam2.json',
+  './subjects/science-prep1/exam/science-prep1-exam3.json',
+  './subjects/science-prep1/exam/science-prep1-exam4.json',
+  './subjects/science-prep1/exam/science-prep1-final.json',
+  './subjects/science-prep1/art/u1-matter-building-blocks.svg',
+  './subjects/science-prep1/art/u1-atomic-models.svg',
+  './subjects/science-prep1/art/u1-subatomic-particles.svg',
+  './subjects/science-prep1/art/u1-neutral-atom.svg',
+  './subjects/science-prep1/art/u1-bohr-shells.svg',
+  './subjects/science-prep1/art/u1-atomic-mass-number.svg',
+  './subjects/science-prep1/art/u1-hydrogen-isotopes.svg',
+  './subjects/science-prep1/art/u1-periodic-table.svg',
+  './subjects/science-prep1/art/u1-periodic-trends.svg',
+  './subjects/science-prep1/art/u1-matter-classification.svg',
+  './subjects/science-prep1/art/u1-molecules-structures.svg',
+  './subjects/science-prep1/art/u1-ionic-bond.svg',
+  './subjects/science-prep1/art/u1-covalent-bonds.svg',
+  './subjects/science-prep1/art/u2-electric-charges.svg',
+  './subjects/science-prep1/art/u2-electric-field.svg',
+  './subjects/science-prep1/art/u2-electroscope.svg',
+  './subjects/science-prep1/art/u2-magnetic-poles.svg',
+  './subjects/science-prep1/art/u2-magnetic-field.svg',
+  './subjects/science-prep1/art/u2-earth-moon-gravity.svg',
+  './subjects/science-prep1/art/u2-mass-weight.svg',
+  './subjects/science-prep1/art/u3-plant-animal-cell.svg',
+  './subjects/science-prep1/art/u3-stem-cells.svg',
+  './subjects/science-prep1/art/u3-photosynthesis.svg',
+  './subjects/science-prep1/art/u3-xylem-phloem.svg',
+  './subjects/science-prep1/art/u3-unicellular-movement.svg',
+  './subjects/science-prep1/art/u3-microbes.svg',
+  './subjects/science-prep1/art/u4-solar-system.svg',
+  './subjects/science-prep1/art/u4-earth-seasons.svg',
+  './subjects/science-prep1/art/u4-moon-phases.svg',
+  './subjects/science-prep1/art/u4-lunar-eclipse.svg'
 ];
 
 self.addEventListener('install', (event) => {

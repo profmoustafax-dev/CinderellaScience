@@ -146,7 +146,7 @@ export const ProgressHub: React.FC = () => {
             <div className="flex items-center justify-between">
               <span className="text-xs font-extrabold text-[var(--ink-primary)] flex items-center gap-1.5">
                 <Sparkles className="w-4 h-4 text-[var(--brand-primary)]" />
-                نجوم مهارات الوحدة الأولى
+                نجوم مهارات المنهج
               </span>
               <span className="text-[11px] text-[var(--ink-secondary)]">بوابة المتابعة vs الامتياز</span>
             </div>
@@ -214,7 +214,7 @@ export const ProgressHub: React.FC = () => {
                         {u.officialTitleVerbatim}
                       </div>
                       <div className="text-[11px] text-[var(--ink-secondary)]">
-                        {isReady ? 'جاهز أوفلاين ✓' : 'اضغطي للتحميل (~6 MB)'}
+                        {isReady ? 'جاهزة أوفلاين ✓' : 'دوسي عشان تحمّليها (~3 MB)'}
                       </div>
                     </div>
                     <button
@@ -261,7 +261,7 @@ export const ProgressHub: React.FC = () => {
                 onClick={() => void install()}
                 className="w-full min-h-[48px] rounded-2xl bg-[var(--brand-primary)] text-white text-sm font-bold"
               >
-                ثبّتي تطبيق سندريلا الآن
+                ثبّتي تطبيق سندريلا دلوقتي
               </button>
             )}
 
@@ -277,7 +277,7 @@ export const ProgressHub: React.FC = () => {
                 </button>
                 {showIOSCard && (
                   <div className="rounded-xl bg-[var(--bg-subtle)] p-3 text-xs text-[var(--ink-secondary)] leading-relaxed">
-                    ١) اضغطي على زر المشاركة <strong>Share</strong> أسفل متصفح Safari.<br />
+                    ١) دوسي على زرار المشاركة <strong>Share</strong> تحت في متصفح Safari.<br />
                     ٢) اختاري <strong>Add to Home Screen</strong> (إضافة إلى الشاشة الرئيسية).<br />
                     ٣) افتحي التطبيق من الأيقونة الجديدة عشان بياناتك تفضل محفوظة أوفلاين دايماً.
                   </div>
