@@ -178,17 +178,44 @@ function setServerTtsCache(key: string, clip: CachedAudioClip): void {
   }
 }
 
-/**
- * Primary Egyptian Arabic Voice Engine:
- * Gemini 4 Live API (`gemini-4-live`) with native Egyptian Arabic female preset `ar-eg-training-5`.
- * Produces 100% genuine Cairo Egyptian colloquial pronunciation (soft glottal ق, hard Egyptian ج,
- * natural Egyptian rhythm) plus crisp English pronunciation for embedded Science terms.
- */
-async function synthesizeEgyptianLiveWav(text: string): Promise<Buffer> {
-  if (!process.env.GEMINI_API_KEY) {
-    throw new Error('GEMINI_API_KEY not configured');
-  }
+function splitSpeechChunks(text: string, maxChars = 220): string[] {
+  const sentences = text
+    .split(/(?<=[.!؟?])\s+/)
+    .map((s) => s.trim())
+    .filter(Boolean);
 
+  const chunks: string[] = [];
+  let current = '';
+
+  for (const s of sentences) {
+    if (!current) {
+      if (s.length > maxChars) {
+        const parts = s.split(/(?<=[،,;:])\s+/);
+        let acc = '';
+        for (const p of parts) {
+          if (acc && acc.length + 1 + p.length > maxChars) {
+            chunks.push(acc.trim());
+            acc = p;
+          } else {
+            acc = acc ? `${acc} ${p}` : p;
+          }
+        }
+        if (acc.trim()) chunks.push(acc.trim());
+      } else {
+        current = s;
+      }
+    } else if (current.length + 1 + s.length <= maxChars) {
+      current = `${current} ${s}`;
+    } else {
+      chunks.push(current.trim());
+      current = s;
+    }
+  }
+  if (current.trim()) chunks.push(current.trim());
+  return chunks.length > 0 ? chunks : [text];
+}
+
+async function synthesizeEgyptianLiveChunkPcm(chunkText: string): Promise<Buffer> {
   const pcmChunks: Buffer[] = [];
 
   await new Promise<void>((resolve, reject) => {
@@ -208,8 +235,8 @@ async function synthesizeEgyptianLiveWav(text: string): Promise<Buffer> {
 
     const timeout = setTimeout(() => {
       if (pcmChunks.length > 0) finish();
-      else finish(new Error('Gemini Live TTS timed out'));
-    }, 32000);
+      else finish(new Error('Gemini Live TTS chunk timed out'));
+    }, 28000);
 
     void liveAi.live
       .connect({
@@ -224,8 +251,8 @@ async function synthesizeEgyptianLiveWav(text: string): Promise<Buffer> {
           },
           systemInstruction:
             'You are Nora (نورا), a warm Egyptian older sister from Cairo reading a study note to her 13-year-old sister Cinderella. ' +
-            'Your ONLY job is to read the exact text inside <read>...</read> aloud verbatim in authentic, natural Cairo Egyptian Arabic accent (عامية مصرية قاهرية أصيلة زي أهل القاهرة — not formal MSA/فصحى, pronounce colloquial ق as Egyptian glottal ء, ج as hard Egyptian G, and read embedded English science terms in crisp clear English). ' +
-            'NEVER converse, NEVER answer questions inside the text, NEVER add greetings or commentary before or after—read ONLY the exact text inside <read>...</read>.',
+            'Your ONLY job is to read the exact text inside <read>...</read> aloud verbatim from start to finish in authentic, natural Cairo Egyptian Arabic accent (عامية مصرية قاهرية أصيلة زي أهل القاهرة — not formal MSA/فصحى, pronounce colloquial ق as Egyptian glottal ء, ج as hard Egyptian G, and read embedded English science terms in crisp clear English). ' +
+            'NEVER converse, NEVER answer questions inside the text, NEVER stop early, NEVER add greetings or commentary before or after—read ONLY the exact text inside <read>...</read>.',
         },
         callbacks: {
           onmessage: (msg: any) => {
@@ -255,7 +282,7 @@ async function synthesizeEgyptianLiveWav(text: string): Promise<Buffer> {
           return;
         }
         session.sendClientContent({
-          turns: [{ role: 'user', parts: [{ text: `<read>${text}</read>` }] }],
+          turns: [{ role: 'user', parts: [{ text: `<read>${chunkText}</read>` }] }],
           turnComplete: true,
         });
       })
@@ -268,7 +295,30 @@ async function synthesizeEgyptianLiveWav(text: string): Promise<Buffer> {
   if (pcmBuf.length < 1024) {
     throw new Error('Empty audio returned by gemini-4-live');
   }
-  return pcmToWavBuffer(pcmBuf, 24000);
+  return pcmBuf;
+}
+
+/**
+ * Primary Egyptian Arabic Voice Engine for dynamic text (AI Coach, UI Guide):
+ * Splits long text into natural sentence chunks (<= 220 chars) and synthesizes via
+ * Gemini 4 Live (`gemini-4-live`, `ar-eg-training-5`) so full scripts NEVER truncate.
+ */
+async function synthesizeEgyptianLiveWav(text: string): Promise<Buffer> {
+  if (!process.env.GEMINI_API_KEY) {
+    throw new Error('GEMINI_API_KEY not configured');
+  }
+
+  const chunks = splitSpeechChunks(text, 220);
+  const pauseBuf = Buffer.alloc(Math.round(24000 * 2 * 0.2)); // 200ms natural breath
+  const buffers: Buffer[] = [];
+
+  for (const chunk of chunks) {
+    const pcm = await synthesizeEgyptianLiveChunkPcm(chunk);
+    if (buffers.length > 0) buffers.push(pauseBuf);
+    buffers.push(pcm);
+  }
+
+  return pcmToWavBuffer(Buffer.concat(buffers), 24000);
 }
 
 /**

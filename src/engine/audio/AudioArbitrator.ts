@@ -14,7 +14,7 @@ import { safeCommitGate } from '../adaptive/SafeCommitGate';
  */
 
 export type AudioChannel = 'deep' | 'guide' | 'coach';
-export type AudioPlaybackMode = 'live-tts' | 'transcript' | null;
+export type AudioPlaybackMode = 'static-m4a' | 'live-tts' | 'transcript' | null;
 
 export interface ActiveAudioState {
   channel: AudioChannel | null;
@@ -29,6 +29,7 @@ export interface ActiveAudioState {
 
 type AudioListener = (state: ActiveAudioState) => void;
 
+const STATIC_AUDIO_CACHE_NAME = 'cinderella-audio-v4';
 const TTS_CACHE_NAME = 'cinderella-tts-v3';
 
 function hashTextKey(input: string): string {
@@ -193,9 +194,79 @@ class AudioArbitrator {
   }
 
   /**
-   * 2-step Live TTS Resolver with instant 0ms Cache Storage replay (`cinderella-tts-v2`):
-   * 1) Browser Cache Storage (`cinderella-tts-v2`) -> instant 0ms Blob URL (works offline!)
-   * 2) Online `POST /api/tts` (msedge-tts) -> accepts audio/mpeg or audio/wav, caches Blob & returns Blob URL
+   * Hybrid Step 1 — Pre-recorded static Egyptian Arabic lesson audio (.m4a):
+   * Instant 0ms playback from Cache Storage (`cinderella-audio-v4`) or static asset fetch.
+   */
+  private async resolveStaticAudioUrl(src: string, token: number): Promise<string | null> {
+    if (!src) return null;
+    const absUrl = (() => {
+      try {
+        return new URL(src, window.location.href).href;
+      } catch {
+        return src;
+      }
+    })();
+
+    // 1) Check Cache Storage first (works 100% offline)
+    if ('caches' in window) {
+      try {
+        const cache = await caches.open(STATIC_AUDIO_CACHE_NAME);
+        const hit = (await cache.match(absUrl)) || (await cache.match(src));
+        if (hit && hit.ok) {
+          const ct = (hit.headers.get('content-type') || '').toLowerCase();
+          if (!ct.includes('text/html')) {
+            const blob = await hit.blob();
+            if (blob.size > 4096) {
+              if (this.playToken !== token) return null;
+              this.currentBlobUrl = URL.createObjectURL(blob);
+              return this.currentBlobUrl;
+            }
+          }
+        }
+      } catch {}
+    }
+
+    // 2) Fetch bundled static .m4a file and cache it permanently for offline replay
+    const controller = new AbortController();
+    this.activeFetchAbort = controller;
+    const timer = window.setTimeout(() => controller.abort(), 10000);
+    try {
+      const res = await fetch(absUrl, { signal: controller.signal });
+      window.clearTimeout(timer);
+      if (this.activeFetchAbort === controller) this.activeFetchAbort = null;
+      if (this.playToken !== token) return null;
+      if (!res.ok) return null;
+
+      const ct = (res.headers.get('content-type') || '').toLowerCase();
+      if (ct.includes('text/html')) return null;
+
+      const blob = await res.blob();
+      if (blob.size <= 4096) return null;
+
+      if ('caches' in window) {
+        try {
+          const cache = await caches.open(STATIC_AUDIO_CACHE_NAME);
+          await cache.put(
+            absUrl,
+            new Response(blob, { headers: { 'Content-Type': blob.type || 'audio/mp4' } })
+          );
+        } catch {}
+      }
+
+      if (this.playToken !== token) return null;
+      this.currentBlobUrl = URL.createObjectURL(blob);
+      return this.currentBlobUrl;
+    } catch {
+      window.clearTimeout(timer);
+      if (this.activeFetchAbort === controller) this.activeFetchAbort = null;
+      return null;
+    }
+  }
+
+  /**
+   * 2-step Live TTS Resolver with instant 0ms Cache Storage replay (`cinderella-tts-v3`):
+   * 1) Browser Cache Storage (`cinderella-tts-v3`) -> instant 0ms Blob URL (works offline!)
+   * 2) Online `POST /api/tts` (gemini-4-live / msedge-tts) -> caches Blob & returns Blob URL
    */
   private async resolveLiveTtsUrl(
     text: string,
@@ -307,10 +378,24 @@ class AudioArbitrator {
     };
     this.emit();
 
-    const url = await this.resolveLiveTtsUrl(speechText, 'ar-EG', token);
-    if (this.playToken !== token) return;
+    let url: string | null = null;
+    let modeUsed: AudioPlaybackMode = null;
 
-    if (url) {
+    // Hybrid Step 1: Instant pre-recorded Cairo Egyptian Arabic lesson file (.m4a)
+    if (params.src) {
+      url = await this.resolveStaticAudioUrl(params.src, token);
+      if (this.playToken !== token) return;
+      if (url) modeUsed = 'static-m4a';
+    }
+
+    // Hybrid Step 2: Live online Cairo Egyptian TTS fallback (sentence-chunked, never truncates)
+    if (!url) {
+      url = await this.resolveLiveTtsUrl(speechText, 'ar-EG', token);
+      if (this.playToken !== token) return;
+      if (url) modeUsed = 'live-tts';
+    }
+
+    if (url && modeUsed) {
       const el = this.getAudioElement();
       el.src = url;
       this.state = {
@@ -320,7 +405,7 @@ class AudioArbitrator {
         isLoading: false,
         isPlaying: true,
         isTranscriptFallback: false,
-        playbackMode: 'live-tts',
+        playbackMode: modeUsed,
         progress: 0,
       };
       this.emit();

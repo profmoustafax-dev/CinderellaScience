@@ -126,6 +126,7 @@ export const LessonStage: React.FC<LessonStageProps> = ({ unitId, lessonId }) =>
     }
     setShowTranscript(true);
     void audioArbitrator.playDeepExplanation({
+      src: activeCard.deepAudio.src ? `${packBasePath}/${activeCard.deepAudio.src}` : undefined,
       durationSec: activeCard.deepAudio.durationSec,
       captionAr: 'شرح نورا الصوتي المفصّل',
       speechAr: activeCard.deepAudio.speechAr,
@@ -423,7 +424,8 @@ export const LessonStage: React.FC<LessonStageProps> = ({ unitId, lessonId }) =>
                     {isDeepLoading
                       ? 'بنجهّز صوت نورا بالعامية المصرية...'
                       : isDeepPlaying
-                        ? audioState.playbackMode === 'live-tts'
+                        ? audioState.playbackMode === 'static-m4a' ||
+                          audioState.playbackMode === 'live-tts'
                           ? 'شغّال دلوقتي بصوت نورا بالعامية المصرية...'
                           : 'النص الكامل شغّال أوفلاين بدون إنترنت'
                         : 'دوسي Play عشان تسمعي الشرح تاني'}

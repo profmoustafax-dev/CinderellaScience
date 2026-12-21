@@ -1,6 +1,7 @@
-/* Project Cinderella — Audited Relative-Scoped Offline-First Service Worker (v6.2 — Native Egyptian Live TTS Cache) */
+/* Project Cinderella — Audited Relative-Scoped Offline-First Service Worker (v6.3 — Hybrid Egyptian Audio + Live TTS) */
 const SHELL_CACHE = 'cinderella-shell-v6';
 const PACK_CACHE = 'cinderella-packs-v4';
+const AUDIO_CACHE = 'cinderella-audio-v4';
 const TTS_CACHE = 'cinderella-tts-v3';
 const IS_DEV_HOST =
   self.location.hostname.startsWith('ais-dev-') ||
@@ -114,7 +115,7 @@ self.addEventListener('activate', (event) => {
     );
     return;
   }
-  const allowed = new Set([SHELL_CACHE, PACK_CACHE, TTS_CACHE]);
+  const allowed = new Set([SHELL_CACHE, PACK_CACHE, AUDIO_CACHE, TTS_CACHE]);
   event.waitUntil(
     caches.keys().then((keys) =>
       Promise.all(
@@ -139,6 +140,26 @@ self.addEventListener('fetch', (event) => {
     url.searchParams.has('t') ||
     url.searchParams.has('v')
   ) {
+    return;
+  }
+
+  // Pre-recorded Egyptian Arabic lesson audio (.m4a): cache-first for instant offline playback
+  if (url.pathname.includes('/subjects/') && url.pathname.endsWith('.m4a')) {
+    event.respondWith(
+      caches.open(AUDIO_CACHE).then(async (audioCache) => {
+        const cached = await audioCache.match(req);
+        if (cached) return cached;
+        try {
+          const res = await fetch(req);
+          if (res.ok && res.status === 200) {
+            audioCache.put(req, res.clone());
+          }
+          return res;
+        } catch {
+          return new Response('Offline', { status: 503 });
+        }
+      })
+    );
     return;
   }
 
@@ -225,7 +246,7 @@ self.addEventListener('message', (event) => {
     );
   } else if (data.type === 'PURGE_AUDIO_ONLY') {
     event.waitUntil(
-      caches.delete(TTS_CACHE).then(() => {
+      Promise.all([caches.delete(TTS_CACHE), caches.delete(AUDIO_CACHE)]).then(() => {
         if (port) port.postMessage({ ok: true });
       })
     );

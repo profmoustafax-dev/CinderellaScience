@@ -626,13 +626,24 @@ export const useEngineStore = create<EngineState>((set, get) => ({
   },
 
   downloadUnitOffline: async (unitId) => {
-    const { manifest, packBasePath } = get();
+    const { manifest, units, packBasePath } = get();
     const u = manifest?.units.find((x) => x.unitId === unitId);
     if (!u) return;
     const urls = [`${packBasePath}/${u.dataFile}`, `${packBasePath}/manifest.json`, `${packBasePath}/glossary.json`];
-    await offlineManager.cacheUnitForOffline(urls, []);
+    const unitData = units[unitId];
+    const audioSet = new Set<string>();
+    if (unitData) {
+      for (const l of unitData.lessons) {
+        for (const c of l.cards) {
+          if (c.deepAudio?.src) {
+            audioSet.add(`${packBasePath}/${c.deepAudio.src}`);
+          }
+        }
+      }
+    }
+    await offlineManager.cacheUnitForOffline(urls, Array.from(audioSet));
     set((s) => ({ offlineUnits: { ...s.offlineUnits, [unitId]: true } }));
-    get().showToast('الوحدة جاهزة دلوقتي للمذاكرة أوفلاين بالكامل ✓');
+    get().showToast('الوحدة بصوت نورا المصري جاهزة دلوقتي للمذاكرة أوفلاين بالكامل ✓');
   },
 
   purgeAudioCache: async () => {
