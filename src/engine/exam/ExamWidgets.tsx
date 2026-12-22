@@ -4,6 +4,7 @@ import type { PracticeItem, RigorLevel } from '../types';
 import { RichText } from '../bidi/RichText';
 import { VisualAnchor } from '../visuals/VisualAnchor';
 import { MathUnitKeypad, TermKeyboard } from './CustomKeypads';
+import { VoiceInputButton } from './VoiceInputButton';
 import {
   gradeProblemSteps,
   gradeRubric,
@@ -418,12 +419,20 @@ export const ExamWidget: React.FC<ExamWidgetProps> = ({
             }}
             placeholder={
               item.format === 'scientific_term'
-                ? 'Write the exact English term...'
-                : 'Type or tap answer...'
+                ? 'Write or speak the exact English term...'
+                : 'Type or speak answer...'
             }
-            data-guide="اضغطي هنا لكتابة المصطلح العلمي بالإنجليزي بدقة"
+            data-guide="اضغطي هنا لكتابة المصطلح العلمي بالإنجليزي أو اضغطي Speak لقوله بصوتك"
             className="w-full bg-transparent outline-none text-base font-bold text-[var(--brand-primary)] tabular-nums"
           />
+          {!disabled && (
+            <VoiceInputButton
+              compact
+              language="en"
+              stripTrailingPunct
+              onTranscript={(spoken) => setTextVal(spoken)}
+            />
+          )}
           {textVal && !disabled && (
             <button
               type="button"
@@ -596,16 +605,26 @@ export const ExamWidget: React.FC<ExamWidgetProps> = ({
                     ))}
                   </div>
                 ) : (
-                  <input
-                    type="text"
-                    dir="ltr"
-                    disabled={disabled}
-                    autoComplete="off"
-                    value={tfCorrection}
-                    onChange={(e) => setTfCorrection(e.target.value)}
-                    placeholder="Type the correct word..."
-                    className="w-full min-h-[46px] px-3 rounded-xl bg-[var(--bg-subtle)] border border-[var(--brand-primary)]/40 text-sm font-bold text-[var(--ink-primary)]"
-                  />
+                  <div className="flex items-center gap-1.5">
+                    <input
+                      type="text"
+                      dir="ltr"
+                      disabled={disabled}
+                      autoComplete="off"
+                      value={tfCorrection}
+                      onChange={(e) => setTfCorrection(e.target.value)}
+                      placeholder="Type or speak the correct word..."
+                      className="flex-1 min-w-0 min-h-[46px] px-3 rounded-xl bg-[var(--bg-subtle)] border border-[var(--brand-primary)]/40 text-sm font-bold text-[var(--ink-primary)]"
+                    />
+                    {!disabled && (
+                      <VoiceInputButton
+                        compact
+                        language="en"
+                        stripTrailingPunct
+                        onTranscript={(spoken) => setTfCorrection(spoken)}
+                      />
+                    )}
+                  </div>
                 )}
               </div>
             )}
@@ -621,8 +640,19 @@ export const ExamWidget: React.FC<ExamWidgetProps> = ({
       <div className="space-y-2.5 w-full" dir="ltr">
         {figureBanner}
         <div className="surface-card p-3 space-y-2">
-          <div className="text-xs font-extrabold text-[var(--brand-primary)]">
-            {item.reasonFramePrefix ?? 'Because ...'}
+          <div className="flex items-center justify-between gap-2">
+            <div className="text-xs font-extrabold text-[var(--brand-primary)]">
+              {item.reasonFramePrefix ?? 'Because ...'}
+            </div>
+            {!disabled && !(rigor === 'SUPPORT_LEVEL' && (item.supportClauseChips ?? []).length > 0) && (
+              <VoiceInputButton
+                compact
+                language="en"
+                onTranscript={(spoken) =>
+                  setReasonText((prev) => (prev.trim() ? `${prev.trim()} ${spoken}` : spoken))
+                }
+              />
+            )}
           </div>
           {rigor === 'SUPPORT_LEVEL' && (item.supportClauseChips ?? []).length > 0 ? (
             <div className="space-y-2">
@@ -712,15 +742,26 @@ export const ExamWidget: React.FC<ExamWidgetProps> = ({
             </button>
           ))}
         </div>
-        <input
-          type="text"
-          dir="ltr"
-          disabled={disabled}
-          value={consequenceText}
-          onChange={(e) => setConsequenceText(e.target.value)}
-          placeholder="Add brief explanation (optional if clear)..."
-          className="w-full min-h-[44px] px-3 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-sm text-[var(--ink-primary)]"
-        />
+        <div className="flex items-center gap-1.5">
+          <input
+            type="text"
+            dir="ltr"
+            disabled={disabled}
+            value={consequenceText}
+            onChange={(e) => setConsequenceText(e.target.value)}
+            placeholder="Write or speak brief explanation..."
+            className="flex-1 min-w-0 min-h-[44px] px-3 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-sm text-[var(--ink-primary)]"
+          />
+          {!disabled && (
+            <VoiceInputButton
+              compact
+              language="en"
+              onTranscript={(spoken) =>
+                setConsequenceText((prev) => (prev.trim() ? `${prev.trim()} ${spoken}` : spoken))
+              }
+            />
+          )}
+        </div>
       </div>
     );
   }
@@ -803,15 +844,27 @@ export const ExamWidget: React.FC<ExamWidgetProps> = ({
                 ))}
               </div>
             ) : (
-              <input
-                type="text"
-                dir="ltr"
-                disabled={disabled}
-                value={ans.left}
-                onChange={(e) => setSide('left', e.target.value)}
-                placeholder="Write value..."
-                className="w-full min-h-[44px] px-2.5 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-hairline)] text-xs font-bold"
-              />
+              <div className="space-y-1">
+                <input
+                  type="text"
+                  dir="ltr"
+                  disabled={disabled}
+                  value={ans.left}
+                  onChange={(e) => setSide('left', e.target.value)}
+                  placeholder="Write or speak..."
+                  className="w-full min-h-[44px] px-2.5 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-hairline)] text-xs font-bold"
+                />
+                {!disabled && (
+                  <div className="flex justify-end">
+                    <VoiceInputButton
+                      compact
+                      language="en"
+                      stripTrailingPunct
+                      onTranscript={(spoken) => setSide('left', spoken)}
+                    />
+                  </div>
+                )}
+              </div>
             )}
           </div>
 
@@ -841,15 +894,27 @@ export const ExamWidget: React.FC<ExamWidgetProps> = ({
                 ))}
               </div>
             ) : (
-              <input
-                type="text"
-                dir="ltr"
-                disabled={disabled}
-                value={ans.right}
-                onChange={(e) => setSide('right', e.target.value)}
-                placeholder="Write value..."
-                className="w-full min-h-[44px] px-2.5 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-hairline)] text-xs font-bold"
-              />
+              <div className="space-y-1">
+                <input
+                  type="text"
+                  dir="ltr"
+                  disabled={disabled}
+                  value={ans.right}
+                  onChange={(e) => setSide('right', e.target.value)}
+                  placeholder="Write or speak..."
+                  className="w-full min-h-[44px] px-2.5 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-hairline)] text-xs font-bold"
+                />
+                {!disabled && (
+                  <div className="flex justify-end">
+                    <VoiceInputButton
+                      compact
+                      language="en"
+                      stripTrailingPunct
+                      onTranscript={(spoken) => setSide('right', spoken)}
+                    />
+                  </div>
+                )}
+              </div>
             )}
           </div>
         </div>

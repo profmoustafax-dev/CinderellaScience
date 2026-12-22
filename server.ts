@@ -5,6 +5,7 @@ import { fileURLToPath } from 'url';
 import { getTtsHealthInfo, handleTtsRequest } from './server/handlers/ttsHandler.ts';
 import { getAiRouterHealth } from './server/handlers/aiRouter.ts';
 import { handleCoachRequest } from './server/handlers/coachHandler.ts';
+import { getSttHealthInfo, handleSttRequest } from './server/handlers/sttHandler.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -14,7 +15,7 @@ const IS_PROD = process.env.NODE_ENV === 'production';
 
 async function startServer() {
   const app = express();
-  app.use(express.json({ limit: '1mb' }));
+  app.use(express.json({ limit: '4mb' }));
 
   app.get('/api/health', (_req, res) => {
     res.json({
@@ -22,6 +23,7 @@ async function startServer() {
       runtime: 'express-local',
       ...getAiRouterHealth(),
       ...getTtsHealthInfo(),
+      ...getSttHealthInfo(),
     });
   });
 
@@ -41,6 +43,11 @@ async function startServer() {
 
   app.post('/api/coach', async (req, res) => {
     const result = await handleCoachRequest(req.body);
+    res.status(result.status).json(result.json);
+  });
+
+  app.post('/api/stt', async (req, res) => {
+    const result = await handleSttRequest(req.body);
     res.status(result.status).json(result.json);
   });
 
