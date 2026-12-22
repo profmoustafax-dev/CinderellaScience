@@ -45,6 +45,7 @@ Apply these exact rules on initial build and **preserve them untouched on ALL fu
   * **Botanical Emerald (`#248F68`):** Verified rule, final answer, or model exam takeaway.
   * **Warm Amber (`#D9822B`):** Subtle distinction / watch-out clue (e.g., `ألف الوصل` vs `همزة القطع`, sign flip, or unit check).
 * **Audio-to-Whiteboard Synchronization:** Nora's uncapped Cairo Egyptian Arabic audio MUST explicitly guide Cinderella's eyes across the whiteboard's colors and arrows.
+* **Strict MOE Textbook Math/Science Typesetting Law:** **NEVER** render raw ASCII/programming notation like `2^(x-1)`, `a*b`, `sqrt(...)`, or flat `(a+b)/(c+d)` anywhere in UI cards, exams, or SVG whiteboards! Always use true raised superscripts (KaTeX / HTML `<sup>` / SVG `<tspan baselineShift="super">`), true stacked horizontal fractions, proper `×` / `−`, and proper chemical subscripts (`H₂O`, `CO₂`).
 
 ### LOCK D — Two Permanently Pinned Top-Bar AI Assistants (Always Visible Across Every Screen)
 Every screen's sticky Top Bar MUST permanently pin **two distinct, compact AI assistant buttons** backed by our shared Vercel `fra1` `POST /api/coach` bridge (`studentAlias: "Cinderella"`, `subjectId`, with offline fallback):
