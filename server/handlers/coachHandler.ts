@@ -118,7 +118,11 @@ Original Audio Explanation: ${currentAudioScript || '(none)'}
 Visible App Buttons/Controls: ${JSON.stringify(visibleControls)}
 Aser's Question: ${question}`;
 
-      const routed = await routeAiJsonCall('fast_nudge', sysTutor, userTutor);
+      const routed = await routeAiJsonCall({
+        mode: 'fast_nudge',
+        systemInstruction: sysTutor,
+        userPrompt: userTutor,
+      });
       if (routed.ok && routed.json && typeof routed.json === 'object') {
         const j = routed.json as { answerAr?: unknown; speakableScriptAr?: unknown; englishTermsUsed?: unknown };
         const answerAr = String(j.answerAr || '').trim();
@@ -193,7 +197,11 @@ Weak Archetypes (need repair): ${JSON.stringify(weakArchetypes)}
 Unstudied Archetypes (not covered yet): ${JSON.stringify(unstudiedArchetypes)}
 Recent Traps: ${JSON.stringify(recentTraps)}`;
 
-      const routed = await routeAiJsonCall('fast_nudge', sysPlan, userPlan);
+      const routed = await routeAiJsonCall({
+        mode: 'fast_nudge',
+        systemInstruction: sysPlan,
+        userPrompt: userPlan,
+      });
       if (routed.ok && routed.json && typeof routed.json === 'object') {
         const j = routed.json as {
           headlineAr?: unknown;
@@ -250,7 +258,11 @@ Score so far: ${earnedMarks} / ${maxMarks} marks
 Trap code: ${trapCode}
 Failed step: ${failedStep}`;
 
-      const routed = await routeAiJsonCall('fast_nudge', sysTip, userTip);
+      const routed = await routeAiJsonCall({
+        mode: 'fast_nudge',
+        systemInstruction: sysTip,
+        userPrompt: userTip,
+      });
       if (routed.ok && routed.json && typeof routed.json === 'object') {
         const tipAr = String((routed.json as { tipAr?: unknown }).tipAr || '').trim();
         if (tipAr) {
