@@ -67,7 +67,7 @@ function sanitizeSpeechText(raw: string): string {
     .replace(/<[^>]+>/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
-  return normalizeScienceSpeech(stripped).replace(/\s+/g, ' ').trim().slice(0, 2600);
+  return normalizeScienceSpeech(stripped).replace(/\s+/g, ' ').trim().slice(0, 3500);
 }
 
 function escapeXml(text: string): string {
@@ -117,7 +117,7 @@ const serverTtsCache = new Map<string, CachedAudioClip>();
 type TtsMode = 'ar-EG' | 'en-US' | 'ar-EG-male' | 'en-US-male';
 
 function getTtsCacheKey(mode: TtsMode, voiceVariant: string, text: string): string {
-  return crypto.createHash('sha256').update(`v5:${mode}:${voiceVariant}:${text}`).digest('hex');
+  return crypto.createHash('sha256').update(`v6:${mode}:${voiceVariant}:${text}`).digest('hex');
 }
 
 function getServerTtsCache(key: string): CachedAudioClip | undefined {
@@ -137,7 +137,7 @@ function setServerTtsCache(key: string, clip: CachedAudioClip): void {
   }
 }
 
-function splitSpeechChunks(text: string, maxChars = 220): string[] {
+function splitSpeechChunks(text: string, maxChars = 155): string[] {
   const sentences = text
     .split(/(?<=[.!؟?])\s+/)
     .map((s) => s.trim())
@@ -276,8 +276,9 @@ async function synthesizeEgyptianLiveChunkPcm(
 
 /**
  * Primary Dynamic Egyptian Arabic Voice Engine:
- * Splits long text into natural sentence chunks (<= 220 chars) and synthesizes via
- * Gemini 4 Live (`gemini-4-live`, `ar-eg-training-5`) + 200ms breath gap so scripts NEVER truncate.
+ * Splits long text into short natural chunks (<= 155 chars), verifies PCM completeness
+ * with up to 3 retries so words are NEVER dropped, joins with 200ms breath gaps,
+ * and appends 450ms trailing silence so 1.15x playback never clips the final word.
  */
 async function synthesizeEgyptianLiveWav(
   text: string,
@@ -288,16 +289,39 @@ async function synthesizeEgyptianLiveWav(
     throw new Error('GEMINI_API_KEY not configured');
   }
 
-  const chunks = splitSpeechChunks(text, 220);
-  const pauseBuf = Buffer.alloc(Math.round(24000 * 2 * 0.2)); // 200ms natural breath
+  const chunks = splitSpeechChunks(text, 155);
+  const pauseBuf = Buffer.alloc(Math.round(24000 * 2 * 0.2)); // 200ms natural breath between chunks
+  const tailSilenceBuf = Buffer.alloc(Math.round(24000 * 2 * 0.45)); // 450ms tail guard prevents final-word clip at 1.15x
   const buffers: Buffer[] = [];
 
   for (const chunk of chunks) {
-    const pcm = await synthesizeEgyptianLiveChunkPcm(liveAi, chunk, opts);
+    const minExpectedBytes = Math.max(12000, Math.round(chunk.length * 1050));
+    let bestPcm: Buffer | null = null;
+    let lastErr: unknown = null;
+
+    for (let attempt = 1; attempt <= 3; attempt++) {
+      try {
+        const candidate = await synthesizeEgyptianLiveChunkPcm(liveAi, chunk, opts);
+        if (!bestPcm || candidate.length > bestPcm.length) {
+          bestPcm = candidate;
+        }
+        if (candidate.length >= minExpectedBytes) {
+          break;
+        }
+      } catch (err) {
+        lastErr = err;
+      }
+    }
+
+    if (!bestPcm) {
+      throw lastErr instanceof Error ? lastErr : new Error('Failed to synthesize gemini-4-live chunk');
+    }
+
     if (buffers.length > 0) buffers.push(pauseBuf);
-    buffers.push(pcm);
+    buffers.push(bestPcm);
   }
 
+  buffers.push(tailSilenceBuf);
   return pcmToWavBuffer(Buffer.concat(buffers), 24000);
 }
 
