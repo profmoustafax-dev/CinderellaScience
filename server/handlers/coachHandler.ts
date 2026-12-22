@@ -76,6 +76,49 @@ export interface CoachHandlerResult {
 export async function handleCoachRequest(body: unknown): Promise<CoachHandlerResult> {
   try {
     const payload = (body && typeof body === 'object' ? body : {}) as Record<string, unknown>;
+
+    // Fast-path for Project Aser tactical step-level Wise Feedback (`{ archetypeId, trapCode, failedStep } -> { tipAr }`)
+    if (!payload.telemetry && typeof payload.archetypeId === 'string' && payload.archetypeId.trim()) {
+      const subjectId = typeof payload.subjectId === 'string' ? payload.subjectId.trim().slice(0, 60) : 'math-prep3';
+      const archetypeId = payload.archetypeId.trim().slice(0, 40);
+      const archetypeTitle = String(payload.archetypeTitle || archetypeId).slice(0, 120);
+      const earnedMarks = Number(payload.earnedMarks ?? 0);
+      const maxMarks = Number(payload.maxMarks ?? 3);
+      const trapCode = String(payload.trapCode || 'general_step').slice(0, 80);
+      const failedStep = String(payload.failedStep || 'Verification step').slice(0, 160);
+
+      const sysTip = `You are a calm, sharp 24-year-old Cairo older-brother exam tactician mentoring Aser (آسر), a 16-year-old Egyptian boy preparing for Prep 3 Official Language Schools (${subjectId}).
+Return ONLY valid raw JSON: {"tipAr": "..."}
+Rules for tipAr:
+- Strictly <= 45 words in calm, direct MASCULINE SINGULAR Cairo Egyptian Arabic (عامية مصرية قاهرية ذكورية محترمة: "بص يا آسر، ...").
+- NEVER stiff MSA (فصحى), NEVER baby-talk ("شاطر", "يا بطل"), NEVER mention "Grade 6/7/8" or "remedial".
+- Follow the 3-beat Wise Feedback structure: [1. Credit earned marks] -> [2. Name the exact exam trap] -> [3. One concrete immediate fix for the failed step]. Keep Math/Science technical terms in exact English.`;
+
+      const userTip = `Archetype: ${archetypeId} (${archetypeTitle})
+Score so far: ${earnedMarks} / ${maxMarks} marks
+Trap code: ${trapCode}
+Failed step: ${failedStep}`;
+
+      const routed = await routeAiJsonCall('fast_nudge', sysTip, userTip);
+      if (routed.ok && routed.json && typeof routed.json === 'object') {
+        const tipAr = String((routed.json as { tipAr?: unknown }).tipAr || '').trim();
+        if (tipAr) {
+          return {
+            status: 200,
+            json: { ok: true, tipAr, _meta: { provider: routed.provider, model: routed.model, tier: routed.tier } },
+          };
+        }
+      }
+      return {
+        status: 200,
+        json: {
+          ok: true,
+          tipAr: `بص يا آسر، إنت ضمنت ${earnedMarks} من ${maxMarks} درجات بالفعل. ركّز بس في خطوة "${failedStep}"، ظبّط الفخ ده وجرّب تعدّلها تاني عشان تقفل الدرجة كاملة.`,
+          _meta: { provider: 'local-fallback', tier: 'local-fallback' },
+        },
+      };
+    }
+
     if (!payload.telemetry) {
       return {
         status: 400,
