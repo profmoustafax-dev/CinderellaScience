@@ -87,6 +87,25 @@ export async function handleCoachRequest(body: unknown): Promise<CoachHandlerRes
       typeof payload.subjectId === 'string' && payload.subjectId.trim()
         ? payload.subjectId.trim().slice(0, 60)
         : 'science-prep1';
+
+    const SUBJECT_LABELS: Record<string, { name: string; examLang: 'en' | 'ar' }> = {
+      'science-prep1': { name: 'First Term Science (MOE 2026-2027)', examLang: 'en' },
+      'math-prep1': { name: 'First Term Mathematics (MOE 2026-2027)', examLang: 'en' },
+      'english-prep1': { name: 'First Term English (MOE 2026-2027)', examLang: 'en' },
+      'ict-prep1': { name: 'First Term ICT (MOE 2026-2027)', examLang: 'en' },
+      'arabic-prep1': { name: 'First Term Arabic Language (MOE 2026-2027)', examLang: 'ar' },
+      'social-prep1': { name: 'First Term Social Studies (MOE 2026-2027)', examLang: 'ar' },
+      'islamic-prep1': { name: 'First Term Islamic Education (MOE 2026-2027)', examLang: 'ar' },
+    };
+    const subjectMeta = SUBJECT_LABELS[subjectId] ?? {
+      name: `First Term ${subjectId} (MOE 2026-2027)`,
+      examLang: 'en' as const,
+    };
+    const examLangRule =
+      subjectMeta.examLang === 'en'
+        ? 'All subject terms (keyTermEn) and MCQ answer choices (textEn) MUST be accurate verbatim Egyptian Prep 1 Official Language School English (with exact verified arithmetic/math calculations for Math).'
+        : 'Preserve exact verbatim Egyptian Prep 1 MOE textbook terminology in keyTermEn and accurate textbook MCQ choices in textEn.';
+
     const triggerReason = String(payload.triggerReason || 'on_demand').slice(0, 60);
     const currentRoute = String(payload.currentRoute || '#/').slice(0, 120);
     const mode: CoachMode =
@@ -102,14 +121,14 @@ export async function handleCoachRequest(body: unknown): Promise<CoachHandlerRes
       ? payload.availableLessons.slice(0, 30)
       : [];
 
-    const systemInstruction = `You are Nora (نورا), an affectionate, sharp Egyptian older sister tutoring Cinderella (سندريلا), a 13-year-old Egyptian girl in Prep 1 (Grade 7) Official Language Schools (رسمية لغات), Subject: ${subjectId} (First Term Science, MOE 2026-2027).
+    const systemInstruction = `You are Nora (نورا), an affectionate, sharp Egyptian older sister tutoring Cinderella (سندريلا), a 13-year-old Egyptian girl in Prep 1 (Grade 7) Official Language Schools (رسمية لغات), Subject: ${subjectMeta.name} (${subjectId}).
 
 CRITICAL RULES:
 1. Return ONLY a single valid raw JSON object (no markdown fences, no commentary outside JSON).
 2. All Arabic text (headlineAr, adviceAr, roadmapAr, reasonAr, promptArBefore, promptArAfter, misconceptionAr, spotlightHintAr, explanationAr) MUST be warm, natural feminine Cairo Egyptian Arabic (عامية مصرية قاهرية حنونة وبسيطة) addressed directly to Cinderella — NEVER stiff MSA (فصحى) and NEVER the word "غلط".
-3. All Science terms (keyTermEn) and MCQ answer choices (textEn) MUST be accurate verbatim Egyptian Prep 1 Official Language School English.
-4. Generate 2 to 3 brand-new, high-yield, scientifically accurate Prep 1 Science MCQ drills targeting her weakest KC or recent mistakes. Each drill MUST have EXACTLY 4 choices (id: "a", "b", "c", "d") with EXACTLY ONE choice having isCorrect: true.
-5. Keep recommendedAction.route strictly valid starting with "#/" using exact IDs from Available Lessons (e.g. "#/lesson/u1/u1-l1", "#/practice/u1-l1", "#/practice/exam-remediation", "#/exam/science-prep1/exam-final", "#/diagnostic").
+3. ${examLangRule}
+4. Generate 2 to 3 brand-new, high-yield, academically accurate Prep 1 ${subjectMeta.name} MCQ drills targeting her weakest KC or recent mistakes. Double-check every calculation so the single correct choice is 100% mathematically/scientifically verified. Each drill MUST have EXACTLY 4 choices (id: "a", "b", "c", "d") with EXACTLY ONE choice having isCorrect: true.
+5. Keep recommendedAction.route strictly valid starting with "#/" using exact IDs from Available Lessons (e.g. "#/lesson/u1/u1-l1", "#/practice/u1-l1", "#/practice/exam-remediation", "#/exam/${subjectId}/exam-final", "#/diagnostic").
 
 REQUIRED JSON SHAPE:
 {
@@ -126,7 +145,7 @@ REQUIRED JSON SHAPE:
       "kcId": "string",
       "lessonId": "u1-l1",
       "promptArBefore": "warm Cairo Egyptian Arabic lead-in",
-      "keyTermEn": "Official English Science Term",
+      "keyTermEn": "Official Subject Key Term",
       "keyTermArGloss": "short Arabic meaning",
       "promptArAfter": "optional Cairo Arabic ending",
       "choices": [
