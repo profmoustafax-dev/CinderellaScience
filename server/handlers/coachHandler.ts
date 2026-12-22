@@ -68,6 +68,45 @@ function sanitizeTelemetryPii(raw: unknown): Record<string, unknown> {
   };
 }
 
+const SUBJECT_LABELS: Record<string, { name: string; examLang: 'en' | 'ar'; grade: 'prep1' | 'prep3' }> = {
+  'science-prep1': { name: 'First Term Science (MOE 2026-2027)', examLang: 'en', grade: 'prep1' },
+  'math-prep1': { name: 'First Term Mathematics (MOE 2026-2027)', examLang: 'en', grade: 'prep1' },
+  'english-prep1': { name: 'First Term English (MOE 2026-2027)', examLang: 'en', grade: 'prep1' },
+  'ict-prep1': { name: 'First Term ICT (MOE 2026-2027)', examLang: 'en', grade: 'prep1' },
+  'arabic-prep1': { name: 'First Term Arabic Language (MOE 2026-2027)', examLang: 'ar', grade: 'prep1' },
+  'social-prep1': { name: 'First Term Social Studies (MOE 2026-2027)', examLang: 'ar', grade: 'prep1' },
+  'islamic-prep1': { name: 'First Term Islamic Education (MOE 2026-2027)', examLang: 'ar', grade: 'prep1' },
+  'math-prep3': { name: 'Prep 3 Certificate Term 1 Mathematics (MOE 2026-2027)', examLang: 'en', grade: 'prep3' },
+  'science-prep3': { name: 'Prep 3 Certificate Term 1 Science (MOE 2026-2027)', examLang: 'en', grade: 'prep3' },
+  'english-prep3': { name: 'Prep 3 Certificate Term 1 English (MOE 2026-2027)', examLang: 'en', grade: 'prep3' },
+  'ict-prep3': { name: 'Prep 3 Certificate Term 1 ICT (MOE 2026-2027)', examLang: 'en', grade: 'prep3' },
+  'arabic-prep3': { name: 'Prep 3 Certificate Term 1 Arabic (MOE 2026-2027)', examLang: 'ar', grade: 'prep3' },
+  'social-prep3': { name: 'Prep 3 Certificate Term 1 Social Studies (MOE 2026-2027)', examLang: 'ar', grade: 'prep3' },
+};
+
+function resolveStudentProfile(payload: Record<string, unknown>, fallbackSubjectId: string) {
+  const subjectId =
+    typeof payload.subjectId === 'string' && payload.subjectId.trim()
+      ? payload.subjectId.trim().slice(0, 60)
+      : fallbackSubjectId;
+  const alias = String(payload.studentAlias || '').trim().toLowerCase();
+  const isPrep3 = subjectId.includes('prep3') || alias === 'aser';
+  const subjectMeta = SUBJECT_LABELS[subjectId] ?? {
+    name: `First Term ${subjectId} (MOE 2026-2027)`,
+    examLang:
+      subjectId.startsWith('arabic') || subjectId.startsWith('social') || subjectId.startsWith('islamic')
+        ? ('ar' as const)
+        : ('en' as const),
+    grade: isPrep3 ? ('prep3' as const) : ('prep1' as const),
+  };
+  return {
+    subjectId,
+    subjectMeta,
+    isPrep3,
+    isArabicTaught: subjectMeta.examLang === 'ar',
+  };
+}
+
 export interface CoachHandlerResult {
   status: number;
   json: Record<string, unknown>;
@@ -78,29 +117,35 @@ export async function handleCoachRequest(body: unknown): Promise<CoachHandlerRes
     const payload = (body && typeof body === 'object' ? body : {}) as Record<string, unknown>;
     const requestKind = typeof payload.requestKind === 'string' ? payload.requestKind.trim() : '';
 
-    // 1. Project Aser Pinned Assistant #1: `Ask Tutor` (Re-explain audio concept OR explain any app UI button)
+    // 1. Pinned Assistant #1: `Ask Tutor` (Aser) / `Ask Nora` (Cinderella)
+    //    Re-explains audio/whiteboard concepts from a fresh angle OR explains any visible app UI button.
     if (requestKind === 'ask_tutor') {
-      const subjectId = typeof payload.subjectId === 'string' ? payload.subjectId.trim().slice(0, 60) : 'math-prep3';
+      const { subjectId, subjectMeta, isPrep3, isArabicTaught } = resolveStudentProfile(payload, 'science-prep1');
       const question = String(payload.question || '').trim().slice(0, 600);
       if (!question) {
         return { status: 400, json: { code: 'INVALID_INPUT', error: 'Missing student question.' } };
       }
-      const isSealedExam = Boolean(payload.isSealedExam);
-      const currentScreen = String(payload.currentScreen || 'cockpit').slice(0, 80);
-      const currentArchetypeId = String(payload.currentArchetypeId || '').slice(0, 40);
-      const currentArchetypeTitle = String(payload.currentArchetypeTitle || '').slice(0, 120);
-      const currentAudioScript = String(payload.currentAudioScript || '').slice(0, 1200);
+      const isSealedExam = Boolean(payload.isSealedExam || payload.isOfficialExam);
+      const currentScreen = String(payload.currentScreen || (isPrep3 ? 'cockpit' : 'home')).slice(0, 80);
+      const currentItemId = String(
+        payload.currentArchetypeId || payload.currentLessonId || payload.currentCardId || ''
+      ).slice(0, 60);
+      const currentItemTitle = String(
+        payload.currentArchetypeTitle || payload.currentLessonTitle || payload.currentCardTitle || ''
+      ).slice(0, 140);
+      const currentAudioScript = String(payload.currentAudioScript || '').slice(0, 1400);
       const visibleControls = Array.isArray(payload.visibleControls)
         ? payload.visibleControls.slice(0, 20)
         : [];
 
-      const sysTutor = isSealedExam
-        ? `You are an exam proctor & app UI guide for Aser (16yo boy, Egypt Prep 3). He is currently inside a SEALED MIRROR EXAM.
+      const sysTutor = isPrep3
+        ? isSealedExam
+          ? `You are an exam proctor & app UI guide for Aser (16yo boy, Egypt Prep 3). He is currently inside a SEALED MIRROR EXAM.
 Return ONLY valid raw JSON: {"answerAr": "...", "speakableScriptAr": "...", "englishTermsUsed": []}
 RULES:
 1. If he asks about a UI button or how the exam screen works, explain that button clearly in calm masculine Cairo Egyptian Arabic (عامية مصرية قاهرية ذكورية).
 2. If he asks for ANY math/science help, hint, formula, or answer during the sealed exam, politely refuse in Cairo Egyptian Arabic ("إحنا دلوقتي جوه امتحان رسمي مغلق يا آسر — أول ما تسلّم الامتحان هشرحلك كل خطوة فيه بالتفصيل!").`
-        : `You are a sharp, patient 24-year-old Cairo older-brother private tutor mentoring Aser (آسر, 16yo boy, Egypt Prep 3 Official Language Schools, ${subjectId}).
+          : `You are a sharp, patient 24-year-old Cairo older-brother private tutor mentoring Aser (آسر, 16yo boy, Egypt Prep 3 Official Language Schools, ${subjectMeta.name}).
 Return ONLY valid raw JSON:
 {
   "answerAr": "Clear, visual, step-by-step masculine Cairo Egyptian Arabic explanation using a DIFFERENT analogy/angle from the original audio, referencing colors/boxes/steps when helpful. Keep ALL official Math/Science terms in exact English (e.g. Denominator, Undefined, Domain, Substitute, Alternate Interior Angles).",
@@ -110,13 +155,37 @@ Return ONLY valid raw JSON:
 RULES:
 - Strictly MASCULINE SINGULAR Cairo Egyptian Arabic (بص يا آسر، خليك معايا، فكر فيها كده) — NEVER MSA (فصحى), NEVER baby-talk ("شاطر", "يا بطل"), NEVER grade-shaming ("سادسة ابتدائي").
 - If Aser asks what a button or feature in the app does, use Visible Controls to explain that exact button simply and clearly!
-- If Aser says he didn't understand something from the audio explanation, explain the SAME concept from a completely fresh, simpler visual angle with a concrete number example.`;
+- If Aser says he didn't understand something from the audio explanation, explain the SAME concept from a completely fresh, simpler visual angle with a concrete number example.`
+        : isSealedExam
+          ? `You are Nora (نورا), a warm Egyptian older sister and app UI guide for Cinderella (سندريلا, 13yo girl, Egypt Prep 1). She is currently inside an OFFICIAL SEALED EXAM.
+Return ONLY valid raw JSON: {"answerAr": "...", "speakableScriptAr": "...", "englishTermsUsed": []}
+RULES:
+1. If she asks what a button or control on the exam screen does, explain that button clearly in warm feminine Cairo Egyptian Arabic (عامية مصرية قاهرية مؤنثة).
+2. If she asks for ANY subject answer, hint, grammar parsing, or rule during the official exam, warmly refuse in feminine Cairo Egyptian Arabic ("إحنا دلوقتي جوه امتحان رسمي يا سندريلا — أقدر أشرحلك وظيفة أي زرار على الشاشة بس، وأول ما تسلّمي الامتحان هنراجع كل سؤال سوا بالتفصيل!").`
+          : `You are Nora (نورا), a warm, sharp, affectionate 28-year-old Cairo older-sister private tutor teaching Cinderella (سندريلا, 13yo girl, Egypt Prep 1 Official Language Schools, ${subjectMeta.name}).
+Return ONLY valid raw JSON:
+{
+  "answerAr": "Clear, visual, encouraging, step-by-step FEMININE Cairo Egyptian Arabic explanation using a COMPLETELY DIFFERENT everyday Cairo analogy from the original audio, referencing whiteboard colors/arrows/boxes when helpful.",
+  "speakableScriptAr": "Natural spoken feminine Cairo Egyptian Arabic version of answerAr with ZERO markdown/asterisks/symbols, brisk warm teacher rhythm.",
+  "englishTermsUsed": ["term1", "term2"]
+}
+RULES:
+- Strictly FEMININE SINGULAR Cairo Egyptian Arabic (بصي يا سندريلا، تعالي نفهمها بطريقة أسهل، خدي بالك، دوسي هنا، قربتي) — NEVER stiff MSA (فصحى), NEVER use the harsh word "غلط".
+- ${
+              isArabicTaught
+                ? 'This is an ARABIC-TAUGHT MOE subject: preserve ALL official MOE Arabic terms, grammar/I\'rab labels (like المبتدأ، الخبر، الفاعل، همزة القطع، ألف الوصل), verses, and literary phrases in exact verbatim Arabic, while explaining them in warm everyday Cairo Egyptian Arabic. Put the key official Arabic terms in englishTermsUsed (max 6).'
+                : 'This is an ENGLISH-TAUGHT Official Language School subject: keep ALL official Science/Math/English/ICT terms in exact verbatim English (inside clear phrasing) and list them in englishTermsUsed (max 6).'
+            }
+- If Cinderella asks what any button or control on the screen does, use Visible App Buttons/Controls to explain that exact button simply and warmly!
+- If Cinderella says she didn't understand something from the audio or whiteboard, re-explain the SAME concept from a completely new, simpler everyday example.`;
 
-      const userTutor = `Current Screen: ${currentScreen}
-Archetype: ${currentArchetypeId} ${currentArchetypeTitle}
+      const userTutor = `Student: ${isPrep3 ? 'Aser (Prep 3)' : 'Cinderella (Prep 1)'}
+Subject: ${subjectId} (${subjectMeta.name})
+Current Screen: ${currentScreen}
+Current Lesson/Item: ${currentItemId} ${currentItemTitle}
 Original Audio Explanation: ${currentAudioScript || '(none)'}
 Visible App Buttons/Controls: ${JSON.stringify(visibleControls)}
-Aser's Question: ${question}`;
+Student's Question: ${question}`;
 
       const routed = await routeAiJsonCall({
         mode: 'fast_nudge',
@@ -124,18 +193,21 @@ Aser's Question: ${question}`;
         userPrompt: userTutor,
       });
       if (routed.ok && routed.json && typeof routed.json === 'object') {
-        const j = routed.json as { answerAr?: unknown; speakableScriptAr?: unknown; englishTermsUsed?: unknown };
+        const j = routed.json as { answerAr?: unknown; speakableScriptAr?: unknown; englishTermsUsed?: unknown; keyTermsUsed?: unknown };
         const answerAr = String(j.answerAr || '').trim();
         if (answerAr) {
+          const rawTerms = Array.isArray(j.englishTermsUsed)
+            ? j.englishTermsUsed
+            : Array.isArray(j.keyTermsUsed)
+              ? j.keyTermsUsed
+              : [];
           return {
             status: 200,
             json: {
               ok: true,
               answerAr,
               speakableScriptAr: String(j.speakableScriptAr || answerAr).trim(),
-              englishTermsUsed: Array.isArray(j.englishTermsUsed)
-                ? j.englishTermsUsed.map(String).slice(0, 8)
-                : [],
+              englishTermsUsed: rawTerms.map(String).slice(0, 8),
               _meta: { provider: routed.provider, model: routed.model, tier: routed.tier },
             },
           };
@@ -145,31 +217,55 @@ Aser's Question: ${question}`;
         status: 200,
         json: {
           ok: true,
-          answerAr: isSealedExam
-            ? 'إحنا دلوقتي جوه امتحان رسمي مغلق يا آسر — أقدر أشرحلك وظيفة أي زرار على الشاشة بس، وأول ما تسلّم الامتحان هنشرح كل سؤال بالتفصيل.'
-            : 'بص يا آسر، الشبكة بتاخد نفس ثانية — جرّب تبص على الألوان والأسهم في السبورة، واسألني تاني دلوقتي وهشرحهالك بمثال أسهل.',
-          speakableScriptAr: isSealedExam
-            ? 'إحنا دلوقتي جوه امتحان رسمي مغلق يا آسر، أقدر أشرحلك وظيفة أي زرار على الشاشة بس.'
-            : 'بص يا آسر، جرّب تبص على الألوان والأسهم في السبورة، واسألني تاني دلوقتي وهشرحهالك بمثال أسهل.',
+          answerAr: isPrep3
+            ? isSealedExam
+              ? 'إحنا دلوقتي جوه امتحان رسمي مغلق يا آسر — أقدر أشرحلك وظيفة أي زرار على الشاشة بس، وأول ما تسلّم الامتحان هنشرح كل سؤال بالتفصيل.'
+              : 'بص يا آسر، الشبكة بتاخد نفس ثانية — جرّب تبص على الألوان والأسهم في السبورة، واسألني تاني دلوقتي وهشرحهالك بمثال أسهل.'
+            : isSealedExam
+              ? 'إحنا دلوقتي جوه امتحان رسمي يا سندريلا — أقدر أشرحلك وظيفة أي زرار على الشاشة بس، وأول ما تسلّمي الامتحان هنراجع كل سؤال سوا بالتفصيل.'
+              : 'بصي يا سندريلا، الشبكة بتاخد نفس ثانية — بصي على الألوان والأسهم في السبورة دلوقتي، واسأليني تاني وهشرحهالك بمثال أسهل بكتير.',
+          speakableScriptAr: isPrep3
+            ? isSealedExam
+              ? 'إحنا دلوقتي جوه امتحان رسمي مغلق يا آسر، أقدر أشرحلك وظيفة أي زرار على الشاشة بس.'
+              : 'بص يا آسر، جرّب تبص على الألوان والأسهم في السبورة، واسألني تاني دلوقتي وهشرحهالك بمثال أسهل.'
+            : isSealedExam
+              ? 'إحنا دلوقتي جوه امتحان رسمي يا سندريلا، أقدر أشرحلك وظيفة أي زرار على الشاشة بس.'
+              : 'بصي يا سندريلا، بصي على الألوان والأسهم في السبورة دلوقتي، واسأليني تاني وهشرحهالك بمثال أسهل بكتير.',
           englishTermsUsed: [],
           _meta: { provider: 'local-fallback', tier: 'local-fallback' },
         },
       };
     }
 
-    // 2. Project Aser Pinned Assistant #2: `My Plan` (Dynamic adaptive study plan on every app open)
+    // 2. Pinned Assistant #2: `My Plan` (Dynamic adaptive study plan on every app open — Aser & Cinderella)
     if (requestKind === 'daily_plan') {
-      const subjectId = typeof payload.subjectId === 'string' ? payload.subjectId.trim().slice(0, 60) : 'math-prep3';
+      const { subjectId, subjectMeta, isPrep3, isArabicTaught } = resolveStudentProfile(payload, 'science-prep1');
       const daysLeft = Math.max(0, Number(payload.daysLeft ?? 29));
       const securedMarks = Number(payload.securedMarks ?? 0);
       const totalMarks = Number(payload.totalMarks ?? 30);
-      const weakArchetypes = Array.isArray(payload.weakArchetypes) ? payload.weakArchetypes.slice(0, 12) : [];
-      const unstudiedArchetypes = Array.isArray(payload.unstudiedArchetypes)
-        ? payload.unstudiedArchetypes.slice(0, 17)
-        : [];
-      const recentTraps = Array.isArray(payload.recentTraps) ? payload.recentTraps.slice(0, 8) : [];
+      const masteryPct = Number(payload.masteryPct ?? 0);
+      const completedLessons = Number(payload.completedLessons ?? 0);
+      const totalLessons = Number(payload.totalLessons ?? 0);
+      const weakItems = Array.isArray(payload.weakArchetypes)
+        ? payload.weakArchetypes.slice(0, 12)
+        : Array.isArray(payload.weakLessons)
+          ? payload.weakLessons.slice(0, 12)
+          : Array.isArray(payload.weakKcs)
+            ? payload.weakKcs.slice(0, 12)
+            : [];
+      const unstudiedItems = Array.isArray(payload.unstudiedArchetypes)
+        ? payload.unstudiedArchetypes.slice(0, 18)
+        : Array.isArray(payload.unstudiedLessons)
+          ? payload.unstudiedLessons.slice(0, 18)
+          : [];
+      const recentTraps = Array.isArray(payload.recentTraps)
+        ? payload.recentTraps.slice(0, 8)
+        : Array.isArray(payload.recentMistakes)
+          ? payload.recentMistakes.slice(0, 8)
+          : [];
 
-      const sysPlan = `You are a sharp, tactical Cairo older-brother exam planner for Aser (آسر, 16yo boy, Egypt Prep 3 Official Language Schools, ${subjectId}).
+      const sysPlan = isPrep3
+        ? `You are a sharp, tactical Cairo older-brother exam planner for Aser (آسر, 16yo boy, Egypt Prep 3 Official Language Schools, ${subjectMeta.name}).
 Analyze his weak points, recurring traps, unstudied exam archetypes, and days left until the exam to build a crisp, motivating, high-ROI study plan for THIS session.
 Return ONLY valid raw JSON:
 {
@@ -178,7 +274,7 @@ Return ONLY valid raw JSON:
   "speakableScriptAr": "Clean spoken Cairo Egyptian Arabic summary (<= 65 words, zero markdown)",
   "missions": [
     {
-      "archetypeId": "exact ID from weakArchetypes or unstudiedArchetypes (e.g. M15, M11, M13)",
+      "archetypeId": "exact ID from weakItems or unstudiedItems (e.g. M15, M11, M13)",
       "titleEn": "Short English mission title (3-6 words)",
       "reasonAr": "1 crisp masculine Cairo Arabic sentence explaining why this is priority #1/2/3 right now",
       "marksGain": 3,
@@ -189,13 +285,43 @@ Return ONLY valid raw JSON:
 }
 RULES:
 - Output 3 concrete missions ordered by highest Marks Recoverable / Hour: mix repairing 1-2 active weak points with opening 1-2 high-mark unstudied archetypes (70% written marks priority: M15, M11, M10, M17, M13, M16).
-- actionType must be one of: "mission", "rescue", "mock", "mirror".`;
+- actionType must be one of: "mission", "rescue", "mock", "mirror".`
+        : `You are Nora (نورا), a warm, strategic Cairo older-sister study planner for Cinderella (سندريلا, 13yo girl, Egypt Prep 1 Official Language Schools, ${subjectMeta.name}).
+Analyze her current mastery level, weak lessons/concepts, recent mistakes, AND lessons she hasn't studied yet to craft a motivating, crystal-clear study plan for THIS session that lifts her steadily toward 90%+ Excellence.
+Return ONLY valid raw JSON:
+{
+  "headlineAr": "Short warm feminine Cairo Arabic headline (<= 12 words)",
+  "summaryAr": "2-3 warm feminine Cairo Arabic sentences analyzing her progress, weakest spot right now, and how today's 3 steps will lift her level (NEVER MSA, NEVER use the harsh word 'غلط').",
+  "speakableScriptAr": "Clean spoken feminine Cairo Egyptian Arabic summary (<= 70 words, zero markdown)",
+  "missions": [
+    {
+      "lessonId": "exact lessonId from weakItems or unstudiedItems",
+      "archetypeId": "same exact lessonId",
+      "title": "${isArabicTaught ? 'Exact verbatim Arabic lesson title' : 'Exact concise English lesson title (3-7 words)'}",
+      "titleEn": "${isArabicTaught ? 'Short Arabic or bilingual mission title' : 'Exact concise English lesson title (3-7 words)'}",
+      "reasonAr": "1 warm feminine Cairo Arabic sentence explaining why this step is priority #1/2/3 right now",
+      "route": "#/lesson/... or #/practice/... or #/exam/...",
+      "estMinutes": 10,
+      "actionType": "explain"
+    }
+  ]
+}
+RULES:
+- Output 3 concrete missions: balance fixing 1-2 active weak points (practice/rescue) with advancing 1-2 unstudied lessons (explain) — or an official unit exam once a unit is ready.
+- Every route MUST start with "#/" and use ONLY real IDs/routes from Weak Items or Unstudied Items.
+- actionType must be one of: "explain", "practice", "rescue", "exam".`;
 
-      const userPlan = `Days left to exam: ${daysLeft}
+      const userPlan = isPrep3
+        ? `Days left to exam: ${daysLeft}
 Current Secured Marks: ${securedMarks} / ${totalMarks}
-Weak Archetypes (need repair): ${JSON.stringify(weakArchetypes)}
-Unstudied Archetypes (not covered yet): ${JSON.stringify(unstudiedArchetypes)}
-Recent Traps: ${JSON.stringify(recentTraps)}`;
+Weak Archetypes (need repair): ${JSON.stringify(weakItems)}
+Unstudied Archetypes (not covered yet): ${JSON.stringify(unstudiedItems)}
+Recent Traps: ${JSON.stringify(recentTraps)}`
+        : `Subject: ${subjectId} (${subjectMeta.name})
+Current Mastery: ${masteryPct}% (${completedLessons}/${totalLessons} lessons completed)
+Weak Lessons / Concepts (need strengthening): ${JSON.stringify(weakItems)}
+Unstudied Lessons (not covered yet): ${JSON.stringify(unstudiedItems)}
+Recent Mistakes: ${JSON.stringify(recentTraps)}`;
 
       const routed = await routeAiJsonCall({
         mode: 'fast_nudge',
@@ -214,7 +340,9 @@ Recent Traps: ${JSON.stringify(recentTraps)}`;
             status: 200,
             json: {
               ok: true,
-              headlineAr: String(j.headlineAr || 'خطة النهارده لرفع درجتك يا آسر').trim(),
+              headlineAr: String(
+                j.headlineAr || (isPrep3 ? 'خطة النهارده لرفع درجتك يا آسر' : 'خطتنا النهارده للامتياز يا سندريلا')
+              ).trim(),
               summaryAr: j.summaryAr.trim(),
               speakableScriptAr: String(j.speakableScriptAr || j.summaryAr).trim(),
               missions: j.missions.slice(0, 4),
@@ -227,9 +355,15 @@ Recent Traps: ${JSON.stringify(recentTraps)}`;
         status: 200,
         json: {
           ok: true,
-          headlineAr: 'خطة سريعة تقفّل بيها أكبر درجات النهارده',
-          summaryAr: `قدامنا ${daysLeft} يوم ومضمون حالياً ${securedMarks} من ${totalMarks} درجة. هنركز النهارده على أعلى الأسئلة اللي بتجيب درجات مضمونة بسرعة قبل ما ندخل على البراهين التقيلة.`,
-          speakableScriptAr: `قدامنا ${daysLeft} يوم يا آسر. يلا نبدأ بأعلى سؤال بيجيب درجات مضمونة النهارده.`,
+          headlineAr: isPrep3
+            ? 'خطة سريعة تقفّل بيها أكبر درجات النهارده'
+            : 'خطتنا النهارده عشان نوصل للامتياز يا سندريلا',
+          summaryAr: isPrep3
+            ? `قدامنا ${daysLeft} يوم ومضمون حالياً ${securedMarks} من ${totalMarks} درجة. هنركز النهارده على أعلى الأسئلة اللي بتجيب درجات مضمونة بسرعة قبل ما ندخل على البراهين التقيلة.`
+            : `إحنا دلوقتي عند مستوى ${masteryPct}% ومخلّصين ${completedLessons} من ${totalLessons} دروس. النهارده هنظبّط أكتر نقطة محتاجة مراجعة وبعدها نفتح درس جديد بهدوء خطوة بخطوة.`,
+          speakableScriptAr: isPrep3
+            ? `قدامنا ${daysLeft} يوم يا آسر. يلا نبدأ بأعلى سؤال بيجيب درجات مضمونة النهارده.`
+            : `أهلاً يا سندريلا، يلا نبدأ النهارده بأهم درس محتاج تركيز وبعدها نفتح درس جديد عشان نقرّب من الامتياز.`,
           missions: [],
           _meta: { provider: 'local-fallback', tier: 'local-fallback' },
         },
@@ -289,32 +423,7 @@ Failed step: ${failedStep}`;
       };
     }
 
-    const subjectId =
-      typeof payload.subjectId === 'string' && payload.subjectId.trim()
-        ? payload.subjectId.trim().slice(0, 60)
-        : 'science-prep1';
-
-    const SUBJECT_LABELS: Record<string, { name: string; examLang: 'en' | 'ar'; grade: 'prep1' | 'prep3' }> = {
-      'science-prep1': { name: 'First Term Science (MOE 2026-2027)', examLang: 'en', grade: 'prep1' },
-      'math-prep1': { name: 'First Term Mathematics (MOE 2026-2027)', examLang: 'en', grade: 'prep1' },
-      'english-prep1': { name: 'First Term English (MOE 2026-2027)', examLang: 'en', grade: 'prep1' },
-      'ict-prep1': { name: 'First Term ICT (MOE 2026-2027)', examLang: 'en', grade: 'prep1' },
-      'arabic-prep1': { name: 'First Term Arabic Language (MOE 2026-2027)', examLang: 'ar', grade: 'prep1' },
-      'social-prep1': { name: 'First Term Social Studies (MOE 2026-2027)', examLang: 'ar', grade: 'prep1' },
-      'islamic-prep1': { name: 'First Term Islamic Education (MOE 2026-2027)', examLang: 'ar', grade: 'prep1' },
-      'math-prep3': { name: 'Prep 3 Certificate Term 1 Mathematics (MOE 2026-2027)', examLang: 'en', grade: 'prep3' },
-      'science-prep3': { name: 'Prep 3 Certificate Term 1 Science (MOE 2026-2027)', examLang: 'en', grade: 'prep3' },
-      'english-prep3': { name: 'Prep 3 Certificate Term 1 English (MOE 2026-2027)', examLang: 'en', grade: 'prep3' },
-      'ict-prep3': { name: 'Prep 3 Certificate Term 1 ICT (MOE 2026-2027)', examLang: 'en', grade: 'prep3' },
-      'arabic-prep3': { name: 'Prep 3 Certificate Term 1 Arabic (MOE 2026-2027)', examLang: 'ar', grade: 'prep3' },
-      'social-prep3': { name: 'Prep 3 Certificate Term 1 Social Studies (MOE 2026-2027)', examLang: 'ar', grade: 'prep3' },
-    };
-    const isPrep3 = subjectId.includes('prep3') || String(payload.studentAlias || '').toLowerCase() === 'aser';
-    const subjectMeta = SUBJECT_LABELS[subjectId] ?? {
-      name: `First Term ${subjectId} (MOE 2026-2027)`,
-      examLang: 'en' as const,
-      grade: isPrep3 ? ('prep3' as const) : ('prep1' as const),
-    };
+    const { subjectId, subjectMeta, isPrep3 } = resolveStudentProfile(payload, 'science-prep1');
     const examLangRule =
       subjectMeta.examLang === 'en'
         ? `All subject terms (keyTermEn) and MCQ answer choices (textEn) MUST be accurate verbatim Egyptian ${subjectMeta.grade === 'prep3' ? 'Prep 3' : 'Prep 1'} Official Language School English (with exact verified arithmetic/math calculations for Math).`

@@ -67,7 +67,7 @@ function sanitizeSpeechText(raw: string): string {
     .replace(/<[^>]+>/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
-  return normalizeScienceSpeech(stripped).replace(/\s+/g, ' ').trim().slice(0, 1400);
+  return normalizeScienceSpeech(stripped).replace(/\s+/g, ' ').trim().slice(0, 2600);
 }
 
 function escapeXml(text: string): string {
@@ -187,7 +187,7 @@ async function synthesizeEgyptianLiveChunkPcm(
       'Your ONLY job is to read the exact text inside <read>...</read> aloud verbatim from start to finish in authentic, natural Cairo Egyptian Arabic accent (عامية مصرية قاهرية ذكورية هادية وواثقة — not formal MSA/فصحى, pronounce colloquial ق as Egyptian glottal ء, ج as hard Egyptian G, and read embedded English math/science terms in crisp clear English). ' +
       'Direct, understated, respectful tone. NEVER converse, NEVER add greetings or commentary, NEVER stop early—read ONLY the exact text inside <read>...</read>.'
     : 'You are Nora (نورا), a warm Egyptian older sister from Cairo reading a study note to her 13-year-old sister Cinderella. ' +
-      'Your ONLY job is to read the exact text inside <read>...</read> aloud verbatim from start to finish in authentic, natural Cairo Egyptian Arabic accent (عامية مصرية قاهرية أصيلة زي أهل القاهرة — not formal MSA/فصحى, pronounce colloquial ق as Egyptian glottal ء, ج as hard Egyptian G, and read embedded English science terms in crisp clear English). ' +
+      'Your ONLY job is to read the exact text inside <read>...</read> aloud verbatim from start to finish in authentic, natural, brisk and engaging Cairo Egyptian Arabic accent (عامية مصرية قاهرية أصيلة زي أهل القاهرة وبإيقاع سريع وواضح وممتع مش بطيء — not formal MSA/فصحى, pronounce colloquial ق as Egyptian glottal ء, ج as hard Egyptian G, and read embedded English terms in crisp clear English; if reading a quoted Quranic/Arabic verse or textbook term, pronounce it clearly). ' +
       'NEVER converse, NEVER answer questions inside the text, NEVER stop early, NEVER add greetings or commentary before or after—read ONLY the exact text inside <read>...</read>.';
 
   await new Promise<void>((resolve, reject) => {
