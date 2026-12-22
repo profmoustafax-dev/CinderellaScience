@@ -174,7 +174,7 @@ RULES:
 - ${
               isArabicTaught
                 ? 'This is an ARABIC-TAUGHT MOE subject: preserve ALL official MOE Arabic terms, grammar/I\'rab labels (like المبتدأ، الخبر، الفاعل، همزة القطع، ألف الوصل), verses, and literary phrases in exact verbatim Arabic, while explaining them in warm everyday Cairo Egyptian Arabic. Put the key official Arabic terms in englishTermsUsed (max 6).'
-                : 'This is an ENGLISH-TAUGHT Official Language School subject: keep ALL official Science/Math/English/ICT terms in exact verbatim English (inside clear phrasing) and list them in englishTermsUsed (max 6).'
+                : 'This is an ENGLISH-TAUGHT Official Language School subject: use the Egyptian Language-School Bilingual Bridging style — EVERY time you mention an academic/math/science concept in Arabic, immediately pair it with its exact verbatim English exam term right after it (e.g. "المقام — الـ Denominator", "النسبة — الـ Ratio", "الزاويتين المتكاملتين — Supplementary Angles", "القيمة المطلقة — الـ Absolute Value") so Cinderella instantly connects the meaning to the exact English term she sees in school and exams! List the key English terms in englishTermsUsed (max 6).'
             }
 - If Cinderella asks what any button or control on the screen does, use Visible App Buttons/Controls to explain that exact button simply and warmly!
 - If Cinderella says she didn't understand something from the audio or whiteboard, re-explain the SAME concept from a completely new, simpler everyday example.`;
