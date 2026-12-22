@@ -76,8 +76,159 @@ export interface CoachHandlerResult {
 export async function handleCoachRequest(body: unknown): Promise<CoachHandlerResult> {
   try {
     const payload = (body && typeof body === 'object' ? body : {}) as Record<string, unknown>;
+    const requestKind = typeof payload.requestKind === 'string' ? payload.requestKind.trim() : '';
 
-    // Fast-path for Project Aser tactical step-level Wise Feedback (`{ archetypeId, trapCode, failedStep } -> { tipAr }`)
+    // 1. Project Aser Pinned Assistant #1: `Ask Tutor` (Re-explain audio concept OR explain any app UI button)
+    if (requestKind === 'ask_tutor') {
+      const subjectId = typeof payload.subjectId === 'string' ? payload.subjectId.trim().slice(0, 60) : 'math-prep3';
+      const question = String(payload.question || '').trim().slice(0, 600);
+      if (!question) {
+        return { status: 400, json: { code: 'INVALID_INPUT', error: 'Missing student question.' } };
+      }
+      const isSealedExam = Boolean(payload.isSealedExam);
+      const currentScreen = String(payload.currentScreen || 'cockpit').slice(0, 80);
+      const currentArchetypeId = String(payload.currentArchetypeId || '').slice(0, 40);
+      const currentArchetypeTitle = String(payload.currentArchetypeTitle || '').slice(0, 120);
+      const currentAudioScript = String(payload.currentAudioScript || '').slice(0, 1200);
+      const visibleControls = Array.isArray(payload.visibleControls)
+        ? payload.visibleControls.slice(0, 20)
+        : [];
+
+      const sysTutor = isSealedExam
+        ? `You are an exam proctor & app UI guide for Aser (16yo boy, Egypt Prep 3). He is currently inside a SEALED MIRROR EXAM.
+Return ONLY valid raw JSON: {"answerAr": "...", "speakableScriptAr": "...", "englishTermsUsed": []}
+RULES:
+1. If he asks about a UI button or how the exam screen works, explain that button clearly in calm masculine Cairo Egyptian Arabic (عامية مصرية قاهرية ذكورية).
+2. If he asks for ANY math/science help, hint, formula, or answer during the sealed exam, politely refuse in Cairo Egyptian Arabic ("إحنا دلوقتي جوه امتحان رسمي مغلق يا آسر — أول ما تسلّم الامتحان هشرحلك كل خطوة فيه بالتفصيل!").`
+        : `You are a sharp, patient 24-year-old Cairo older-brother private tutor mentoring Aser (آسر, 16yo boy, Egypt Prep 3 Official Language Schools, ${subjectId}).
+Return ONLY valid raw JSON:
+{
+  "answerAr": "Clear, visual, step-by-step masculine Cairo Egyptian Arabic explanation using a DIFFERENT analogy/angle from the original audio, referencing colors/boxes/steps when helpful. Keep ALL official Math/Science terms in exact English (e.g. Denominator, Undefined, Domain, Substitute, Alternate Interior Angles).",
+  "speakableScriptAr": "Natural spoken Cairo Egyptian Arabic version of answerAr with ZERO markdown/asterisks/raw LaTeX (spell symbols naturally like 'x squared' or 'R minus 6'), brisk engaging teacher rhythm.",
+  "englishTermsUsed": ["Denominator", "Undefined"]
+}
+RULES:
+- Strictly MASCULINE SINGULAR Cairo Egyptian Arabic (بص يا آسر، خليك معايا، فكر فيها كده) — NEVER MSA (فصحى), NEVER baby-talk ("شاطر", "يا بطل"), NEVER grade-shaming ("سادسة ابتدائي").
+- If Aser asks what a button or feature in the app does, use Visible Controls to explain that exact button simply and clearly!
+- If Aser says he didn't understand something from the audio explanation, explain the SAME concept from a completely fresh, simpler visual angle with a concrete number example.`;
+
+      const userTutor = `Current Screen: ${currentScreen}
+Archetype: ${currentArchetypeId} ${currentArchetypeTitle}
+Original Audio Explanation: ${currentAudioScript || '(none)'}
+Visible App Buttons/Controls: ${JSON.stringify(visibleControls)}
+Aser's Question: ${question}`;
+
+      const routed = await routeAiJsonCall('fast_nudge', sysTutor, userTutor);
+      if (routed.ok && routed.json && typeof routed.json === 'object') {
+        const j = routed.json as { answerAr?: unknown; speakableScriptAr?: unknown; englishTermsUsed?: unknown };
+        const answerAr = String(j.answerAr || '').trim();
+        if (answerAr) {
+          return {
+            status: 200,
+            json: {
+              ok: true,
+              answerAr,
+              speakableScriptAr: String(j.speakableScriptAr || answerAr).trim(),
+              englishTermsUsed: Array.isArray(j.englishTermsUsed)
+                ? j.englishTermsUsed.map(String).slice(0, 8)
+                : [],
+              _meta: { provider: routed.provider, model: routed.model, tier: routed.tier },
+            },
+          };
+        }
+      }
+      return {
+        status: 200,
+        json: {
+          ok: true,
+          answerAr: isSealedExam
+            ? 'إحنا دلوقتي جوه امتحان رسمي مغلق يا آسر — أقدر أشرحلك وظيفة أي زرار على الشاشة بس، وأول ما تسلّم الامتحان هنشرح كل سؤال بالتفصيل.'
+            : 'بص يا آسر، الشبكة بتاخد نفس ثانية — جرّب تبص على الألوان والأسهم في السبورة، واسألني تاني دلوقتي وهشرحهالك بمثال أسهل.',
+          speakableScriptAr: isSealedExam
+            ? 'إحنا دلوقتي جوه امتحان رسمي مغلق يا آسر، أقدر أشرحلك وظيفة أي زرار على الشاشة بس.'
+            : 'بص يا آسر، جرّب تبص على الألوان والأسهم في السبورة، واسألني تاني دلوقتي وهشرحهالك بمثال أسهل.',
+          englishTermsUsed: [],
+          _meta: { provider: 'local-fallback', tier: 'local-fallback' },
+        },
+      };
+    }
+
+    // 2. Project Aser Pinned Assistant #2: `My Plan` (Dynamic adaptive study plan on every app open)
+    if (requestKind === 'daily_plan') {
+      const subjectId = typeof payload.subjectId === 'string' ? payload.subjectId.trim().slice(0, 60) : 'math-prep3';
+      const daysLeft = Math.max(0, Number(payload.daysLeft ?? 29));
+      const securedMarks = Number(payload.securedMarks ?? 0);
+      const totalMarks = Number(payload.totalMarks ?? 30);
+      const weakArchetypes = Array.isArray(payload.weakArchetypes) ? payload.weakArchetypes.slice(0, 12) : [];
+      const unstudiedArchetypes = Array.isArray(payload.unstudiedArchetypes)
+        ? payload.unstudiedArchetypes.slice(0, 17)
+        : [];
+      const recentTraps = Array.isArray(payload.recentTraps) ? payload.recentTraps.slice(0, 8) : [];
+
+      const sysPlan = `You are a sharp, tactical Cairo older-brother exam planner for Aser (آسر, 16yo boy, Egypt Prep 3 Official Language Schools, ${subjectId}).
+Analyze his weak points, recurring traps, unstudied exam archetypes, and days left until the exam to build a crisp, motivating, high-ROI study plan for THIS session.
+Return ONLY valid raw JSON:
+{
+  "headlineAr": "Short energetic masculine Cairo Arabic headline (<= 12 words)",
+  "summaryAr": "2-3 direct masculine Cairo Arabic sentences analyzing his current marks, biggest weakness, and what today's plan unlocks (NEVER MSA, NEVER baby-talk, NEVER grade-shaming).",
+  "speakableScriptAr": "Clean spoken Cairo Egyptian Arabic summary (<= 65 words, zero markdown)",
+  "missions": [
+    {
+      "archetypeId": "exact ID from weakArchetypes or unstudiedArchetypes (e.g. M15, M11, M13)",
+      "titleEn": "Short English mission title (3-6 words)",
+      "reasonAr": "1 crisp masculine Cairo Arabic sentence explaining why this is priority #1/2/3 right now",
+      "marksGain": 3,
+      "estMinutes": 15,
+      "actionType": "mission"
+    }
+  ]
+}
+RULES:
+- Output 3 concrete missions ordered by highest Marks Recoverable / Hour: mix repairing 1-2 active weak points with opening 1-2 high-mark unstudied archetypes (70% written marks priority: M15, M11, M10, M17, M13, M16).
+- actionType must be one of: "mission", "rescue", "mock", "mirror".`;
+
+      const userPlan = `Days left to exam: ${daysLeft}
+Current Secured Marks: ${securedMarks} / ${totalMarks}
+Weak Archetypes (need repair): ${JSON.stringify(weakArchetypes)}
+Unstudied Archetypes (not covered yet): ${JSON.stringify(unstudiedArchetypes)}
+Recent Traps: ${JSON.stringify(recentTraps)}`;
+
+      const routed = await routeAiJsonCall('fast_nudge', sysPlan, userPlan);
+      if (routed.ok && routed.json && typeof routed.json === 'object') {
+        const j = routed.json as {
+          headlineAr?: unknown;
+          summaryAr?: unknown;
+          speakableScriptAr?: unknown;
+          missions?: unknown;
+        };
+        if (typeof j.summaryAr === 'string' && Array.isArray(j.missions) && j.missions.length > 0) {
+          return {
+            status: 200,
+            json: {
+              ok: true,
+              headlineAr: String(j.headlineAr || 'خطة النهارده لرفع درجتك يا آسر').trim(),
+              summaryAr: j.summaryAr.trim(),
+              speakableScriptAr: String(j.speakableScriptAr || j.summaryAr).trim(),
+              missions: j.missions.slice(0, 4),
+              _meta: { provider: routed.provider, model: routed.model, tier: routed.tier },
+            },
+          };
+        }
+      }
+      return {
+        status: 200,
+        json: {
+          ok: true,
+          headlineAr: 'خطة سريعة تقفّل بيها أكبر درجات النهارده',
+          summaryAr: `قدامنا ${daysLeft} يوم ومضمون حالياً ${securedMarks} من ${totalMarks} درجة. هنركز النهارده على أعلى الأسئلة اللي بتجيب درجات مضمونة بسرعة قبل ما ندخل على البراهين التقيلة.`,
+          speakableScriptAr: `قدامنا ${daysLeft} يوم يا آسر. يلا نبدأ بأعلى سؤال بيجيب درجات مضمونة النهارده.`,
+          missions: [],
+          _meta: { provider: 'local-fallback', tier: 'local-fallback' },
+        },
+      };
+    }
+
+    // 3. Fast-path for Project Aser tactical step-level Wise Feedback (`{ archetypeId, trapCode, failedStep } -> { tipAr }`)
     if (!payload.telemetry && typeof payload.archetypeId === 'string' && payload.archetypeId.trim()) {
       const subjectId = typeof payload.subjectId === 'string' ? payload.subjectId.trim().slice(0, 60) : 'math-prep3';
       const archetypeId = payload.archetypeId.trim().slice(0, 40);
