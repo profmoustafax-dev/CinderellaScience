@@ -114,8 +114,10 @@ interface CachedAudioClip {
 const MAX_SERVER_TTS_CACHE = 200;
 const serverTtsCache = new Map<string, CachedAudioClip>();
 
-function getTtsCacheKey(mode: 'ar-EG' | 'en-US', text: string): string {
-  return crypto.createHash('sha256').update(`v4:${mode}:${text}`).digest('hex');
+type TtsMode = 'ar-EG' | 'en-US' | 'ar-EG-male' | 'en-US-male';
+
+function getTtsCacheKey(mode: TtsMode, voiceVariant: string, text: string): string {
+  return crypto.createHash('sha256').update(`v5:${mode}:${voiceVariant}:${text}`).digest('hex');
 }
 
 function getServerTtsCache(key: string): CachedAudioClip | undefined {
@@ -172,8 +174,21 @@ function splitSpeechChunks(text: string, maxChars = 220): string[] {
   return chunks.length > 0 ? chunks : [text];
 }
 
-async function synthesizeEgyptianLiveChunkPcm(liveAi: GoogleGenAI, chunkText: string): Promise<Buffer> {
+async function synthesizeEgyptianLiveChunkPcm(
+  liveAi: GoogleGenAI,
+  chunkText: string,
+  opts?: { male?: boolean; voiceVariant?: 'Orus' | 'Charon' }
+): Promise<Buffer> {
   const pcmChunks: Buffer[] = [];
+  const isMale = Boolean(opts?.male);
+  const voiceName = isMale ? (opts?.voiceVariant === 'Charon' ? 'Charon' : 'Orus') : EGYPTIAN_LIVE_VOICE;
+  const systemInstruction = isMale
+    ? 'You are a calm, sharp 24-year-old Cairo engineering student mentoring his 16-year-old younger brother Aser before the Prep 3 exam. ' +
+      'Your ONLY job is to read the exact text inside <read>...</read> aloud verbatim from start to finish in authentic, natural Cairo Egyptian Arabic accent (عامية مصرية قاهرية ذكورية هادية وواثقة — not formal MSA/فصحى, pronounce colloquial ق as Egyptian glottal ء, ج as hard Egyptian G, and read embedded English math/science terms in crisp clear English). ' +
+      'Direct, understated, respectful tone. NEVER converse, NEVER add greetings or commentary, NEVER stop early—read ONLY the exact text inside <read>...</read>.'
+    : 'You are Nora (نورا), a warm Egyptian older sister from Cairo reading a study note to her 13-year-old sister Cinderella. ' +
+      'Your ONLY job is to read the exact text inside <read>...</read> aloud verbatim from start to finish in authentic, natural Cairo Egyptian Arabic accent (عامية مصرية قاهرية أصيلة زي أهل القاهرة — not formal MSA/فصحى, pronounce colloquial ق as Egyptian glottal ء, ج as hard Egyptian G, and read embedded English science terms in crisp clear English). ' +
+      'NEVER converse, NEVER answer questions inside the text, NEVER stop early, NEVER add greetings or commentary before or after—read ONLY the exact text inside <read>...</read>.';
 
   await new Promise<void>((resolve, reject) => {
     let settled = false;
@@ -203,13 +218,10 @@ async function synthesizeEgyptianLiveChunkPcm(liveAi: GoogleGenAI, chunkText: st
           thinkingConfig: { thinkingLevel: ThinkingLevel.MINIMAL },
           speechConfig: {
             voiceConfig: {
-              prebuiltVoiceConfig: { voiceName: EGYPTIAN_LIVE_VOICE },
+              prebuiltVoiceConfig: { voiceName },
             },
           },
-          systemInstruction:
-            'You are Nora (نورا), a warm Egyptian older sister from Cairo reading a study note to her 13-year-old sister Cinderella. ' +
-            'Your ONLY job is to read the exact text inside <read>...</read> aloud verbatim from start to finish in authentic, natural Cairo Egyptian Arabic accent (عامية مصرية قاهرية أصيلة زي أهل القاهرة — not formal MSA/فصحى, pronounce colloquial ق as Egyptian glottal ء, ج as hard Egyptian G, and read embedded English science terms in crisp clear English). ' +
-            'NEVER converse, NEVER answer questions inside the text, NEVER stop early, NEVER add greetings or commentary before or after—read ONLY the exact text inside <read>...</read>.',
+          systemInstruction,
         },
         callbacks: {
           onmessage: (msg: {
@@ -267,7 +279,10 @@ async function synthesizeEgyptianLiveChunkPcm(liveAi: GoogleGenAI, chunkText: st
  * Splits long text into natural sentence chunks (<= 220 chars) and synthesizes via
  * Gemini 4 Live (`gemini-4-live`, `ar-eg-training-5`) + 200ms breath gap so scripts NEVER truncate.
  */
-async function synthesizeEgyptianLiveWav(text: string): Promise<Buffer> {
+async function synthesizeEgyptianLiveWav(
+  text: string,
+  opts?: { male?: boolean; voiceVariant?: 'Orus' | 'Charon' }
+): Promise<Buffer> {
   const liveAi = getLiveGeminiClient();
   if (!liveAi) {
     throw new Error('GEMINI_API_KEY not configured');
@@ -278,7 +293,7 @@ async function synthesizeEgyptianLiveWav(text: string): Promise<Buffer> {
   const buffers: Buffer[] = [];
 
   for (const chunk of chunks) {
-    const pcm = await synthesizeEgyptianLiveChunkPcm(liveAi, chunk);
+    const pcm = await synthesizeEgyptianLiveChunkPcm(liveAi, chunk, opts);
     if (buffers.length > 0) buffers.push(pauseBuf);
     buffers.push(pcm);
   }
@@ -288,11 +303,18 @@ async function synthesizeEgyptianLiveWav(text: string): Promise<Buffer> {
 
 /**
  * Edge Neural TTS (`msedge-tts@^2.1.1`):
- * Primary for standalone English Science terms (`en-US-JennyNeural`, `-8%`),
- * and strictly emergency fallback ONLY (`ar-EG-SalmaNeural`, `-6%`) if Gemini Live fails.
+ * Primary for standalone English terms (`en-US-JennyNeural` / `en-US-GuyNeural`),
+ * and strictly emergency fallback ONLY (`ar-EG-SalmaNeural` / `ar-EG-ShakirNeural`) if Gemini Live fails.
  */
-async function synthesizeEdgeTtsMp3(text: string, mode: 'ar-EG' | 'en-US'): Promise<Buffer> {
-  const voice = mode === 'en-US' ? 'en-US-JennyNeural' : 'ar-EG-SalmaNeural';
+async function synthesizeEdgeTtsMp3(text: string, mode: TtsMode): Promise<Buffer> {
+  const voice =
+    mode === 'en-US'
+      ? 'en-US-JennyNeural'
+      : mode === 'en-US-male'
+        ? 'en-US-GuyNeural'
+        : mode === 'ar-EG-male'
+          ? 'ar-EG-ShakirNeural'
+          : 'ar-EG-SalmaNeural';
   const rate = mode === 'en-US' ? '-8%' : '-6%';
 
   const tts = new MsEdgeTTS({
@@ -337,7 +359,12 @@ export interface TtsHandlerResult {
 export function getTtsHealthInfo() {
   return {
     ttsEngine: 'gemini-4-live + msedge-tts',
-    ttsVoices: { ar: EGYPTIAN_LIVE_VOICE, en: 'en-US-JennyNeural' },
+    ttsVoices: {
+      ar: EGYPTIAN_LIVE_VOICE,
+      en: 'en-US-JennyNeural',
+      arMale: 'Orus/Charon',
+      enMale: 'en-US-GuyNeural',
+    },
     ttsCachedClips: serverTtsCache.size,
   };
 }
@@ -346,7 +373,10 @@ export async function handleTtsRequest(body: unknown): Promise<TtsHandlerResult>
   try {
     const payload = (body && typeof body === 'object' ? body : {}) as Record<string, unknown>;
     const rawText = typeof payload.text === 'string' ? payload.text : '';
-    const mode: 'ar-EG' | 'en-US' = payload.mode === 'en-US' ? 'en-US' : 'ar-EG';
+    const rawMode = typeof payload.mode === 'string' ? payload.mode : 'ar-EG';
+    const mode: TtsMode =
+      rawMode === 'en-US' || rawMode === 'ar-EG-male' || rawMode === 'en-US-male' ? rawMode : 'ar-EG';
+    const voiceVariant: 'Orus' | 'Charon' = payload.voiceVariant === 'Charon' ? 'Charon' : 'Orus';
     const cleanText = sanitizeSpeechText(rawText);
 
     if (!cleanText) {
@@ -356,7 +386,7 @@ export async function handleTtsRequest(body: unknown): Promise<TtsHandlerResult>
       };
     }
 
-    const cacheKey = getTtsCacheKey(mode, cleanText);
+    const cacheKey = getTtsCacheKey(mode, mode === 'ar-EG-male' ? voiceVariant : 'default', cleanText);
     const cached = getServerTtsCache(cacheKey);
     if (cached) {
       return {
@@ -373,20 +403,22 @@ export async function handleTtsRequest(body: unknown): Promise<TtsHandlerResult>
 
     let clip: CachedAudioClip;
 
-    if (mode === 'en-US') {
-      const mp3Buf = await synthesizeEdgeTtsMp3(cleanText, 'en-US');
+    if (mode === 'en-US' || mode === 'en-US-male') {
+      const mp3Buf = await synthesizeEdgeTtsMp3(cleanText, mode);
       clip = { buf: mp3Buf, contentType: 'audio/mpeg', engine: 'msedge-tts' };
     } else {
-      // Primary: Authentic Cairo Egyptian Arabic female voice via gemini-4-live (ar-eg-training-5)
       try {
-        const wavBuf = await synthesizeEgyptianLiveWav(cleanText);
+        const wavBuf = await synthesizeEgyptianLiveWav(cleanText, {
+          male: mode === 'ar-EG-male',
+          voiceVariant,
+        });
         clip = { buf: wavBuf, contentType: 'audio/wav', engine: 'gemini-4-live' };
       } catch (liveErr) {
         console.warn(
           '[/api/tts] gemini-4-live emergency fallback to msedge-tts:',
           liveErr instanceof Error ? liveErr.message : String(liveErr)
         );
-        const mp3Buf = await synthesizeEdgeTtsMp3(cleanText, 'ar-EG');
+        const mp3Buf = await synthesizeEdgeTtsMp3(cleanText, mode);
         clip = { buf: mp3Buf, contentType: 'audio/mpeg', engine: 'msedge-tts' };
       }
     }

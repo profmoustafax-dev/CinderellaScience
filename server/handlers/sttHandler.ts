@@ -90,7 +90,7 @@ export async function handleSttRequest(body: unknown): Promise<SttHandlerResult>
     form.append('language', language);
     form.append('prompt', promptHint);
     form.append('temperature', '0');
-    form.append('response_format', 'json');
+    form.append('response_format', 'verbose_json');
 
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 14_000);
@@ -114,8 +114,26 @@ export async function handleSttRequest(body: unknown): Promise<SttHandlerResult>
         };
       }
 
-      const data = (await res.json()) as { text?: string };
-      const text = (data.text || '').trim();
+      const data = (await res.json()) as {
+        text?: string;
+        segments?: Array<{ text?: string; no_speech_prob?: number }>;
+      };
+      const WHISPER_HALLUCINATION_RE =
+        /^(thank you( for watching)?|thanks for watching|subscribe|please subscribe|subtitles by|amara\.org|you)\.?$/i;
+
+      let text = '';
+      if (Array.isArray(data.segments) && data.segments.length > 0) {
+        text = data.segments
+          .filter((seg) => (seg.no_speech_prob ?? 0) < 0.6)
+          .map((seg) => (seg.text || '').trim())
+          .filter((s) => s.length > 0 && !WHISPER_HALLUCINATION_RE.test(s))
+          .join(' ')
+          .trim();
+      } else {
+        const raw = (data.text || '').trim();
+        text = WHISPER_HALLUCINATION_RE.test(raw) ? '' : raw;
+      }
+
       return {
         status: 200,
         json: { ok: true, text, model },

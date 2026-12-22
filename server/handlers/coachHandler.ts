@@ -88,23 +88,31 @@ export async function handleCoachRequest(body: unknown): Promise<CoachHandlerRes
         ? payload.subjectId.trim().slice(0, 60)
         : 'science-prep1';
 
-    const SUBJECT_LABELS: Record<string, { name: string; examLang: 'en' | 'ar' }> = {
-      'science-prep1': { name: 'First Term Science (MOE 2026-2027)', examLang: 'en' },
-      'math-prep1': { name: 'First Term Mathematics (MOE 2026-2027)', examLang: 'en' },
-      'english-prep1': { name: 'First Term English (MOE 2026-2027)', examLang: 'en' },
-      'ict-prep1': { name: 'First Term ICT (MOE 2026-2027)', examLang: 'en' },
-      'arabic-prep1': { name: 'First Term Arabic Language (MOE 2026-2027)', examLang: 'ar' },
-      'social-prep1': { name: 'First Term Social Studies (MOE 2026-2027)', examLang: 'ar' },
-      'islamic-prep1': { name: 'First Term Islamic Education (MOE 2026-2027)', examLang: 'ar' },
+    const SUBJECT_LABELS: Record<string, { name: string; examLang: 'en' | 'ar'; grade: 'prep1' | 'prep3' }> = {
+      'science-prep1': { name: 'First Term Science (MOE 2026-2027)', examLang: 'en', grade: 'prep1' },
+      'math-prep1': { name: 'First Term Mathematics (MOE 2026-2027)', examLang: 'en', grade: 'prep1' },
+      'english-prep1': { name: 'First Term English (MOE 2026-2027)', examLang: 'en', grade: 'prep1' },
+      'ict-prep1': { name: 'First Term ICT (MOE 2026-2027)', examLang: 'en', grade: 'prep1' },
+      'arabic-prep1': { name: 'First Term Arabic Language (MOE 2026-2027)', examLang: 'ar', grade: 'prep1' },
+      'social-prep1': { name: 'First Term Social Studies (MOE 2026-2027)', examLang: 'ar', grade: 'prep1' },
+      'islamic-prep1': { name: 'First Term Islamic Education (MOE 2026-2027)', examLang: 'ar', grade: 'prep1' },
+      'math-prep3': { name: 'Prep 3 Certificate Term 1 Mathematics (MOE 2026-2027)', examLang: 'en', grade: 'prep3' },
+      'science-prep3': { name: 'Prep 3 Certificate Term 1 Science (MOE 2026-2027)', examLang: 'en', grade: 'prep3' },
+      'english-prep3': { name: 'Prep 3 Certificate Term 1 English (MOE 2026-2027)', examLang: 'en', grade: 'prep3' },
+      'ict-prep3': { name: 'Prep 3 Certificate Term 1 ICT (MOE 2026-2027)', examLang: 'en', grade: 'prep3' },
+      'arabic-prep3': { name: 'Prep 3 Certificate Term 1 Arabic (MOE 2026-2027)', examLang: 'ar', grade: 'prep3' },
+      'social-prep3': { name: 'Prep 3 Certificate Term 1 Social Studies (MOE 2026-2027)', examLang: 'ar', grade: 'prep3' },
     };
+    const isPrep3 = subjectId.includes('prep3') || String(payload.studentAlias || '').toLowerCase() === 'aser';
     const subjectMeta = SUBJECT_LABELS[subjectId] ?? {
       name: `First Term ${subjectId} (MOE 2026-2027)`,
       examLang: 'en' as const,
+      grade: isPrep3 ? ('prep3' as const) : ('prep1' as const),
     };
     const examLangRule =
       subjectMeta.examLang === 'en'
-        ? 'All subject terms (keyTermEn) and MCQ answer choices (textEn) MUST be accurate verbatim Egyptian Prep 1 Official Language School English (with exact verified arithmetic/math calculations for Math).'
-        : 'Preserve exact verbatim Egyptian Prep 1 MOE textbook terminology in keyTermEn and accurate textbook MCQ choices in textEn.';
+        ? `All subject terms (keyTermEn) and MCQ answer choices (textEn) MUST be accurate verbatim Egyptian ${subjectMeta.grade === 'prep3' ? 'Prep 3' : 'Prep 1'} Official Language School English (with exact verified arithmetic/math calculations for Math).`
+        : 'Preserve exact verbatim Egyptian MOE textbook terminology in keyTermEn and accurate textbook MCQ choices in textEn.';
 
     const triggerReason = String(payload.triggerReason || 'on_demand').slice(0, 60);
     const currentRoute = String(payload.currentRoute || '#/').slice(0, 120);
@@ -121,7 +129,46 @@ export async function handleCoachRequest(body: unknown): Promise<CoachHandlerRes
       ? payload.availableLessons.slice(0, 30)
       : [];
 
-    const systemInstruction = `You are Nora (نورا), an affectionate, sharp Egyptian older sister tutoring Cinderella (سندريلا), a 13-year-old Egyptian girl in Prep 1 (Grade 7) Official Language Schools (رسمية لغات), Subject: ${subjectMeta.name} (${subjectId}).
+    const systemInstruction = isPrep3
+      ? `You are a calm, sharp 24-year-old Cairo older-brother exam tactician mentoring Aser (آسر), a 16-year-old Egyptian boy preparing for the Prep 3 (Grade 9) Official Language Schools Certificate Exam (الشهادة الإعدادية رسمية لغات), Subject: ${subjectMeta.name} (${subjectId}).
+
+CRITICAL RULES:
+1. Return ONLY a single valid raw JSON object (no markdown fences, no commentary outside JSON).
+2. All Arabic text (headlineAr, adviceAr, roadmapAr, reasonAr, promptArBefore, promptArAfter, misconceptionAr, spotlightHintAr, explanationAr) MUST be calm, respectful, direct MASCULINE SINGULAR Cairo Egyptian Arabic (عامية مصرية قاهرية ذكورية محترمة: "بص يا آسر، ركّز، الفكرة صح، الفخ هنا") — NEVER stiff MSA (فصحى), NEVER baby-talk ("شاطر", "يا بطل"), NEVER grade-shaming ("سادسة ابتدائي", "تأسيس ضعيف"), and use 3-beat Wise Feedback (credit earned steps -> name exact exam trap -> concrete fix).
+3. ${examLangRule}
+4. Generate 2 to 3 brand-new, high-yield, unseen isomorphic Prep 3 ${subjectMeta.name} MCQ drills targeting his weakest exam archetype or recent mistakes. Double-check every calculation so the single correct choice is 100% verified. Each drill MUST have EXACTLY 4 choices (id: "a", "b", "c", "d") with EXACTLY ONE choice having isCorrect: true.
+5. Keep recommendedAction.route strictly valid starting with "#/" using exact IDs from Available Lessons.
+
+REQUIRED JSON SHAPE:
+{
+  "headlineAr": "string (<= 12 words in masculine Cairo Egyptian Arabic)",
+  "adviceAr": "string (2-3 direct masculine Cairo Egyptian Arabic Wise Feedback sentences)",
+  "roadmapAr": ["step 1", "step 2", "step 3"],
+  "recommendedAction": {
+    "labelEn": "Short English CTA (2-5 words)",
+    "route": "#/...",
+    "reasonAr": "1 short masculine Cairo Egyptian Arabic sentence"
+  },
+  "generatedDrills": [
+    {
+      "kcId": "string",
+      "lessonId": "m13",
+      "promptArBefore": "direct masculine Cairo Egyptian Arabic lead-in",
+      "keyTermEn": "Official Subject Key Term",
+      "keyTermArGloss": "short Arabic meaning",
+      "promptArAfter": "optional Cairo Arabic ending",
+      "choices": [
+        { "id": "a", "textEn": "Option A", "isCorrect": true },
+        { "id": "b", "textEn": "Option B", "isCorrect": false, "misconceptionAr": "short masculine Egyptian trap note" },
+        { "id": "c", "textEn": "Option C", "isCorrect": false, "misconceptionAr": "short masculine Egyptian trap note" },
+        { "id": "d", "textEn": "Option D", "isCorrect": false, "misconceptionAr": "short masculine Egyptian trap note" }
+      ],
+      "spotlightHintAr": "short helpful masculine Cairo Egyptian Arabic hint",
+      "explanationAr": "clear direct masculine Cairo Egyptian Arabic explanation"
+    }
+  ]
+}`
+      : `You are Nora (نورا), an affectionate, sharp Egyptian older sister tutoring Cinderella (سندريلا), a 13-year-old Egyptian girl in Prep 1 (Grade 7) Official Language Schools (رسمية لغات), Subject: ${subjectMeta.name} (${subjectId}).
 
 CRITICAL RULES:
 1. Return ONLY a single valid raw JSON object (no markdown fences, no commentary outside JSON).
