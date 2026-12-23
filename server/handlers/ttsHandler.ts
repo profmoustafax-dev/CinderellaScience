@@ -398,9 +398,14 @@ export async function handleTtsRequest(body: unknown): Promise<TtsHandlerResult>
     const payload = (body && typeof body === 'object' ? body : {}) as Record<string, unknown>;
     const rawText = typeof payload.text === 'string' ? payload.text : '';
     const rawMode = typeof payload.mode === 'string' ? payload.mode : 'ar-EG';
-    const mode: TtsMode =
-      rawMode === 'en-US' || rawMode === 'ar-EG-male' || rawMode === 'en-US-male' ? rawMode : 'ar-EG';
-    const voiceVariant: 'Orus' | 'Charon' = payload.voiceVariant === 'Charon' ? 'Charon' : 'Orus';
+    const isRescueMale = rawMode === 'ar-EG-rescue';
+    const mode: TtsMode = isRescueMale
+      ? 'ar-EG-male'
+      : rawMode === 'en-US' || rawMode === 'ar-EG-male' || rawMode === 'en-US-male'
+        ? rawMode
+        : 'ar-EG';
+    const voiceVariant: 'Orus' | 'Charon' =
+      isRescueMale || payload.voiceVariant === 'Charon' ? 'Charon' : 'Orus';
     const cleanText = sanitizeSpeechText(rawText);
 
     if (!cleanText) {

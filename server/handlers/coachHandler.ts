@@ -206,6 +206,7 @@ Student's Question: ${question}`;
             json: {
               ok: true,
               answerAr,
+              reply: answerAr,
               speakableScriptAr: String(j.speakableScriptAr || answerAr).trim(),
               englishTermsUsed: rawTerms.map(String).slice(0, 8),
               _meta: { provider: routed.provider, model: routed.model, tier: routed.tier },
@@ -213,17 +214,19 @@ Student's Question: ${question}`;
           };
         }
       }
+      const fallbackAnswer = isPrep3
+        ? isSealedExam
+          ? 'إحنا دلوقتي جوه امتحان رسمي مغلق يا آسر — أقدر أشرحلك وظيفة أي زرار على الشاشة بس، وأول ما تسلّم الامتحان هنشرح كل سؤال بالتفصيل.'
+          : 'بص يا آسر، الشبكة بتاخد نفس ثانية — جرّب تبص على الألوان والأسهم في السبورة، واسألني تاني دلوقتي وهشرحهالك بمثال أسهل.'
+        : isSealedExam
+          ? 'إحنا دلوقتي جوه امتحان رسمي يا سندريلا — أقدر أشرحلك وظيفة أي زرار على الشاشة بس، وأول ما تسلّمي الامتحان هنراجع كل سؤال سوا بالتفصيل.'
+          : 'بصي يا سندريلا، الشبكة بتاخد نفس ثانية — بصي على الألوان والأسهم في السبورة دلوقتي، واسأليني تاني وهشرحهالك بمثال أسهل بكتير.';
       return {
         status: 200,
         json: {
           ok: true,
-          answerAr: isPrep3
-            ? isSealedExam
-              ? 'إحنا دلوقتي جوه امتحان رسمي مغلق يا آسر — أقدر أشرحلك وظيفة أي زرار على الشاشة بس، وأول ما تسلّم الامتحان هنشرح كل سؤال بالتفصيل.'
-              : 'بص يا آسر، الشبكة بتاخد نفس ثانية — جرّب تبص على الألوان والأسهم في السبورة، واسألني تاني دلوقتي وهشرحهالك بمثال أسهل.'
-            : isSealedExam
-              ? 'إحنا دلوقتي جوه امتحان رسمي يا سندريلا — أقدر أشرحلك وظيفة أي زرار على الشاشة بس، وأول ما تسلّمي الامتحان هنراجع كل سؤال سوا بالتفصيل.'
-              : 'بصي يا سندريلا، الشبكة بتاخد نفس ثانية — بصي على الألوان والأسهم في السبورة دلوقتي، واسأليني تاني وهشرحهالك بمثال أسهل بكتير.',
+          answerAr: fallbackAnswer,
+          reply: fallbackAnswer,
           speakableScriptAr: isPrep3
             ? isSealedExam
               ? 'إحنا دلوقتي جوه امتحان رسمي مغلق يا آسر، أقدر أشرحلك وظيفة أي زرار على الشاشة بس.'
@@ -336,16 +339,36 @@ Recent Mistakes: ${JSON.stringify(recentTraps)}`;
           missions?: unknown;
         };
         if (typeof j.summaryAr === 'string' && Array.isArray(j.missions) && j.missions.length > 0) {
+          const headlineAr = String(
+            j.headlineAr || (isPrep3 ? 'خطة النهارده لرفع درجتك يا آسر' : 'خطتنا النهارده للامتياز يا سندريلا')
+          ).trim();
+          const summaryAr = j.summaryAr.trim();
+          const topMissions = j.missions.slice(0, 4);
+          const compatPlanMissions = topMissions.map((m) => {
+            const obj = (m && typeof m === 'object' ? m : {}) as Record<string, unknown>;
+            const marksVal = Number(obj.marksGain ?? 2);
+            const minsVal = Number(obj.estMinutes ?? obj.estimatedMinutes ?? 15);
+            return {
+              archetypeId: String(obj.archetypeId || obj.lessonId || ''),
+              title: String(obj.title || obj.titleEn || obj.archetypeId || ''),
+              reason: String(obj.reason || obj.reasonAr || 'High-ROI exam marks'),
+              estimatedMinutes: Number.isFinite(minsVal) ? minsVal : 15,
+              markYield: String(obj.markYield || `+${Number.isFinite(marksVal) ? marksVal : 2} ${totalMarks === 40 ? 'raw marks' : 'marks'}`),
+            };
+          });
           return {
             status: 200,
             json: {
               ok: true,
-              headlineAr: String(
-                j.headlineAr || (isPrep3 ? 'خطة النهارده لرفع درجتك يا آسر' : 'خطتنا النهارده للامتياز يا سندريلا')
-              ).trim(),
-              summaryAr: j.summaryAr.trim(),
-              speakableScriptAr: String(j.speakableScriptAr || j.summaryAr).trim(),
-              missions: j.missions.slice(0, 4),
+              headlineAr,
+              summaryAr,
+              speakableScriptAr: String(j.speakableScriptAr || summaryAr).trim(),
+              missions: topMissions,
+              plan: {
+                greeting: headlineAr,
+                mentorNote: summaryAr,
+                missions: compatPlanMissions,
+              },
               _meta: { provider: routed.provider, model: routed.model, tier: routed.tier },
             },
           };
