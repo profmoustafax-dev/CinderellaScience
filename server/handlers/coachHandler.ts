@@ -252,7 +252,7 @@ Student's Question: ${question}`;
     // 2. Pinned Assistant #2: `My Plan` (Dynamic adaptive study plan on every app open — Aser & Cinderella)
     if (requestKind === 'daily_plan') {
       const { subjectId, subjectMeta, isPrep3, isArabicTaught } = resolveStudentProfile(payload, 'science-prep1');
-      const daysLeft = Math.max(0, Number(payload.daysLeft ?? 29));
+      const daysLeft = Math.max(0, Number(payload.daysLeft ?? payload.daysUntilExam ?? 29));
       const securedMarks = Number(payload.securedMarks ?? 0);
       const totalMarks = Number(payload.totalMarks ?? 30);
       const masteryPct = Number(payload.masteryPct ?? 0);
@@ -356,14 +356,20 @@ Recent Mistakes: ${JSON.stringify(recentTraps)}`;
           const topMissions = j.missions.slice(0, 4);
           const compatPlanMissions = topMissions.map((m) => {
             const obj = (m && typeof m === 'object' ? m : {}) as Record<string, unknown>;
-            const marksVal = Number(obj.marksGain ?? 2);
-            const minsVal = Number(obj.estMinutes ?? obj.estimatedMinutes ?? 15);
+            const marksVal = Number(obj.marksGain ?? obj.expectedMarks ?? 2);
+            const minsVal = Number(obj.estMinutes ?? obj.estimatedMinutes ?? obj.durationMin ?? 15);
+            const safeMarks = Number.isFinite(marksVal) ? marksVal : 2;
+            const safeMins = Number.isFinite(minsVal) ? minsVal : 15;
+            const reasonText = String(obj.reasonAr || obj.reason || 'High-ROI exam marks');
             return {
               archetypeId: String(obj.archetypeId || obj.lessonId || ''),
               title: String(obj.title || obj.titleEn || obj.archetypeId || ''),
-              reason: String(obj.reason || obj.reasonAr || 'High-ROI exam marks'),
-              estimatedMinutes: Number.isFinite(minsVal) ? minsVal : 15,
-              markYield: String(obj.markYield || `+${Number.isFinite(marksVal) ? marksVal : 2} ${totalMarks === 40 ? 'raw marks' : 'marks'}`),
+              reason: reasonText,
+              reasonAr: reasonText,
+              estimatedMinutes: safeMins,
+              durationMin: safeMins,
+              expectedMarks: safeMarks,
+              markYield: String(obj.markYield || `+${safeMarks} ${totalMarks === 40 ? 'raw marks' : 'marks'}`),
             };
           });
           return {
@@ -377,6 +383,7 @@ Recent Mistakes: ${JSON.stringify(recentTraps)}`;
               plan: {
                 greeting: headlineAr,
                 mentorNote: summaryAr,
+                summaryAr,
                 missions: compatPlanMissions,
               },
               _meta: { provider: routed.provider, model: routed.model, tier: routed.tier },
