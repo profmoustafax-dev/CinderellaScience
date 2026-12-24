@@ -2,6 +2,7 @@ import type { CoachPhraseBank, RichSpan } from '../types';
 import { sfxEngine } from './sfx';
 import { safeCommitGate } from '../adaptive/SafeCommitGate';
 import { apiHeaders, apiUrl, assetUrl } from '../../lib/apiConfig';
+import { getOfflineClip, putOfflineClip } from './offlineAudioDb';
 
 /**
  * Zero-Hang Hybrid Egyptian Arabic AudioArbitrator (V2 Constitution)
@@ -428,6 +429,14 @@ class AudioArbitrator {
     const absUrl = assetUrl(src);
     if (!absUrl) return null;
 
+    // 0) Check permanent IndexedDB offline store FIRST (0ms, iOS Safari Airplane-Mode safe!)
+    const idbBlob = (await getOfflineClip(absUrl)) || (await getOfflineClip(src));
+    if (idbBlob && idbBlob.size > 512) {
+      if (this.playToken !== token) return null;
+      this.currentBlobUrl = URL.createObjectURL(idbBlob);
+      return this.currentBlobUrl;
+    }
+
     // 1) Check Cache Storage first (0ms offline playback)
     if ('caches' in window) {
       try {
@@ -474,6 +483,7 @@ class AudioArbitrator {
         } catch {}
       }
 
+      void putOfflineClip(absUrl, blob);
       if (this.playToken !== token) return null;
       this.currentBlobUrl = URL.createObjectURL(blob);
       return this.currentBlobUrl;
@@ -498,6 +508,14 @@ class AudioArbitrator {
     if (!clean) return null;
 
     const cacheUrl = getCacheUrl(clean, mode);
+
+    // Step 0: Instant 0ms replay from permanent IndexedDB (iOS Safari safe!)
+    const idbTts = await getOfflineClip(cacheUrl);
+    if (idbTts && idbTts.size > 256) {
+      if (this.playToken !== token) return null;
+      this.currentBlobUrl = URL.createObjectURL(idbTts);
+      return this.currentBlobUrl;
+    }
 
     // Step 1: Instant 0ms replay from browser Cache Storage
     if ('caches' in window) {
@@ -551,6 +569,7 @@ class AudioArbitrator {
       if (rawBlob.size <= 256) return null;
 
       const typedBlob = rawBlob.type ? rawBlob : new Blob([rawBlob], { type: mimeType });
+      void putOfflineClip(cacheUrl, typedBlob);
 
       if ('caches' in window) {
         try {

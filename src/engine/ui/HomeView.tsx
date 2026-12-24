@@ -16,6 +16,7 @@ import { useEngineStore } from '../store/useEngineStore';
 import { sfxEngine, playTapSfx } from '../audio/sfx';
 import { audioArbitrator } from '../audio/AudioArbitrator';
 import { usePWAInstall } from '../pwa/usePWAInstall';
+import { OfflineAudioCard } from './OfflineAudioCard';
 
 /**
  * Main Zero-Scroll Mobile Learning Studio Home
@@ -315,6 +316,9 @@ export const HomeView: React.FC = () => {
             </div>
           )}
         </div>
+
+        {/* Permanent iOS/PWA Offline Audio Pack */}
+        <OfflineAudioCard />
       </div>
     </Shell>
   );
