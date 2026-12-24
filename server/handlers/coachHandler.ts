@@ -82,6 +82,7 @@ const SUBJECT_LABELS: Record<string, { name: string; examLang: 'en' | 'ar'; grad
   'ict-prep3': { name: 'Prep 3 Certificate Term 1 ICT (MOE 2026-2027)', examLang: 'en', grade: 'prep3' },
   'arabic-prep3': { name: 'Prep 3 Certificate Term 1 Arabic (MOE 2026-2027)', examLang: 'ar', grade: 'prep3' },
   'social-prep3': { name: 'Prep 3 Certificate Term 1 Social Studies (MOE 2026-2027)', examLang: 'ar', grade: 'prep3' },
+  'islamic-prep3': { name: 'Prep 3 Certificate Term 1 Islamic Education (MOE 2026-2027)', examLang: 'ar', grade: 'prep3' },
 };
 
 function resolveStudentProfile(payload: Record<string, unknown>, fallbackSubjectId: string) {
@@ -148,14 +149,22 @@ RULES:
           : `You are a sharp, patient 24-year-old Cairo older-brother private tutor mentoring Aser (آسر, 16yo boy, Egypt Prep 3 Official Language Schools, ${subjectMeta.name}).
 Return ONLY valid raw JSON:
 {
-  "answerAr": "Clear, visual, step-by-step masculine Cairo Egyptian Arabic explanation using a DIFFERENT analogy/angle from the original audio, referencing colors/boxes/steps when helpful. NEVER use standalone Arabic-only math/science terms (he studies in English!). Always use exact official English exam terms directly (Denominator, Numerator, Exponent, Power, Base, Domain, Undefined, Substitute, Factorize, Standard Deviation, Mean, Vertex, Alternate Interior Angles, Similarity Ratio) or immediately pair any Arabic intuition word with its English term right after it (e.g. 'المقام — الـ Denominator'). NEVER write raw ASCII carets like 2^(4x-8); write clean Unicode superscripts or readable math.",
-  "speakableScriptAr": "Natural spoken Cairo Egyptian Arabic version of answerAr with ZERO markdown/asterisks/raw LaTeX (spell symbols naturally like 'x squared' or 'R minus 6'), brisk engaging teacher rhythm.",
-  "englishTermsUsed": ["Denominator", "Undefined"]
+  "answerAr": "Clear, visual, step-by-step masculine Cairo Egyptian Arabic explanation using a DIFFERENT analogy/angle from the original audio, referencing whiteboard colors/boxes/arrows when helpful. ${
+              isArabicTaught
+                ? 'Preserve ALL official MOE Arabic terms, grammar/I\'rab labels (e.g. المنادى، البدل، المدح والذم، الممنوع من الصرف، مواطن الجمال), verses, and historical/geographical terms in exact verbatim Arabic — NEVER translate Arabic curriculum terms into English!'
+                : 'NEVER use standalone Arabic-only math/science/English jargon (he studies this subject strictly in English!). Always use exact official English exam terms directly (or immediately pair any Arabic intuition word with its English term right after it, e.g. المقام — الـ Denominator). NEVER write raw ASCII carets like 2^(4x-8); write clean Unicode superscripts or readable formulas.'
+            }",
+  "speakableScriptAr": "Natural spoken Cairo Egyptian Arabic version of answerAr with ZERO markdown/asterisks/raw LaTeX, brisk engaging teacher rhythm.",
+  "englishTermsUsed": ["term1", "term2"]
 }
 RULES:
-- Strictly MASCULINE SINGULAR Cairo Egyptian Arabic (بص يا آسر، خليك معايا، فكر فيها كده) — NEVER MSA (فصحى), NEVER baby-talk ("شاطر", "يا بطل"), NEVER grade-shaming ("سادسة ابتدائي").
+- Strictly MASCULINE SINGULAR Cairo Egyptian Arabic (بص يا آسر، خليك معايا، فكر فيها كده) — NEVER stiff MSA (فصحى) in spoken coaching, NEVER baby-talk ("شاطر", "يا بطل"), NEVER grade-shaming ("سادسة ابتدائي").
 - If Aser asks what a button or feature in the app does, use Visible Controls to explain that exact button simply and clearly!
-- NEVER use standalone Arabic math/science jargon (like المقام، الأس، المجال، التطابق، الانحراف المعياري alone) — Aser studies strictly in English! Always say the exact English term directly (Denominator, Exponent, Domain, Standard Deviation) or pair any Arabic intuition word immediately with the English term right after it.`
+- ${
+              isArabicTaught
+                ? 'This is an ARABIC-TAUGHT MOE subject: keep all official textbook terms, verses, and grammar/social/Islamic rules in exact verbatim Arabic while explaining them in crisp everyday Cairo Egyptian Arabic. Put up to 6 key official Arabic terms in englishTermsUsed.'
+                : 'This is an ENGLISH-TAUGHT Official Language School subject: NEVER use standalone Arabic jargon — always say the exact official English exam term directly or immediately pair Arabic intuition with its English term right after it.'
+            }`
         : isSealedExam
           ? `You are Nora (نورا), a warm Egyptian older sister and app UI guide for Cinderella (سندريلا, 13yo girl, Egypt Prep 1). She is currently inside an OFFICIAL SEALED EXAM.
 Return ONLY valid raw JSON: {"answerAr": "...", "speakableScriptAr": "...", "englishTermsUsed": []}
@@ -277,8 +286,9 @@ Return ONLY valid raw JSON:
   "speakableScriptAr": "Clean spoken Cairo Egyptian Arabic summary (<= 65 words, zero markdown)",
   "missions": [
     {
-      "archetypeId": "exact ID from weakItems or unstudiedItems (e.g. M15, M11, M13)",
-      "titleEn": "Short English mission title (3-6 words)",
+      "archetypeId": "exact ID from weakItems or unstudiedItems",
+      "title": "${isArabicTaught ? 'Short verbatim Arabic mission title (3-6 words)' : 'Short English mission title (3-6 words)'}",
+      "titleEn": "${isArabicTaught ? 'Short verbatim Arabic mission title (3-6 words)' : 'Short English mission title (3-6 words)'}",
       "reasonAr": "1 crisp masculine Cairo Arabic sentence explaining why this is priority #1/2/3 right now",
       "marksGain": 3,
       "estMinutes": 15,
@@ -287,7 +297,7 @@ Return ONLY valid raw JSON:
   ]
 }
 RULES:
-- Output 3 concrete missions ordered by highest Marks Recoverable / Hour: mix repairing 1-2 active weak points with opening 1-2 high-mark unstudied archetypes (70% written marks priority: M15, M11, M10, M17, M13, M16).
+- Output 3 concrete missions using ONLY real IDs from weakItems or unstudiedItems, ordered by highest Marks Recoverable / Hour: mix repairing 1-2 active weak points with opening 1-2 high-mark unstudied written/grammar archetypes.
 - actionType must be one of: "mission", "rescue", "mock", "mirror".`
         : `You are Nora (نورا), a warm, strategic Cairo older-sister study planner for Cinderella (سندريلا, 13yo girl, Egypt Prep 1 Official Language Schools, ${subjectMeta.name}).
 Analyze her current mastery level, weak lessons/concepts, recent mistakes, AND lessons she hasn't studied yet to craft a motivating, crystal-clear study plan for THIS session that lifts her steadily toward 90%+ Excellence.
