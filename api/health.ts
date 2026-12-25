@@ -13,6 +13,9 @@ export default function handler(req: VercelLikeRequest, res: VercelLikeResponse)
   sendJson(res, 200, {
     ok: true,
     runtime: 'vercel-fra1',
+    telegramReady: Boolean(
+      (process.env.TELEGRAM_BOT_TOKEN || '').trim() && (process.env.TELEGRAM_CHAT_ID || '').trim(),
+    ),
     ...getAiRouterHealth(),
     ...getTtsHealthInfo(),
     ...getSttHealthInfo(),
