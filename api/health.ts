@@ -1,4 +1,5 @@
 import { applyCorsAndAuth, sendJson, type VercelLikeRequest, type VercelLikeResponse } from './_cors.ts';
+import { isTelegramConfigured, isUpstashConfigured } from './_telegramStore.ts';
 import { getTtsHealthInfo } from '../server/handlers/ttsHandler.ts';
 import { getAiRouterHealth } from '../server/handlers/aiRouter.ts';
 import { getSttHealthInfo } from '../server/handlers/sttHandler.ts';
@@ -13,9 +14,9 @@ export default function handler(req: VercelLikeRequest, res: VercelLikeResponse)
   sendJson(res, 200, {
     ok: true,
     runtime: 'vercel-fra1',
-    telegramReady: Boolean(
-      (process.env.TELEGRAM_BOT_TOKEN || '').trim() && (process.env.TELEGRAM_CHAT_ID || '').trim(),
-    ),
+    telegramReady: isTelegramConfigured(),
+    upstashReady: isUpstashConfigured(),
+    dailyCronSchedule: '0 19 * * * (21:00 Cairo)',
     ...getAiRouterHealth(),
     ...getTtsHealthInfo(),
     ...getSttHealthInfo(),

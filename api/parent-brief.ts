@@ -1,37 +1,15 @@
 import { readJsonBody, sendJson, type VercelLikeRequest, type VercelLikeResponse } from './_cors.ts';
-
-function applyPublicHubCors(req: VercelLikeRequest, res: VercelLikeResponse): boolean {
-  const origin = typeof req.headers.origin === 'string' ? req.headers.origin : '';
-  if (origin) {
-    try {
-      const parsed = new URL(origin);
-      const allowed =
-        (parsed.protocol === 'https:' &&
-          (parsed.hostname.endsWith('.github.io') || parsed.hostname.endsWith('.vercel.app'))) ||
-        parsed.hostname === 'localhost' ||
-        parsed.hostname === '127.0.0.1';
-      if (allowed) {
-        res.setHeader('Access-Control-Allow-Origin', origin);
-        res.setHeader('Vary', 'Origin');
-      }
-    } catch {
-      /* ignore invalid origin */
-    }
-  }
-  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
-  res.setHeader('Access-Control-Max-Age', '86400');
-
-  if (req.method === 'OPTIONS') {
-    res.statusCode = 204;
-    res.end();
-    return false;
-  }
-  return true;
-}
+import {
+  applyPublicHubCors,
+  loadCloudSnapshot,
+  saveCloudSnapshot,
+  sendTelegramMessage,
+  todayCairo,
+} from './_telegramStore.ts';
 
 interface ParentBriefBody {
   kind?: 'daily_brief' | 'cycle_analysis';
+  msgCode?: string;
   text?: string;
   meta?: Record<string, unknown>;
 }
@@ -62,48 +40,39 @@ export default async function handler(req: VercelLikeRequest, res: VercelLikeRes
     return;
   }
 
-  const botToken = (process.env.TELEGRAM_BOT_TOKEN || '').trim();
-  const chatId = (process.env.TELEGRAM_CHAT_ID || '').trim();
+  const day = todayCairo();
+  const msgCode =
+    typeof body.msgCode === 'string' && body.msgCode.trim()
+      ? body.msgCode.trim().slice(0, 40)
+      : `SA-${day.replace(/-/g, '').slice(2)}-MANUAL`;
 
-  if (!botToken || !chatId) {
-    sendJson(res, 200, {
+  const taggedText = `📩 إرسال يدوي [${msgCode} · ${kind === 'cycle_analysis' ? 'ANALYSIS' : 'BRIEF'}]\n\n${text}`;
+  const tg = await sendTelegramMessage(taggedText);
+
+  if (!tg.ok) {
+    sendJson(res, tg.reason === 'TELEGRAM_NOT_CONFIGURED' ? 200 : 502, {
       ok: false,
-      reason: 'TELEGRAM_NOT_CONFIGURED',
-      error: 'Set TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID in Vercel Environment Variables.',
+      msgCode,
+      reason: tg.reason,
+      error: tg.error,
     });
     return;
   }
 
-  try {
-    const tgRes = await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        chat_id: chatId,
-        text,
-        disable_web_page_preview: true,
-      }),
-    });
-    const tgJson = (await tgRes.json().catch(() => ({}))) as { ok?: boolean; description?: string };
-    if (!tgRes.ok || !tgJson.ok) {
-      sendJson(res, 502, {
-        ok: false,
-        reason: 'TELEGRAM_API_ERROR',
-        error: tgJson.description || `Telegram HTTP ${tgRes.status}`,
-      });
-      return;
-    }
-
-    sendJson(res, 200, {
-      ok: true,
-      delivered: 'telegram',
-      kind,
-    });
-  } catch (err) {
-    sendJson(res, 502, {
-      ok: false,
-      reason: 'TELEGRAM_NETWORK_ERROR',
-      error: String(err),
+  // Also record lastInstantSentCode in Upstash if configured so 9PM cron knows this code was already delivered
+  const existing = await loadCloudSnapshot();
+  if (existing && existing.day === day) {
+    await saveCloudSnapshot({
+      ...existing,
+      lastInstantSentCode: msgCode,
+      updatedAt: new Date().toISOString(),
     });
   }
+
+  sendJson(res, 200, {
+    ok: true,
+    delivered: 'telegram',
+    kind,
+    msgCode,
+  });
 }
