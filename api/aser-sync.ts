@@ -42,9 +42,9 @@ export default async function handler(req: VercelLikeRequest, res: VercelLikeRes
     typeof body.msgCode === 'string' && body.msgCode.trim()
       ? body.msgCode.trim().slice(0, 40)
       : `SA-${day.replace(/-/g, '').slice(2)}-R${String(rev).padStart(2, '0')}`;
-  const dailyBriefText = typeof body.dailyBriefText === 'string' ? body.dailyBriefText.trim().slice(0, 3500) : '';
+  const dailyBriefText = typeof body.dailyBriefText === 'string' ? body.dailyBriefText.trim().slice(0, 7500) : '';
   const cycleAnalysisText =
-    typeof body.cycleAnalysisText === 'string' ? body.cycleAnalysisText.trim().slice(0, 3500) : undefined;
+    typeof body.cycleAnalysisText === 'string' ? body.cycleAnalysisText.trim().slice(0, 7500) : undefined;
 
   if (!dailyBriefText) {
     sendJson(res, 400, { ok: false, code: 'INVALID_PAYLOAD', error: 'dailyBriefText is required.' });

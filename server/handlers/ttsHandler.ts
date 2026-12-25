@@ -208,7 +208,7 @@ async function synthesizeEgyptianLiveChunkPcm(
     const timeout = setTimeout(() => {
       if (pcmChunks.length > 0) finish();
       else finish(new Error('Gemini Live TTS chunk timed out'));
-    }, 26000);
+    }, 18000);
 
     void liveAi.live
       .connect({
@@ -289,61 +289,63 @@ async function synthesizeEgyptianLiveWav(
     throw new Error('GEMINI_API_KEY not configured');
   }
 
-  const chunks = splitSpeechChunks(text, 155);
-  const pauseBuf = Buffer.alloc(Math.round(24000 * 2 * 0.2)); // 200ms natural breath between chunks
+  const chunks = splitSpeechChunks(text, 230);
+  const pauseBuf = Buffer.alloc(Math.round(24000 * 2 * 0.18)); // 180ms natural breath between chunks
   const tailSilenceBuf = Buffer.alloc(Math.round(24000 * 2 * 0.45)); // 450ms tail guard prevents final-word clip at 1.15x
-  const buffers: Buffer[] = [];
+  const deadline = Date.now() + 48000; // hard 48s budget so Vercel never 504s
+  const results: Buffer[] = new Array(chunks.length);
+  const CONCURRENCY = 3;
 
-  for (const chunk of chunks) {
-    const minExpectedBytes = Math.max(12000, Math.round(chunk.length * 1050));
-    let bestPcm: Buffer | null = null;
-    let lastErr: unknown = null;
-
-    for (let attempt = 1; attempt <= 3; attempt++) {
-      try {
-        const candidate = await synthesizeEgyptianLiveChunkPcm(liveAi, chunk, opts);
-        if (!bestPcm || candidate.length > bestPcm.length) {
-          bestPcm = candidate;
-        }
-        if (candidate.length >= minExpectedBytes) {
-          break;
-        }
-      } catch (err) {
-        lastErr = err;
-      }
+  for (let start = 0; start < chunks.length; start += CONCURRENCY) {
+    if (Date.now() > deadline) {
+      throw new Error('Gemini Live TTS budget exceeded — switching to Edge TTS');
     }
+    const batch = chunks.slice(start, start + CONCURRENCY);
+    const batchPcms = await Promise.all(
+      batch.map(async (chunk) => {
+        const minExpectedBytes = Math.max(8000, Math.round(chunk.length * 650));
+        let bestPcm: Buffer | null = null;
+        let lastErr: unknown = null;
 
-    if (!bestPcm) {
-      throw lastErr instanceof Error ? lastErr : new Error('Failed to synthesize gemini-4-live chunk');
-    }
+        for (let attempt = 1; attempt <= 2; attempt++) {
+          if (Date.now() > deadline) break;
+          try {
+            const candidate = await synthesizeEgyptianLiveChunkPcm(liveAi, chunk, opts);
+            if (!bestPcm || candidate.length > bestPcm.length) {
+              bestPcm = candidate;
+            }
+            if (candidate.length >= minExpectedBytes) {
+              break;
+            }
+          } catch (err) {
+            lastErr = err;
+          }
+        }
 
-    if (buffers.length > 0) buffers.push(pauseBuf);
-    buffers.push(bestPcm);
+        if (!bestPcm) {
+          throw lastErr instanceof Error ? lastErr : new Error('Failed to synthesize gemini-4-live chunk');
+        }
+        return bestPcm;
+      }),
+    );
+    batchPcms.forEach((pcm, offset) => {
+      results[start + offset] = pcm;
+    });
   }
 
+  const buffers: Buffer[] = [];
+  for (const pcm of results) {
+    if (buffers.length > 0) buffers.push(pauseBuf);
+    buffers.push(pcm);
+  }
   buffers.push(tailSilenceBuf);
   return pcmToWavBuffer(Buffer.concat(buffers), 24000);
 }
 
-/**
- * Edge Neural TTS (`msedge-tts@^2.1.1`):
- * Primary for standalone English terms (`en-US-JennyNeural` / `en-US-GuyNeural`),
- * and strictly emergency fallback ONLY (`ar-EG-SalmaNeural` / `ar-EG-ShakirNeural`) if Gemini Live fails.
- */
-async function synthesizeEdgeTtsMp3(text: string, mode: TtsMode): Promise<Buffer> {
-  const voice =
-    mode === 'en-US'
-      ? 'en-US-JennyNeural'
-      : mode === 'en-US-male'
-        ? 'en-US-GuyNeural'
-        : mode === 'ar-EG-male'
-          ? 'ar-EG-ShakirNeural'
-          : 'ar-EG-SalmaNeural';
-  const rate = mode === 'en-US' ? '-8%' : '-6%';
-
+async function synthesizeEdgeTtsSingleChunkMp3(text: string, voice: string, rate: string): Promise<Buffer> {
   const tts = new MsEdgeTTS({
-    connectionTimeoutMs: 10000,
-    synthesisTimeoutMs: 18000,
+    connectionTimeoutMs: 12000,
+    synthesisTimeoutMs: 25000,
   });
 
   try {
@@ -370,6 +372,43 @@ async function synthesizeEdgeTtsMp3(text: string, mode: TtsMode): Promise<Buffer
       tts.close();
     } catch {}
   }
+}
+
+/**
+ * Edge Neural TTS (`msedge-tts@^2.1.1`):
+ * Primary for standalone English terms (`en-US-JennyNeural` / `en-US-GuyNeural`),
+ * and bulletproof chunked emergency fallback (`ar-EG-SalmaNeural` / `ar-EG-ShakirNeural`) if Gemini Live fails.
+ */
+async function synthesizeEdgeTtsMp3(text: string, mode: TtsMode): Promise<Buffer> {
+  const voice =
+    mode === 'en-US'
+      ? 'en-US-JennyNeural'
+      : mode === 'en-US-male'
+        ? 'en-US-GuyNeural'
+        : mode === 'ar-EG-male'
+          ? 'ar-EG-ShakirNeural'
+          : 'ar-EG-SalmaNeural';
+  const rate = mode === 'en-US' ? '-8%' : '-6%';
+  const parts = splitSpeechChunks(text, 600);
+  const out: Buffer[] = [];
+
+  for (const part of parts) {
+    let partBuf: Buffer | null = null;
+    let lastErr: unknown = null;
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      try {
+        partBuf = await synthesizeEdgeTtsSingleChunkMp3(part, voice, rate);
+        break;
+      } catch (err) {
+        lastErr = err;
+      }
+    }
+    if (!partBuf) {
+      throw lastErr instanceof Error ? lastErr : new Error('Edge TTS chunk failed');
+    }
+    out.push(partBuf);
+  }
+  return Buffer.concat(out);
 }
 
 export interface TtsHandlerResult {

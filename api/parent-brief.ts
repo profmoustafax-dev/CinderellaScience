@@ -31,11 +31,11 @@ export default async function handler(req: VercelLikeRequest, res: VercelLikeRes
 
   const kind = body.kind === 'cycle_analysis' ? 'cycle_analysis' : 'daily_brief';
   const text = typeof body.text === 'string' ? body.text.trim() : '';
-  if (!text || text.length > 4000) {
+  if (!text || text.length > 7500) {
     sendJson(res, 400, {
       ok: false,
       code: 'INVALID_PAYLOAD',
-      error: 'Report text is required and must be <= 4000 chars.',
+      error: 'Report text is required and must be <= 7500 chars.',
     });
     return;
   }

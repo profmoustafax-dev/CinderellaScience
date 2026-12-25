@@ -61,6 +61,25 @@ export function isUpstashConfigured(): boolean {
   );
 }
 
+function splitTelegramChunks(text: string, maxLen = 3850): string[] {
+  const trimmed = text.trim();
+  if (trimmed.length <= maxLen) return [trimmed];
+  const lines = trimmed.split('\n');
+  const parts: string[] = [];
+  let cur = '';
+  for (const line of lines) {
+    if (cur && cur.length + 1 + line.length > maxLen) {
+      parts.push(cur);
+      cur = line;
+    } else {
+      cur = cur ? `${cur}\n${line}` : line;
+    }
+  }
+  if (cur) parts.push(cur);
+  if (parts.length <= 1) return parts;
+  return parts.map((p, idx) => `📄 (${idx + 1}/${parts.length})\n${p}`);
+}
+
 export async function sendTelegramMessage(
   text: string,
 ): Promise<{ ok: boolean; reason?: string; error?: string }> {
@@ -74,23 +93,26 @@ export async function sendTelegramMessage(
     };
   }
 
+  const chunks = splitTelegramChunks(text, 3850);
   try {
-    const res = await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        chat_id: chatId,
-        text: text.slice(0, 4050),
-        disable_web_page_preview: true,
-      }),
-    });
-    const json = (await res.json().catch(() => ({}))) as { ok?: boolean; description?: string };
-    if (!res.ok || !json.ok) {
-      return {
-        ok: false,
-        reason: 'TELEGRAM_API_ERROR',
-        error: json.description || `Telegram HTTP ${res.status}`,
-      };
+    for (const chunk of chunks) {
+      const res = await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          chat_id: chatId,
+          text: chunk,
+          disable_web_page_preview: true,
+        }),
+      });
+      const json = (await res.json().catch(() => ({}))) as { ok?: boolean; description?: string };
+      if (!res.ok || !json.ok) {
+        return {
+          ok: false,
+          reason: 'TELEGRAM_API_ERROR',
+          error: json.description || `Telegram HTTP ${res.status}`,
+        };
+      }
     }
     return { ok: true };
   } catch (err) {
