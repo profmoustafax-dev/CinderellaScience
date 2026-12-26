@@ -55,14 +55,52 @@ function computePaceDiagnostics(
   };
 }
 
+function matchWeakArchetypes(
+  userMessages: string[],
+  catalog: Array<{ id: string; title: string }>,
+): { stuckQuotes: string[]; matchedIds: string[] } {
+  const lines = userMessages
+    .join('\n')
+    .split(/\n+/)
+    .map((l) => l.trim())
+    .filter((l) => l.length >= 2);
+  const stuckLines = lines.filter((l) => STUCK_RE.test(l));
+  const targetBlob = (stuckLines.length > 0 ? stuckLines : lines).join(' ').toLowerCase();
+
+  // Score each lesson in lessonCatalog by keyword overlap (Arabic & English tokens >= 3 chars)
+  const scored = catalog.map((c) => {
+    const tokens = c.title
+      .toLowerCase()
+      .split(/[\s\-_:,/()،؛]+/)
+      .filter((t) => t.length >= 3);
+    let score = 0;
+    for (const t of tokens) {
+      if (targetBlob.includes(t)) score += 2;
+    }
+    return { id: c.id, score };
+  });
+
+  const matched = scored
+    .filter((s) => s.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 3)
+    .map((s) => s.id);
+
+  return {
+    stuckQuotes: stuckLines.slice(0, 3).map((s) => s.slice(0, 95)),
+    matchedIds: matched.length > 0 ? matched : catalog.slice(0, 2).map((c) => c.id),
+  };
+}
+
 function buildDeterministicAnalysis(
   body: ExamGradeRequestBody,
   pace: ReturnType<typeof computePaceDiagnostics>,
+  userMessages: string[],
 ) {
   const subjAr = body.subjectLabelAr || body.subjectId || 'المادة';
   const modelNum = body.modelNumber ?? 1;
   const catalog = Array.isArray(body.lessonCatalog) ? body.lessonCatalog : [];
-  const defaultWeak = catalog.slice(0, 2).map((c) => c.id);
+  const { stuckQuotes, matchedIds } = matchWeakArchetypes(userMessages, catalog);
 
   const estimatedScorePct =
     pace.paceCode === 'rushed_blank'
@@ -82,7 +120,10 @@ function buildDeterministicAnalysis(
   }
 
   const weaknessesAr: string[] = [];
-  if (pace.stuckLines > 0) {
+  for (const q of stuckQuotes) {
+    weaknessesAr.push(`سؤال/نقطة متوقفة: «${q}» — أُضيف درسها تلقائياً لجولات المعسكر الجاية.`);
+  }
+  if (stuckQuotes.length === 0 && pace.stuckLines > 0) {
     weaknessesAr.push(`تم رصد ${pace.stuckLines} سؤال/نقطة صعبة أو متروكة تحتاج تدريب مباشر غداً.`);
   }
   if (pace.paceCode === 'rushed_blank' || pace.paceCode === 'rushed_partial') {
@@ -96,7 +137,7 @@ function buildDeterministicAnalysis(
     estimatedScorePct,
     strengthsAr,
     weaknessesAr,
-    recommendedArchetypes: defaultWeak,
+    recommendedArchetypes: matchedIds,
     coachFeedbackAr: `عاش يا آسر إنك دخلت امتحان ${subjAr} (نموذج ${modelNum}) بوقت اللجنة الحقيقي! ${pace.paceVerdictAr} ركّز بكرة في الجولات التدريبية على النقاط اللي وقفت قدامك عشان لما تتكرر في اللجنة تحلها بثقة كاملة.`,
     parentSummaryAr: `أتمّ آسر محاكاة ${subjAr} نموذج ${modelNum} في ${Math.round((body.elapsedSeconds ?? 0) / 60)} دقيقة من ${body.officialMinutes ?? 120} د (${pace.answeredLines} سطر إجابة، ${pace.stuckLines} نقطة صعبة). ${pace.paceVerdictAr}`,
   };
@@ -125,7 +166,7 @@ export default async function handler(req: VercelLikeRequest, res: VercelLikeRes
   const officialMinutes = Number(body.officialMinutes) || 120;
   const elapsedSeconds = Math.max(0, Number(body.elapsedSeconds) || 0);
   const pace = computePaceDiagnostics(officialMinutes, elapsedSeconds, userMsgs);
-  const fallback = buildDeterministicAnalysis(body, pace);
+  const fallback = buildDeterministicAnalysis(body, pace, userMsgs);
 
   const groqKey = (process.env.GROQ_API_KEY || '').trim();
   if (!groqKey || userMsgs.length === 0) {
