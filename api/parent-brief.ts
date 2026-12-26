@@ -3,6 +3,7 @@ import {
   applyPublicHubCors,
   loadCloudSnapshot,
   saveCloudSnapshot,
+  sendTelegramDocument,
   sendTelegramMessage,
   todayCairo,
 } from './_telegramStore.ts';
@@ -11,6 +12,7 @@ interface ParentBriefBody {
   kind?: 'daily_brief' | 'cycle_analysis';
   msgCode?: string;
   text?: string;
+  caption?: string;
   meta?: Record<string, unknown>;
 }
 
@@ -23,7 +25,7 @@ export default async function handler(req: VercelLikeRequest, res: VercelLikeRes
 
   let body: ParentBriefBody;
   try {
-    body = (await readJsonBody(req, 64 * 1024)) as ParentBriefBody;
+    body = (await readJsonBody(req, 256 * 1024)) as ParentBriefBody;
   } catch (err) {
     sendJson(res, 400, { ok: false, code: 'INVALID_JSON', error: String(err) });
     return;
@@ -31,11 +33,11 @@ export default async function handler(req: VercelLikeRequest, res: VercelLikeRes
 
   const kind = body.kind === 'cycle_analysis' ? 'cycle_analysis' : 'daily_brief';
   const text = typeof body.text === 'string' ? body.text.trim() : '';
-  if (!text || text.length > 14000) {
+  if (!text || text.length > 120000) {
     sendJson(res, 400, {
       ok: false,
       code: 'INVALID_PAYLOAD',
-      error: 'Report text is required and must be <= 14000 chars.',
+      error: 'Report text is required and must be <= 120000 chars.',
     });
     return;
   }
@@ -46,8 +48,19 @@ export default async function handler(req: VercelLikeRequest, res: VercelLikeRes
       ? body.msgCode.trim().slice(0, 40)
       : `SA-${day.replace(/-/g, '').slice(2)}-MANUAL`;
 
-  const taggedText = `📩 إرسال يدوي [${msgCode} · ${kind === 'cycle_analysis' ? 'ANALYSIS' : 'BRIEF'}]\n\n${text}`;
-  const tg = await sendTelegramMessage(taggedText);
+  let tg: { ok: boolean; reason?: string; error?: string };
+  if (kind === 'cycle_analysis') {
+    const filename = `SuperAser_Log_${msgCode}.txt`;
+    const fileContent = `📩 تقرير Super Aser السلوكي الكامل [${msgCode}]\n\n${text}`;
+    const caption =
+      typeof body.caption === 'string' && body.caption.trim()
+        ? `📎 ملف التحليل السلوكي [${msgCode}]\n${body.caption.trim()}`
+        : `📎 ملف التقرير السلوكي التفصيلي [${msgCode} · .txt]`;
+    tg = await sendTelegramDocument(filename, fileContent, caption);
+  } else {
+    const taggedText = `📩 إرسال يدوي [${msgCode} · BRIEF]\n\n${text}`;
+    tg = await sendTelegramMessage(taggedText);
+  }
 
   if (!tg.ok) {
     sendJson(res, tg.reason === 'TELEGRAM_NOT_CONFIGURED' ? 200 : 502, {

@@ -120,6 +120,50 @@ export async function sendTelegramMessage(
   }
 }
 
+export async function sendTelegramDocument(
+  filename: string,
+  content: string,
+  caption?: string,
+): Promise<{ ok: boolean; reason?: string; error?: string }> {
+  const botToken = (process.env.TELEGRAM_BOT_TOKEN || '').trim();
+  const chatId = (process.env.TELEGRAM_CHAT_ID || '').trim();
+  if (!botToken || !chatId) {
+    return {
+      ok: false,
+      reason: 'TELEGRAM_NOT_CONFIGURED',
+      error: 'Set TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID in Vercel Environment Variables.',
+    };
+  }
+
+  try {
+    const form = new FormData();
+    form.append('chat_id', chatId);
+    if (caption && caption.trim()) {
+      form.append('caption', caption.trim().slice(0, 1000));
+    }
+    const safeName = filename.replace(/[^a-zA-Z0-9._-]/g, '_') || 'SuperAser_Log.txt';
+    // Include UTF-8 BOM so Windows Notepad, iOS QuickLook, and Android display Arabic cleanly
+    const blob = new Blob(['\uFEFF' + content], { type: 'text/plain; charset=utf-8' });
+    form.append('document', blob, safeName);
+
+    const res = await fetch(`https://api.telegram.org/bot${botToken}/sendDocument`, {
+      method: 'POST',
+      body: form,
+    });
+    const json = (await res.json().catch(() => ({}))) as { ok?: boolean; description?: string };
+    if (!res.ok || !json.ok) {
+      return {
+        ok: false,
+        reason: 'TELEGRAM_API_ERROR',
+        error: json.description || `Telegram HTTP ${res.status}`,
+      };
+    }
+    return { ok: true };
+  } catch (err) {
+    return { ok: false, reason: 'TELEGRAM_NETWORK_ERROR', error: String(err) };
+  }
+}
+
 export async function saveCloudSnapshot(snapshot: CloudSnapshot): Promise<boolean> {
   const baseUrl = (process.env.UPSTASH_REDIS_REST_URL || '').trim().replace(/\/+$/, '');
   const token = (process.env.UPSTASH_REDIS_REST_TOKEN || '').trim();

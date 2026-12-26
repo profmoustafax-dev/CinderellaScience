@@ -3,6 +3,7 @@ import {
   applyPublicHubCors,
   loadCloudSnapshot,
   saveCloudSnapshot,
+  sendTelegramDocument,
   sendTelegramMessage,
   todayCairo,
   type CloudSnapshot,
@@ -29,7 +30,7 @@ export default async function handler(req: VercelLikeRequest, res: VercelLikeRes
 
   let body: SyncBody;
   try {
-    body = (await readJsonBody(req, 64 * 1024)) as SyncBody;
+    body = (await readJsonBody(req, 256 * 1024)) as SyncBody;
   } catch (err) {
     sendJson(res, 400, { ok: false, code: 'INVALID_JSON', error: String(err) });
     return;
@@ -42,9 +43,9 @@ export default async function handler(req: VercelLikeRequest, res: VercelLikeRes
     typeof body.msgCode === 'string' && body.msgCode.trim()
       ? body.msgCode.trim().slice(0, 40)
       : `SA-${day.replace(/-/g, '').slice(2)}-R${String(rev).padStart(2, '0')}`;
-  const dailyBriefText = typeof body.dailyBriefText === 'string' ? body.dailyBriefText.trim().slice(0, 14000) : '';
+  const dailyBriefText = typeof body.dailyBriefText === 'string' ? body.dailyBriefText.trim().slice(0, 4000) : '';
   const cycleAnalysisText =
-    typeof body.cycleAnalysisText === 'string' ? body.cycleAnalysisText.trim().slice(0, 14000) : undefined;
+    typeof body.cycleAnalysisText === 'string' ? body.cycleAnalysisText.trim().slice(0, 120000) : undefined;
 
   if (!dailyBriefText) {
     sendJson(res, 400, { ok: false, code: 'INVALID_PAYLOAD', error: 'dailyBriefText is required.' });
@@ -60,14 +61,17 @@ export default async function handler(req: VercelLikeRequest, res: VercelLikeRes
 
   if (body.sendInstant && !alreadySentInstant) {
     const header = `⚡ إشعار فوري [${msgCode} · ${trigger}]`;
-    const payloadText =
-      body.includeCycleAnalysis && cycleAnalysisText
-        ? `${header}\n\n${cycleAnalysisText}`
-        : `${header}\n\n${dailyBriefText}`;
-
-    const tg = await sendTelegramMessage(payloadText);
-    instantSent = tg.ok;
-    instantReason = tg.reason;
+    if (body.includeCycleAnalysis && cycleAnalysisText) {
+      const caption = `${header}\n${dailyBriefText}`;
+      const filename = `SuperAser_Log_${msgCode}.txt`;
+      const tg = await sendTelegramDocument(filename, `${header}\n\n${cycleAnalysisText}`, caption);
+      instantSent = tg.ok;
+      instantReason = tg.reason;
+    } else {
+      const tg = await sendTelegramMessage(`${header}\n\n${dailyBriefText}`);
+      instantSent = tg.ok;
+      instantReason = tg.reason;
+    }
   } else if (alreadySentInstant) {
     instantSent = true;
     instantReason = 'DEDUPED_ALREADY_SENT';

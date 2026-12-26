@@ -4,6 +4,7 @@ import {
   isUpstashConfigured,
   loadCloudSnapshot,
   saveCloudSnapshot,
+  sendTelegramDocument,
   sendTelegramMessage,
   todayCairo,
 } from './_telegramStore.ts';
@@ -40,14 +41,14 @@ export default async function handler(req: VercelLikeRequest, res: VercelLikeRes
       ? '✅ نسخة تأكيد يومية (مطابقة لآخر إشعار فوري — لم يفتك شيء)'
       : '🆕 تحديث جديد لم يصلك بالإشعار الفوري';
 
-    const message = [
-      `🕘 التقرير اليومي المجدول (9 مساءً) [${snapshot.msgCode} · DAILY-9PM]`,
-      statusBadge,
-      '',
-      snapshot.dailyBriefText,
-    ].join('\n');
-
-    const tg = await sendTelegramMessage(message);
+    const header = `🕘 التقرير اليومي المجدول (9 مساءً) [${snapshot.msgCode} · DAILY-9PM]\n${statusBadge}`;
+    const tg = snapshot.cycleAnalysisText
+      ? await sendTelegramDocument(
+          `SuperAser_Daily9PM_${snapshot.msgCode}.txt`,
+          `${header}\n\n${snapshot.cycleAnalysisText}`,
+          `${header}\n\n${snapshot.dailyBriefText}`,
+        )
+      : await sendTelegramMessage(`${header}\n\n${snapshot.dailyBriefText}`);
     if (tg.ok && !isDuplicateOfInstant) {
       await saveCloudSnapshot({ ...snapshot, lastInstantSentCode: snapshot.msgCode });
     }
