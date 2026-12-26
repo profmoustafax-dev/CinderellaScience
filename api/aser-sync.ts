@@ -61,17 +61,14 @@ export default async function handler(req: VercelLikeRequest, res: VercelLikeRes
 
   if (body.sendInstant && !alreadySentInstant) {
     const header = `⚡ إشعار فوري [${msgCode} · ${trigger}]`;
-    if (body.includeCycleAnalysis && cycleAnalysisText) {
-      const caption = `${header}\n${dailyBriefText}`;
-      const filename = `SuperAser_Log_${msgCode}.txt`;
-      const tg = await sendTelegramDocument(filename, `${header}\n\n${cycleAnalysisText}`, caption);
-      instantSent = tg.ok;
-      instantReason = tg.reason;
-    } else {
-      const tg = await sendTelegramMessage(`${header}\n\n${dailyBriefText}`);
-      instantSent = tg.ok;
-      instantReason = tg.reason;
-    }
+    const fileBody = cycleAnalysisText
+      ? `${header}\n\n${cycleAnalysisText}`
+      : `${header}\n\n${dailyBriefText}`;
+    const caption = `${header}\n${dailyBriefText}`;
+    const filename = `SuperAser_Report_${msgCode}.txt`;
+    const tg = await sendTelegramDocument(filename, fileBody, caption);
+    instantSent = tg.ok;
+    instantReason = tg.reason;
   } else if (alreadySentInstant) {
     instantSent = true;
     instantReason = 'DEDUPED_ALREADY_SENT';

@@ -48,19 +48,13 @@ export default async function handler(req: VercelLikeRequest, res: VercelLikeRes
       ? body.msgCode.trim().slice(0, 40)
       : `SA-${day.replace(/-/g, '').slice(2)}-MANUAL`;
 
-  let tg: { ok: boolean; reason?: string; error?: string };
-  if (kind === 'cycle_analysis') {
-    const filename = `SuperAser_Log_${msgCode}.txt`;
-    const fileContent = `📩 تقرير Super Aser السلوكي الكامل [${msgCode}]\n\n${text}`;
-    const caption =
-      typeof body.caption === 'string' && body.caption.trim()
-        ? `📎 ملف التحليل السلوكي [${msgCode}]\n${body.caption.trim()}`
-        : `📎 ملف التقرير السلوكي التفصيلي [${msgCode} · .txt]`;
-    tg = await sendTelegramDocument(filename, fileContent, caption);
-  } else {
-    const taggedText = `📩 إرسال يدوي [${msgCode} · BRIEF]\n\n${text}`;
-    tg = await sendTelegramMessage(taggedText);
-  }
+  const filename = `SuperAser_Report_${msgCode}.txt`;
+  const fileContent = `📩 تقرير Super Aser الموحّد الشامل [${msgCode}]\n\n${text}`;
+  const caption =
+    typeof body.caption === 'string' && body.caption.trim()
+      ? `📎 التقرير الموحّد [${msgCode}]\n${body.caption.trim()}`
+      : `📎 التقرير الموحّد الشامل [${msgCode} · .txt]`;
+  const tg = await sendTelegramDocument(filename, fileContent, caption);
 
   if (!tg.ok) {
     sendJson(res, tg.reason === 'TELEGRAM_NOT_CONFIGURED' ? 200 : 502, {
